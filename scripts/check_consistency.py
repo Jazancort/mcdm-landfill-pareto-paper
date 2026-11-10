@@ -1797,6 +1797,10 @@ _MUST_FAIL = [
      "§8.02: 'shrinking to zero' banned phrase"),
     ("+\\AggContrastKfifty",
      "§8.01: double positive sign — AggContrastKfifty already has embedded '+'"),
+    # 2b-3: SantKtwoInfN must come from mc_*_e1_fix2.csv, not hardcoded
+    # If "500/501" appears, the denominator is wrong (501 = 500 stoch + 1 det)
+    ("500/501",
+     "2b-3: wrong K2 denominator 501; use \\SantNdraws (500) for kappa=200 and \\SantKtwoInfN/\\SantKtwoInfN for kappa=inf"),
 ]
 
 _MUST_PASS = [

@@ -558,7 +558,8 @@ def _append_k_and_table(lines, data, s3b, e1_kinf=None):
         if br == "SN":
             lines += [
                 "% k=inf is a single deterministic draw; fraction 1/1 printed in K2 cell",
-                cmd("SantKtwoInfN", "1"),
+                cmd("SantKtwoInfN", str(e1_kinf.get("SN", 1)),
+                    "E1-B/opt Q2_opt at k=inf from mc_SN_e1_fix2.csv"),
             ]
     lines.append("")
 
