@@ -767,6 +767,9 @@ BAD_PHRASES = [
     # 2c-2: S4 row must point to tab:sant-s4 (supplementary), not tab:alignment (Fogo F8)
     ("per-cell values in Table~\\ref{tab:alignment}",
      "2c-2: S4 row must reference tab:sant-s4 (supplementary), not tab:alignment (Fogo F8)"),
+    # 2c-3: highlight 3 'at all kappa' was false for Fogo (kappa=1000 n.s.); replaced by Santiago-only claim
+    ("at all $\\kappa$",
+     "2c-3: 'at all kappa' in highlight 3 was false for Fogo (kappa=1000 n.s.); use 'at every kappa on Santiago'"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1864,6 +1867,9 @@ _MUST_FAIL = [
     # 2c-2
     ("per-cell values in Table~\\ref{tab:alignment}",
      "2c-2: S4 row must reference tab:sant-s4 (supplementary), not tab:alignment"),
+    # 2c-3
+    ("at all $\\kappa$",
+     "2c-3: 'at all kappa' in highlight 3 was false for Fogo (kappa=1000 n.s.)"),
 ]
 
 _MUST_PASS = [
