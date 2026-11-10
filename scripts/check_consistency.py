@@ -1119,6 +1119,42 @@ else:
     print(f"  [INFO] macros/ contains: {[f.name for f in sorted((ROOT / 'macros').glob('macros*.tex'))]}")
 
 
+# ── 2b-5: SantContCTwoThresh must match PRESPEC selado ───────────────────────────────────────
+print()
+print("=== 2b-5: SantContCTwoThresh vs PRESPEC selado ===")
+try:
+    import subprocess as _sp2b5, re as _re2b5
+    _prespec_text = _sp2b5.run(
+        ["git", "show", "prespec-santiago-f0-amend-final:corpus/PRESPEC_SANTIAGO.md"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        cwd=str(ROOT)
+    ).stdout
+    # Extract C-2 threshold: "C-2 applies if < N features"
+    _m2b5 = _re2b5.search(r"C-2 applies if < (\d+) features", _prespec_text)
+    if not _m2b5:
+        FAIL.append("2b-5: cannot find 'C-2 applies if < N features' in PRESPEC selado")
+        print("  [FAIL] 2b-5: C-2 threshold not found in PRESPEC")
+    else:
+        _prespec_thresh = int(_m2b5.group(1))
+        # Read macro from macros_descriptive.tex
+        _desc_tex = (ROOT / "results" / "santiago" / "macros_descriptive.tex").read_text(encoding="utf-8")
+        _mm = _re2b5.search(r"\\newcommand\{\\SantContCTwoThresh\}\{(\d+)\}", _desc_tex)
+        if not _mm:
+            FAIL.append("2b-5: \\SantContCTwoThresh not found in macros_descriptive.tex")
+            print("  [FAIL] 2b-5: \\SantContCTwoThresh not in macros_descriptive.tex")
+        else:
+            _macro_thresh = int(_mm.group(1))
+            if _macro_thresh != _prespec_thresh:
+                FAIL.append(
+                    f"2b-5: \\SantContCTwoThresh={_macro_thresh} != PRESPEC C-2 threshold={_prespec_thresh}"
+                )
+                print(f"  [FAIL] 2b-5: macro={_macro_thresh} != PRESPEC={_prespec_thresh}")
+            else:
+                print(f"  [OK  ] 2b-5: \\SantContCTwoThresh={_macro_thresh} matches PRESPEC C-2 threshold")
+except Exception as _e2b5:
+    print(f"  [WARN] 2b-5: skipped ({_e2b5})")
+
+
 # ── A9: No macro defined more than once across included files ─────────────────
 print()
 print("=== A9: No duplicate macro definitions ===")

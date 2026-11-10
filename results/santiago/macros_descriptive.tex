@@ -20,6 +20,10 @@
 % Published: Fogo=476, ST=991, SN=395 km² | devs: Fogo=1.05%, ST=1.21%, SN=2.03%
 \newcommand{\AreaMaxDevPct}{2.1}  % max GIS vs published deviation, ceiling 1dp
 
+% C-2 contingency threshold (PRESPEC_SANTIAGO.md L305: "< 20 features")
+% Source: git show prespec-santiago-f0-amend-final:corpus/PRESPEC_SANTIAGO.md
+\newcommand{\SantContCTwoThresh}{20}  % wells OSM feature count threshold for C-2
+
 % Fogo Pareto frontier fraction |F(w0)| / |T| (mm-frontier)
 % Source: macros/macros_structural.tex \Fmmsize{181} \Ntrios{...}
 \newcommand{\FrontFracFogo}{0.0093}
