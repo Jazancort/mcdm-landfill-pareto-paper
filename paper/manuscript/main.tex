@@ -189,7 +189,7 @@ bi-objective MIP and MCDM formulations.
 The methodological literature compares these methods extensively, but
 almost always by measuring agreement between the rankings they produce
 \citep{Chakraborty2009,Jahan2015,Vafaei2018,Aytekin2021,Salabun2020Sym}.
-Agreement statistics establish that methods disagree; they cannot
+Agreement statistics establish that methods disagree but cannot
 establish that any one of them is worse, because there is no external
 standard against which to judge.
 
@@ -257,8 +257,8 @@ The mechanism also explains why the value of exact assembly depends on the norma
 Exact optimisation of an additive score is guaranteed to yield a
 Pareto-efficient portfolio under the weights that score encodes.
 When $w^{\mathrm{eff}}$ departs from $w$ within an objective group,
-exact optimisation solves the wrong problem exactly,
-which is why, under vector normalisation, exact assembly can do worse than
+exact optimisation solves the wrong problem exactly;
+under vector normalisation, exact assembly can therefore do worse than
 reading the ranking top-down (Section~\ref{sec:assembly}).
 Exact assembly remains Pareto-efficient for every instance if and only
 if the normalised amplitudes are constant within each objective group
@@ -500,7 +500,7 @@ by the axiomatic results of \citet{Bouyssou1992} and
 \citet{Bouyssou1992} characterised the net flow as a scoring method
 subsuming Borda and Copeland when preferences are crisp;
 \citet{Marchant1996} extended the equivalence to valued preference
-relations, which is the setting of PROMETHEE~II.
+relations, the setting of PROMETHEE~II.
 Section~\ref{prop:p2} exploits this connection to provide an exact
 algebraic identity between the rank-normalised SAW score and the
 PROMETHEE~II net flow.
@@ -509,8 +509,8 @@ Rank reversal and set dependence in PROMETHEE~II have been studied by
 \citet{Mareschal2008}, \citet{Dejaegere2022}, and \citet{Coquelet2024},
 who formalised the mechanism by which a third alternative shifts the
 flows of existing alternatives.
-These results concern a different channel than the one we study: our
-set-dependence effect (Section~\ref{sec:coding} and Table~\ref{tab:coding2x2}) operates through
+These results concern a different channel: the set-dependence effect studied here
+(Section~\ref{sec:coding} and Table~\ref{tab:coding2x2}) operates through
 normalisation constants, not through pairwise preference flows.
 
 \citet{Eppe2014} proposed piecewise-linear approximations of
@@ -785,7 +785,7 @@ The SAW method produces the oriented score
 $s(a)=\sum_{j\in G_1\cup G_2} w_j(1-c_j(a))+\sum_{j\in G_3} w_j c_j(a)$;
 Section~\ref{prop:p1} uses this relationship.
 
-\paragraph{What the benchmark is, and is not.}
+\paragraph{Benchmark scope.}
 \label{rem:valuespace}
 $\mathbf{F}$ is a three-dimensional partial value space, not a vector of
 physically independent objectives: each component is an additive weighted
@@ -946,15 +946,15 @@ Three entries are missing: roads (site~41), urban distance (site~385), and
 aerodromes (site~429).
 Each is imputed by the midpoint of the observed range of its criterion over
 all $\Ncand$ candidates.
-Because the affected sites are three out of $\Ncand$ and none enters the
-exact Pareto frontier $\mathcal{F}$ under the nominal weights $\wahp$ (verified computationally), the
+The affected sites are three out of $\Ncand$ and none enters the
+exact Pareto frontier $\mathcal{F}$ under the nominal weights $\wahp$ (verified computationally), so the
 choice of imputation rule does not affect the min--max normalisation constants;
 its effect on vector norms is negligible given the three sites account for
 $3/\Ncand$ of the column.
 
 \paragraph{Regulatory exclusion.}
-Sites overlapping a protected area (\texttt{dist\_protected}$=0$) cannot
-be licensed and are removed, leaving $\Nvia=\Ncand-\Nexcl$ admissible
+Sites overlapping a protected area (\texttt{dist\_protected}$=0$) are removed,
+leaving $\Nvia=\Ncand-\Nexcl$ admissible
 sites (Figure~\ref{fig:map}).
 
 
@@ -1065,7 +1065,7 @@ of~$\Tset$.
 Both are exact given $s$; they differ only in whether the separation
 constraint is handled myopically or globally.
 Greedy assembly is the implicit rule whenever a ranking is read top-down,
-which is the dominant practice in the applied siting literature; optimal
+the dominant practice in the applied siting literature; optimal
 assembly corresponds to the ranking-plus-integer-programming paradigm
 \citep{BransMareschal1992,Mavrotas2006,VetscheraDeAlmeida2012}.
 
@@ -1099,10 +1099,10 @@ distinction is not cosmetic:
 \paragraph{Coherence condition.}
 \label{rem:coherence}
 A dominance test is well defined only if $\wob=\wfr$.
-If they differ, the portfolio and the members of the reference set are
+When they differ, the portfolio and the members of the reference set are
 points of different objective spaces and their componentwise comparison
 has no decision-theoretic content.
-We state this explicitly because it is easy to violate silently when the
+This is easy to violate silently when the
 reference set is precomputed once and the Monte Carlo loop recomputes
 portfolio objectives per draw.
 
@@ -1171,7 +1171,7 @@ $R\in[0,1]$ by construction; $R=0$ iff $M(w)=t^*$; $R=1$ iff $M(w)$ is
 the worst feasible portfolio under $V_{\mathrm{mm}}$.
 
 \paragraph{Pre-specification.}
-We fixed the following before examining the factorial results; the choice
+The following were fixed before examining the factorial results; the choice
 of $\kappa$ is discussed in Section~\ref{sec:entries}.
 \begin{enumerate}[label=(\roman*),nosep]
   \item \textbf{Primary outcome}: $Q_2=\Pr[M(w)\in\Fset(w)]$.
@@ -1234,7 +1234,7 @@ pre-specified aggregation TOST are descriptive.
 The Pareto frontier and the objectives are both built on additive
 weighted sums of min--max normalised columns, the same class of
 function the factorial evaluates.
-A benchmark that is internal to the value model cannot detect whether
+A benchmark internal to the value model cannot detect whether
 the value model itself is mis-specified; it measures departure from
 min--max rather than departure from a model-free optimum.
 The normalisation contrast therefore characterises the cost of moving
@@ -1320,7 +1320,7 @@ For $|T|=3$ fixed, $\sum_{i\in T}s(i)=3\,\mathrm{const}+U\sum_{i\in T}\tilde{s}(
 with $U=\sum_k w_kA_k>0$, so the argmax over $\Tset$ is unchanged.
 \end{proof}
 
-\paragraph{Scope and empirical confirmation.}
+\paragraph{Scope.}
 \label{rem:scope}
 The amplitude identity~\eqref{eq:weff} is exact for additive aggregation
 under affine normalisation (including min--max and vector);
@@ -1360,12 +1360,12 @@ $D = \sum_j w_j |A_j - 1|$ does not, and is therefore not an
 appropriate summary of the distortion.
 The amplitude takes the following form in each of the three families.
 
-\textbf{1) Min--max.}\;
-$A_j \equiv 1$ by construction; hence $w^{\mathrm{eff}} = w$.
+\textit{Min--max.}\;
+$A_j \equiv 1$ by construction, so $w^{\mathrm{eff}} = w$.
 Min--max is the unique member of the three that preserves elicited
 weights exactly under additive aggregation.
 
-\textbf{2) Vector.}\;
+\textit{Vector.}\;
 $A_j = \rho_j = 1/\lVert\tilde{\mathbf{x}}_j\rVert_2$,
 where $\tilde{x}_j(a)=\bigl(x_j(a)-\min_j x_j\bigr)/\bigl(\max_j x_j-\min_j x_j\bigr)$;
 the range of $\tilde{\mathbf{x}}_j$ is always~$1$, so $A_j = 1/\lVert\tilde{\mathbf{x}}_j\rVert_2$
@@ -1377,7 +1377,7 @@ Criteria whose column minimum is tied by many sites obtain large $\rho_j$
 (\textit{perm}: 350 zeros compresses $\lVert\tilde{\mathbf{x}}_j\rVert_2$);
 criteria with mass spread over the range obtain small $\rho_j$.
 
-\textbf{3) Midranks scaled by $N+1$.}\;
+\textit{Midranks scaled by $N+1$.}\;
 $A_j = (r_j^{\max} - r_j^{\min})/(N+1)$, which approaches~$1$
 when ties are absent but contracts with tie mass.
 For a binary criterion with $n_0$ zeros and $n_1 = N-n_0$ ones,
@@ -1393,7 +1393,6 @@ class balance.
 A binary indicator contributes half the amplitude of a continuous
 criterion with no ties.\hfill$\square$
 
-\noindent\textbf{Empirical calibration.}
 Table~\ref{tab:amplitude} reports $A_j$ for the three normalisations on
 the $\Nvia$ Fogo Island sites, along with the total variation
 $\mathrm{TV} = \frac{1}{2}\sum_j |w_j^{\mathrm{eff}} - w_j|$ as a
@@ -1473,7 +1472,6 @@ global assembly), and the factorial
 identifies which.
 \end{remark}
 
-\noindent\textbf{Empirical verification.}
 SAW with min--max normalisation over the $\Nvia$ viable sites:
 $Q_2[\mathcal{A}'] = 100.0\%$ for both $\kappa \in \{50, 200\}$
 ($\ndraws$ draws each).
@@ -1747,7 +1745,6 @@ $\lVert\tilde{\mathbf{x}}_j\rVert_2 = \sqrt{n_1}$ and
 $\max - \min = 1$, giving $\rho_j = 1/\sqrt{n_1}$.\hfill$\square$
 \end{sloppypar}
 
-\noindent\textbf{Empirical calibration.}
 Table~\ref{tab:amplitude} and Figure~\ref{fig:slope_weights} show $\rho_j$ and
 $w_j^{\mathrm{eff}}/w_j$ for all eleven criteria.
 \textit{Perm} ($w_j = 0.152$): $\rho_j = \RhoPerm$, effective-weight
@@ -1852,8 +1849,8 @@ across the $\Nvia$ admissible sites.
 The agreement is high because \textit{aspect} is one of eleven criteria:
 the $\AspectAmplitudeRatio\times$ amplitude difference in one binary column is partly
 absorbed by the other ten.
-The divergence between the two orders would widen in proportion to
-$\sqrt{n_0/n_1}$ and would be undetectable in any output that a
+The divergence between the two orders widens in proportion to
+$\sqrt{n_0/n_1}$ and is undetectable in any output that a
 practitioner routinely reports.
 
 % ----------------------------------------------------------
@@ -1970,13 +1967,11 @@ Source study      & ---     & $\{184,430,460\}$ & 0.0811 & 0.5568 & 0.6170 & 0.0
 \end{tabular*}
 \end{table*}
 
-A first indication that the reference set is itself implicated: when
-normalisation constants are recomputed over the $\Nvia$ admissible sites
-(space~$\Aspace'$), the Pareto membership of method portfolios improves
-(3 of 7 efficient in space~$\Aspace$; 6 of 7 in space~$\Aspace'$).
-The failures in space~$\Aspace$ are not solely attributable to the methods;
-they are partly induced by computing the value scale over sites that
-cannot be selected.
+When normalisation constants are recomputed over the $\Nvia$ admissible sites
+(space~$\Aspace'$), Pareto membership improves
+(3 of 7 efficient in space~$\Aspace$; 6 of 7 in space~$\Aspace'$):
+the failures in space~$\Aspace$ are partly induced by computing the value scale over sites that
+cannot be selected, not solely by the methods.
 Section~\ref{sec:coding} returns to this.
 
 \begin{figure*}[!t]
@@ -2007,8 +2002,7 @@ Section~\ref{sec:coding} returns to this.
 The amplitude identity~\eqref{eq:weff} characterises the weight deviation
 the normalisation imposes on the elicited weights, measured
 on the simplex by~\eqref{eq:TV} with $w_j^{\mathrm{eff}}$ from~\eqref{eq:weff}.
-Total variation is the appropriate measure because, as noted after
-Section~\ref{sec:three_norms}, $w^{\mathrm{eff}}$ is invariant to a common
+Total variation is the appropriate measure because $w^{\mathrm{eff}}$ is invariant to a common
 rescaling of all amplitudes: a factor $c>0$ applied to every $A_j$
 cancels in~\eqref{eq:TV} and produces no re-weighting.
 
@@ -2061,7 +2055,6 @@ Table~\ref{tab:factorial} reports the balanced $2^3$ design and
 Table~\ref{tab:contrasts} the contrasts, with $\nboot$-replicate bootstrap
 intervals paired by draw.
 
-\textbf{Severity.}
 The secondary measure $Q_3$ separates the min--max cells from the vector
 cells as $Q_2$ does: it is below $0.2\%$ of the attainable range in
 every min--max cell and between $\QthreeVecMin\%$ and $\QthreeVecMax\%$ in every vector cell.
@@ -2079,8 +2072,7 @@ According to the pre-specified equivalence criterion ($\eqmargin$~pp),
 all differences in $Q_3$ scaled to percentage points are below $\eqmargin$;
 severity differences are not practically relevant on this instance.
 
-\textbf{Value regret.}
-The regret $R$~\eqref{eq:R} shows that $Q_2$ and $R$ measure distinct
+The regret $R$~\eqref{eq:R} and $Q_2$ measure distinct
 aspects of performance (Table~\ref{tab:factorial}, $R$ column).
 Under min--max normalisation, TOPSIS/mm/optimal reaches the frontier on
 $\QtwoTOPSISmmOpt\%$ of draws ($Q_2$) yet loses $\RegrTOPSISmmOpt$~pp
@@ -2182,7 +2174,7 @@ We report the greedy-only contrast as the headline normalisation effect
 because the full-factorial contrast includes the SAW/min--max/optimal
 cell, which attains $100\%$ by construction.
 
-\paragraph{Why pooling aggregation families obscures the mechanism.}
+\paragraph{Pooling aggregation families obscures the mechanism.}
 \label{rem:pooling}
 Averaging $Q_2$ across all aggregation families mixes methods that
 inherit the amplitude distortion with one that is immune to it by
@@ -2225,7 +2217,7 @@ $-\AsmVecTOPSIS$~pp for TOPSIS ($[-\AsmVecTOPSISLo,\,-\AsmVecTOPSISHi]$).
 For TOPSIS the assembly-by-normalisation interaction is $+\InteractionTOPSIS$~pp
 ($95\%$ CI $[+\InteractionTOPSISLo,\,+\InteractionTOPSISHi]$).
 
-The reversal has a direct reading. Optimal assembly maximises
+Optimal assembly maximises
 $\sum_{i\in t} s(i)$ exactly and, by Proposition~\ref{prop:p1:stmt}, reaches
 the frontier defined by the weights the score encodes. Under vector
 normalisation those weights are $w^{\mathrm{eff}}$, which raise
@@ -2233,8 +2225,7 @@ normalisation those weights are $w^{\mathrm{eff}}$, which raise
 weight by $\approx \PermInflation\times$); exact assembly therefore pursues the trade-offs
 of $w^{\mathrm{eff}}$ precisely, and departs from the frontier defined by $w$.
 Greedy assembly is myopic and, on this evidence, less exposed to a distortion
-it does not optimise. This last statement is an interpretation;
-Section~\ref{sec:e1} isolates the component of the distortion responsible.
+it does not optimise. Section~\ref{sec:e1} isolates the component of the distortion responsible.
 The Santiago replication does not support it as a general property: on S-N,
 greedy assembly of the vector score reaches the frontier far less often than
 exact assembly (prediction~S2, Section~\ref{sec:santiago}).
@@ -2414,8 +2405,7 @@ retains.
 Because~\eqref{eq:rsep} is a hard constraint rather than an objective
 \citep{Erkut1996,MoonChaudhry1984}, the foreclosure cannot be undone: given the score, no reweighting
 restores a site greedy has already excluded.
-This distinguishes the assembly effect from the normalisation effect:
-the former is a combinatorial loss, the latter a re-parameterisation
+The assembly effect is a combinatorial loss; the normalisation effect is a re-parameterisation
 of the value model.
 
 % =======================================================================
@@ -2437,16 +2427,16 @@ nor as fully post hoc exploratory.
 Four score matrices differ only in $A_j$; objectives, frontier, draws and
 feasible set are identical to the factorial ($\kappa=200$, $\ndraws$
 draws, space~$\Aspace'$).
-\textbf{M} sets $A_j\equiv1$.
-\textbf{B} sets $A_j=\bar A_g$ (the group mean of Section~\ref{sec:groupconst}
+Cell~M sets $A_j\equiv1$.
+Cell~B sets $A_j=\bar A_g$ (the group mean of Section~\ref{sec:groupconst}
 evaluated at $w=w_0$, i.e.\ $\bar A_g=\sum_{k\in G_g}(w_{0,k}/W_{0,g})\,\rho_k$),
 the mean of $\rho_j$ within the group of $j$ weighted by the nominal
 weights $w_0$, fixed across draws, which reproduces the
 between-group distortion of vector normalisation with none within groups.
-\textbf{W} sets $A_j\propto\rho_j/\bar A_g$, with the same
-$w_0$-weighted $\bar A_g$, which equalises group totals while leaving
+Cell~W sets $A_j\propto\rho_j/\bar A_g$, with the same
+$w_0$-weighted $\bar A_g$, equalising group totals while leaving
 within-group shares exactly as under vector normalisation.
-\textbf{V} sets $A_j=\rho_j$.
+Cell~V sets $A_j=\rho_j$.
 The four cells form a $2\times2$ design in the presence of each
 component (Table~\ref{tab:e1}).
 Three predictions were committed to the repository before any E1 run
@@ -2654,7 +2644,6 @@ $0.03$--$0.07$ across the 11 criteria at $\kappa=25$ to $0.005$--$0.012$ at
 $\kappa=1000$).
 Positive aggregation contrasts indicate higher attainment under SAW.
 
-\textbf{Aggregation.}
 The pooled SAW--TOPSIS contrast (three informative cells;
 Section~\ref{sec:factorial}) decreases monotonically with~$\kappa$:
 $\AggKtwentyfive$~pp at $\kappa=25$,
@@ -2699,7 +2688,6 @@ and an order of magnitude smaller. The concentration of an individual draw
 therefore does not explain the reversal; what varies with $\kappa$ and drives
 it is not captured by $N_{\mathrm{eff}}$.
 
-\textbf{Normalisation.}
 The min--max advantage over vector normalisation under greedy assembly is
 $\NormKtwentyfive$~pp at $\kappa=25$, peaks near $\kappa=50$
 ($+\NormGreedyContrastKfifty$~pp), remains significant through $\kappa=400$
@@ -2709,7 +2697,6 @@ At $\kappa\to\infty$ the contrast is zero, because both normalisations yield
 efficient greedy portfolios at the nominal weights; the non-significant value at
 $\kappa=1000$ is consistent with this limit.
 
-\textbf{Assembly under vector normalisation.}
 Relative to greedy, exact assembly changes $Q_2$ by
 $+\AsmVecSAWKtwentyfiveMag$~pp for SAW at $\kappa=25$
 ($95\%$ CI $[\AsmVecSAWKtwentyfiveLo,\,\AsmVecSAWKtwentyfiveHi]$), by
@@ -2722,7 +2709,6 @@ for this factor, unlike aggregation, the penalty does not vanish in the
 deterministic limit: at the nominal weights these cells attain $0\%$;
 values of $\kappa$ between $1000$ and $\infty$ were not tested on Fogo.
 
-\textbf{Comparison across factors.}
 Measured by range over the grid, the assembly effect under vector normalisation
 varies most ($\AsmVecSAWKtwentyfive$ to $\AsmVecSAWKthousand$~pp, SAW),
 normalisation next ($+\NormGreedyContrastKfifty$ to $\NormKthousand$~pp) and
@@ -2766,7 +2752,7 @@ The first is \emph{implicit re-weighting}, characterised in closed form
 by the amplitude identity~\eqref{eq:weff}: an additive score built on normalised
 columns of unequal amplitude operates on effective weights
 $w^{\mathrm{eff}}\neq w$, whatever the analyst elicited.
-The effect is graded, is summarised by the total
+The effect is graded, summarised by the total
 variation~\eqref{eq:TV}, and, on this instance, orders the three normalisations
 monotonically within additive aggregation (Table~\ref{tab:tvorder}).
 Within Fogo the ordering is monotone in $\mathrm{TV}$ under optimal
@@ -2781,7 +2767,7 @@ $\EoneWloss$~pp under optimal assembly at $\kappa=200$.
 It is also invisible: nothing in a standard TOPSIS or SAW report reveals
 that \texttt{perm} entered at $\PermInflation$ times its nominal weight.
 
-The caveat concerns \emph{score--evaluator coding mismatch}.
+\emph{Score--evaluator coding mismatch} is a distinct failure mode outside the theorem's scope.
 Theorem~\ref{thm:groupconst} guarantees Pareto efficiency of exact
 maximisation on every instance if and only if the score's amplitudes,
 in the units of the objectives, are constant within each objective group.
@@ -2825,8 +2811,6 @@ $c$-optimal portfolios, of which the present problem with $k=\kk$ is an
 instance; and \citet{DeAlmeidaVetschera2012} showed that PROMETHEE~V
 portfolios depend on the scale transformation applied to the flows.
 
-The last of these is the nearest precedent, and the difference is
-instructive.
 \citet{DeAlmeidaVetschera2012} establish that scale matters for one
 method's portfolios, without an external reference against which to
 measure the consequence.
@@ -2868,7 +2852,7 @@ alternative set, \citet{Kuo2017} identifies a failure of the closeness
 index, and \citet{OpricovicTzeng2004} trace the linear-versus-vector
 contrast between VIKOR and TOPSIS.
 
-Our contribution is not the existence of the effect but its closed form
+The contribution here is not the existence of the effect but its closed form
 and its cost.
 The amplitude identity~\eqref{eq:weff} expresses the effective weight as
 $w_j^{\mathrm{eff}}\propto w_j A_j$ and identifies $A_j$ for each of
@@ -2895,7 +2879,6 @@ one identity: the vector-normalisation distortion
 (Eq.~\eqref{eq:Arank_binary}), and the amplitude change from normalising
 over inadmissible alternatives (Section~\ref{sec:coding}).
 
-The second difference is evidential.
 Existing comparisons measure the consequence of a normalisation choice by
 agreement between rankings
 \citep{Jahan2015,Aytekin2021,Vafaei2018,Vafaei2022,Salabun2020Sym},
@@ -2905,7 +2888,6 @@ We measure the consequence against an exhaustively enumerated Pareto set:
 a loss of $\EoneVloss$~pp under optimal assembly in the probability of selecting a non-dominated
 portfolio is a statement about decision quality, not about disagreement.
 
-This leads us to qualify a standing recommendation.
 \citet{Milani2005} advise vector normalisation on the grounds that it is
 less sensitive to the scale and range of the raw data.
 Our results indicate that the advantage is bought at a price:
