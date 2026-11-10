@@ -778,6 +778,9 @@ BAD_PHRASES = [
     # 2c-5: causal explanation not tested removed from §9.6 Summary
     ("which is why the assembly reversal",
      "2c-5: untested causal explanation removed from §9.6 Summary (§8.4 says cause not tested)"),
+    # 2c-6: P2 unified as 'not confirmed'; §1 'falsifies the two empirical ones' replaced
+    ("falsifies the two empirical ones",
+     "2c-6: §1 must say 'does not confirm P2 and falsifies P3', not 'falsifies the two empirical ones'"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1886,6 +1889,9 @@ _MUST_FAIL = [
     # 2c-5
     ("which is why the assembly reversal",
      "2c-5: untested causal explanation removed from §9.6 Summary"),
+    # 2c-6
+    ("falsifies the two empirical ones",
+     "2c-6: §1 must say 'does not confirm P2 and falsifies P3'"),
 ]
 
 _MUST_PASS = [

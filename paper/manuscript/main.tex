@@ -266,8 +266,8 @@ if the normalised amplitudes are constant within each objective group
 the optimum along the frontier, and only distortion within a group can
 move it off.
 A follow-up intervention with pre-specified predictions confirms the structural prediction
-(P1, guaranteed by Theorem~\ref{thm:groupconst}) and falsifies the two empirical ones
-(P2, P3) (Section~\ref{sec:e1}); post hoc, within-group distortion alone costs $\EoneWloss$~pp, against
+(P1, guaranteed by Theorem~\ref{thm:groupconst}) and does not confirm P2 and falsifies P3
+(Section~\ref{sec:e1}); post hoc, within-group distortion alone costs $\EoneWloss$~pp, against
 $\EoneVloss$~pp for the full vector distortion (the effects are not additive).
 Adding integer programming on top of a ranking
 \citep{BransMareschal1992,Mavrotas2006,VetscheraDeAlmeida2012}
@@ -2473,12 +2473,9 @@ guarantees $Q_2=100\%$ under optimal assembly, confirming the implementation
 rather than providing new empirical evidence.
 Within-group distortion alone costs $\EoneWloss$~pp; the full vector
 distortion costs $\EoneVloss$~pp.
-P2 is falsified at the pre-specified margin: W exceeds V by
-$+\EonePtwoDiff$~pp, beyond the declared $<5$~pp threshold
-($95\%$ paired bootstrap CI, $B = \nbootEone$ replicates, $[+\EonePtwoBootCILo,\,+\EonePtwoBootCIHi]$;
-note that the interval includes values below $5$~pp,
-so the falsification rests on the point estimate exceeding the threshold,
-not on statistical certainty that the true effect exceeds $5$~pp).
+P2 is not confirmed (point estimate $+\EonePtwoDiff$~pp exceeds the $5$~pp margin;
+$95\%$ CI $[+\EonePtwoBootCILo,\,+\EonePtwoBootCIHi]$,
+$B = \nbootEone$ replicates; the interval includes values below $5$~pp).
 Between-group distortion, harmless for frontier attainment on its own
 ($Q_2=100\%$), relocates the portfolio along the frontier at a mean cost
 of $\RegretEoneB$~pp of value regret (median $\RegretEoneBMed$~pp,
