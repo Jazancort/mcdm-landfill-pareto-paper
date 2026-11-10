@@ -138,9 +138,9 @@ $p=\TOSTp$). An intervention shows that between-group distortion never moves the
 portfolio off the frontier but costs $\RegretEoneB$~pp of value regret, whereas
 within-group distortion reduces frontier attainment by $\EoneWloss$~pp.
 Sixteen pre-registered predictions on two Santiago Island instances (Fogo model
-transferred; independently elicited model) confirm the structural results and the
-normalisation advantage, while the assembly reversal and the aggregation sign
-reversal are instance-dependent. Separately, a criterion encoded inconsistently
+transferred; independently elicited model) are consistent with the structural results
+(S0, K1, K2, guaranteed by construction) and confirm the normalisation advantage,
+while the assembly reversal and the aggregation sign reversal are instance-dependent. Separately, a criterion encoded inconsistently
 between score and objectives reduces attainment from $100\%$ to $\RaspOptimal\%$.
 \end{abstract}
 
@@ -3021,8 +3021,9 @@ Proposition~\ref{prop:p1:stmt} (SAW/min--max/optimal attains $Q_2=100\%$),
 Theorem~\ref{thm:groupconst} (exact assembly is Pareto-efficient iff
 amplitudes are group-constant), and the amplitude identity~\eqref{eq:weff}
 are proved for any instance; they do not depend on the Fogo data.
-The regression checks S0, K1, and K2 confirm the structural predictions
-on both Santiago branches.
+The regression checks S0, K1, and K2 are consistent with the structural predictions
+on both Santiago branches (these results are guaranteed by construction and serve
+as implementation checks, not independent empirical evidence).
 S3a (within-group distortion alone costs frontier attainment) is also
 confirmed on both branches, as is the normalisation advantage S1 at
 every~$\kappa$ (K3, K4).
@@ -3269,8 +3270,8 @@ In 405 instances (Experiment~E5), greedy efficiency was associated with instance
 size and spatial geometry, not with the imposed amplitude spread.
 
 Sixteen pre-registered predictions on two Santiago Island instances
-(Section~\ref{sec:santiago}) confirm the structural results (S0, K1, K2, S3a)
-and the normalisation advantage at every~$\kappa$ (S1, K3, K4) on both branches.
+(Section~\ref{sec:santiago}) are consistent with the structural results (S0, K1, K2, guaranteed by construction)
+and confirm S3a and the normalisation advantage at every~$\kappa$ (S1, K3, K4) on both branches.
 The assembly reversal under vector normalisation does not replicate on either
 branch (S2): on S-T the two rules select the same portfolio in almost every draw;
 on S-N exact assembly is strictly better.

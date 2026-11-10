@@ -791,6 +791,9 @@ BAD_PHRASES = [
      "2c-8: PRESPEC*.md filenames must not appear in manuscript text (only in comments)"),
     ("DEV-SANT",
      "2c-8: DEV-SANT-* codes must not appear in manuscript text (only in Supplementary Table)"),
+    # 2c-13: S0/K1/K2 guaranteed by construction — must not be presented as empirical confirmation
+    ("confirm the structural results",
+     "2c-13: S0/K1/K2 are guaranteed by construction; use 'are consistent with' not 'confirm'"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1912,6 +1915,9 @@ _MUST_FAIL = [
      "2c-8: PRESPEC*.md filenames must not appear in manuscript text"),
     ("DEV-SANT",
      "2c-8: DEV-SANT-* codes must not appear in manuscript text"),
+    # 2c-13
+    ("confirm the structural results",
+     "2c-13: S0/K1/K2 guaranteed by construction; use 'are consistent with'"),
 ]
 
 _MUST_PASS = [
