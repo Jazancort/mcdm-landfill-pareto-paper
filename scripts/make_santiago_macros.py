@@ -432,6 +432,16 @@ def _append_extras(lines, data, s3b, evallog=None):
             ))
         lines.append("")
 
+    # Prediction count: S0–S7b (10 per branch, same set) + K1–K6 (6) = 16
+    n_s_preds = len(data["S-T"]["predictions"])
+    assert n_s_preds == 10, f"Expected 10 S-predictions in JSON, got {n_s_preds}"
+    n_k_preds = 6  # K1–K6 (pre-registered in A5 §2; not in santiago_predictions_v2.json)
+    lines.append("% ── Prediction count ──────────────────────────────────────────────────────")
+    lines.append("% Source: santiago_predictions_v2.json (S0-S7b) + A5 §2 (K1-K6)")
+    lines.append(cmd("SantNumPred", str(n_s_preds + n_k_preds),
+                     f"total pre-registered predictions: {n_s_preds} S + {n_k_preds} K"))
+    lines.append("")
+
     # PRESPEC/A5-sourced constants (SHA: PRESPEC_SANTIAGO_A5.md dd945d1c)
     lines.append("% ── PRESPEC/A5 constants ───────────────────────────────────────────────────")
     lines.append("% Source: PRESPEC_SANTIAGO_A5.md §1 (SHA dd945d1c5ef9d238)")

@@ -770,6 +770,11 @@ BAD_PHRASES = [
     # 2c-3: highlight 3 'at all kappa' was false for Fogo (kappa=1000 n.s.); replaced by Santiago-only claim
     ("at all $\\kappa$",
      "2c-3: 'at all kappa' in highlight 3 was false for Fogo (kappa=1000 n.s.); use 'at every kappa on Santiago'"),
+    # 2c-4: 'sixteen' hardcoded prediction count replaced by \SantNumPred (generated from JSON)
+    ("sixteen predictions",
+     "2c-4: hardcoded 'sixteen predictions' replaced by \\SantNumPred (generated from santiago_predictions_v2.json)"),
+    ("sixteen pre-registered predictions",
+     "2c-4: hardcoded 'sixteen pre-registered predictions' replaced by \\SantNumPred"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1870,6 +1875,11 @@ _MUST_FAIL = [
     # 2c-3
     ("at all $\\kappa$",
      "2c-3: 'at all kappa' in highlight 3 was false for Fogo (kappa=1000 n.s.)"),
+    # 2c-4
+    ("sixteen predictions",
+     "2c-4: hardcoded 'sixteen predictions' replaced by \\SantNumPred"),
+    ("sixteen pre-registered predictions",
+     "2c-4: hardcoded 'sixteen pre-registered predictions' replaced by \\SantNumPred"),
 ]
 
 _MUST_PASS = [
