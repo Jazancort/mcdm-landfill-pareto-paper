@@ -1094,38 +1094,21 @@ else:
 
 print()
 
-# ── A9b: macros/macros.tex and paper/manuscript/macros.tex must not diverge ───────
-# The two copies differ only in \input path prefixes (../macros/ vs macros/).
-# Any other difference means one copy was edited without updating the other.
+# ── A9b: macros*.tex must NOT exist in paper/manuscript/ (single source: macros/) ──
+# Since Ronda 2a, macros/ is the sole source of truth.
+# build_paper.py copies macros/*.tex → build/paper/ at compile time.
+# Any macros*.tex in paper/manuscript/ is a stale duplicate that could diverge.
 print()
-print("=== A9b: macros.tex copies in sync ===")
-_mac_root = ROOT / "macros" / "macros.tex"
-_mac_msrc = ROOT / "paper" / "manuscript" / "macros.tex"
-if _mac_root.exists() and _mac_msrc.exists():
-    import re as _re9b
-    def _normalise_mac(text):
-        # Strip path prefix differences in \input lines
-        # macros/macros.tex uses \input{e1/...} (relative to results/)
-        # paper/manuscript/macros.tex uses \input{results/e1/...}
-        text = _re9b.sub(r"\\input\{\.\./(macros|results)/", r"\\input{", text)
-        text = _re9b.sub(r"\\input\{results/", r"\\input{", text)
-        return text
-    _norm_root = _normalise_mac(_mac_root.read_text(encoding="utf-8"))
-    _norm_msrc = _normalise_mac(_mac_msrc.read_text(encoding="utf-8"))
-    if _norm_root == _norm_msrc:
-        print("  [OK  ] macros/macros.tex and paper/manuscript/macros.tex are in sync")
-    else:
-        import difflib as _dl9b
-        _diff9b = list(_dl9b.unified_diff(
-            _norm_root.splitlines(), _norm_msrc.splitlines(),
-            fromfile="macros/macros.tex", tofile="paper/manuscript/macros.tex", lineterm=""
-        ))
-        FAIL.append(f"A9b: macros.tex copies diverge ({len(_diff9b)} diff lines) — update both or consolidate")
-        print(f"  [FAIL] macros.tex copies diverge ({len(_diff9b)} diff lines):")
-        for _l in _diff9b[:15]:
-            print(f"    {_l}")
+print("=== A9b: no macros*.tex in paper/manuscript/ (single source: macros/) ===")
+_stale = sorted((ROOT / "paper" / "manuscript").glob("macros*.tex"))
+if _stale:
+    for _f in _stale:
+        FAIL.append(f"A9b: stale macros copy in paper/manuscript/: {_f.name} — delete it (source is macros/)")
+        print(f"  [FAIL] Stale copy: paper/manuscript/{_f.name}")
 else:
-    print("  [INFO] A9b: one or both macros.tex copies not found — skipping")
+    print("  [OK  ] No macros*.tex in paper/manuscript/ (single source: macros/)")
+    print(f"  [INFO] macros/ contains: {[f.name for f in sorted((ROOT / 'macros').glob('macros*.tex'))]}")
+
 
 # ── A9: No macro defined more than once across included files ─────────────────
 print()
