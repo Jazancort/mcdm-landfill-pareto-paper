@@ -46,7 +46,7 @@ Theorem~\ref{thm:groupconst}, which holds for any number of groups
 The ZDTI layer (criterion A2) was declared present in the IDECV
 GetCapabilities response, but its GetFeature request returned HTTP\,500
 after the pre-specification was locked; contingency C-4 was invoked
-after the freeze, before any Monte Carlo run (DEV-SANT-ZDTI-001),
+after the freeze, before any Monte Carlo run,
 removing A2 and renormalising the remaining
 $\SantSNMcrit$ weights proportionally.
 Agricultural exclusions in S-N use irrigated perimeters (Regadios) only
@@ -58,24 +58,22 @@ Supplementary Table~\ref{tab:sant-dev} lists every departure from the
 pre-registration, with its date and whether the affected quantity had
 been seen.
 Before the Monte Carlo runs, criterion A2 was dropped under contingency
-C-4 because its WFS layer returned HTTP\,500 on download
-(DEV-SANT-ZDTI-001);
+C-4 because its WFS layer returned HTTP\,500 on download;
 criterion A4 fell back to a single heritage point when the UNESCO boundary
-shapefile was unavailable (DEV-SANT-A4-001);
-S-N spacing was corrected from 1{,}250\,m to 1{,}000\,m
-(DEV-SANT-SPACING-001);
-S5 criterion B1 was classified as categorical (DEV-SANT-S5-001);
+shapefile was unavailable;
+S-N spacing was corrected from 1{,}250\,m to 1{,}000\,m;
+S5 criterion B1 was classified as categorical;
 and agricultural exclusions used irrigated perimeters only, because
-all-type exclusion made the S-N branch degenerate (DEV-SANT-A5-001).
+all-type exclusion made the S-N branch degenerate.
 After the outputs were sealed, four implementation corrections aligned
 the evaluation code with definitions already used on Fogo or stated in
 the pre-registration:
 the E1 cells, evaluated against the wrong frontier and with
 group amplitudes~$\bar A_g$ computed from the drawn rather than the
-nominal weights (DEV-SANT-E1-001);
-the three-cell pooled contrast (DEV-SANT-K6-001);
-the value-regret computation (DEV-SANT-EVALR-001);
-and the K5 metric (DEV-SANT-K5-001).
+nominal weights;
+the three-cell pooled contrast;
+the value-regret computation;
+and the K5 metric.
 None alters sealed data.
 Two were made after the affected quantities had been seen:
 the E1 cells, which returned $Q_2=100\%$ by construction,
@@ -161,7 +159,7 @@ was decided from them (Stage~3; A5~§4).
 The $\kappa\!=\!\infty$ contrasts for K5 (Section~\ref{sec:santiago-k})
 were not included in the Stage~3 descriptor file; they were first computed
 in Stage~4 as the one deterministic draw at $\kappa\!\to\!\infty$
-(Supplementary Table~\ref{tab:sant-dev}, row DEV-SANT-KINF-K5).
+(Supplementary Table~\ref{tab:sant-dev}, row KINF-K5).
 K5 is purely descriptive; no verdict is affected.
 
 % -----------------------------------------------------------------------
@@ -169,9 +167,9 @@ K5 is purely descriptive; no verdict is affected.
 \label{sec:santiago-outcomes}
 % -----------------------------------------------------------------------
 
-% Vocabulary defined per PRESPEC_SANTIAGO.md §6 and A5 §2 rules
+% Vocabulary defined per pre-specification §6 and amendment A5
 Each prediction is judged by its own pre-registered rule
-(PRESPEC\_SANTIAGO.md~§6 and A5~§2):
+(pre-specification §6 and amendment A5, replication archive):
 a 95\% CI excluding zero in the predicted direction (S1, S2, S6, S7a, K4);
 the sign of the point estimate (S3b, S7b);
 a threshold (S3a, S5);
