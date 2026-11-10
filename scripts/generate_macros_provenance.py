@@ -40,6 +40,7 @@ MACRO_FILES = [
     ROOT / "results" / "regret" / "regret_macros.tex",
     ROOT / "results" / "santiago" / "macros_santiago.tex",
     ROOT / "results" / "santiago" / "macros_descriptive.tex",
+    ROOT / "results" / "santiago" / "macros_sens_zdti.tex",
     ROOT / "results" / "e1" / "e1_macros.tex",
 ]
 
