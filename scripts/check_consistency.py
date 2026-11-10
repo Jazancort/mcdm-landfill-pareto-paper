@@ -764,6 +764,9 @@ BAD_PHRASES = [
     # 2c-1: "not part of the pre-registered predictions" replaced by explicit note
     ("not part of the pre-registered predictions",
      "2c-1: old figure caption phrase — replaced by explicit Santiago/Fogo CI note"),
+    # 2c-2: S4 row must point to tab:sant-s4 (supplementary), not tab:alignment (Fogo F8)
+    ("per-cell values in Table~\\ref{tab:alignment}",
+     "2c-2: S4 row must reference tab:sant-s4 (supplementary), not tab:alignment (Fogo F8)"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1858,6 +1861,9 @@ _MUST_FAIL = [
      "2c-1: 'E7, 95' in figure label"),
     ("not part of the pre-registered predictions",
      "2c-1: old figure caption phrase replaced by explicit CI note"),
+    # 2c-2
+    ("per-cell values in Table~\\ref{tab:alignment}",
+     "2c-2: S4 row must reference tab:sant-s4 (supplementary), not tab:alignment"),
 ]
 
 _MUST_PASS = [
