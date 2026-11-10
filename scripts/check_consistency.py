@@ -758,6 +758,12 @@ BAD_PHRASES = [
     # 2b-4: 'at most 2%' literal replaced by \AreaMaxDevPct (actual max = 2.1%)
     ("at most 2\\%",
      "2b-4: hardcoded 'at most 2%' replaced by \\AreaMaxDevPct (actual max dev = 2.1%, SN 387 vs 395)"),
+    # 2c-1: "E7, 95" in figure label replaced by "Fogo (95% CI)"
+    ("E7, 95",
+     "2c-1: 'E7, 95' in figure label — use 'Fogo (95% CI)' (E7 undefined for reader)"),
+    # 2c-1: "not part of the pre-registered predictions" replaced by explicit note
+    ("not part of the pre-registered predictions",
+     "2c-1: old figure caption phrase — replaced by explicit Santiago/Fogo CI note"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1847,6 +1853,11 @@ _MUST_FAIL = [
      "2b-3: wrong K2 denominator 501"),
     ("at most 2\\%",
      "2b-4: hardcoded 'at most 2%' replaced by \\AreaMaxDevPct"),
+    # 2c-1
+    ("E7, 95",
+     "2c-1: 'E7, 95' in figure label"),
+    ("not part of the pre-registered predictions",
+     "2c-1: old figure caption phrase replaced by explicit CI note"),
 ]
 
 _MUST_PASS = [

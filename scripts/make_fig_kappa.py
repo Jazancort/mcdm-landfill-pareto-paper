@@ -105,7 +105,7 @@ fg_lo = np.array([FOGO_LO[k] for k in KAPPAS])
 fg_hi = np.array([FOGO_HI[k] for k in KAPPAS])
 ax.fill_between(xk, fg_lo, fg_hi, color=C_FOGO, alpha=ALPHA_BAND)
 ax.plot(xk, fg_y, color=C_FOGO, lw=2.0, marker="o", ms=6,
-        label="Fogo (E7, 95% CI)")
+        label="Fogo (95% CI)")
 
 # Santiago S-T: line + descriptive CI band
 st_y = np.array([st_k6[k] for k in KAPPAS])
