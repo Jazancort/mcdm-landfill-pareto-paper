@@ -289,6 +289,13 @@
 # ── Code availability ─────────────────────────────────────────────────────────
 1.7; version 1.7 of replication package (code availability section)
 
+# ── Administrative metadata (funding, AI declaration, research group IDs) ────
+# These are identifiers/version numbers in boilerplate sections, not scientific results.
+4.6; Claude Sonnet version 4.6 (AI declaration section, administrative metadata)
+40900; CNPq Grant number prefix 409001/2024-4 (funding section, administrative)
+024; CNPq Grant number suffix 409001/2024-4 (funding section, administrative)
+244943; CNPq research group ID 244943 (acknowledgements section, administrative)
+
 # ── AHP consistency values ────────────────────────────────────────────────────
 0.08525; CI=0.08525 (AHP consistency index, Andrade2015/AzancortNeto2026)
 1.51; RI=1.51 (AHP random index for 11 criteria, Saaty1990)
