@@ -3385,8 +3385,11 @@ online\footnote{\url{https://github.com/Jazancort/mcdm-landfill-pareto-paper}}
 version~1.7 DOI~\url{10.5281/zenodo.23688817};
 Santiago evaluation tag~\texttt{predictions-eval-v2}).
 The provenance audit script \texttt{verify\_macros\_permanent.py}
-recomputes all primary quantitative claims and exits~0 on
-exact agreement with the values in this article.
+recomputes the factorial $Q_2$ cell means and contrasts,
+E1 amplitude-intervention losses, and TV distortion indices
+from raw data, and exits~0 on exact agreement with the values
+in this article; with \texttt{--santiago} it also regenerates
+and compares the Santiago macro files.
 
 % -----------------------------------------------------------------------
 \FloatBarrier
