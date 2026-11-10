@@ -775,6 +775,9 @@ BAD_PHRASES = [
      "2c-4: hardcoded 'sixteen predictions' replaced by \\SantNumPred (generated from santiago_predictions_v2.json)"),
     ("sixteen pre-registered predictions",
      "2c-4: hardcoded 'sixteen pre-registered predictions' replaced by \\SantNumPred"),
+    # 2c-5: causal explanation not tested removed from §9.6 Summary
+    ("which is why the assembly reversal",
+     "2c-5: untested causal explanation removed from §9.6 Summary (§8.4 says cause not tested)"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1880,6 +1883,9 @@ _MUST_FAIL = [
      "2c-4: hardcoded 'sixteen predictions' replaced by \\SantNumPred"),
     ("sixteen pre-registered predictions",
      "2c-4: hardcoded 'sixteen pre-registered predictions' replaced by \\SantNumPred"),
+    # 2c-5
+    ("which is why the assembly reversal",
+     "2c-5: untested causal explanation removed from §9.6 Summary"),
 ]
 
 _MUST_PASS = [
