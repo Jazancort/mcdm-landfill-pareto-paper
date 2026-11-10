@@ -124,7 +124,7 @@ Table~\ref{tab:santiago-descriptors} describes the three instances.
   $d_\text{grid}$: grid spacing; $d_\text{min}$: portfolio separation
   (A5~§1).
   Area: area of the polygon used to clip the candidate grid (GIS, UTM zone
-  of each grid); published figures differ by at most 2\%.}
+  of each grid); published figures differ by at most \AreaMaxDevPct\%.}
 \label{tab:santiago-descriptors}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr}
 \toprule
@@ -473,9 +473,9 @@ $\SantSNKsixKHundred$\,pp at $\kappa=100$)
 rather than between $\kappa=100$ and $\kappa=400$ as on Fogo.
 The reversal is absent on S-T, where SAW leads at every tested~$\kappa$.
 
-\begin{figure}[!t]
+\begin{figure}[tp]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_kappa_santiago.pdf}
+\includegraphics[width=0.85\columnwidth]{figures/fig_kappa_santiago.pdf}
 \caption{%
   Pooled SAW$-$TOPSIS aggregation contrast across three informative cells
   (SAW/mm/grd, SAW/vec/grd, SAW/vec/opt;

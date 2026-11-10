@@ -563,6 +563,9 @@ MUST_FAIL_PHRASES = [
     # Wrong CI upper for greedy residual ref-set effect (was 7.6, corrected to 7.8 from r1_bootstrap.csv)
     ("+7.6]",
      "old 7.6 pp CI upper for greedy residual ref-set (must use \\ResidualRefGrdCIhi = 7.8)"),
+    # 2b-4: 'at most 2%' literal replaced by \AreaMaxDevPct (actual max = 2.1%)
+    ("at most 2\\%",
+     "2b-4: hardcoded 'at most 2%' replaced by \\AreaMaxDevPct (actual max dev = 2.1%, SN 387 vs 395)"),
 ]
 for phrase, note in MUST_FAIL_PHRASES:
     phrase_clean = phrase.replace("\n", " ")
@@ -749,6 +752,12 @@ BAD_PHRASES = [
     # AggContrastKfifty correction (2026-10-30): +20.4 was wrong; correct is +17.2
     ("+20.4~pp",
      "AggContrastKfifty corrected to +17.2 pp; hardcoded +20.4 banned"),
+    # 2b-3: wrong K2 denominator (501 = 500 stoch + 1 det; must use \SantNdraws/\SantKtwoInfN)
+    ("500/501",
+     "2b-3: wrong K2 denominator 501; use \\SantNdraws (500) for kappa=200 and \\SantKtwoInfN/\\SantKtwoInfN for kappa=inf"),
+    # 2b-4: 'at most 2%' literal replaced by \AreaMaxDevPct (actual max = 2.1%)
+    ("at most 2\\%",
+     "2b-4: hardcoded 'at most 2%' replaced by \\AreaMaxDevPct (actual max dev = 2.1%, SN 387 vs 395)"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1797,10 +1806,11 @@ _MUST_FAIL = [
      "§8.02: 'shrinking to zero' banned phrase"),
     ("+\\AggContrastKfifty",
      "§8.01: double positive sign — AggContrastKfifty already has embedded '+'"),
-    # 2b-3: SantKtwoInfN must come from mc_*_e1_fix2.csv, not hardcoded
-    # If "500/501" appears, the denominator is wrong (501 = 500 stoch + 1 det)
+    # 2b-3/2b-4: new BAD_PHRASES entries
     ("500/501",
-     "2b-3: wrong K2 denominator 501; use \\SantNdraws (500) for kappa=200 and \\SantKtwoInfN/\\SantKtwoInfN for kappa=inf"),
+     "2b-3: wrong K2 denominator 501"),
+    ("at most 2\\%",
+     "2b-4: hardcoded 'at most 2%' replaced by \\AreaMaxDevPct"),
 ]
 
 _MUST_PASS = [

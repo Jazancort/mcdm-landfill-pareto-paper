@@ -64,6 +64,9 @@ EXPECTED_SHA = {
 
 # Cited published area for S-N (Cabral 2012, p. 45) — used in text only, not as denominator
 SANT_SN_AREA_CABRAL_KM2 = 395
+# Cited published areas for Fogo and S-T — used only to compute \AreaMaxDevPct
+FOGO_AREA_PUB_KM2    = 476   # AzancortNeto2026 / Fogo island published area
+SANT_ST_AREA_PUB_KM2 = 991   # Santiago island published area (Cabral 2012)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -506,6 +509,18 @@ def write_macros(out: dict, macros_path: Path):
             f"\\newcommand{{\\SantSNAreaGIS}}{{{areas['sn_km2']}}}",
             f"% Cited published area for S-N (Cabral 2012): {SANT_SN_AREA_CABRAL_KM2} km²",
             f"\\newcommand{{\\SantSNAreaCabral}}{{{SANT_SN_AREA_CABRAL_KM2}}}",
+        ]
+        import math as _math
+        _devs = {
+            'Fogo': abs(areas['fogo_km2'] - FOGO_AREA_PUB_KM2) / FOGO_AREA_PUB_KM2 * 100,
+            'ST':   abs(areas['st_km2']   - SANT_ST_AREA_PUB_KM2) / SANT_ST_AREA_PUB_KM2 * 100,
+            'SN':   abs(areas['sn_km2']   - SANT_SN_AREA_CABRAL_KM2) / SANT_SN_AREA_CABRAL_KM2 * 100,
+        }
+        _max_dev = max(_devs.values())
+        _area_max_dev_pct = _math.ceil(_max_dev * 10) / 10
+        lines += [
+            f"% Published: Fogo={FOGO_AREA_PUB_KM2}, ST={SANT_ST_AREA_PUB_KM2}, SN={SANT_SN_AREA_CABRAL_KM2} km² | devs: Fogo={_devs['Fogo']:.2f}%, ST={_devs['ST']:.2f}%, SN={_devs['SN']:.2f}%",
+            f"\\newcommand{{\\AreaMaxDevPct}}{{{_area_max_dev_pct}}}  % max GIS vs published deviation, ceiling 1dp",
             "",
         ]
 
