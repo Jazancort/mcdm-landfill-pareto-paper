@@ -73,6 +73,8 @@ def set_rcparams():
         "axes.spines.right":  False,
         "legend.frameon":     False,
         "axes.grid":          False,
+        "pdf.fonttype":       42,
+        "ps.fonttype":        42,
     })
 
 # ── Legend helpers ────────────────────────────────────────────────────────

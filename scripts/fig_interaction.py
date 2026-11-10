@@ -32,6 +32,8 @@ plt.rcParams.update({
     'lines.markersize':  7,
     'axes.spines.top':   False,
     'axes.spines.right': False,
+    'pdf.fonttype':      42,
+    'ps.fonttype':       42,
 })
 
 # ── Load data ───────────────────────────────────────────────────────────

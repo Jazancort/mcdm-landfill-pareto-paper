@@ -31,6 +31,8 @@ plt.rcParams.update({
     'axes.spines.top': False,
     'axes.spines.right': False,
     'savefig.dpi': 300,
+    'pdf.fonttype': 42,
+    'ps.fonttype': 42,
 })
 
 fig, axes = plt.subplots(1, 3, figsize=(13, 4.5), sharey=True)
