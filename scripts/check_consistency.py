@@ -781,6 +781,9 @@ BAD_PHRASES = [
     # 2c-6: P2 unified as 'not confirmed'; §1 'falsifies the two empirical ones' replaced
     ("falsifies the two empirical ones",
      "2c-6: §1 must say 'does not confirm P2 and falsifies P3', not 'falsifies the two empirical ones'"),
+    # 2c-7: assembly contrast sign convention — S2 cell must use opt−grd (negated macro)
+    ("opposite sign: $\\SantSNStwoDiff",
+     "2c-7: S2 cell must use opt−grd convention: '$-\\SantSNStwoDiff$' not '$\\SantSNStwoDiff$'"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1892,6 +1895,9 @@ _MUST_FAIL = [
     # 2c-6
     ("falsifies the two empirical ones",
      "2c-6: §1 must say 'does not confirm P2 and falsifies P3'"),
+    # 2c-7
+    ("opposite sign: $\\SantSNStwoDiff",
+     "2c-7: S2 cell must use opt−grd convention: '$-\\SantSNStwoDiff$' not '$\\SantSNStwoDiff$'"),
 ]
 
 _MUST_PASS = [

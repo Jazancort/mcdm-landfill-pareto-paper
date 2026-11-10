@@ -189,8 +189,8 @@ descriptive.
 \centering
 \caption{Prediction outcomes for S-T and S-N at $\kappa=200$ unless noted.
   CIs are 95\% bootstrap ($B=\nboot$, percentile).
-  Fogo column: reference value where macros are available;
-  section reference otherwise.
+  Fogo column: Fogo reference value or section.
+  Assembly contrasts (S2, S6, K5(a)): optimal $-$ greedy.
   $\dagger$: not testable on S-T because $p_\text{max}^c=\SantSTSfivePerm
   >\SantSfiveThresh$ (Table~\ref{tab:santiago-descriptors}).}
 \label{tab:santiago-predictions-sv}
@@ -229,7 +229,7 @@ S2  & $Q_2(\text{SAW,vec,grd}) > Q_2(\text{SAW,vec,opt})$; CI~$\not\ni 0$
     & \QtwovecGreedy{} vs \QtwovecOptimal\% (\S\ref{sec:assembly})
     & effect absent: diff $= \SantSTStwoDiff$\,pp;
       \SantSTStwoSoloGrd{} vs \SantSTStwoSoloOpt{} discordant draws
-    & opposite sign: $\SantSNStwoDiff$\,pp [$\SantSNStwoCIlo$, $\SantSNStwoCIhi$];
+    & opposite sign: $-\SantSNStwoDiff$\,pp [$-\SantSNStwoCIhi$, $-\SantSNStwoCIlo$];
       \SantSNStwoSoloGrd{} vs \SantSNStwoSoloOpt{} discordant draws \\[2pt]
 %
 % S3a: PRESPEC_SANTIAGO.md §6 "E1-W optimal < 100% and E1-V optimal < 100%"
@@ -270,7 +270,7 @@ S6  & $R(\text{SAW,vec,grd}) > R(\text{SAW,vec,opt})$; CI~$\not\ni 0$
     & \RegrSAWvecGrd{} vs \RegrSAWvecOpt\,pp (\S\ref{sec:factorial})
     & effect absent: identical portfolios in
       \SantSTSameVecKTwoHundred/\SantNdraws{} draws ($\kappa=200$)
-    & confirmed: $+\SantSNSsixDiff$\,pp [$\SantSNSsixCIlo$, $\SantSNSsixCIhi$] \\[2pt]
+    & confirmed: $-\SantSNSsixDiff$\,pp [$-\SantSNSsixCIhi$, $-\SantSNSsixCIlo$] \\[2pt]
 %
 % S7a: PRESPEC_SANTIAGO.md §6 "R(E1-B,optimal) > 0, CI"
 % Fogo: RegretEoneB=4.53 pp, RegretEoneBfracZero=35.4%
@@ -301,6 +301,7 @@ S7b & $R(\text{E1-B,opt}) < R(\text{E1-W,opt})$; sign of estimate
 \centering
 \caption{Sanity checks and $\kappa$-sensitivity predictions.
   CIs as in Table~\ref{tab:santiago-predictions-sv}.
+  K5(a) assembly contrast: optimal $-$ greedy.
   K3 and K6 summarise across all $\SantNkappa$ stochastic $\kappa$ values.}
 \label{tab:santiago-predictions-k}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}
@@ -412,11 +413,11 @@ $\RegrDiffSAWvec$\,pp, below the equivalence margin
 (Section~\ref{sec:factorial}).
 S2 and S6 predicted that both patterns would recur.
 On S-N, the two measures agree that exact assembly is better:
-S2 shows the opposite sign ($\SantSNStwoDiff$\,pp,
-CI $[\SantSNStwoCIlo, \SantSNStwoCIhi]$;
+S2 shows the opposite sign ($-\SantSNStwoDiff$\,pp,
+CI $[-\SantSNStwoCIhi, -\SantSNStwoCIlo]$;
 $\SantSNStwoSoloGrd$ vs $\SantSNStwoSoloOpt$ discordant draws) and
-S6 is confirmed ($+\SantSNSsixDiff$\,pp,
-CI $[\SantSNSsixCIlo, \SantSNSsixCIhi]$).
+S6 is confirmed ($-\SantSNSsixDiff$\,pp,
+CI $[-\SantSNSsixCIhi, -\SantSNSsixCIlo]$).
 On S-T, neither effect exists at $\kappa=200$: greedy and exact assembly
 select the same portfolio in $\SantSTSameVecKTwoHundred$ of $\SantNdraws$
 draws; at $\kappa=25$, $\SantSTSameVecKTwentyFive$ of $\SantNdraws$
