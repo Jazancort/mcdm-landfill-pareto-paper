@@ -698,7 +698,10 @@ Portfolios must satisfy a hard pairwise separation constraint
 \end{equation}
 where $d(\cdot,\cdot)$ is the great-circle distance.
 Constraint~\eqref{eq:rsep} is the $r$-separation condition of
-\citet{Erkut1996}, whose network antecedent is \citet{MoonChaudhry1984}.
+\citet{Erkut1996}, whose network antecedent is \citet{MoonChaudhry1984}.\footnote{%
+  The $\dmin$~km threshold is adopted from the source study \citep{AzancortNeto2026}
+  as a working hypothesis; no Cape Verdean regulation specifies a minimum
+  inter-facility distance for landfills.}
 We emphasise that dispersion enters here as a \emph{constraint}, not an
 objective: the $p$-dispersion literature \citep{Kuby1987,Marti2022}
 maximises the minimum pairwise distance, whereas~\eqref{eq:rsep} merely
@@ -880,7 +883,8 @@ that follow correspond to Stages~1--6 in order.
 
 \subsection{Data and preprocessing}
 
-Stage~1 of Figure~\ref{fig:workflow}. The dataset comprises $\Ncand$ candidate sites on Fogo Island, Cape Verde,
+Stage~1 of Figure~\ref{fig:workflow}. The dataset is used as a methodological test instance; regulatory adequacy for real siting decisions requires updated data and site-specific assessment.
+The dataset comprises $\Ncand$ candidate sites on Fogo Island, Cape Verde,
 defined as centroids of the land-covered portion of 1~km $\times$ 1~km grid cells, retaining
 only cells with at least 50\% land coverage (WGS~84 / UTM Zone~26N, grid origin at the
 integer-metre bounding-box corner of the geology polygon, each point guaranteed on land
@@ -1596,6 +1600,9 @@ ranges, and hence $A$, are fixed independently of $a$ and $a'$.
 Let $a$ and $a'$ coincide on every criterion except $j$ and $k$, and let
 $T=\{a\}\cup U$ and $T'=\{a'\}\cup U$ for a common set $U$ of
 $(\kk-1)=2$ other sites.
+(The set $U$ can always be chosen to satisfy~\eqref{eq:rsep}: select two sites
+at distance $\ge d_{\min}$ from each other and from both $a$ and $a'$,
+which is possible whenever $|\Sites|\ge k+2$ and the geometry permits.)
 Assign oriented differences
 $w_j[\tilde c_j(a')-\tilde c_j(a)]=x$ and
 $w_k[\tilde c_k(a')-\tilde c_k(a)]=y$, where $y=-\eta<0$ and
@@ -3212,13 +3219,20 @@ $Q_2$, computed from the full Pareto dominance algorithm, is the
 primary efficiency measure; $Q_3$ is a complementary severity indicator.
 Both are computed against the same reference set $\mathcal{F}(w)$.
 On Fogo, $\mathrm{gap}=0$ coincided with Pareto membership on every
-draw in all eight cells, so weak dominance did not affect the reported values.
+draw in all eight cells (verified by the full dominance algorithm), so weak dominance did not affect the reported values.
 $Q_3$ for all cells is reported in Table~\ref{tab:factorial}.
 
 \emph{Regulatory grounding.}
 The $\Nexcl$ candidates overlapping protected areas are excluded before
 analysis; the exclusion removes them from the selectable set and does not affect the
 normalisation reference set comparison in Table~\ref{tab:coding2x2}.
+
+\emph{Aspect interval.}
+The SE-facing interval $[90^\circ,180^\circ]$ adopted from \citet{AzancortNeto2026}
+is narrower than the complement of the minimum-suitability classes defined by
+\citet{Andrade2015}, which would also include SW-facing slopes.
+A broader interval would change the binary indicator for some sites and alter
+the amplitude $\rho_{\texttt{aspect}}$ accordingly.
 
 
 % =======================================================================
