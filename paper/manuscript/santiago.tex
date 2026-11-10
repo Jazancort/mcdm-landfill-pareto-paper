@@ -34,7 +34,8 @@ The \textit{wells} layer was dropped under the pre-registered contingency
 C-2 (fewer than \SantContCTwoThresh{} mapped features), leaving
 $\SantSTMcrit$ criteria whose weights were renormalised proportionally.
 \textbf{S-N (native)} applies the value model of \citet{Cabral2012}
-($\SantSNMcrit$ criteria, Cabral AHP weights, four group objectives)
+($\SantSNmOrig$ criteria in \citet{Cabral2012}; $\SantSNm$ after removing~A2;
+Cabral AHP weights, four group objectives)
 to the southern concelhos of Praia, S\~ao Domingos and Ribeira Grande
 de Santiago ($\SantSNAreaGIS$\,km\textsuperscript{2} by GIS measurement of the
 IDECV boundary polygon; \citet{Cabral2012} reports approximately
@@ -48,7 +49,7 @@ GetCapabilities response, but its GetFeature request returned HTTP\,500
 after the pre-specification was locked; contingency C-4 was invoked
 after the freeze, before any Monte Carlo run,
 removing A2 and renormalising the remaining
-$\SantSNMcrit$ weights proportionally.
+$\SantSNm$ weights proportionally.
 Agricultural exclusions in S-N use irrigated perimeters (Regadios) only
 ($\SantSNRegadiosPct$\,\% of the S-N area);
 \citet{Cabral2012}'s agricultural areas came from municipal master
