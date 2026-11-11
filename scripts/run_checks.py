@@ -35,6 +35,7 @@ CHECKS = [
     ("check_inference_table",   ["scripts/check_inference_table.py"]),
     ("check_terminology",        ["scripts/check_terminology.py"]),
     ("check_refs",               ["scripts/check_refs.py", "--offline"]),
+    ("test_audit_numbers",       ["tests/test_audit_numbers.py"]),
 ]
 
 SEP = "=" * 72

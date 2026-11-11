@@ -1,5 +1,20 @@
 # Estado actual — handoff para próxima sessão
 
+## ERRATA Ronda 3-3 (commits com make check EXIT=1)
+
+```
+Commits 8c9e41b, e2d838a, 9bf637f saíram com make check EXIT=1
+(orphan provenance FAIL em cada um).
+O commit a71c665 (Ronda 4) foi o primeiro a fechar o EXIT=0.
+
+Errata adicional: o relatório da Ronda 3-3 dizia que as 41 macros (c)
+seriam removidas na "Ronda 4". Isso estava ERRADO.
+A remoção das macros (c) é parte da Ronda 3 (ponto 3-3) e é condição
+para a Ronda 4 começar (clone limpo precisa de make check EXIT=0).
+O commit a71c665 removeu as 41 macros e fechou a Ronda 3.
+```
+
+
 **Ramo:** `writing-santiago` HEAD `fa00c1b`.
 
 ## Estado actual (HEAD fa00c1b — Ronda 1F concluída)

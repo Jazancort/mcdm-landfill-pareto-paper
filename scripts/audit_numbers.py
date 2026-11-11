@@ -115,10 +115,73 @@ def strip_comments(line):
 # §3  Patterns to blank out (replace with spaces) before scanning
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _blank_newcommand_bodies(line):
+    """Blank out \\newcommand/\\renewcommand/\\providecommand bodies using brace counting.
+
+    Handles nested braces like {699{,}705} correctly.
+    Returns the line with all command bodies replaced by spaces.
+    """
+    result = list(line)
+    i = 0
+    while i < len(line):
+        # Look for \newcommand, \renewcommand, \providecommand
+        m = re.match(r'\\(?:re|provide)?newcommand', line[i:])
+        if not m:
+            i += 1
+            continue
+        cmd_end = i + m.end()
+        j = cmd_end
+        # Skip optional star
+        if j < len(line) and line[j] == '*':
+            j += 1
+        # Skip whitespace
+        while j < len(line) and line[j] in ' \t':
+            j += 1
+        # Skip macro name in {\name}
+        if j < len(line) and line[j] == '{':
+            depth = 0
+            while j < len(line):
+                if line[j] == '{': depth += 1
+                elif line[j] == '}': depth -= 1
+                j += 1
+                if depth == 0:
+                    break
+        # Skip optional [N] argument count
+        while j < len(line) and line[j] in ' \t':
+            j += 1
+        if j < len(line) and line[j] == '[':
+            while j < len(line) and line[j] != ']':
+                j += 1
+            j += 1  # skip ']'
+        # Skip optional [default] for commands with arguments
+        while j < len(line) and line[j] in ' \t':
+            j += 1
+        if j < len(line) and line[j] == '[':
+            while j < len(line) and line[j] != ']':
+                j += 1
+            j += 1
+        # Now blank the body {…} with brace counting
+        while j < len(line) and line[j] in ' \t':
+            j += 1
+        if j < len(line) and line[j] == '{':
+            depth = 0
+            start = j
+            while j < len(line):
+                if line[j] == '{': depth += 1
+                elif line[j] == '}': depth -= 1
+                j += 1
+                if depth == 0:
+                    break
+            # Blank from start to j
+            for k in range(start, j):
+                result[k] = ' '
+        i = j if j > cmd_end else i + 1
+    return ''.join(result)
+
+
 _BLANK_PATTERNS = [
-    # \newcommand / \renewcommand definitions — brace-counting handled separately
-    # (simple regex here only for single-level bodies; deep nesting handled in scan_file)
-    re.compile(r'\\(?:re)?newcommand\{[^}]+\}(?:\[\d+\])?\{[^{}]*\}'),
+    # \newcommand bodies handled by _blank_newcommand_bodies() (brace-counting)
+    # — NOT by regex here, to correctly handle nested braces like {699{,}705}
     # All \cite* commands
     re.compile(r'\\cite[a-z*]*(?:\[[^\]]*\])?\{[^}]+\}'),
     # \label, \ref, \eqref, \pageref, \autoref
@@ -260,9 +323,11 @@ _BLANK_PATTERNS = [
     re.compile(r'\\(?:ref|label|eqref|pageref|autoref|nameref|input|include|cite[a-z*]*)(?:\[[^\]]*\])?\{[^}]+\}'),
     re.compile(r'\\(?:texttt|url|nolinkurl)\{[^}]+\}'),
     # Macro name only (no argument) — uppercase initial macros like \Nvia, \Ncand
-    re.compile(r'\\[A-Z][A-Za-z]+(?=\s|$|[^{])'),
+    # Only blank when NOT followed by { (macros with numeric args must be detected)
+    re.compile(r'\\[A-Z][A-Za-z]+(?=\s|$|[^{a-zA-Z])'),
     # Lowercase macros without argument (\dmin, \kk, \ndraws, \nboot etc.)
-    re.compile(r'\\[a-z]+(?=\s|$|[^{])'),
+    # Only blank when NOT followed by { (macros with numeric args must be detected)
+    re.compile(r'\\[a-z]+(?=\s|$|[^{a-zA-Z])'),
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -417,6 +482,11 @@ _SKIP_ENVS = {
 # ─────────────────────────────────────────────────────────────────────────────
 
 # Numeric literal: integer or decimal, not preceded/followed by letter/backslash
+# { removed from lookbehind: numbers inside unblanked {braces} (e.g. \textbf{0.583}) must be detected
+# Numeric literal: integer or decimal, not preceded/followed by letter/backslash
+# { in lookbehind prevents false positives from table cell separators and math
+# Numeric literal: integer or decimal, not preceded/followed by letter/backslash
+# { in lookbehind prevents false positives from table cell separators and math
 _NUM_RE = re.compile(r'(?<![\\a-zA-Z@_/\{])(-?\d+(?:\.\d+)?)(?![a-zA-Z_/\\])')
 
 def blank_region(text, pattern):
@@ -443,6 +513,9 @@ def scan_file(tex_path, design_constants):
 
         # Strip comments
         line = strip_comments(raw_line)
+
+        # Blank \newcommand/\renewcommand/\providecommand bodies (brace-counting)
+        line = _blank_newcommand_bodies(line)
 
         # Apply all blanking patterns
         for pat in _BLANK_PATTERNS:
@@ -495,7 +568,15 @@ def scan_file(tex_path, design_constants):
     return findings
 
 # ─────────────────────────────────────────────────────────────────────────────
-# §7  Main
+# §7  Baseline key helper
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _entry_key(fname, lineno, val, ctx):
+    return f"[FAIL] {fname}:{lineno}  {val!r:12s}  context: {ctx!r}"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# §8  Main
 # ─────────────────────────────────────────────────────────────────────────────
 
 def main():
@@ -522,10 +603,6 @@ def main():
 
     class_b = [(f, l, v, c, j) for f, l, v, cls, c, j in all_findings if cls == "b"]
     class_c_all = [(f, l, v, c) for f, l, v, cls, c, j in all_findings if cls == "c"]
-
-    # Split class_c into baseline (WARN) and new (FAIL)
-    def _entry_key(fname, lineno, val, ctx):
-        return f"[FAIL] {fname}:{lineno}  {val!r:12s}  context: {ctx!r}"
 
     class_c_new  = [(f, l, v, c) for f, l, v, c in class_c_all
                     if _entry_key(f, l, v, c) not in baseline_keys]
