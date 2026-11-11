@@ -17,8 +17,8 @@
 | 2a | ✅ | `19f870a` | 2026-11-10 |
 | 2b | ✅ | `d41e963`, `48ed3df`, `51d3077` | 2026-11-10 |
 | 2c | ✅ | `ad7e335` (2c-13) + anteriores | 2025-07-14 |
-| 3 | ⬜ | — | — |
-| 4 | ⬜ | — | — |
+| 3 | ✅ | `8c9e41b`, `e2d838a`, `9bf637f` | 2025-07-14 |
+| 4 | ✅ | `a71c665` | 2025-07-14 |
 | 5 | ⬜ | — | — |
 | 6 | ⬜ | — | — |
 | 7 | ⬜ | — | — |
@@ -276,8 +276,8 @@ Para cada ponto: ANTES/DEPOIS (R8) e um MUST_FAIL (R9).
 | Código | Critério | Rondas | Estado |
 |--------|----------|--------|--------|
 | C1 | Verificação: `make check` fiável; A2/B falham | 1F, 2a | ✅ 1F+2a concluídas |
-| C2 | Exactidão factual: 15 pontos da 2c corrigidos e testados | 2b, 2c | ⬜ 2c ✅; 2b ⬜ |
-| C3 | Zero números à mão; proveniência de todas as macros | 3 | ⬜ |
+| C2 | Exactidão factual: 15 pontos da 2c corrigidos e testados | 2b, 2c | ✅ 2b+2c concluídas |
+| C3 | Zero números à mão; proveniência de todas as macros | 3 | ✅ 3+4 concluídas (ratchet activo; 605 baseline a reduzir) |
 | C4 | Reprodução em clone limpo, bit-exact nas macros | 4 | ⬜ |
 | C5 | Pré-registo: todas as previsões, contagem honesta, desvios | 5 | ⬜ |
 | C6 | Estatística: multiplicidade, SE MC, IC, efeitos | 6 | ⬜ |
