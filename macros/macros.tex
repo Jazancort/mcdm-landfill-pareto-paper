@@ -12,7 +12,6 @@
 % For orphan macros (no computable source), see comment above each entry.
 
 % ── Contrastes principais (mc_unified.py, seed=42, B=10000, N=500) ────────────
-\newcommand{\NormMainEffect}{34.6}       % C1 all4 (34.55 rounds to 34.6)
 \newcommand{\NormGreedyContrast}{25.4}   % C6 greedy-only
 \newcommand{\AsmMain}{-1.1}              % C2 all4 (-1.05 rounds to -1.1)
 \newcommand{\AsmMMSAWContrast}{14.0}     % QtwommOptimal - QtwommGreedy = 100.0 - 86.0
@@ -100,10 +99,6 @@
 % That result was an artefact of inconsistent aspect coding in build_score_473.
 % Audit: DEV-E4-007 (corpus/PRESPEC_E4.md). These macros are now prohibited
 % in check_consistency.py (see rule: forbidden_macros_e4).
-%\newcommand{\MechOnePredAdmiss}{14.7}
-%\newcommand{\MechOneShare}{18}
-%\newcommand{\MismatchRatioHi}{5.4}
-%\newcommand{\MismatchRatioLo}{0.34}
 
 % ── Marco A: tab:tvorder values ─────────────────────────────────────────
 \newcommand{\QtwommGreedy}{86.0}
@@ -153,20 +148,12 @@
 % \TVvecNumerical is PROHIBITED (check_consistency): same as \TVvec now.
 
 % ── LossTabTVorder (used in supplementary) ──────────────────────────────
-\newcommand{\LossTabTVorder}{19.8}       % mm_greedy - vec_greedy = 86.0 - 66.2
 
 % ── SAWgreedyContrast (used in supplementary) ───────────────────────────
-\newcommand{\SAWgreedyContrast}{19.8}    % 86.0 - 66.2
 
 % ── §8.6: WP3 five-level regression (moved to supplementary) ────────────
 \newcommand{\slopeFive}{93.0}
-\newcommand{\SEfive}{6.8}
-\newcommand{\dffive}{3}
-\newcommand{\SxxPctVecFive}{73}
-\newcommand{\RsqDropFrom}{0.984}
-\newcommand{\RsqDropTo}{0.397}
 \newcommand{\slopeDropSum}{30.9}
-\newcommand{\pDropSum}{0.18}
 
 
 % ── E1-B post hoc diagnostics (run_e1_v3.py post hoc analysis) ─────────────
@@ -183,35 +170,20 @@
 
 
 % [MOVED to macros_amplitudes.tex] IntraGperm
-\newcommand{\TVWrw}{0.082}       % TV_W for E4 R-W cell (0.0815 rounded to 3 s.f.)
 
 % ── Marco B/E2: TV_W for directional patterns (computed 2026-10-01) ─────
-\newcommand{\TVWrj}{0.082}       % TV_W(r_j pattern = R-W): 0.0815 rounded
-\newcommand{\TVWinvrj}{0.085}    % TV_W(1/r_j pattern = R-V'): 0.0852 rounded
 % Cost of r_j pattern: 0 pp (R-V* opt = 100%); cost of 1/r_j: 11.6 pp (R-V' opt = 88.4%)
 \newcommand{\RVstarOptimal}{100.0}   % R-V* kappa=200 optimal (consistent coding)
 \newcommand{\RVstarGreedy}{97.8}     % R-V* kappa=200 greedy  (consistent coding)
 \newcommand{\RVoptimal}{6.2}         % R-V  kappa=200 optimal (continuous aspect, 473-base) [corrected 2026-10-28]
 \newcommand{\RVgreedy}{6.4}          % R-V  kappa=200 greedy  (continuous aspect, 473-base) [corrected 2026-10-28]
-\newcommand{\RVprimeOptimal}{88.4}   % R-V' kappa=200 optimal (1/r_j pattern vs A')
 \newcommand{\RefSetGreedyGain}{11.8} % R1-2: greedy improvement with consistent coding (pp)
 
 % ── Marco B/E3: aspect non-monotonicity (recomputed 2026-10-26 with correct geographic formula)
 \newcommand{\AspSpearman}{-0.445}    % Spearman(normalised azimuth, leeward indicator)
-\newcommand{\AspSpearmanP}{0.000}    % p-value (strongly anti-correlated, p<0.001)
-\newcommand{\AspTopQuartile}{100}    % sites in top 25% continuous aspect
-\newcommand{\AspTopQuartileNonLee}{100} % of which indicator=0 (non-leeward), %
-\newcommand{\AspLeewardCount}{94}    % indicator=1 (leeward [90-180]) sites (invariant)
-\newcommand{\AspLeewardPct}{24.2}    % % of 389 viable sites that are leeward
 
 % ── F1: SAW-TOPSIS contrast by stratum (aggregation_strata.py, 2026-10-02) ──
-\newcommand{\AggContrastPooled}{-0.4}  % 3-cell pooled: -0.4 pp (excl Prop 1 cell)
-\newcommand{\AggContrastPooledLo}{-2.0} % 95% CI lower
-\newcommand{\AggContrastPooledHi}{1.2}  % 95% CI upper
 \newcommand{\AggStratumMMgrd}{-8.4}    % minmax/greedy: SAW-TOPSIS pp (SIG)
-\newcommand{\AggStratumMMgrdAbs}{8.4}  % |AggStratumMMgrd|; TOPSIS exceeds SAW by this in mm/grd
-\newcommand{\AggStratumVecgrd}{2.8}    % vector/greedy: SAW-TOPSIS pp (SIG)
-\newcommand{\AggStratumMMopt}{3.4}     % minmax/optimal: SAW-TOPSIS pp (SIG)
 \newcommand{\AggStratumVecopt}{4.4}    % vector/optimal: SAW-TOPSIS pp (SIG)
 
 % ── Fase D / R1 results (from results/r1/macros_r1.tex) ──────────────────────
@@ -279,10 +251,6 @@
 % ── F1 per-cell aggregation contrasts (SAW-TOPSIS, aggregation_strata.csv) ───
 \newcommand{\AggMMgrdCIlo}{-11.6}
 \newcommand{\AggMMgrdCIhi}{-5.2}
-\newcommand{\AggVecgrdCIlo}{0.4}
-\newcommand{\AggVecgrdCIhi}{5.2}
-\newcommand{\AggMMoptCIlo}{1.8}
-\newcommand{\AggMMoptCIhi}{5.0}
 \newcommand{\AggVecoptCIlo}{2.0}
 \newcommand{\AggVecoptCIhi}{6.8}
 

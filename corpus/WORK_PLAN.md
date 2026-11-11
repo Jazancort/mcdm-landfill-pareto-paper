@@ -16,7 +16,7 @@
 | 1F | ✅ | `ae29446` | 2026-11-10 |
 | 2a | ✅ | `19f870a` | 2026-11-10 |
 | 2b | ✅ | `d41e963`, `48ed3df`, `51d3077` | 2026-11-10 |
-| 2c | ⬜ | — | — |
+| 2c | ✅ | `ad7e335` (2c-13) + anteriores | 2025-07-14 |
 | 3 | ⬜ | — | — |
 | 4 | ⬜ | — | — |
 | 5 | ⬜ | — | — |
@@ -276,7 +276,7 @@ Para cada ponto: ANTES/DEPOIS (R8) e um MUST_FAIL (R9).
 | Código | Critério | Rondas | Estado |
 |--------|----------|--------|--------|
 | C1 | Verificação: `make check` fiável; A2/B falham | 1F, 2a | ✅ 1F+2a concluídas |
-| C2 | Exactidão factual: 15 pontos da 2c corrigidos e testados | 2b, 2c | ⬜ |
+| C2 | Exactidão factual: 15 pontos da 2c corrigidos e testados | 2b, 2c | ⬜ 2c ✅; 2b ⬜ |
 | C3 | Zero números à mão; proveniência de todas as macros | 3 | ⬜ |
 | C4 | Reprodução em clone limpo, bit-exact nas macros | 4 | ⬜ |
 | C5 | Pré-registo: todas as previsões, contagem honesta, desvios | 5 | ⬜ |

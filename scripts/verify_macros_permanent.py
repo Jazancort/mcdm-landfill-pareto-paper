@@ -41,7 +41,6 @@ EXPECTED_HASHES = {'813030ffd9520c2d', 'ea5dfe07d12bd5ff'}
 
 # Macros to verify (as strings, exactly as rendered in macros.tex)
 MACRO_STRINGS = {
-    'NormMainEffect':     '34.6',
     'NormGreedyContrast': '25.4',
     'QtwovecGreedy':      '66.2',
     'QtwovecOptimal':     '56.8',
