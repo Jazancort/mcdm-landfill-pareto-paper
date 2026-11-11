@@ -126,7 +126,6 @@ def write_macros(S, sha, commit, target_tvw=None):
     lines.append("% ── Design ───────────────────────────────────────────────────────────")
     m("EsixNinst",    "120",           "total instances (4 families x 30 reps)")
     m("EsixNfam",     "4",             "number of marginal families")
-    m("EsixNdraws",   fmt_int(24000),  "total draws (120 inst x 200 draws)")
     m("EsixPiZinf",   "0.90",          "zero-inflation rate for zero_inflated family")
     lines.append("")
 
