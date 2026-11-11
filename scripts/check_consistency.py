@@ -797,6 +797,9 @@ BAD_PHRASES = [
     # 2c-13: S0/K1/K2 guaranteed by construction — must not be presented as empirical confirmation
     ("confirm the structural results",
      "2c-13: S0/K1/K2 are guaranteed by construction; use 'are consistent with' not 'confirm'"),
+    # 5-6: TV_B threshold must not be repeated verbatim in §8.2 (use cross-reference)
+    ("just above the pre-registered\ntestability threshold",
+     "5-6: TV_B threshold duplicated; §8.2 must use cross-reference to §8.3"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1964,6 +1967,9 @@ _MUST_FAIL = [
     # 2c-13
     ("confirm the structural results",
      "2c-13: S0/K1/K2 guaranteed by construction; use 'are consistent with'"),
+    # 5-6: TV_B threshold duplicated in §8.2 and §8.3 — §8.2 must use cross-reference
+    ("just above the pre-registered\ntestability threshold",
+     "5-6: TV_B threshold duplicated; §8.2 must use cross-reference to §8.3"),
 ]
 
 _MUST_PASS = [
