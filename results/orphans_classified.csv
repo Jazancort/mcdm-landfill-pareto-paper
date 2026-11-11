@@ -17,7 +17,7 @@ AggStratumMMopt,3.4,macros/macros.tex,manually maintained,c,Legacy macro — sup
 AggStratumVecgrd,2.8,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 AggVecgrdCIhi,5.2,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 AggVecgrdCIlo,0.4,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
-AsmMM,8.1,macros/macros.tex,manually maintained,a,Assembly min-max contrast — generator produces full family
+AsmMM,8.1,macros/macros.tex,manually maintained,b,check_consistency.py §3 — compared against (asm_SAW_mm + asm_TOPSIS_mm)/2
 AsmVecSAWKfifty,+2.4,macros/macros_e7.tex,manually maintained,b,Kappa=50 assembly — used in verify scripts
 AsmVecSAWKfourhundred,-23.6,macros/macros_e7.tex,manually maintained,a,Assembly contrast at kappa level — generator produces full grid
 AsmVecSAWKonehundred,-2.6,macros/macros_e7.tex,manually maintained,a,Assembly contrast at kappa level — generator produces full grid
@@ -31,7 +31,7 @@ AspLeewardPct,24.2,macros/macros.tex,manually maintained,c,Legacy macro — supe
 AspSpearmanP,0.000,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 AspTopQuartile,100,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 AspTopQuartileNonLee,100,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
-DeltaTValphaTwo,0.362,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,c,Legacy macro — superseded by current naming convention
+DeltaTValphaTwo,0.362,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,b,check_consistency.py AMP_CHECKS — compared against amplitudes.json DeltaTV_alpha2
 EsixNcells,7,macros/macros_e6.tex,scripts/generate_macros_e6.py,c,Legacy macro — superseded by current naming convention
 EsixNdraws,"24{,",macros/macros_e6.tex,scripts/generate_macros_e6.py,c,Legacy macro — superseded by current naming convention
 EsixPfourCIhiBeta,0.90,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
@@ -167,21 +167,11 @@ QthreeTOPSISmmOpt,0.0005,macros/macros.tex,manually maintained,a,Q3 metric — g
 QthreeTOPSISvecGrd,0.0114,macros/macros.tex,manually maintained,a,Q3 metric — generator produces full family; not all used in text
 QthreeTOPSISvecOpt,0.0111,macros/macros.tex,manually maintained,a,Q3 metric — generator produces full family; not all used in text
 QtwoEoneM,M,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,a,E1 Q2 value — generator produces full 4-cell table
-QtwoInfSMiGre,100,macros/macros_kappa_inf.tex,manually maintained,c,Legacy macro — superseded by current naming convention
-QtwoInfSMiOpt,100,macros/macros_kappa_inf.tex,manually maintained,c,Legacy macro — superseded by current naming convention
-QtwoInfSVeGre,100,macros/macros_kappa_inf.tex,manually maintained,c,Legacy macro — superseded by current naming convention
-QtwoInfSVeOpt,0,macros/macros_kappa_inf.tex,manually maintained,c,Legacy macro — superseded by current naming convention
-QtwoInfTMiGre,100,macros/macros_kappa_inf.tex,manually maintained,c,Legacy macro — superseded by current naming convention
-QtwoInfTMiOpt,100,macros/macros_kappa_inf.tex,manually maintained,c,Legacy macro — superseded by current naming convention
-QtwoInfTVeGre,100,macros/macros_kappa_inf.tex,manually maintained,c,Legacy macro — superseded by current naming convention
-QtwoInfTVeOpt,0,macros/macros_kappa_inf.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 QtwoSEmmOptimal,0.0,macros/macros.tex,manually maintained,a,Q2 standard error — generator produces full family; SE values not all used in text
 RVprimeOptimal,88.4,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 RawSensSame,488,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,a,Raw sensitivity macro — generator produces full family
 RawSensTopsisGrdDiff,11,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,a,Raw sensitivity macro — generator produces full family
 RawSensTopsisOptDiff,13,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,a,Raw sensitivity macro — generator produces full family
-RoneOneOptDelta,0.0,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
-RoneTwoGrdDelta,11.8,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 RsqDropFrom,0.984,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 RsqDropTo,0.397,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 SAWgreedyContrast,19.8,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
@@ -197,8 +187,7 @@ TOPmeanKtwohundred,70.1,macros/macros_e7.tex,manually maintained,a,E7 kappa mean
 TVWinvrj,0.085,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 TVWrj,0.082,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 TVWrw,0.082,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
-TValphaTwo,0.673,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,c,Legacy macro — superseded by current naming convention
-TValphaTwoMM,0.160,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,c,Legacy macro — superseded by current naming convention
+TValphaTwo,0.673,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,b,check_consistency.py AMP_CHECKS — compared against amplitudes.json TV_alpha2
 dffive,3,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 pDropSum,0.18,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
 slopeDropSum,30.9,macros/macros.tex,manually maintained,a,Regression slope — generator produces full set

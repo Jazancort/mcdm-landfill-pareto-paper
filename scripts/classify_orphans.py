@@ -272,6 +272,15 @@ _FAMILY_PATTERNS = [
 _SCRIPT_ONLY_PATTERNS = [
     (re.compile(r'^Forbidden.*'), "In Forbidden list of check_consistency.py — used by checker, not in text"),
     (re.compile(r'^AsmVecSAWKfifty.*|^AsmVecTOPKfifty.*'), "Kappa=50 assembly — used in verify scripts"),
+    # check_consistency.py AMP_CHECKS: reads and compares against amplitudes.json
+    (re.compile(r'^TValphaTwo$'), "check_consistency.py AMP_CHECKS — compared against amplitudes.json TV_alpha2"),
+    (re.compile(r'^TValphaTwoMM$'), "check_consistency.py AMP_CHECKS — compared against amplitudes.json TV_alpha2_mm"),
+    (re.compile(r'^DeltaTValphaTwo$'), "check_consistency.py AMP_CHECKS — compared against amplitudes.json DeltaTV_alpha2"),
+    # check_consistency.py §3: reads and compares AsmMM against (asm_SAW_mm + asm_TOPSIS_mm)/2
+    (re.compile(r'^AsmMM$'), "check_consistency.py §3 — compared against (asm_SAW_mm + asm_TOPSIS_mm)/2"),
+    # generate_macros_r1.py: asserts diff_opt_pp==0.0 and diff_grd_pp==11.8 against r1_bootstrap.csv
+    (re.compile(r'^RoneOneOptDelta$'), "generate_macros_r1.py — asserted diff_opt_pp==0.0 against r1_bootstrap.csv"),
+    (re.compile(r'^RoneTwoGrdDelta$'), "generate_macros_r1.py — asserted diff_grd_pp==11.8 against r1_bootstrap.csv"),
 ]
 
 _LEGACY_NAMES = {
@@ -285,19 +294,21 @@ _LEGACY_NAMES = {
     "MismatchRatioHi", "MismatchRatioLo",
     "NeffAHP", "NeffCrossover", "NeffMeanKthousand", "NeffMeanKtwentyfive",
     "NeffRegrN", "NeffRegrR", "NeffRegrSlopePP",
+    # NormMainEffect: removed from macros.tex (no longer defined anywhere)
     "NormMainEffect",
     "QtwoInfSMiGre", "QtwoInfSMiOpt", "QtwoInfSVeGre", "QtwoInfSVeOpt",
     "QtwoInfTMiGre", "QtwoInfTMiOpt", "QtwoInfTVeGre", "QtwoInfTVeOpt",
     "RVprimeOptimal",
     "RegrDiffTOPSISmmGrdOpt", "RegrDiffTOPSISmmGrdOptHi", "RegrDiffTOPSISmmGrdOptLo",
     "RegrDiffTOPSISvec", "RegrDiffTOPSISvecHi", "RegrDiffTOPSISvecLo",
-    "RoneOneOptDelta", "RoneTwoGrdDelta",
+    # RoneOneOptDelta, RoneTwoGrdDelta: moved to (b) — compared by generate_macros_r1.py
     "RsqDropFrom", "RsqDropTo",
     "SAWgreedyContrast",
     "SEfive",
     "SxxPctVecFive",
     "TVWinvrj", "TVWrj", "TVWrw",
-    "TValphaTwo", "TValphaTwoMM", "DeltaTValphaTwo",
+    # TValphaTwo, TValphaTwoMM, DeltaTValphaTwo: moved to (b) — compared by check_consistency.py
+    # AsmMM: moved to (b) — compared by check_consistency.py
     "EsixNcells", "EsixNdraws",
     "FogoRefMeffCheck",
     "LossTabTVorder",

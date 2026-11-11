@@ -514,6 +514,9 @@ FORBIDDEN_MACROS = [
     # TVvecNumerical removed 2026-10-xx: TVvec (0.311) now equals TVvecNumerical.
     # If \TVvecNumerical appears, the old duality is being recreated.
     r"\TVvecNumerical",
+    # NormMainEffect removed from macros.tex (Ronda 3-3): superseded by NormGreedyContrast
+    # and NormInfoEffect. If it reappears in the manuscript, a stale paste happened.
+    r"\NormMainEffect",
     # EoneVloss and EoneWloss must come from generate_macros_e1.py (e1_macros.tex).
     # If they appear as \newcommand in macros.tex, they are hardcoded orphans.
     # The A9 duplicate check will also catch them if both are defined.
@@ -1605,6 +1608,49 @@ if _e7_raw.exists() and _e7_macros.exists():
         print(f"  [OK  ] E7 macros match e7_contrasts.csv (sample 4/36)")
 else:
     print(f"  [INFO] e7_raw.csv or macros_e7.tex not found — run E7 and make_fig_kappa.py")
+
+# ── E7-kinf: tab_kappa_supp kappa->inf column == macros_kappa_inf.tex ────────
+print()
+print("=== E7-kinf: tab_kappa_supp kappa->inf column vs macros_kappa_inf.tex ===")
+_kinf_tex_path = ROOT / "macros" / "macros_kappa_inf.tex"
+_tab_supp_path = RESULTS / "e7" / "tab_kappa_supp.tex"
+if _kinf_tex_path.exists() and _tab_supp_path.exists():
+    import re as _re_kinf
+    _kinf_tex = _kinf_tex_path.read_text(encoding="utf-8")
+    _tab_tex  = _tab_supp_path.read_text(encoding="utf-8")
+    _KINF_CELL_MAP = [
+        ("QtwoInfSMiGre", "SAW, mm, greedy"),
+        ("QtwoInfSMiOpt", "SAW, mm, optimal"),
+        ("QtwoInfSVeGre", "SAW, vec, greedy"),
+        ("QtwoInfSVeOpt", "SAW, vec, optimal"),
+        ("QtwoInfTMiGre", "TOPSIS, mm, greedy"),
+        ("QtwoInfTMiOpt", "TOPSIS, mm, optimal"),
+        ("QtwoInfTVeGre", "TOPSIS, vec, greedy"),
+        ("QtwoInfTVeOpt", "TOPSIS, vec, optimal"),
+    ]
+    _kinf_ok = True
+    for macro_name, cell_label in _KINF_CELL_MAP:
+        # Check macro is referenced in tab_kappa_supp.tex
+        if f"\\{macro_name}" not in _tab_tex:
+            FAIL.append(f"E7-kinf: \\{macro_name} not referenced in tab_kappa_supp.tex")
+            print(f"  [FAIL] \\{macro_name} not in tab_kappa_supp.tex")
+            _kinf_ok = False
+        else:
+            # Read value from macros_kappa_inf.tex
+            _m = _re_kinf.search(rf"\\newcommand{{\\{macro_name}}}{{(\d+)}}", _kinf_tex)
+            if not _m:
+                FAIL.append(f"E7-kinf: \\{macro_name} not defined in macros_kappa_inf.tex")
+                print(f"  [FAIL] \\{macro_name} not in macros_kappa_inf.tex")
+                _kinf_ok = False
+            else:
+                print(f"  [OK  ] \\{macro_name} = {_m.group(1)} referenced in tab_kappa_supp.tex")
+    if _kinf_ok:
+        print(f"  [OK  ] All 8 kappa->inf macros referenced in tab_kappa_supp.tex")
+else:
+    if not _kinf_tex_path.exists():
+        print("  [INFO] macros_kappa_inf.tex not found — run kappa_inf.py")
+    if not _tab_supp_path.exists():
+        print("  [INFO] tab_kappa_supp.tex not found — run make_tab_kappa_supp.py")
 
 # ── 8.05: N-gram duplicate detection (warns only, not a hard failure) ────────
 print()

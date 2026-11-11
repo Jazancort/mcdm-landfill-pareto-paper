@@ -1683,7 +1683,7 @@ $C_i=d_i^-/(d_i^-+d_i^+)$, which is not linear.
 \begin{remark}[Min--max is not amplitude-neutral for TOPSIS]
 \label{rem:mm_not_neutral}
 Under $\topsisexp=2$ and $A_j\equiv1$ (min--max),
-$w_j^{\mathrm{eff}}\propto w_j^{2}$, giving $\mathrm{TV}(2)=0.160$
+$w_j^{\mathrm{eff}}\propto w_j^{2}$, giving $\mathrm{TV}(2)=\TValphaTwoMM$
 on the Fogo weights.
 Combining min--max with TOPSIS therefore re-weights criteria through
 the quadratic exponent; the effect on $C_i$ is not a simple linear
@@ -2373,7 +2373,7 @@ This coding mismatch reduces $Q_2$ from $100\%$ to $\RaspOptimal\%$ under
 SAW/min--max/optimal: $\RaspLoss$~pp through coding alone
 (Table~\ref{tab:coding2x2}).
 With a consistent encoding, normalising over the $\Ncand$-site set costs
-$0$~pp and improves greedy by $\RefSetGreedyGain$~pp
+$\RoneOneOptDelta$~pp and improves greedy by $\RefSetGreedyGain$~pp
 ($95\%$~CI $[\RoneTwoGrdCIlo,\,\RoneTwoGrdCIhi]$).
 A non-monotone recoding falls outside Theorem~\ref{thm:groupconst}, which
 requires the score column to be an affine function of the evaluator's
@@ -2702,9 +2702,9 @@ $-\AsmVecSAW$~pp (SAW) and $-\AsmVecTOPSIS$~pp (TOPSIS) at $\kappa=200$
 (Section~\ref{sec:assembly}), and by $-\AsmVecSAWKthousandMag$~pp (SAW) and
 $-\AsmVecTOPKthousandMag$~pp (TOPSIS) at $\kappa=1000$;
 at the nominal weights the SAW/vec/optimal and TOPSIS/vec/optimal cells
-attain $0\%$ (Supplementary Table~\ref{tab:e7grid}, column $\kappa\to\infty$);
+attain $\QtwoInfSVeOpt\%$ (Supplementary Table~\ref{tab:e7grid}, column $\kappa\to\infty$);
 for this factor, unlike aggregation, the penalty does not vanish in the
-deterministic limit: at the nominal weights these cells attain $0\%$;
+deterministic limit: at the nominal weights these cells attain $\QtwoInfTVeOpt\%$;
 values of $\kappa$ between $1000$ and $\infty$ were not tested on Fogo.
 
 Measured by range over the grid, the assembly effect under vector normalisation

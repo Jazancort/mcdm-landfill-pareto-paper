@@ -26,11 +26,52 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).parent.parent
-# Only scan the two main manuscript files; supplementary is exempt (prespec docs)
-TEX_FILES = [
+# Scan all manuscript files reachable via \input from main.tex and suppl_wrapper.tex.
+# This includes supplementary.tex and auto-generated tables (tab_kappa_supp.tex).
+# A literal in an AUTO-GENERATED table is only acceptable if the generator reads
+# it from a SHA-verified input (not hardcoded in the script).
+_INPUT_RE_AUDIT = re.compile(r'\\(?:input|include)\{([^}]+)\}')
+
+def _resolve_inputs(tex_path, visited=None):
+    """Return list of all .tex files reachable from tex_path via \\input."""
+    if visited is None:
+        visited = set()
+    tex_path = Path(tex_path)
+    if not tex_path.suffix:
+        tex_path = tex_path.with_suffix(".tex")
+    if not tex_path.exists() or not tex_path.is_file():
+        return []
+    resolved = str(tex_path.resolve())
+    if resolved in visited:
+        return []
+    visited.add(resolved)
+    result = [tex_path]
+    text = tex_path.read_text(encoding="utf-8", errors="replace")
+    for m in _INPUT_RE_AUDIT.finditer(text):
+        rel = m.group(1).strip()
+        found = None
+        for parent in (tex_path.parent, ROOT):
+            for suffix in ("", ".tex"):
+                candidate = parent / (rel + suffix)
+                if candidate.exists() and candidate.is_file():
+                    found = candidate
+                    break
+            if found:
+                break
+        if found:
+            result += _resolve_inputs(found, visited)
+    return result
+
+_visited = set()
+TEX_FILES = []
+for _root_tex in [
     ROOT / "paper" / "manuscript" / "main.tex",
-    ROOT / "paper" / "manuscript" / "santiago.tex",
-]
+    ROOT / "paper" / "manuscript" / "suppl_wrapper.tex",
+]:
+    for _f in _resolve_inputs(_root_tex, _visited):
+        if _f not in TEX_FILES:
+            TEX_FILES.append(_f)
+
 DESIGN_CONSTANTS_FILE = ROOT / "checks" / "design_constants.txt"
 
 SEP = "=" * 72
@@ -75,8 +116,9 @@ def strip_comments(line):
 # ─────────────────────────────────────────────────────────────────────────────
 
 _BLANK_PATTERNS = [
-    # \newcommand / \renewcommand definitions
-    re.compile(r'\\(?:re)?newcommand\{[^}]+\}\{[^}]*\}'),
+    # \newcommand / \renewcommand definitions — brace-counting handled separately
+    # (simple regex here only for single-level bodies; deep nesting handled in scan_file)
+    re.compile(r'\\(?:re)?newcommand\{[^}]+\}(?:\[\d+\])?\{[^{}]*\}'),
     # All \cite* commands
     re.compile(r'\\cite[a-z*]*(?:\[[^\]]*\])?\{[^}]+\}'),
     # \label, \ref, \eqref, \pageref, \autoref
@@ -112,8 +154,10 @@ _BLANK_PATTERNS = [
     re.compile(r'\\emergencystretch=\d+[a-z]+'),
     # @{\hspace{...}} @{\extracolsep{...}}
     re.compile(r'@\{[^}]+\}'),
-    # \hspace*{} \vspace*{}
+    # \hspace*{} \vspace*{} — dimensions only
     re.compile(r'\\[hv]space\*?\{[^}]+\}'),
+    # width= height= in \includegraphics
+    re.compile(r'(?:width|height)=[^,\]]+'),
     # ORCID numbers: orcid=XXXX-XXXX-XXXX-XXXX
     re.compile(r'orcid=[0-9-]+'),
     # ISO dates: YYYY-MM-DD patterns
@@ -195,30 +239,30 @@ _BLANK_PATTERNS = [
     re.compile(r'\\[lr]Vert[^\\]*\\[lr]Vert_\d+'),
     # Numbers in \ell^\infty \ell^1 \ell^2
     re.compile(r'\\ell\^\{?\d+\}?'),
-    # Numbers in \mathbf{N\times}
-    re.compile(r'\\mathbf\{[^}]+\}'),
-    # Numbers in \textbf{N}
-    re.compile(r'\\textbf\{[^}]+\}'),
-    # Numbers in \footnote{...} — skip footnote content
-    # (handled by bracket depth tracking below)
-    # Numbers in \eqref{} \ref{}
+    # Numbers in \mathbf{N} — ONLY when argument is non-numeric (e.g. \mathbf{0.562\times})
+    # NOTE: \mathbf{0.583} IS audited — do NOT blank it here.
+    # TikZ color specs: black!55, orange!65!black, fill=orange!7 — structural
+    re.compile(r'(?:draw|fill)=[a-zA-Z]+!\d+(?:![a-zA-Z]+)?'),
+    re.compile(r'[a-zA-Z]+!\d+(?:![a-zA-Z]+)?(?=[,\s\]])'),
+    # \eqref{} \ref{}
     re.compile(r'\\(?:eq)?ref\{[^}]+\}'),
-    # Numbers in \S\ref
+    # \S\ref
     re.compile(r'\\S\\ref\{[^}]+\}'),
-    # Numbers in \S\S (section sign)
+    # \S\S (section sign)
     re.compile(r'\\S\\S'),
-    # Numbers in \S{N}
+    # \S{N}
     re.compile(r'\\S\{[^}]+\}'),
-    # Numbers in ~\ref{} ~\eqref{}
+    # ~\ref{} ~\eqref{}
     re.compile(r'~\\(?:eq)?ref\{[^}]+\}'),
-    # Numbers in Table~\ref{} Figure~\ref{} Section~\ref{}
+    # Table~\ref{} Figure~\ref{} etc.
     re.compile(r'(?:Table|Figure|Section|Eq\.|Equation|Algorithm|Appendix|Remark|Theorem|Proposition|Corollary|Lemma|Definition)~\\ref\{[^}]+\}'),
-    # Numbers in \S\ref{sec:...}
-    re.compile(r'\\S\\ref\{[^}]+\}'),
-    # Numbers in \Nvia \Ncand \Ntrios etc. (macros)
-    re.compile(r'\\[A-Z][A-Za-z]+(?:\{[^}]*\})?'),
-    # Numbers in \dmin \kk \ndraws \nboot etc.
-    re.compile(r'\\[a-z]+(?:\{[^}]*\})?'),
+    # Structural non-numeric macro arguments (\ref, \label, \cite*, \input, \url, \href)
+    re.compile(r'\\(?:ref|label|eqref|pageref|autoref|nameref|input|include|cite[a-z*]*)(?:\[[^\]]*\])?\{[^}]+\}'),
+    re.compile(r'\\(?:texttt|url|nolinkurl)\{[^}]+\}'),
+    # Macro name only (no argument) — uppercase initial macros like \Nvia, \Ncand
+    re.compile(r'\\[A-Z][A-Za-z]+(?=\s|$|[^{])'),
+    # Lowercase macros without argument (\dmin, \kk, \ndraws, \nboot etc.)
+    re.compile(r'\\[a-z]+(?=\s|$|[^{])'),
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -226,12 +270,11 @@ _BLANK_PATTERNS = [
 # ─────────────────────────────────────────────────────────────────────────────
 
 _ALWAYS_OK = {
-    # Boolean/binary
-    "0", "1",
-    # Small structural integers
-    "2", "3", "4", "5", "6", "7", "8", "9", "10",
+    # Boolean/binary — but NOT bare $0$ or $1$ in running text (those need macros)
+    # Small structural integers that appear in math/structural contexts
+    # NOTE: "0" and "1" are NOT here — $0$~pp and $1$~pp must use macros
     # Percentages
-    "100", "100.0", "0.0",
+    "100", "100.0",
     # Significance levels
     "0.05", "0.10", "0.01",
     # CI levels
@@ -419,8 +462,8 @@ def scan_file(tex_path, design_constants):
                 ival = int(val)
                 if 1900 <= ival <= 2099:
                     continue
-                # Skip small structural integers 0-20
-                if 0 <= ival <= 20:
+                # Skip small structural integers 2-20 (0 and 1 must use macros in running text)
+                if 2 <= ival <= 20:
                     continue
             except ValueError:
                 pass
@@ -458,6 +501,16 @@ def scan_file(tex_path, design_constants):
 def main():
     design_constants = load_design_constants()
 
+    # Load ratchet baseline (WARN for known literals, FAIL for new ones)
+    baseline_mode = "--baseline-mode" in sys.argv
+    BASELINE_FILE = ROOT / "checks" / "audit_baseline.txt"
+    baseline_keys = set()
+    if BASELINE_FILE.exists() and not baseline_mode:
+        for line in BASELINE_FILE.read_text(encoding="utf-8").splitlines():
+            line = line.strip()  # strip leading/trailing whitespace
+            if line and not line.startswith("#"):
+                baseline_keys.add(line)
+
     all_findings = []
     for tex_path in TEX_FILES:
         if not tex_path.exists():
@@ -468,34 +521,74 @@ def main():
             all_findings.append((tex_path.name, lineno, val, cls, ctx, just))
 
     class_b = [(f, l, v, c, j) for f, l, v, cls, c, j in all_findings if cls == "b"]
-    class_c = [(f, l, v, c) for f, l, v, cls, c, j in all_findings if cls == "c"]
+    class_c_all = [(f, l, v, c) for f, l, v, cls, c, j in all_findings if cls == "c"]
+
+    # Split class_c into baseline (WARN) and new (FAIL)
+    def _entry_key(fname, lineno, val, ctx):
+        return f"[FAIL] {fname}:{lineno}  {val!r:12s}  context: {ctx!r}"
+
+    class_c_new  = [(f, l, v, c) for f, l, v, c in class_c_all
+                    if _entry_key(f, l, v, c) not in baseline_keys]
+    class_c_warn = [(f, l, v, c) for f, l, v, c in class_c_all
+                    if _entry_key(f, l, v, c) in baseline_keys]
 
     print(SEP)
-    print("audit_numbers.py — numeric literal audit")
-    print(f"Scanning: {', '.join(t.name for t in TEX_FILES)}")
+    print("audit_numbers.py \u2014 numeric literal audit")
+    print(f"Scanning: {len(TEX_FILES)} files (recursive \\input from main.tex + suppl_wrapper.tex)")
     print(SEP)
 
     if class_b:
-        print(f"\n[INFO] Class (b) — design constants ({len(class_b)} occurrences):")
+        print(f"\n[INFO] Class (b) \u2014 design constants ({len(class_b)} occurrences):")
         for fname, lineno, val, ctx, just in class_b:
             print(f"  {fname}:{lineno}  {val!r:12s}  {just}")
 
-    if class_c:
-        print(f"\n[FAIL] Class (c) — results written by hand ({len(class_c)} occurrences):")
-        for fname, lineno, val, ctx in class_c:
+    if class_c_warn:
+        print(f"\n[WARN] Class (c) baseline \u2014 known literals ({len(class_c_warn)} occurrences, ratchet):")
+        from collections import Counter
+        by_file = Counter(f for f, *_ in class_c_warn)
+        for fname, count in sorted(by_file.items()):
+            print(f"  {fname}: {count} occurrence(s)")
+
+    if class_c_new:
+        print(f"\n[FAIL] Class (c) NEW \u2014 results written by hand ({len(class_c_new)} occurrences):")
+        from collections import Counter
+        by_file = Counter(f for f, *_ in class_c_new)
+        for fname, count in sorted(by_file.items()):
+            print(f"  {fname}: {count} occurrence(s)")
+        for fname, lineno, val, ctx in class_c_new:
             print(f"  [FAIL] {fname}:{lineno}  {val!r:12s}  context: {ctx!r}")
-    else:
+    elif not class_c_warn:
         print(f"\n[OK  ] Class (c): 0 hand-written results found")
+
+    # In baseline-mode, print all FAIL lines for capture
+    if baseline_mode:
+        for fname, lineno, val, ctx in class_c_all:
+            print(f"  [FAIL] {fname}:{lineno}  {val!r:12s}  context: {ctx!r}")
 
     print()
     print(SEP)
-    n_c = len(class_c)
-    if n_c > 0:
-        print(f"AUDIT RESULT: {n_c} hand-written result(s) found — FAIL")
-        sys.exit(1)
+    n_new = len(class_c_new)
+    n_warn = len(class_c_warn)
+    if BASELINE_FILE.exists():
+        # Ratchet: FAIL only if there are NEW literals not in the baseline
+        if n_new > 0:
+            print(f"AUDIT RESULT: {n_new} NEW literal(s) outside baseline \u2014 FAIL")
+            print(f"  Baseline: {len(baseline_keys)} unique entries | Current total: {len(class_c_all)} | New: {n_new}")
+            sys.exit(1)
+        else:
+            print(f"AUDIT RESULT: 0 new literals (baseline: {len(baseline_keys)} entries, current: {len(class_c_all)}) \u2014 PASS")
+            if n_warn > 0:
+                print(f"  [WARN] {n_warn} baseline literal(s) still present \u2014 reduce to zero before Ronda 11")
+            sys.exit(0)
     else:
-        print("AUDIT RESULT: zero hand-written results — PASS")
-        sys.exit(0)
+        # No baseline yet: old behaviour
+        n_c = len(class_c_all)
+        if n_c > 0:
+            print(f"AUDIT RESULT: {n_c} hand-written result(s) found \u2014 FAIL")
+            sys.exit(1)
+        else:
+            print("AUDIT RESULT: zero hand-written results \u2014 PASS")
+            sys.exit(0)
 
 if __name__ == "__main__":
     main()

@@ -9,7 +9,7 @@
 # Generators produce a complete grid/family; only some members are cited in text.
 
 # E7 kappa sweep CI bounds (Hi/Lo) — generator produces full 6-kappa grid
-^Agg[A-Z].*(?:Hi|Lo)$; E7 kappa CI bound — generator produces full grid
+^AggK[a-z].*(?:Hi|Lo)$; E7 kappa CI bound — generator produces full grid (kappa levels only)
 ^Norm.*(?:Hi|Lo)$; E7 kappa CI bound — generator produces full grid
 ^Asm.*(?:Hi|Lo)$; E7 kappa CI bound — generator produces full grid
 ^Interaction.*(?:Hi|Lo)$; E7 kappa CI bound — generator produces full grid
@@ -66,8 +66,11 @@
 ^Fmm.*; Frontier size variant — generator produces full set
 ^FA.*; Space-A frontier — generator produces full set
 ^RawSens.*; Raw sensitivity macro — generator produces full family
-^AggStratum.*; Aggregation stratum — generator produces full family
-^AggContrast.*; Aggregation contrast variant — generator produces full family
+# AggStratum* — only non-Abs kappa variants are (a); MMgrdAbs/MMopt/Vecgrd are (c) legacy
+^AggStratumK.*; Aggregation stratum at kappa level — generator produces full grid
+# AggContrast* — only kappa-level variants are (a); Pooled variants are (c) legacy
+^AggContrastK.*; Aggregation contrast at kappa level — generator produces full grid
+^AggContrastNorm.*; Aggregation contrast normalisation — generator produces full family
 ^AsmMain.*; Assembly pooled contrast — generator produces full family
 ^AsmMMSAW.*; Assembly SAW min-max contrast — generator produces full family
 ^slope.*; Regression slope — generator produces full set
@@ -76,7 +79,14 @@
 ^.*Kinf.*; Kappa-inf macro — generator produces full set
 
 # R-V cell family — tab:coding2x2 uses only some cells
-^RV.*; R-V cell macro — generator produces full 2x2 table
+# RVprime* are (c) legacy; only RVoptimal/RVgreedy/RVstarOptimal/RVstarGreedy are (a)
+^RVoptimal$; R-V optimal — tab:coding2x2 uses only some cells
+^RVgreedy$; R-V greedy — tab:coding2x2 uses only some cells
+^RVstarOptimal$; R-V* optimal — tab:coding2x2 uses only some cells
+^RVstarGreedy$; R-V* greedy — tab:coding2x2 uses only some cells
+^RaspOptimal$; R-asp optimal — tab:coding2x2 uses only some cells
+^RaspGreedy$; R-asp greedy — tab:coding2x2 uses only some cells
+^RaspLoss$; R-asp loss — tab:coding2x2 uses only some cells
 
 # CI bounds for cells cited only as point estimates
 ^AggVecopt.*; Aggregation vec×opt CI bound — generator produces full family
@@ -91,73 +101,18 @@
 
 # ── Category (b): script/check-only ──────────────────────────────────────────
 # Used by verify_* or check_* scripts, not in manuscript text.
+# Criterion: macro is READ AND COMPARED by a check (verify_macros_permanent,
+# check_consistency, generate_macros_r1, ...). Appearing only in the generator
+# that writes it does NOT qualify.
 
 ^AsmVecSAWKfifty.*; Kappa=50 assembly — used in verify scripts
 ^AsmVecTOPKfifty.*; Kappa=50 assembly — used in verify scripts
-
-# ── Category (c): legacy macros ───────────────────────────────────────────────
-# Defined in generator scripts but superseded; safe to remove from generators.
-
-^AggContrastPooled$; Legacy — replaced by per-stratum contrasts
-^AggContrastPooledHi$; Legacy — replaced by per-stratum contrasts
-^AggContrastPooledLo$; Legacy — replaced by per-stratum contrasts
-^AggMMgrdCIhi$; Legacy — replaced by stratum macros
-^AggMMgrdCIlo$; Legacy — replaced by stratum macros
-^AggMMoptCIhi$; Legacy — replaced by stratum macros
-^AggMMoptCIlo$; Legacy — replaced by stratum macros
-^AggVecgrdCIhi$; Legacy — replaced by stratum macros
-^AggVecgrdCIlo$; Legacy — replaced by stratum macros
-^AggStratumMMgrdAbs$; Legacy — replaced by stratum macros
-^AggStratumMMopt$; Legacy — replaced by stratum macros
-^AggStratumVecgrd$; Legacy — replaced by stratum macros
-^AspLeewardCount$; Legacy — aspect analysis section removed
-^AspLeewardPct$; Legacy — aspect analysis section removed
-^AspSpearmanP$; Legacy — aspect analysis section removed
-^AspTopQuartile$; Legacy — aspect analysis section removed
-^AspTopQuartileNonLee$; Legacy — aspect analysis section removed
-^MechOnePredAdmiss$; Legacy — mechanism section replaced
-^MechOneShare$; Legacy — mechanism section replaced
-^MismatchRatioHi$; Legacy — replaced by RaspLoss/RaspOptimal
-^MismatchRatioLo$; Legacy — replaced by RaspLoss/RaspOptimal
-^NeffAHP$; Legacy — Neff regression section removed
-^NeffCrossover$; Legacy — Neff regression section removed
-^NeffMeanKthousand$; Legacy — Neff regression section removed
-^NeffMeanKtwentyfive$; Legacy — Neff regression section removed
-^NeffRegrN$; Legacy — Neff regression section removed
-^NeffRegrR$; Legacy — Neff regression section removed
-^NeffRegrSlopePP$; Legacy — Neff regression section removed
-^NormMainEffect$; Legacy — replaced by NormGreedyContrast
-^QtwoInfSMiGre$; Legacy — kappa-inf Q2 in tab:e7grid as literals
-^QtwoInfSMiOpt$; Legacy — kappa-inf Q2 in tab:e7grid as literals
-^QtwoInfSVeGre$; Legacy — kappa-inf Q2 in tab:e7grid as literals
-^QtwoInfSVeOpt$; Legacy — kappa-inf Q2 in tab:e7grid as literals
-^QtwoInfTMiGre$; Legacy — kappa-inf Q2 in tab:e7grid as literals
-^QtwoInfTMiOpt$; Legacy — kappa-inf Q2 in tab:e7grid as literals
-^QtwoInfTVeGre$; Legacy — kappa-inf Q2 in tab:e7grid as literals
-^QtwoInfTVeOpt$; Legacy — kappa-inf Q2 in tab:e7grid as literals
-^RVprimeOptimal$; Legacy — old cell name replaced by RVstar
-^RegrDiffTOPSISmmGrdOpt$; Legacy — not used in current text
-^RegrDiffTOPSISmmGrdOptHi$; Legacy — not used in current text
-^RegrDiffTOPSISmmGrdOptLo$; Legacy — not used in current text
-^RegrDiffTOPSISvec$; Legacy — not used in current text
-^RegrDiffTOPSISvecHi$; Legacy — not used in current text
-^RegrDiffTOPSISvecLo$; Legacy — not used in current text
-^RoneOneOptDelta$; Legacy — replaced by RefSetGreedyGain
-^RoneTwoGrdDelta$; Legacy — replaced by RefSetGreedyGain
-^RsqDropFrom$; Legacy — section removed
-^RsqDropTo$; Legacy — section removed
-^SAWgreedyContrast$; Legacy — replaced by NormGreedyContrast
-^SEfive$; Legacy — E5 SE, section removed
-^SxxPctVecFive$; Legacy — old percentage, replaced
-^TVWinvrj$; Legacy — rj/invrj analysis removed
-^TVWrj$; Legacy — rj/invrj analysis removed
-^TVWrw$; Legacy — rj/invrj analysis removed
-^TValphaTwo$; Legacy — supplementary section removed
-^TValphaTwoMM$; Legacy — supplementary section removed
-^DeltaTValphaTwo$; Legacy — supplementary section removed
-^EsixNcells$; Legacy — replaced by EsixNinst/EsixNperdraw
-^EsixNdraws$; Legacy — replaced by EsixNinst/EsixNperdraw
-^FogoRefMeffCheck$; Legacy — duplicate of meff
-^LossTabTVorder$; Legacy — table value, section removed
-^dffive$; Legacy — E5 regression, section removed
-^pDropSum$; Legacy — E5 regression, section removed
+# TValphaTwo/TValphaTwoMM/DeltaTValphaTwo: read and compared by check_consistency.py AMP_CHECKS (lines 104-106)
+^TValphaTwo$; check_consistency.py AMP_CHECKS — compared against amplitudes.json TV_alpha2
+^TValphaTwoMM$; check_consistency.py AMP_CHECKS — compared against amplitudes.json TV_alpha2_mm
+^DeltaTValphaTwo$; check_consistency.py AMP_CHECKS — compared against amplitudes.json DeltaTV_alpha2
+# AsmMM: read and compared by check_consistency.py §3 (line ~239)
+^AsmMM$; check_consistency.py §3 — compared against (asm_SAW_mm + asm_TOPSIS_mm)/2
+# RoneOneOptDelta/RoneTwoGrdDelta: read and compared by generate_macros_r1.py assertions
+^RoneOneOptDelta$; generate_macros_r1.py — asserted diff_opt_pp==0.0 and diff_grd_pp==11.8
+^RoneTwoGrdDelta$; generate_macros_r1.py — asserted diff_grd_pp==11.8 against r1_bootstrap.csv
