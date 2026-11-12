@@ -245,7 +245,8 @@ def generate_lines(data, k6_ci=None):
     for branch, br in BRANCHES:
         p    = pred(branch, "S5")
         m    = re.search(r"([\d.]+)\s*[\u2713\u2717]", p["condition"])
-        perm = m.group(1) if m else "NA"
+        perm_raw = float(m.group(1)) if m else None
+        perm = f"{perm_raw:.2f}" if perm_raw is not None else "NA"
         q200 = p["per_kappa"]["200"]["Q2_SAW_vec_opt"]
         lines += [
             cmd(f"Sant{br}SfiveResult", p["result"]),
