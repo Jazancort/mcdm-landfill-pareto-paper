@@ -126,6 +126,8 @@ _BUILTINS = {
     "setlength", "emergencystretch",
     "sloppypar", "allowbreak", "notag",
     "sep", "tnoteref",
+    # longtable native lengths
+    "LTcapwidth", "LTleft", "LTright", "LTpre", "LTpost",
     # Math symbols and operators (lowercase, match _USE_RE)
     "alpha", "beta", "gamma", "delta", "epsilon", "varepsilon",
     "zeta", "eta", "theta", "vartheta", "iota", "kappa", "lambda",

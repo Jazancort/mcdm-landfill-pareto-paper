@@ -238,7 +238,8 @@ are invariant across runs and are not repeated in the table.
   Prop = Defl/NonTied; CI = Wilson 95\%; $p$ = two-sided binomial, post hoc.}
 \label{tab:e6-sens}
 \small
-\begin{tabular}{lcccccccccc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
 \toprule
 & \multicolumn{4}{c}{Primary ($\mathrm{TV}_W=\EsixTargetTVW$)}
 & \multicolumn{4}{c}{Sensitivity ($\mathrm{TV}_W=\EsixSensTargetTVW$)} \\
@@ -287,6 +288,7 @@ All (pooled)
 \multicolumn{9}{l}{\footnotesize Strict/Inf = informative instances with strict $V<W$ / total informative. NonTied = non-tied pairs.}\\
 \multicolumn{9}{l}{\footnotesize CI = Wilson 95\% confidence interval for the proportion. $p$ values for P4 are post hoc (DEV-E6-003).}\\
 \end{tabular}
+}%
 \end{table*}
 
 % =======================================================================
@@ -977,8 +979,10 @@ committed before that claim was inserted.
 The table below lists the key numbers, their source scripts, and whether
 the corresponding macro was affected by the coding inconsistency.
 
-\begin{table*}[p]
-\centering
+\sloppy
+\emergencystretch=3em
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{1.5cm}}
 \caption{Provenance of key manuscript values.
   ``Script'' identifies the Python script that produced each number.
   ``Contaminated'' (SIM/YES) means the number was produced using the
@@ -986,12 +990,22 @@ the corresponding macro was affected by the coding inconsistency.
   updated in Fase~G; NAO/NO means it was unaffected.
   \texttt{check\_consistency.py} verifies that no contaminated macro
   appears in the current manuscript.}
-\label{tab:provenance}
-\small
-\begin{tabular}{p{4.2cm}p{4.0cm}cc}
+\label{tab:provenance}\\
 \toprule
 Quantity & Script & Commit & Contaminated \\
 \midrule
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\textit{(continued from previous page)}}\\[2pt]
+\toprule
+Quantity & Script & Commit & Contaminated \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\footnotesize\textit{(continued on next page)}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\footnotesize
 % --- Main factorial ---
 $Q_2[\text{SAW/mm/grd}] = 86.0\%$  & \texttt{mc\_2cube\_fixed.py} & \texttt{1e48292} & NAO \\
 $Q_2[\text{SAW/mm/opt}] = 100.0\%$ & \texttt{mc\_2cube\_fixed.py} & \texttt{1e48292} & NAO \\
@@ -1010,31 +1024,29 @@ E1-V optimal $Q_2 = 56.8\%$ & \texttt{run\_e1\_v3.py} & \texttt{18e7a66} & NAO \
 $\mathrm{TV}_W(r_j)=0.082$ & \texttt{tvw\_e4.py} & \texttt{d4e970b} & NAO \\
 $\mathrm{TV}_W(1/r_j)=0.085$ & \texttt{tvw\_e4.py} & \texttt{d4e970b} & NAO \\
 % --- R1 ---
-$Q_2[\text{R-V}^*,A',\text{opt}]=100.0\%$ & \texttt{run\_fourthcell\_consistent.py} & \texttt{3d4c48a} & NAO \\
-$Q_2[\text{R-V}^*,A',\text{grd}]=97.8\%$  & \texttt{run\_fourthcell\_consistent.py} & \texttt{3d4c48a} & NAO \\
-$Q_2[\text{R-asp},A',\text{opt}]=\RaspOptimal\%$  & \texttt{run\_fourthcell\_consistent.py} & \texttt{ddaddc7} & NAO \\
-$Q_2[\text{R-V},A',\text{opt}]=\RVoptimal\%$  (geographic azimuth) & \texttt{run\_fourthcell\_consistent.py} & \texttt{61d4686} & NAO \\
+$Q_2[\text{R-V}^*,A',\text{opt}]{=}100.0\%$ & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & \texttt{3d4c48a} & NAO \\
+$Q_2[\text{R-V}^*,A',\text{grd}]{=}97.8\%$  & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & \texttt{3d4c48a} & NAO \\
+$Q_2[\text{R-asp},A',\text{opt}]{=}\RaspOptimal\%$  & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & \texttt{ddaddc7} & NAO \\
+$Q_2[\text{R-V},A',\text{opt}]{=}\RVoptimal\%$ (geog.\ az.) & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & \texttt{61d4686} & NAO \\
 Greedy gain R1-2 $+11.8\,\mathrm{pp}$ (CI $[+8.8,+14.8]$) & \texttt{analyze\_r1.py} & \texttt{c63b64e} & NAO \\
 % --- tab:fourthcell contaminated ---
-$N_\text{cand}/A'$ greedy (orig.\ $19.6\%$, corrected $97.8\%$) & \texttt{run\_fourthcell\_consistent.py} & \texttt{3d4c48a} & SIM \\
-$N_\text{cand}/A'$ optimal (orig.\ $20.0\%$, corrected $100.0\%$) & \texttt{run\_fourthcell\_consistent.py} & \texttt{3d4c48a} & SIM \\
+$N_\text{cand}/A'$ greedy (orig.\ $19.6\%$, corrected $97.8\%$) & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & \texttt{3d4c48a} & SIM \\
+$N_\text{cand}/A'$ optimal (orig.\ $20.0\%$, corrected $100.0\%$) & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & \texttt{3d4c48a} & SIM \\
 % --- tab:fourthcell space A (B1/D1 corrected run) ---
-$N_\text{cand}/A$ greedy $=84.6\%$ & \texttt{compute\_b1\_spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
-$N_\text{cand}/A$ optimal $=100.0\%$ (Prop.\,1 check) & \texttt{compute\_b1\_spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
-$N_\text{via}/A$ greedy $=58.8\%$ & \texttt{compute\_b1\_spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
-$N_\text{via}/A$ optimal $=95.0\%$ & \texttt{compute\_b1\_spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
-\multicolumn{4}{l}{\footnotesize Note: earlier run (commit \texttt{54195c1}) used trios of 473 candidates — invalid; reverted \texttt{ec33779}.} \\
+$N_\text{cand}/A$ greedy $=84.6\%$ & \texttt{compute\_b1\_}\allowbreak\texttt{spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
+$N_\text{cand}/A$ optimal $=100.0\%$ (Prop.\,1 check) & \texttt{compute\_b1\_}\allowbreak\texttt{spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
+$N_\text{via}/A$ greedy $=58.8\%$ & \texttt{compute\_b1\_}\allowbreak\texttt{spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
+$N_\text{via}/A$ optimal $=95.0\%$ & \texttt{compute\_b1\_}\allowbreak\texttt{spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
+\multicolumn{4}{p{12.8cm}}{\footnotesize Note: earlier run (commit \texttt{54195c1}) used trios of 473 candidates — invalid; reverted \texttt{ec33779}.} \\
 % --- F8 circularity (corrected run) ---
-$Q_2[\text{vec/opt, vec frontier}]=100.0\%$ (Prop.\,1 check) & \texttt{compute\_f8\_circularity.py} v2 & \texttt{43b8427} & NAO \\
-$Q_2[\text{mm/opt, vec frontier}]=94.4\%$ & \texttt{compute\_f8\_circularity.py} v2 & \texttt{43b8427} & NAO \\
-\multicolumn{4}{l}{\footnotesize Note: earlier run (commit \texttt{58b06f8}) used injection approach — double-normalisation bug; corrected in \texttt{4d0a98d}.} \\
+$Q_2[\text{vec/opt, vec frontier}]=100.0\%$ (Prop.\,1 check) & \texttt{compute\_f8\-\_circularity.py} v2 & \texttt{43b8427} & NAO \\
+$Q_2[\text{mm/opt, vec frontier}]=94.4\%$ & \texttt{compute\_f8\-\_circularity.py} v2 & \texttt{43b8427} & NAO \\
+\multicolumn{4}{p{12.8cm}}{\footnotesize Note: earlier run (commit \texttt{58b06f8}) used injection approach — double-normalisation bug; corrected in \texttt{4d0a98d}.} \\
 % --- Geometry ---
 $|F_A|=213$ & \texttt{mc\_2cube\_fixed.py} & \texttt{1e48292} & NAO \\
 $|F_{A'}|=181$ & fainter (sorted dominance, inline) & \texttt{9c7a376} & NAO \\
 $|F_A \cap F_{A'}|=132$ & fainter (sorted dominance, inline) & \texttt{9c7a376} & NAO \\
-\bottomrule
-\end{tabular}
-\end{table*}
+\end{longtable}
 
 % =======================================================================
 % D1: Orientation convention comparison (§4.3)
@@ -1280,8 +1292,17 @@ K6 (SAW$-$TOPSIS) & $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-3
 Table~\ref{tab:sant-dev} lists every departure from the pre-registration,
 ordered by date.
 
-\begin{table*}[p]
-\centering
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTcapwidth}{\textwidth}
+\sloppy
+\small
+\begin{longtable}{@{}
+    >{\raggedright\arraybackslash}p{2.6cm}
+    >{\raggedright\arraybackslash}p{1.2cm}
+    >{\raggedright\arraybackslash}p{1.5cm}
+    >{\raggedright\arraybackslash}p{5.2cm}
+    >{\raggedright\arraybackslash}p{1.2cm}
+    >{\raggedright\arraybackslash}p{1.8cm}@{}}
 \caption{All departures from the pre-registration for the Santiago
   replication, ordered by date.
   \textit{Phase}: ``Before MC'' = before Stage~4 launch (2026-10-28 08:34);
@@ -1291,18 +1312,23 @@ ordered by date.
   ``Qty seen?'' refers to whether the affected output quantity (Q2, R, contrast)
   had been observed before the correction.
   None of the corrections alter sealed Monte Carlo data.}
-\label{tab:sant-dev}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}
-    >{\raggedright\arraybackslash}p{2.8cm}
-    >{\raggedright\arraybackslash}p{1.3cm}
-    >{\raggedright\arraybackslash}p{1.6cm}
-    >{\raggedright\arraybackslash}p{5.0cm}
-    >{\raggedright\arraybackslash}p{1.3cm}
-    >{\raggedright\arraybackslash}p{2.0cm}}
+\label{tab:sant-dev}\\
 \toprule
 \textbf{ID} & \textbf{Date} & \textbf{Phase} & \textbf{What changed}
   & \textbf{Qty seen?} & \textbf{Verdict} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\footnotesize\textit{(continued from previous page)}}\\[2pt]
+\toprule
+\textbf{ID} & \textbf{Date} & \textbf{Phase} & \textbf{What changed}
+  & \textbf{Qty seen?} & \textbf{Verdict} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\footnotesize\textit{(continued on next page)}}\\
+\endfoot
+\bottomrule
+\endlastfoot
 \midrule
 DEV-SANT-ZDTI-001 & 2026-10-27 & Before MC &
   A2 (ZDTI) dropped; C-4 applied; remaining weights renormalised.
@@ -1363,9 +1389,7 @@ Holm & post-eval & After eval &
 DEV-FOGO-E1B-001 & (Fogo) & Pre-Fogo &
   Fogo E1-B zero-regret fraction corrected from 28\% to 35.4\% &
   After Fogo eval & Text only \\
-\bottomrule
-\end{tabular*}
-\end{table*}
+\end{longtable}
 
 % =======================================================================
 % Santiago replication: SENS-ZDTI-DISTRIB

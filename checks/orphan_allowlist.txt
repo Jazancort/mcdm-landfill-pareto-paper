@@ -116,3 +116,8 @@
 # RoneOneOptDelta/RoneTwoGrdDelta: read and compared by generate_macros_r1.py assertions
 ^RoneOneOptDelta$; generate_macros_r1.py — asserted diff_opt_pp==0.0 and diff_grd_pp==11.8
 ^RoneTwoGrdDelta$; generate_macros_r1.py — asserted diff_grd_pp==11.8 against r1_bootstrap.csv
+
+# ── LaTeX native commands used in longtable setup ────────────────────────────
+^LTcapwidth$; LaTeX longtable native length — not a project macro
+^LTleft$; LaTeX longtable native length — not a project macro
+^LTright$; LaTeX longtable native length — not a project macro

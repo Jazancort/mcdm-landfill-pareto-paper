@@ -709,9 +709,9 @@ renders non-compliant portfolios infeasible.
 The feasible set is
 \begin{equation}
   \label{eq:T}
-  \Tset = \bigl\{\,t\subseteq\Sites \;:\; |t|=\kk,\ t \text{ satisfies }
-    \eqref{eq:rsep}\,\bigr\},
-  \;|\Tset| = \Ntrios.
+  \Tset = \bigl\{\,t\subseteq\Sites \;:\; |t|=\kk,\
+    t \text{ satisfies }\eqref{eq:rsep}\,\bigr\},
+  \;|\Tset|=\Ntrios.
 \end{equation}
 The excluded $\Nexcl$ candidates never enter a portfolio in either reference
 space and affect only the normalisation constants.
@@ -989,7 +989,7 @@ Three normalisations are compared, spanning the standard taxonomies of
     c_j(i) = \frac{\tilde{x}_{ij}}{\lVert\tilde{\mathbf{x}}_j\rVert_2},
     \label{eq:vec}\\
   &\quad\tilde{x}_{ij} = \frac{x_{ij}-\min_k x_{kj}}{\max_k x_{kj}-\min_k x_{kj}},
-    \notag\allowbreak \\
+    \notag\\
   \text{ranks:} \quad &
     c_j(i) = r_j(i). \label{eq:ranks}
 \end{align}
@@ -1447,7 +1447,8 @@ Because $|T|=\kk$ is fixed, summing $s$ over $T$ gives
 \end{align}
 so maximising $\sum_{a\in T}s(a)$ is equivalent to minimising
 $F_1(T)+F_2(T)-F_3(T)$, a strictly positive scalarisation of the three
-objectives in their own senses (minimise $F_1$ and $F_2$, maximise $F_3$).
+objectives in their own senses (minimise $F_1$ and $F_2$, maximise
+$F_3$).
 Suppose $T'$ dominated $T^{*}$, that is $F_1(T')\le F_1(T^{*})$,
 $F_2(T')\le F_2(T^{*})$, $F_3(T')\ge F_3(T^{*})$ with at least one
 strict inequality.
@@ -1950,7 +1951,7 @@ normalisation, and PROMETHEE~II attain the reference set.
   dominated portfolio, though on Fogo gap~$=0$ coincided with
   Pareto membership in every case shown.}
 \label{tab:canonical}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l@{\hspace{4pt}}l@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c}
 \toprule
 Method & Assembly & Sites & $F_1$ & $F_2$ & $F_3$ & gap & $\in\mathcal{F}$ \\
 \midrule
@@ -2502,8 +2503,8 @@ P3 is also falsified: cell~B under greedy assembly reaches $100\%$.
 A post hoc diagnosis attributes this to the amplitudes of cell~B, which
 give $F_1$ roughly $2.5$ times the weight of the other groups; the score
 becomes nearly lexicographic in siting cost, greedy and optimal choices
-coincide in $\EoneBGrdOptCoincide\%$ of draws, and the median greedy portfolio lies at
-the $\EoneBGrdFonePercentile$th percentile of $F_1$.
+coincide in $\EoneBGrdOptCoincide\%$ of draws, and the median greedy
+portfolio lies at the $\EoneBGrdFonePercentile$th percentile of $F_1$.
 In value regret, however, the greedy rule fares worse than optimal
 ($R=\RegretEoneBGrd$~pp versus $\RegretEoneB$~pp; difference
 $\RegretEoneBGrdOptDiff$~pp, 95\%~CI
@@ -2613,9 +2614,9 @@ only the $p$-value moves across $0.05$.
 We regard this post hoc trend as borderline and draw no directional
 conclusion from it.
 
-At $\mathrm{TV}_W=\EsixTargetTVW$ the loss was approximately $\EsixLossZinfWinfF$~pp in
-the zero-inflated family and below $3$~pp under continuous marginals,
-against $\EoneWloss$~pp on Fogo.
+At $\mathrm{TV}_W=\EsixTargetTVW$ the loss was approximately
+$\EsixLossZinfWinfF$~pp in the zero-inflated family and below $3$~pp
+under continuous marginals, against $\EoneWloss$~pp on Fogo.
 At equal $\mathrm{TV}_W$, losses span a $3$--$4\times$ range
 across marginal families (below $3$~pp under continuous marginals
 vs $\EsixLossZinfWinfF$~pp under zero-inflation), confirming that $\mathrm{TV}_W$ alone
