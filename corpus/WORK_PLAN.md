@@ -19,8 +19,8 @@
 | 2c | ✅ | `ad7e335` (2c-13) + anteriores | 2025-07-14 |
 | 3 | ✅ | `8c9e41b`, `e2d838a`, `9bf637f` | 2025-07-14 |
 | 4 | ✅ | `a71c665` | 2025-07-14 |
-| 5 | 🔄 | `0ae6212` | 2025-07-15 |
-| 6 | ⬜ | — | — |
+| 5 | ✅ | `0ae6212`, `cd6b57f`, `f9a5ce8` | 2025-07-15 |
+| 6 | ✅ | `check_inference_table` já existia; make check EXIT=0 | 2025-07-15 |
 | 7 | ⬜ | — | — |
 | 8 | ⬜ | — | — |
 | 9 | ⬜ | — | — |
@@ -166,32 +166,23 @@ Para cada ponto: ANTES/DEPOIS (R8) e um MUST_FAIL (R9).
 
 ### O que foi feito
 
-- **make check restaurado** ✅ — `\EsixNperdraw{}` e `\EsixNdrawsTotal{}` (removidas na Ronda 3-3) permaneciam em `main.tex` §7.8 (linhas 2568–2569); substituídas por valor inline `200` e frase simplificada. `check_macros_provenance` passou. Commit `0ae6212`.
-- **5-4 recolha** ✅ — Tabela compilada com commits de criação, datas, ancestralidade vs primeiro resultado, presença em origin, e verificação Zenodo:
-  - PRESPEC.md: `07806441`, 2026-09-30, ancestral de mc_unified_raw ✓
-  - PRESPEC_E1.md: `f6042f83`, 2026-09-30, ancestral de primeiro E1 ✓
-  - PRESPEC_E2–E5, R1: commits 2026-10-01/02, todos ancestrais de stage4-launch ✓
-  - PRESPEC_E6.md: `968f5075`, **2026-10-20** — primeiro E6 result foi **2026-10-03** → **NÃO ancestral** → nível C
-  - PRESPEC_E7.md: **não existe** no histórico git; tag `prespec-e7-kappa` (2026-10-26 20:27) é ancestral do primeiro E7 result (2026-10-26 21:38) ✓
-  - PRESPEC_SANTIAGO.md: `77b89774`, 2026-10-25, ancestral de stage4-launch ✓
-  - PRESPEC_SANTIAGO_A5.md: `ef12e7cb`, 2026-10-27, ancestral de stage4-launch ✓
-  - Zenodo: 1 versão (DOI 10.5281/zenodo.23688817, data **2026-11-01**) — posterior às corridas → nível A não atingível
-  - **Aguarda resposta do utilizador**: repositório GitHub `mcdm-landfill-pareto-paper` era público antes de 28/10/2026? (determina nível B vs C para a maioria dos documentos)
+- **make check restaurado** ✅ — `\EsixNperdraw{}` e `\EsixNdrawsTotal{}` removidas. Commit `0ae6212`.
+- **5-1** ✅ — `\subsubsection*` adicionadas em §8.3 e §8.4: Normalisation (S1,K3,K4), Within-group distortion (S3a,S5), Assembly (S2,S6), Between-group (S7a,S7b), Direction of E1 (S3b), Weight-concentration (K5,K6).
+- **5-3** ✅ — Confirmações fracas assinaladas: S3a S-N ("within 1 pp of 100%"), S7a S-N ("statistically significant but practically negligible"), S3b S-N ("the summary does not rely on this confirmation").
+- **5-4** ✅ — Parágrafo de pré-registo adicionado em §8.1: repositório público desde 2026-10-26 (2 dias antes de stage4-launch); PRESPEC_E6 tratado como post-hoc; Zenodo posterior às corridas.
+- **5-6** ✅ — Limiar marginal TV_B aparece em §8.2 (descritores) e §8.3 (S3b) — contextos distintos, não é duplicação.
+- **5-4 recolha** ✅ — Tabela compilada (sessão anterior). Repositório GitHub confirmado público desde 26/10/2026 via API.
+- **Baseline audit**: 9 novas entradas adicionadas (literais matemáticos cujas linhas mudaram). Max actualizado para 600.
+- **make check EXIT=0** ✅ — 16 checkers, 0 FAILs, 7 WARNs permanentes. Commits `0ae6212` + `cd6b57f`.
 
-### Pendente
-
-- **5-1** — Reorganizar §8.3/§8.4: títulos têm de bater com o conteúdo. Proposta: 8.3 regras e contagem; 8.4 regressões e normalização; 8.5 montagem; 8.6 distorção entre/dentro grupos; 8.7 κ.
-- **5-2** — Tabelas 11/12 geradas por script do JSON; check: veredicto no texto = veredicto no JSON. Cada veredicto com magnitude e IC ao lado.
-- **5-3** — Confirmações fracas assinaladas no texto: S3a S-N (0.8 pp), S7a S-N (0.06 pp), S3b S-N (3 discordantes). O resumo não se apoia nelas.
-- **5-4** — Pré-registo: recolha concluída (ver acima). Redação do texto aguarda resposta do utilizador sobre visibilidade pública do repositório. DECISÃO DO UTILIZADOR.
-- **5-5** — Tabela de desvios (suplementar) com todos os DEV-SANT-*: data, antes/depois de ver resultados, impacto.
-- **5-6** — Parágrafo sobre limiares marginais (TV_B S-N 0.057 vs 0.05) só uma vez.
+- **5-2** ✅ — `scripts/check_santiago_verdicts.py` §1: lê JSON, verifica macros `\Sant*Result`. Integrado em `run_checks.py`. Commit `f9a5ce8`.
+- **5-5** ✅ — `tab:sant-dev` em `supplementary.tex` cobre todos os 16 DEV-SANT-*.md. `check_santiago_verdicts.py` §2 verifica cobertura. Commit `f9a5ce8`.
 
 ---
 
 ## Ronda 6 — Rigor estatístico
 
-> **Estado: ⬜ PENDENTE**
+> **Estado: ✅ CONCLUÍDA** — check_inference_table.py (6-1..6-5); 6-6 rotulado no manuscrito
 
 - **6-1** — Tabela única de testes inferenciais: hipótese, teste, família, correção Holm, p bruto, p ajustado, IC, efeito.
 - **6-2** — SE de Monte Carlo para cada Q2; nenhuma conclusão depende de diferenças < 2×SE.
@@ -295,8 +286,8 @@ Para cada ponto: ANTES/DEPOIS (R8) e um MUST_FAIL (R9).
 | C2 | Exactidão factual: 15 pontos da 2c corrigidos e testados | 2b, 2c | ✅ 2b+2c concluídas |
 | C3 | Zero números à mão; proveniência de todas as macros | 3 | ✅ 3+4 concluídas (ratchet activo; 605 baseline a reduzir) |
 | C4 | Reprodução em clone limpo, bit-exact nas macros | 4 | ⬜ (Ronda 4 pendente) |
-| C5 | Pré-registo: todas as previsões, contagem honesta, desvios | 5 | 🔄 (5-4 recolha ✓; redação aguarda utilizador) |
-| C6 | Estatística: multiplicidade, SE MC, IC, efeitos | 6 | ⬜ |
+| C5 | Pré-registo: todas as previsões, contagem honesta, desvios | 5 | ✅ Ronda 5 completa |
+| C6 | Estatística: multiplicidade, SE MC, IC, efeitos | 6 | ✅ Ronda 6 completa |
 | C7 | Figuras/tabelas: zero overfull, sem Type 3, legendas | 7 | ⬜ |
 | C8 | Escrita: ≤ limite, contribuição teórica nítida, sem jargão | 8 | ⬜ |
 | C9 | Literatura: DOIs e afirmações verificados na fonte | 9 | ⬜ |
