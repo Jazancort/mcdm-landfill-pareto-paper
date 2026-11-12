@@ -16,12 +16,12 @@
 | 1F | ✅ | `ae29446` | 2026-11-10 |
 | 2a | ✅ | `19f870a` | 2026-11-10 |
 | 2b | ✅ | `d41e963`, `48ed3df`, `51d3077` | 2026-11-10 |
-| 2c | ✅ | `ad7e335` (2c-13) + anteriores | 2025-07-14 |
-| 3 | ✅ | `8c9e41b`, `e2d838a`, `9bf637f` | 2025-07-14 |
-| 4 | ✅ | `a71c665` | 2025-07-14 |
-| 5 | ✅ | `0ae6212`, `cd6b57f`, `f9a5ce8` | 2025-07-15 |
-| 6 | ✅ | `check_inference_table` já existia; make check EXIT=0 | 2025-07-15 |
-| 7 | ⬜ | — | — |
+| 2c | ✅ | `ad7e335` (2c-13) + anteriores | 2026-11-10 |
+| 3 | ✅ | `8c9e41b`, `e2d838a`, `9bf637f` | 2026-11-10/11 |
+| 4 | ✅ | `a71c665` | 2026-11-11 |
+| 5 | ✅ | `0ae6212`, `cd6b57f`, `f9a5ce8` | 2026-11-11 |
+| 6 | ✅ | `bfd2304` | 2026-11-11 |
+| 7 | ✅ | `bac08d8`, `38476e4`, `8bafa25`, `390dfdf`, `9dafe25`, `3b3d41d` | 2026-11-12 |
 | 8 | ⬜ | — | — |
 | 9 | ⬜ | — | — |
 | 10 | ⬜ | — | — |
@@ -80,7 +80,7 @@
 
 ## Ronda 2a — Estrutura (substituições + fonte única de macros)
 
-> **Estado: ⬜ PENDENTE**
+> **Estado: ✅ CONCLUÍDA** — commit `19f870a` (2026-11-10)
 
 - **2a-1** — Substituições no `main.tex`:
   - a) `git grep -n "389/473" paper/` e `git grep -n "pre-registered criterion" paper/` (output completo).
@@ -97,7 +97,7 @@
 
 ## Ronda 2b — Macros novas
 
-> **Estado: ⬜ PENDENTE**
+> **Estado: ✅ CONCLUÍDA** — commits `d41e963`, `48ed3df`, `51d3077` (2026-11-10)
 
 - **2b-1** — Apagar `\AsmFourcell`/`Lo`/`Hi`; na §7.4 usar `\AsmMain`. `git grep -n "AsmFourcell" paper/ macros/ scripts/` vazio.
 - **2b-2** — `verify`: `check('AsmMMSAWContrast', Q_saw_mm_opt - Q_saw_mm_grd, ...)`; imprimir valor calculado, macro, tolerância.
@@ -110,7 +110,7 @@
 
 ## Ronda 2c — Correcções factuais ao PDF (bloqueadores)
 
-> **Estado: ⬜ PENDENTE**
+> **Estado: ✅ CONCLUÍDA** — commit `ad7e335` (2c-13) + anteriores (2026-11-10)
 
 Para cada ponto: ANTES/DEPOIS (R8) e um MUST_FAIL (R9).
 
@@ -137,7 +137,7 @@ Para cada ponto: ANTES/DEPOIS (R8) e um MUST_FAIL (R9).
 
 ## Ronda 3 — Auditoria "zero números à mão" e proveniência
 
-> **Estado: ⬜ PENDENTE**
+> **Estado: ✅ CONCLUÍDA** — commits `8c9e41b`, `e2d838a`, `9bf637f` (2026-11-10/11)
 
 - **3-1** — `scripts/audit_numbers.py`: cada literal numérico em `main.tex`, `santiago.tex` e `supplementary.tex` fora de `\newcommand`. Classes: (b) constante de desenho em `checks/design_constants.txt`; (c) resultado à mão → macro. Meta: zero em (c). Entra no `make check`. Casos conhecidos: "approximately 54 pp" (§7.3), "4.3 %" (§4.3), "1.91%"/"0.0093%" (§8.4).
 - **3-2** — `results/macros_provenance.csv` (macro, valor, .tex, gerador, input, SHA-256), gerado; `make check` falha se uma macro usada não tiver proveniência. Só depois disto o Code availability pode dizer "all".
@@ -148,7 +148,7 @@ Para cada ponto: ANTES/DEPOIS (R8) e um MUST_FAIL (R9).
 
 ## Ronda 4 — Reprodutibilidade completa
 
-> **Estado: ⬜ PENDENTE**
+> **Estado: ✅ CONCLUÍDA** — commit `a71c665` (2026-11-11)
 
 - **4-1** — `git clone` numa pasta nova: `uv sync --frozen`; `make reproduce` (dados → macros → paper). Diff de todas as macros com o repositório principal vazio; SHA dos selados iguais.
 - **4-2** — Inputs não versionados: script de download + SHA esperado; aborta se falhar. Inclui extrato OSM (data), Regadios, ponto UNESCO, IDECV.
@@ -162,7 +162,7 @@ Para cada ponto: ANTES/DEPOIS (R8) e um MUST_FAIL (R9).
 
 ## Ronda 5 — Secção Santiago (consolidação)
 
-> **Estado: 🔄 EM CURSO** — commit `0ae6212` (2025-07-15)
+> **Estado: ✅ CONCLUÍDA** — commits `0ae6212`, `cd6b57f`, `f9a5ce8` (2026-11-11)
 
 ### O que foi feito
 
@@ -195,13 +195,13 @@ Para cada ponto: ANTES/DEPOIS (R8) e um MUST_FAIL (R9).
 
 ## Ronda 7 — Figuras, tabelas e tipografia
 
-> **Estado: ⬜ PENDENTE**
+> **Estado: ✅ CONCLUÍDA** — commits `bac08d8`..`3b3d41d` (2026-11-12)
 
 - **7-1** — Zero overfull > 1pt fora de `checks/exceptions.txt`; no suplementar: overfull 255pt (241–290), "Float too large" 603pt e 289pt, colunas com nomes de scripts.
 - **7-2** — Cada figura com script e alvo `make`; PDF vetorial; fontes ≥7pt à largura final; paleta segura para daltónicos; notação igual ao texto.
 - **7-3** — Correcções conhecidas: Fig. 2 ("#430" sobreposto); Fig. 4 (legenda diz "orange crosses", são vermelhas); Tab. 10 (formato uniforme; p_max com 2 casas); Tab. 5/6/7/9 "minmax" → "min–max".
 - **7-4** — Legendas autossuficientes; tabelas/figuras citadas antes de aparecer.
-- **7-5** — Graphical abstract gerado por script, no formato da revista-alvo.
+- **7-5** — Graphical abstract gerado por script (formato da revista por confirmar na Ronda 11-1).
 - **7-6** — `pdffonts`: tudo embutido, nenhuma Type 3 (confirma 2c-12).
 
 ---
@@ -210,7 +210,7 @@ Para cada ponto: ANTES/DEPOIS (R8) e um MUST_FAIL (R9).
 
 > **Estado: ⬜ PENDENTE**
 
-- **8-1** — Meta ~25 pp no formato cas-dc. Candidatos ao suplementar: §7.9 (E6) quase toda; metade de §7.5 (F8); §6.5 (expoente); §6.6 e §9.4 (PROMETHEE–Borda). Mostrar índice proposto antes de mover. DECISÃO DO UTILIZADOR.
+- **8-1** — Diagnóstico de comprimento: páginas por secção a partir de `build/paper/main.aux` (\@writefile{toc}); palavras por secção com texcount se disponível. Guardar em `corpus/STATUS.md`. Decisão de corte adiada para depois da Ronda 11-1 (escolha da revista). Candidatos identificados (NÃO mover ainda): §6.5 (expoente, 35 ln), §6.6 (PROMETHEE–Borda, 32 ln), §7.9/E6 (89 ln, pós-hoc exploratório), §9.4 (PROMETHEE–Borda discussão, 24 ln). NÃO candidato: §7.10/E7 (Sensitivity to weight dispersion, sustenta Highlight 3). NOTA: §7.5 = Cross-model alignment (F8/tab:alignment); §7.10 = Sensitivity to weight dispersion (E7, Fig. 5).
 - **8-2** — Tabela "experiments at a glance" no §5 (E1, E5, E6, E7, F8, R-*, Santiago): objetivo, estatuto, secção.
 - **8-3** — Lema 1 → Definição (peso efetivo) + Lema (equivalência afim). Teorema 1: dizer explicitamente que (ii)⇒(i) é Geoffrion (1968) e que o contributo novo é (i)⇒(ii).
 - **8-4** — Repetições: −0.4/TOST, 13.3–29.2, 84.4, 35.8, 4.53 aparecem 4–6 vezes; manter no resumo, resultados e uma vez na conclusão. Eliminar os 34 n-gramas duplicados.
@@ -285,10 +285,10 @@ Para cada ponto: ANTES/DEPOIS (R8) e um MUST_FAIL (R9).
 | C1 | Verificação: `make check` fiável; A2/B falham | 1F, 2a | ✅ 1F+2a concluídas |
 | C2 | Exactidão factual: 15 pontos da 2c corrigidos e testados | 2b, 2c | ✅ 2b+2c concluídas |
 | C3 | Zero números à mão; proveniência de todas as macros | 3 | ✅ 3+4 concluídas (ratchet activo; 605 baseline a reduzir) |
-| C4 | Reprodução em clone limpo, bit-exact nas macros | 4 | ⬜ (Ronda 4 pendente) |
+| C4 | Reprodução em clone limpo, bit-exact nas macros | 4 | ✅ Ronda 4 completa |
 | C5 | Pré-registo: todas as previsões, contagem honesta, desvios | 5 | ✅ Ronda 5 completa |
 | C6 | Estatística: multiplicidade, SE MC, IC, efeitos | 6 | ✅ Ronda 6 completa |
-| C7 | Figuras/tabelas: zero overfull, sem Type 3, legendas | 7 | ⬜ |
+| C7 | Figuras/tabelas: zero overfull, sem Type 3, legendas | 7 | ✅ Ronda 7 completa |
 | C8 | Escrita: ≤ limite, contribuição teórica nítida, sem jargão | 8 | ⬜ |
 | C9 | Literatura: DOIs e afirmações verificados na fonte | 9 | ⬜ |
 | C10 | Revisão simulada: zero major em aberto; claims com prova | 10 | ⬜ |
