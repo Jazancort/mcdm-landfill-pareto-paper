@@ -926,21 +926,6 @@ The closed interval $[90^\circ, 180^\circ]$ is taken from the implementation
 in \citet{AzancortNeto2026}; it is narrower than the complement of the
 minimum-suitability classes, which would also include SW-facing slopes.
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.88\textwidth]{figures/fig_F4_map.pdf}
-\caption{%
-  Spatial layout of the $\Nvia$ admissible candidate sites on Fogo Island
-  (grey dots).
-  Blue diamonds mark the best-compromise portfolio
-  $\{184,\,430,\,460\}$ returned by SAW under min--max normalisation with
-  optimal assembly; dashed circles show the $d_{\min}=\dmin$~km separation
-  radius around each selected site, confirming pairwise feasibility.
-  The $\Nexcl$ candidates overlapping protected areas are excluded before
-  analysis and are not shown.}
-\label{fig:map}
-\end{figure*}
-
 \paragraph{Missing values.}
 Three entries are missing: roads (site~41), urban distance (site~385), and
 aerodromes (site~429).
@@ -956,6 +941,21 @@ $3/\Ncand$ of the column.
 Sites overlapping a protected area (\texttt{dist\_protected}$=0$) are removed,
 leaving $\Nvia=\Ncand-\Nexcl$ admissible
 sites (Figure~\ref{fig:map}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_F4_map.pdf}
+\caption{%
+  Spatial layout of the $\Nvia$ admissible candidate sites on Fogo Island
+  (grey dots).
+  Blue diamonds mark the best-compromise portfolio
+  $\{184,\,430,\,460\}$ returned by SAW under min--max normalisation with
+  optimal assembly; dashed circles show the $d_{\min}=\dmin$~km separation
+  radius around each selected site, confirming pairwise feasibility.
+  The $\Nexcl$ candidates overlapping protected areas are excluded before
+  analysis and are not shown.}
+\label{fig:map}
+\end{figure*}
 
 
 Criterion orientation and sense follow Table~\ref{tab:criteria}.

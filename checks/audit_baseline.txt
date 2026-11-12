@@ -4,9 +4,9 @@
   main.tex:910  '0.805'       mean cosine between aspect and summit-to-site bearing for theta from DEM (structural verification)
   main.tex:911  '-0.102'      mean cosine for theta_pub (reflected convention, structural verification)
   main.tex:914  '135'         reflection axis 135 degrees = midpoint of SE-facing interval [90,180] (structural)
-  main.tex:945  '41'          site 41 has missing roads value (structural, AzancortNeto2026)
-  main.tex:945  '385'         site 385 has missing urban distance value (structural, AzancortNeto2026)
-  main.tex:946  '429'         site 429 has missing aerodromes value (structural, AzancortNeto2026)
+  main.tex:930  '41'          site 41 has missing roads value (structural, AzancortNeto2026)
+  main.tex:930  '385'         site 385 has missing urban distance value (structural, AzancortNeto2026)
+  main.tex:931  '429'         site 429 has missing aerodromes value (structural, AzancortNeto2026)
   main.tex:1110  '0.15'        w_j=0.15 used as generic example in Dirichlet SD formula (illustrative)
   main.tex:1205  '2.90'        approximately 2.90e6 feasible trios from all Ncand candidates (AzancortNeto2026)
   main.tex:1377  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
@@ -216,7 +216,7 @@
   [FAIL] main.tex:888  '1'           context: 'fined as centroids of the land-covered portion of 1~km $      $ 1~km grid cells, retaining'
   [FAIL] main.tex:888  '1'           context: 'oids of the land-covered portion of 1~km $      $ 1~km grid cells, retaining'
   [FAIL] main.tex:909  '0'           context: '(admissibility filter:                         $>0$), the mean cosine'
-  [FAIL] main.tex:956  '0'           context: 'pping a protected area (                        $=0$) are removed,'
+  [FAIL] main.tex:941  '0'           context: 'pping a protected area (                        $=0$) are removed,'
   [FAIL] main.tex:996  '1'           context: 're complemented in~              (subtracted from~1 after'
   [FAIL] main.tex:1000  '1'           context: 'and $N/[2(N+1)]$ under rank normalisation (Eq.~'
   [FAIL] main.tex:1009  '0'           context: 'coded as zero: coding SE-facing sites as $0$ instead of $1$ would change'
