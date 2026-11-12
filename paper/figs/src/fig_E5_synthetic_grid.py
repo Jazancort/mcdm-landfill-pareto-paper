@@ -19,7 +19,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).parent.parent.parent  # paper/figs/src -> root
 df = pd.read_csv(ROOT / "results" / "e5" / "e5_grid_results.csv")
 
 plt.rcParams.update({
@@ -84,8 +84,11 @@ plt.suptitle(
 plt.tight_layout()
 
 out = ROOT / "figures"
+out.mkdir(exist_ok=True)
+plt.savefig(out / "fig_E5_synthetic.pdf", bbox_inches='tight', facecolor='white')
 plt.savefig(out / "fig_E5_synthetic.png", dpi=300, bbox_inches='tight', facecolor='white')
 plt.close()
+print("Saved fig_E5_synthetic.pdf")
 print("Saved fig_E5_synthetic.png")
 print(f"Fogo reference: Q2_mm_greedy = 86.0% (tab:tvorder)")
 print(f"Note: Fogo TV_W(mm)=0 by construction (all A_j=1 in min-max); only Q2 reference shown")

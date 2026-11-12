@@ -1,6 +1,6 @@
 """F5 — A_j^rank for binary criterion, Intervention Window style."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts"))
 from fig_utils import set_rcparams, savefig, COL1, WONG, C_TREATMENT, C_BASELINE
 import numpy as np
 import matplotlib.pyplot as plt

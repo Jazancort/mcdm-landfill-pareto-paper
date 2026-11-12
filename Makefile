@@ -16,9 +16,19 @@ PYTHON   = uv run python
 BUILD    = build/paper
 MSRC     = paper/manuscript
 
-.PHONY: all macros check paper markers reproduce clean
+.PHONY: all macros check paper figures markers reproduce clean
 
 all: macros check paper
+
+figures:
+	$(PYTHON) paper/figs/src/fig_F1_slope_weights.py
+	$(PYTHON) paper/figs/src/fig_F2_interaction.py
+	$(PYTHON) paper/figs/src/fig_F3_pareto.py
+	$(PYTHON) paper/figs/src/fig_F4_map.py
+	$(PYTHON) paper/figs/src/fig_F5_binary_amplitude.py
+	$(PYTHON) paper/figs/src/fig_E5_synthetic_grid.py
+	$(PYTHON) scripts/make_fig_kappa.py
+	@echo "Note: fig_workflow.png is generated from fig_workflow.html (not automated)"
 
 macros:
 	$(PYTHON) scripts/make_santiago_macros.py

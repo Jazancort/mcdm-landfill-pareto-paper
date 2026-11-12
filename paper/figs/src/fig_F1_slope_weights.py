@@ -4,7 +4,7 @@ Reads rho_j amplitudes from results/amplitudes/amplitudes.json (AUTO-GENERATED).
 Never use hardcoded amplitude values — the JSON is the single source of truth.
 """
 import sys, os, json
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts"))
 from fig_utils import set_rcparams, savefig, COL2, WONG, C_TREATMENT, C_BASELINE, C_ORANGE, C_GREEN, C_GRAY
 import matplotlib.pyplot as plt
 import matplotlib.lines as mlines
@@ -14,7 +14,7 @@ set_rcparams()
 
 # ── Load amplitudes from JSON ──────────────────────────────────────────────
 _here = os.path.dirname(os.path.abspath(__file__))
-_json = os.path.join(_here, "..", "results", "amplitudes", "amplitudes.json")
+_json = os.path.join(_here, "..", "..", "..", "results", "amplitudes", "amplitudes.json")
 with open(_json) as _f:
     _amp = json.load(_f)
 

@@ -1,6 +1,6 @@
 """F3 — Pareto frontier projections, Intervention Window style."""
 import sys, os, csv
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts"))
 from fig_utils import set_rcparams, savefig, COL2, WONG, C_TREATMENT, C_BASELINE, C_GRAY
 import matplotlib.pyplot as plt
 import matplotlib.lines as mlines
@@ -9,14 +9,15 @@ import matplotlib.patches as mpatches
 set_rcparams()
 
 here = os.path.dirname(os.path.abspath(__file__))
+_data = os.path.join(here, "..", "..", "..", "scripts", "results")
 
 pareto = []
-with open(os.path.join(here, "results", "pareto_front_Aprime.csv")) as f:
+with open(os.path.join(_data, "pareto_front_Aprime.csv")) as f:
     for r in csv.DictReader(f):
         pareto.append((float(r["F1P"]), float(r["F2P"]), float(r["F3P"])))
 
 canonical = []
-with open(os.path.join(here, "results", "space_aprime_canonical.csv")) as f:
+with open(os.path.join(_data, "space_aprime_canonical.csv")) as f:
     for r in csv.DictReader(f):
         canonical.append({
             "f1": float(r["f1_P"]), "f2": float(r["f2_P"]), "f3": float(r["f3_P"]),

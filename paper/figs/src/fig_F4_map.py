@@ -6,7 +6,7 @@ No lat/lon axis labels -- island fills the plot area.
 """
 
 import sys, os, csv, math
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts"))
 from fig_utils import set_rcparams, savefig, COL1, C_TREATMENT, C_GRAY
 
 import matplotlib.pyplot as plt

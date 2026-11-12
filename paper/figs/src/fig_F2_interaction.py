@@ -1,6 +1,6 @@
 """F2 — Normalisation × Assembly interaction, Intervention Window style."""
 import sys, os, csv, math
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts"))
 from fig_utils import set_rcparams, savefig, COL1, C_TREATMENT, C_BASELINE, C_GREEN
 from collections import defaultdict
 import matplotlib.pyplot as plt
@@ -8,8 +8,9 @@ import matplotlib.pyplot as plt
 set_rcparams()
 
 here = os.path.dirname(os.path.abspath(__file__))
+_data = os.path.join(here, "..", "..", "..", "scripts", "results")
 cells = defaultdict(list)
-with open(os.path.join(here, "results", "mc_18cells_raw.csv"), newline="") as f:
+with open(os.path.join(_data, "mc_18cells_raw.csv"), newline="") as f:
     for r in csv.DictReader(f):
         cells[(r["norm"], r["mont"])].append(float(r["nd_Q2Ap"]))
 
