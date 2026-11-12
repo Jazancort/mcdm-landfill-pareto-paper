@@ -87,6 +87,18 @@ reported $p$-value and no verdict.
 The Fogo reference fraction of zero-regret E1-B draws cited in the
 pre-registration was corrected from 28\% to $\RegretEoneBfracZero$\%.
 
+The pre-specification documents were committed to a public GitHub
+repository (\url{https://github.com/Jazancort/mcdm-landfill-pareto-paper},
+created 2026-10-26, two days before the Stage~4 Monte Carlo runs on
+2026-10-28) and are time-stamped in the git history.
+All documents except \texttt{PRESPEC\_E6.md} pre-date the first result
+they govern; \texttt{PRESPEC\_E6.md} was committed on 2026-10-20,
+seventeen days after the first E6 results (2026-10-03), and its
+predictions are therefore treated as post-hoc.
+The Zenodo archive (DOI~\texttt{10.5281/zenodo.23688817}) was published
+on 2026-11-01, after the runs; it provides a citable snapshot but does
+not establish priority.
+
 The replication is internal: the same author and software pipeline
 produced all three instances.
 The S-N region lies inside the S-T region, so the two branches differ
@@ -375,7 +387,7 @@ K6  & SAW$-$TOPSIS aggregation contrast at each $\kappa$;
 \end{tabular*}
 \end{table*}
 
-\textbf{Normalisation (S1, K3, K4).}
+\subsubsection*{Normalisation (S1, K3, K4)}
 S1 is confirmed on both branches, and its interval excludes zero
 at every~$\kappa$ (K3: smallest CI lower bound
 $\SantSTKthreeMinCIlo$\,pp on S-T and $\SantSNKthreeMinCIlo$\,pp on
@@ -386,9 +398,9 @@ Theorem~\ref{thm:groupconst}), hold on both branches.
 S3a, that within-group distortion alone costs frontier attainment, is
 confirmed on both, though the S-N values ($\SantSNSthreeaEoneW$\%,
 $\SantSNSthreeaEoneV$\%) are well below the Fogo levels and the
-confirmation is weak.
+confirmation is weak (S-N values are within 1\,pp of 100\%).
 
-\textbf{S5.}
+\subsubsection*{Within-group distortion and frontier density (S3a, S5)}
 S-N differs from Fogo in two ways that raise $Q_2$ in every cell: its
 frontier is defined on four objectives rather than three, and its feasible
 set is much smaller ($\SantSNNtrios$ against $\FogoRefNtrios$ portfolios).
@@ -407,7 +419,7 @@ evaluated against the same frontier, so the inflation applies to both
 sides; S3a, a level below $100\%$, becomes harder rather than easier to
 confirm.
 
-\textbf{Assembly under vector normalisation (S2, S6).}
+\subsubsection*{Assembly under vector normalisation (S2, S6)}
 On Fogo, the two measures pointed in opposite directions under vector
 normalisation: greedy assembly reached the frontier more often than exact
 assembly, while exact assembly had a lower value regret by
@@ -428,7 +440,7 @@ This is an observation on this instance; its cause has not been tested.
 The Fogo assembly reversal under vector normalisation does not replicate
 on either branch.
 
-\textbf{Between-group distortion (S7a, S7b).}
+\subsubsection*{Between-group distortion (S7a, S7b)}
 S7a is confirmed on both branches: $\SantSTSsvnaREoneB$\,pp
 ($\SantSTSsvnaFracZero$\%\ zeros vs $\RegretEoneBfracZero$\%\ on Fogo;
 Section~\ref{sec:e1}) and $\SantSNSsvnaREoneB$\,pp
@@ -436,11 +448,12 @@ Section~\ref{sec:e1}) and $\SantSNSsvnaREoneB$\,pp
 Both Santiago means are below the $\eqmargin$\,pp equivalence
 margin used for practical relevance elsewhere in the paper
 (Fogo: \RegretEoneB\,pp); on S-N the cost is an order of magnitude
-smaller still.
+smaller still (\SantSNSsvnaREoneB\,pp; the confirmation is statistically
+significant but practically negligible).
 S7b (sign of estimate: $R(\text{E1-B}) < R(\text{E1-W})$) is confirmed
 on both branches.
 
-\textbf{E1 direction (S3b).}
+\subsubsection*{Direction of E1 contrast (S3b)}
 On Fogo $Q_2(\text{E1-V,opt})=\QtwoEoneVOpt$\% was below
 $Q_2(\text{E1-W,opt})=\QtwoEoneWOpt$\%.
 The rule is the sign of the estimate; reported $p$-values are descriptive.
@@ -453,9 +466,9 @@ and not confirmed on S-T
 $\SantSTSthreebSoloW$; McNemar c.c.\ $p=\SantSTSthreebPval$).
 The direction is not stable: S-N's $\mathrm{TV}_B$ ($\SantSNTVB$) is
 only just above the threshold $\SantTVBThresh$, and the result rests on
-three discordant draws.
+three discordant draws; the summary does not rely on this confirmation.
 
-\textbf{K5 and K6.}
+\subsubsection*{Weight-concentration sensitivity (K5, K6)}
 For S-T, K5(a) and K5(b) both have undefined signs: the assembly
 contrast is zero at $\kappa=1000$ ($\SantSTKfiveaKThousand$\,pp) and
 $\kappa\to\infty$ ($\SantSTKfiveaInf$\,pp), and the aggregation contrast

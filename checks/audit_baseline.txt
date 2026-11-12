@@ -1,3 +1,4 @@
+
   [FAIL] main.tex:1000  '1'           context: 'and $N/[2(N+1)]$ under rank normalisation (Eq.~'
   [FAIL] main.tex:1009  '0'           context: 'coded as zero: coding SE-facing sites as $0$ instead of $1$ would change'
   [FAIL] main.tex:1009  '1'           context: 's zero: coding SE-facing sites as $0$ instead of $1$ would change'
@@ -458,8 +459,6 @@
   [FAIL] tab_kappa_supp.tex:28  '98.8'        context: 'mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &                \\\\'
   [FAIL] tab_kappa_supp.tex:29  '73.4'        context: 'OPSIS, vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &                \\\\'
   [FAIL] tab_kappa_supp.tex:29  '89.8'        context: 'vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &                \\\\'
-[FAIL] santiago.tex:336  '0'           context: '\\{25,      ,1000\\}$ with S1 CI entirely below~0'
-
 # Added by _add_new_baseline.py (parser fix: { removed from lookbehind context)
 [FAIL] main.tex:1011  '1'           context: 'normalising $1-\\tilde{x}$ for \\textit{perm} would give $'
 [FAIL] main.tex:1371  '1'           context: 'the range of $\\tilde{\\mathbf{x}}_j$ is always~$1$, so $A_j = 1/\\lVert\\tilde{\\mathbf{x}}_j\\rVert'
@@ -504,6 +503,7 @@
 [FAIL] santiago.tex:227  '0'           context: 'vec,grd}) > Q  (\\text{SAW,vec,opt})$; CI~$        0$'
 [FAIL] santiago.tex:269  '0'           context: 'W,vec,grd}) > R(\\text{SAW,vec,opt})$; CI~$        0$'
 [FAIL] santiago.tex:277  '0'           context: 'S7a & $R(\\text{E1-B,opt}) > 0$; CI~$        0$'
+[FAIL] santiago.tex:336  '0'           context: '\\{25,      ,1000\\}$ with S1 CI entirely below~0'
 [FAIL] supplementary.tex:1000  '96'          context: '$Q  [\\text{TOPSIS/mm/opt}] = 96.6\\%$ &                              &'
 [FAIL] supplementary.tex:1001  '52'          context: '$Q  [\\text{TOPSIS/vec/opt}] = 52.4\\%$ &                              &'
 [FAIL] supplementary.tex:1004  '0'           context: 'SAW$-$TOPSIS pooled $+0.5\\,\\mathrm{pp}$ &'
@@ -591,3 +591,12 @@
 [FAIL] tab_kappa_supp.tex:30  '53.8'        context: 'PSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $\\mathbf{              }$ \\\\'
 [FAIL] tab_kappa_supp.tex:30  '55.0'        context: '\\textit{TOPSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $\\mathbf{'
 [FAIL] tab_kappa_supp.tex:30  '57.2'        context: '\\textit{TOPSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $\\mathbf'
+[FAIL] santiago.tex:136  '1'           context: '(A5~§1).'
+[FAIL] santiago.tex:222  '0'           context: 'S0  & $Q  (\\text{SAW,mm,opt})=100\\%$; $R=0$; E1-B opt $Q  =100\\%$'
+[FAIL] santiago.tex:225  '0'           context: '$R=0$ in                  /\\SantNdraws{} ($'
+[FAIL] santiago.tex:228  '0'           context: '$R=0$ in                  /\\SantNdraws{} ($'
+[FAIL] santiago.tex:232  '0'           context: ',mm,grd}) > Q  (\\text{SAW,vec,grd})$; CI~$        0$'
+[FAIL] santiago.tex:239  '0'           context: 'vec,grd}) > Q  (\\text{SAW,vec,opt})$; CI~$        0$'
+[FAIL] santiago.tex:281  '0'           context: 'W,vec,grd}) > R(\\text{SAW,vec,opt})$; CI~$        0$'
+[FAIL] santiago.tex:289  '0'           context: 'S7a & $R(\\text{E1-B,opt}) > 0$; CI~$        0$'
+[FAIL] santiago.tex:348  '0'           context: '\\{25,      ,1000\\}$ with S1 CI entirely below~0'
