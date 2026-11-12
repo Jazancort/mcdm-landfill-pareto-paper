@@ -600,3 +600,4 @@
 [FAIL] santiago.tex:281  '0'           context: 'W,vec,grd}) > R(\\text{SAW,vec,opt})$; CI~$        0$'
 [FAIL] santiago.tex:289  '0'           context: 'S7a & $R(\\text{E1-B,opt}) > 0$; CI~$        0$'
 [FAIL] santiago.tex:348  '0'           context: '\\{25,      ,1000\\}$ with S1 CI entirely below~0'
+[FAIL] main.tex:1986  '0'           context: 'red crosses: dominated portfolios (gap~$>0$).'

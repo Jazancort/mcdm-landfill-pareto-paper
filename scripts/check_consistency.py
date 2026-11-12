@@ -800,6 +800,9 @@ BAD_PHRASES = [
     # 5-6: TV_B threshold must not be repeated verbatim in §8.2 (use cross-reference)
     ("just above the pre-registered\ntestability threshold",
      "5-6: TV_B threshold duplicated; §8.2 must use cross-reference to §8.3"),
+    # 7-3: orange crosses corrected to red crosses (C_BASELINE = #C0392B is red)
+    ("orange crosses: dominated portfolios",
+     "7-3: 'orange crosses' corrected to 'red crosses' (C_BASELINE=#C0392B is red)"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1970,6 +1973,9 @@ _MUST_FAIL = [
     # 5-6: TV_B threshold duplicated in §8.2 and §8.3 — §8.2 must use cross-reference
     ("just above the pre-registered\ntestability threshold",
      "5-6: TV_B threshold duplicated; §8.2 must use cross-reference to §8.3"),
+    # 7-3: orange crosses corrected to red crosses (C_BASELINE = #C0392B is red)
+    ("orange crosses: dominated portfolios",
+     "7-3: 'orange crosses' corrected to 'red crosses' (C_BASELINE=#C0392B is red)"),
 ]
 
 _MUST_PASS = [
