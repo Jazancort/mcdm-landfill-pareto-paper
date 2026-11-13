@@ -808,6 +808,9 @@ BAD_PHRASES = [
      "8-3: lemma deve ser [Affine equivalence]; [Amplitude identity] foi separado em Definição"),
     ("this is the classical result that maximisers",
      "8-3: Geoffrion1968 deve ser atribuído explicitamente a (ii)⇒(i) com contributo novo (i)⇒(ii)"),
+    # 8-5: §3.3 não deve ter secção de limitações própria — apenas referência cruzada
+    ("\\subsection{Limitations}\n\nThe gap measure",
+     "8-5: §3.3 não deve ter subsecção Limitations própria; limitações pertencem a §9"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1986,6 +1989,9 @@ _MUST_FAIL = [
      "8-3: lemma deve ser [Affine equivalence]; [Amplitude identity] foi separado em Definição"),
     ("this is the classical result that maximisers",
      "8-3: Geoffrion1968 deve ser atribuído explicitamente a (ii)⇒(i) com contributo novo (i)⇒(ii)"),
+    # 8-5: §3.3 não deve ter subsecção Limitations própria
+    ("\\subsection{Limitations}\n\nThe gap measure",
+     "8-5: §3.3 não deve ter subsecção Limitations própria; limitações pertencem a §9"),
 ]
 
 _MUST_PASS = [
