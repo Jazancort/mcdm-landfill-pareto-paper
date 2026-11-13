@@ -44,6 +44,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
 \newtheorem{lemma}{Lemma}
 \newtheorem{remark}{Remark}
 \newcommand{\argmax}{\operatorname{argmax}}
@@ -1272,28 +1273,31 @@ alignment results.
 \label{sec:propositions}
 
 The central analytical result of the paper is stated and derived in this section.
-It takes the form of a lemma that expresses effective weights in closed form,
-followed by a theorem, two propositions and one corollary that characterise the specific distortions
+It takes the form of a definition of effective weight (Definition~\ref{def:weff}),
+followed by a lemma on affine equivalence, a theorem, two propositions and one corollary that characterise the specific distortions
 produced by min--max, vector, and rank normalisation.
 
 % ----------------------------------------------------------
-\subsection{The amplitude lemma}
+\subsection{Effective weight: definition and affine equivalence}
 \label{sec:amplitude}
 % ----------------------------------------------------------
 
 \label{sec:amp_identity}
-\begin{lemma}[Amplitude identity]\label{lem:amplitude}
+\begin{definition}[Effective weight]\label{def:weff}
 Let $n_j$ be any column-wise normalisation applied to criterion $j$, and
 let $A_j = \max_i n_j(x_{ij}) - \min_i n_j(x_{ij})$ be the
 \emph{amplitude} of the normalised column.
 In any additive aggregation $s(i) = \sum_j w_j n_j(x_{ij})$,
-the effective weights are
+the \emph{effective weight} of criterion $j$ is
 \begin{equation}
   \label{eq:weff}
-  w_j^{\mathrm{eff}} = \frac{w_j A_j}{\sum_k w_k A_k},
+  w_j^{\mathrm{eff}} = \frac{w_j A_j}{\sum_k w_k A_k}.
 \end{equation}
-and $w^{\mathrm{eff}} = w$ for all $w$ if and only if $A_j$ is constant
-across $j$.
+\end{definition}
+
+\begin{lemma}[Affine equivalence]\label{lem:amplitude}
+Under Definition~\ref{def:weff}, $w^{\mathrm{eff}} = w$ for all $w$ if
+and only if $A_j$ is constant across $j$.
 For affine $n_j(x)=b_j+A_j\tilde{n}_j(x)$, the ranking and the
 exact-assembly optimum are identical to SAW on min--max columns with
 weights $w^{\mathrm{eff}}$.
@@ -1587,9 +1591,10 @@ $\sum_{a\in T}s(a)=C-\bar A_1F_1(T)-\bar A_2F_2(T)+\bar A_3F_3(T)$,
 where $C$ does not depend on $T$.
 Maximising the score is therefore a strictly positive scalarisation of
 the three objectives in their own senses, and the argument of
-Proposition~\ref{prop:p1:stmt} applies unchanged; this is the classical
-result that maximisers of a strictly positive weighted sum are (properly)
-efficient \citep{Geoffrion1968}.
+Proposition~\ref{prop:p1:stmt} applies unchanged.
+The conclusion that maximisers of a strictly positive weighted sum are
+(properly) efficient is due to \citet{Geoffrion1968}; the contribution
+of this theorem is the converse direction~(i)$\Rightarrow$(ii).
 
 \textbf{(i)$\Rightarrow$(ii).}
 Suppose $j,k\in G_g$ with $A_j<A_k$.

@@ -803,6 +803,11 @@ BAD_PHRASES = [
     # 7-3: orange crosses corrected to red crosses (C_BASELINE = #C0392B is red)
     ("orange crosses: dominated portfolios",
      "7-3: 'orange crosses' corrected to 'red crosses' (C_BASELINE=#C0392B is red)"),
+    # 8-3: Lema 1 separado em Definição + Lema; Geoffrion 1968 atribuído a (ii)⇒(i)
+    ("\\begin{lemma}[Amplitude identity]",
+     "8-3: lemma deve ser [Affine equivalence]; [Amplitude identity] foi separado em Definição"),
+    ("this is the classical result that maximisers",
+     "8-3: Geoffrion1968 deve ser atribuído explicitamente a (ii)⇒(i) com contributo novo (i)⇒(ii)"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -1976,6 +1981,11 @@ _MUST_FAIL = [
     # 7-3: orange crosses corrected to red crosses (C_BASELINE = #C0392B is red)
     ("orange crosses: dominated portfolios",
      "7-3: 'orange crosses' corrected to 'red crosses' (C_BASELINE=#C0392B is red)"),
+    # 8-3: Lema 1 separado em Definição + Lema; Geoffrion 1968 atribuído a (ii)⇒(i)
+    ("\\begin{lemma}[Amplitude identity]",
+     "8-3: lemma deve ser [Affine equivalence]; [Amplitude identity] foi separado em Definição"),
+    ("this is the classical result that maximisers",
+     "8-3: Geoffrion1968 deve ser atribuído explicitamente a (ii)⇒(i) com contributo novo (i)⇒(ii)"),
 ]
 
 _MUST_PASS = [
