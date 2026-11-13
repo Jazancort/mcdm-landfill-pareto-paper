@@ -337,3 +337,11 @@
 
 # 0.1 is the TV_W increment used in E5 slope description (per 0.1 of TV_W)
 0.1; TV_W increment = 0.1 units (E5 slope description, structural)
+
+# ── Code availability section ─────────────────────────────────────────────────
+# "exits~0 on exact agreement" — 0 is the exit code, not a result
+0; exit code 0 in code availability section (technical description, not a result)
+
+# ── Funding section ───────────────────────────────────────────────────────────
+# "Finance Code 001" — CAPES administrative code
+001; CAPES Finance Code 001 (administrative metadata, funding section)

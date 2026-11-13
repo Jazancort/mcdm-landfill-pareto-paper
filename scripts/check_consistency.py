@@ -811,6 +811,9 @@ BAD_PHRASES = [
     # 8-5: §3.3 não deve ter secção de limitações própria — apenas referência cruzada
     ("\\subsection{Limitations}\n\nThe gap measure",
      "8-5: §3.3 não deve ter subsecção Limitations própria; limitações pertencem a §9"),
+    # 8-6: min-max com hífen simples (deve ser min--max em LaTeX)
+    ("min-max",
+     "8-6: 'min-max' com hífen simples; deve ser 'min--max' (en-dash LaTeX)"),
 ]
 if main_tex.exists():
     for phrase, reason in BAD_PHRASES:
@@ -2010,6 +2013,9 @@ _MUST_FAIL = [
     # 8-5: §3.3 não deve ter subsecção Limitations própria
     ("\\subsection{Limitations}\n\nThe gap measure",
      "8-5: §3.3 não deve ter subsecção Limitations própria; limitações pertencem a §9"),
+    # 8-6: min-max com hífen simples (deve ser min--max em LaTeX)
+    ("min-max normalisation",
+     "8-6: 'min-max' com hífen simples; deve ser 'min--max' (en-dash LaTeX)"),
     # 8-4: guarda de regressão via contagem (ver Rule 1b acima); MUST_FAIL não aplicável aqui
 ]
 
