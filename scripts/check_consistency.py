@@ -826,6 +826,16 @@ if main_tex.exists():
             print(f"  [OK  ] Prohibited phrase absent: '{phrase}'")
 
 # Rule 1b: critical BAD_PHRASES also checked in supplementary.tex
+# 8-4: §9.6 paragraph must appear at most once (not duplicated in §10)
+if main_tex.exists():
+    _84_phrase = "The regression checks S0, K1, and K2 are consistent with the structural predictions"
+    _84_count = tex.count(_84_phrase)
+    if _84_count > 1:
+        FAIL.append(f"8-4: §9.6 key phrase appears {_84_count}x in main.tex (must be 1x; §10 must use cross-reference)")
+        print(f"  [FAIL] 8-4: §9.6 phrase duplicated ({_84_count}x)")
+    else:
+        print(f"  [OK  ] 8-4: §9.6 key phrase appears exactly {_84_count}x (not duplicated in §10)")
+
 print()
 print("=== Supplementary.tex: critical phrase checks ===")
 SUPPL_CRITICAL = [
@@ -1730,6 +1740,14 @@ _NG_WHITELIST = {
     "the score and the objective function",
     "score and the objective function use",
     "and the objective function use the",
+    # Grupo A: @{\hspace{4pt}} boilerplate in tab:canonical and tab:coding2x2 (intentional)
+    "hspace 4pt l hspace 4pt c",
+    "4pt l hspace 4pt c hspace",
+    "l hspace 4pt c hspace 4pt",
+    # Grupo B: abstract + §10 share 'consistent with the structural results s0 k1 k2' (intentional)
+    "are consistent with the structural results",
+    "consistent with the structural results s0",
+    "with the structural results s0 k1",
 }
 _ng_hits = [(g, c) for g, c in _grams.items()
             if c >= 2 and " ".join(g[:6]) not in _NG_WHITELIST]
@@ -1992,6 +2010,7 @@ _MUST_FAIL = [
     # 8-5: §3.3 não deve ter subsecção Limitations própria
     ("\\subsection{Limitations}\n\nThe gap measure",
      "8-5: §3.3 não deve ter subsecção Limitations própria; limitações pertencem a §9"),
+    # 8-4: guarda de regressão via contagem (ver Rule 1b acima); MUST_FAIL não aplicável aqui
 ]
 
 _MUST_PASS = [
