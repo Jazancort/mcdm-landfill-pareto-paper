@@ -138,7 +138,7 @@ and the SAW--TOPSIS contrast is equivalent to zero at $\kappa=200$ (TOST
 $p=\TOSTp$). An intervention shows that between-group distortion never moves the
 portfolio off the frontier but costs $\RegretEoneB$~pp of value regret, whereas
 within-group distortion reduces frontier attainment by $\EoneWloss$~pp.
-Sixteen pre-registered predictions on two Santiago Island instances (Fogo model
+Sixteen \prereg{} predictions on two Santiago Island instances (Fogo model
 transferred; independently elicited model) are consistent with the structural results
 (S0, K1, K2, guaranteed by construction) and confirm the normalisation advantage,
 while the assembly reversal and the aggregation sign reversal are instance-dependent. Separately, a criterion encoded inconsistently
@@ -157,7 +157,7 @@ between score and objectives reduces attainment from $100\%$ to $\RaspOptimal\%$
   Multi-criteria decision making \sep Normalisation \sep
   Effective weights \sep Portfolio decision analysis \sep
   Pareto frontier \sep Landfill site selection \sep
-  Pre-registered replication
+  \Prereg{} predictions
 \end{keywords}
 
 \maketitle
@@ -319,7 +319,7 @@ Our contributions are as follows.
     pre-specified predictions showing that within-group distortion carries
     the frontier attainment loss, while between-group distortion imposes
     a smaller but non-zero value regret cost.
-  \item A pre-registered replication on two Santiago Island instances
+  \item A replication on two Santiago Island instances with \prereg{} predictions
     (S-T: Fogo model transferred to a new geography;
     S-N: independently elicited model on southern Santiago;
     Section~\ref{sec:santiago}), testing \SantNumPred{} predictions.
@@ -337,8 +337,8 @@ reference set; Section~\ref{sec:methods} describes the data and the
 methods; Section~\ref{sec:design} the experimental design.
 Section~\ref{sec:propositions} develops the closed-form analysis,
 Section~\ref{sec:results} reports the results,
-Section~\ref{sec:santiago} presents the pre-registered replication on
-Santiago Island, and
+Section~\ref{sec:santiago} presents the replication on
+Santiago Island with \prereg{} predictions, and
 Section~\ref{sec:discussion} discusses their implications and limits.
 
 % =======================================================================
@@ -664,8 +664,7 @@ normalisation implicitly re-weights criteria, expressed in terms
 established by \citet{Choo1999} and measured in terms of Pareto
 efficiency loss.
 
-In the literature reviewed (the studies cited in Sections~\ref{sec:litreview}
-and~\ref{sec:lit_gap}, including the 148-article PDA survey of \citet{Liesio2021}),
+In the literature reviewed (the studies cited in this section, including the 148-article PDA survey of \citet{Liesio2021}),
 no prior work evaluates ranking-based MCDM portfolios against an exhaustive
 Pareto frontier under hard spatial separation, crosses aggregation, normalisation,
 and assembly as a
@@ -851,7 +850,7 @@ the ideal--nadir variant is reported in the Supplementary Material.
 \label{sec:methods}
 
 The main analysis is conducted on a GIS dataset for Fogo Island, Cape Verde;
-Section~\ref{sec:santiago} tests \SantNumPred{} pre-registered predictions on two
+Section~\ref{sec:santiago} tests \SantNumPred{} \prereg{} predictions on two
 further instances built from Santiago Island (S-T: Fogo model transferred;
 S-N: independently elicited model), described there and in the Supplementary
 Material.
@@ -3018,7 +3017,7 @@ methods with ratio normalisation.
 \subsection{What generalises beyond Fogo}
 \label{sec:generalises}
 
-The \SantNumPred{} pre-registered predictions on Santiago Island allow a
+The \SantNumPred{} \prereg{} predictions on Santiago Island allow a
 partial separation of what is a property of the method from what is a
 property of the Fogo instance.
 
@@ -3031,8 +3030,8 @@ The regression checks S0, K1, and K2 are consistent with the structural predicti
 on both Santiago branches (these results are guaranteed by construction and serve
 as implementation checks, not independent empirical evidence).
 S3a (within-group distortion alone costs frontier attainment) is also
-confirmed on both branches, as is the normalisation advantage S1 at
-every~$\kappa$ (K3, K4).
+confirmed on both, though weakly on S-N: the losses there (0.8 and 1.4\,pp;
+$Q_2 = 99.2\%$ and $98.6\%$) are far smaller than on Fogo (35.8 and 43.2\,pp).
 The value cost of between-group distortion (S7a, S7b) replicates on
 both branches, though the magnitude is smaller on S-N.
 
@@ -3043,17 +3042,16 @@ on S-T the two rules select the same portfolio in almost every draw;
 on S-N exact assembly is strictly better.
 The sign reversal of the SAW--TOPSIS contrast with~$\kappa$ recurs on
 S-N but not on S-T (K6).
-These two patterns are therefore properties of the Fogo instance, not
-consequences of the method.
+Neither pattern is therefore a consequence of the method alone; both depend on the instance.
 
 \textbf{Summary.}
 The closed-form mechanism (amplitude identity, group-constant condition)
 generalises by proof.
 The normalisation advantage generalises empirically across all three
 instances and all tested~$\kappa$.
-The assembly reversal and the aggregation sign reversal are
-instance-dependent: they hold on Fogo and are absent on both Santiago
-branches (S2, K6).
+The assembly reversal and the aggregation sign reversal are instance-dependent:
+the assembly reversal holds on Fogo and replicates on neither Santiago branch (S2);
+the aggregation sign reversal recurs on S-N but not on S-T (K6).
 Magnitudes are not transferable: the Fogo distortion is driven by a
 single adversarial criterion (\textit{perm}, $350$ tied zeros among
 $\Nvia$ sites), which inflates its effective weight by $\PermInflation\times$;
@@ -3157,7 +3155,7 @@ remains untested there.
 The marginal testability of S3b on S-N (three discordant draws) means
 that the direction of the E1-V vs E1-W ordering is not firmly established
 across instances.
-The pre-registered measure of weight-draw concentration ($\mathrm{TV}_B$
+The \prereg{} measure of weight-draw concentration ($\mathrm{TV}_B$
 threshold for S3b and S7b) was set at $\SantTVBThresh$; S-N's
 $\mathrm{TV}_B=\SantSNTVB$ is just above this threshold, so the
 between-group distortion results on S-N rest on a narrow margin.

@@ -784,9 +784,9 @@ BAD_PHRASES = [
     # 2c-6: P2 unified as 'not confirmed'; §1 'falsifies the two empirical ones' replaced
     ("falsifies the two empirical ones",
      "2c-6: §1 must say 'does not confirm P2 and falsifies P3', not 'falsifies the two empirical ones'"),
-    # 2c-7: assembly contrast sign convention — S2 cell must use opt−grd (negated macro)
+    # 2c-7: assembly contrast sign convention — S2 cell must use opt−grd (positive macro)
     ("opposite sign: $\\SantSNStwoDiff",
-     "2c-7: S2 cell must use opt−grd convention: '$-\\SantSNStwoDiff$' not '$\\SantSNStwoDiff$'"),
+     "2c-7: S2 cell must use opt−grd convention: '$+\\SantSNStwoDiff$' not '$\\SantSNStwoDiff$'"),
     # 2c-8: internal jargon removed from manuscript
     ("macros are available",
      "2c-8: 'macros are available' is internal jargon; use 'Fogo reference value or section'"),
@@ -1988,7 +1988,7 @@ _MUST_FAIL = [
      "2c-6: §1 must say 'does not confirm P2 and falsifies P3'"),
     # 2c-7
     ("opposite sign: $\\SantSNStwoDiff",
-     "2c-7: S2 cell must use opt−grd convention: '$-\\SantSNStwoDiff$' not '$\\SantSNStwoDiff$'"),
+     "2c-7: S2 cell must use opt−grd convention: '$+\\SantSNStwoDiff$' not '$\\SantSNStwoDiff$'"),
     # 2c-8
     ("macros are available",
      "2c-8: 'macros are available' is internal jargon"),
@@ -2053,6 +2053,88 @@ if _reg_fail:
     sys.exit(1)
 else:
     print(f"  All {len(_MUST_FAIL)+len(_MUST_PASS)} regression cases correct")
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Fase 0 rules (commit 0f): R13–R17
+# ─────────────────────────────────────────────────────────────────────────────
+print()
+print("=== Fase 0: R13–R17 (terminologia, sinal, kappa label) ===")
+
+# R13: double minus sign (only in math context, not in LaTeX -- en-dash)
+if main_tex.exists():
+    import re as _re13
+    _r13_hits = []
+    for line in tex.splitlines():
+        s = line.strip()
+        if s.startswith("%"): continue
+        # Only flag $-$\macro or $-$\num where macro/num starts with digit
+        # Exclude LaTeX -- (en-dash) and --- (em-dash) which are text constructs
+        if _re13.search(r'\$[\u2212\-]\$\s*\\[A-Za-z]|\$[\u2212\-][\u2212\-]\d', s):
+            _r13_hits.append(line[:100])
+    if _r13_hits:
+        for h in _r13_hits[:5]:
+            FAIL.append(f"R13 double minus: {h}")
+            print(f"  [FAIL] R13 double minus: {h}")
+    else:
+        print("  [OK  ] R13: no double minus signs in math")
+
+# R14: inverted CI [a, b] with a > b
+if main_tex.exists():
+    import re as _re14
+    _MINUS14 = "\u2212"
+    def _to_f14(s):
+        try: return float(s.replace(_MINUS14, "-").replace("+", ""))
+        except: return None
+    _r14_hits = []
+    for m in _re14.finditer(r'\[\s*([+\u2212\-]?[\d.]+)\s*,\s*([+\u2212\-]?[\d.]+)\s*\]', tex):
+        a, b = _to_f14(m.group(1)), _to_f14(m.group(2))
+        if a is not None and b is not None and a > b:
+            _r14_hits.append(m.group(0))
+    if _r14_hits:
+        for h in _r14_hits[:5]:
+            FAIL.append(f"R14 inverted interval: {h}")
+            print(f"  [FAIL] R14 inverted interval: {h}")
+    else:
+        print("  [OK  ] R14: no inverted intervals")
+
+# R15: 'pre-registered'/'pre-registration' outside the definitional sentence
+if main_tex.exists():
+    _allowed_r15 = tex.count("rather than")
+    _r15_count = len(re.findall(r'[Pp]re-?\s?regist', tex))
+    if _r15_count > _allowed_r15:
+        FAIL.append(f"R15: 'pre-registered/registration' appears {_r15_count}x in main.tex (allowed: {_allowed_r15} in definitional sentence)")
+        print(f"  [FAIL] R15: {_r15_count} occurrences of pre-regist* (allowed {_allowed_r15})")
+    else:
+        print(f"  [OK  ] R15: pre-regist* count={_r15_count} within allowed={_allowed_r15}")
+
+# R16: E6 must not be labelled pre-specified outside post-hoc context
+if main_tex.exists():
+    _r16_hits = []
+    for sent in re.split(r'(?<=[.;])\s+', tex):
+        s = sent.strip()
+        if not s or s.startswith("%"): continue
+        if len(s) < 20: continue
+        # Skip pure LaTeX structural commands
+        if re.match(r'^\\(end|begin|label|section|subsection|paragraph)\b', s): continue
+        if (re.search(r'\bE6\b|120 synthetic|synthetic test', s) and
+                re.search(r'pre-?\s?specified|pre-?\s?specification', s, re.I) and
+                'committed after' not in s and 'post hoc' not in s and
+                'post-hoc' not in s and 'declared deviations' not in s):
+            _r16_hits.append(s[:120])
+    if _r16_hits:
+        for h in _r16_hits[:3]:
+            FAIL.append(f"R16 E6 labelled pre-specified: {h}")
+            print(f"  [FAIL] R16: {h}")
+    else:
+        print("  [OK  ] R16: E6 not labelled pre-specified outside post-hoc context")
+
+# R17: 'penalty weight' label for kappa must not appear
+if main_tex.exists():
+    if 'penalty weight' in tex:
+        FAIL.append("R17: 'penalty weight' label for kappa found in main.tex")
+        print("  [FAIL] R17: 'penalty weight' label for kappa")
+    else:
+        print("  [OK  ] R17: 'penalty weight' absent")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # FINAL SUMMARY — must be the last output line

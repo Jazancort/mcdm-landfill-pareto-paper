@@ -7,7 +7,7 @@
 
 The Fogo results come from a single instance.
 To separate properties of the method from properties of the instance,
-we pre-registered \SantNumPred{} predictions and tested them on Santiago Island
+we \prereg{} \SantNumPred{} predictions and tested them on Santiago Island
 under two value models: the Fogo model transferred to a new geography
 (S-T) and a model elicited independently for southern Santiago by
 \citet{Cabral2012} (S-N).
@@ -21,7 +21,7 @@ of the SAW--TOPSIS contrast with~$\kappa$ recurs on S-N but not on S-T
 (K6; Fig.~\ref{fig:kappa}).
 
 % -----------------------------------------------------------------------
-\subsection{Study design and pre-registration}
+\subsection{Study design and \preregdoc}
 \label{sec:santiago-design}
 % -----------------------------------------------------------------------
 
@@ -30,7 +30,7 @@ of the SAW--TOPSIS contrast with~$\kappa$ recurs on S-N but not on S-T
 ($\FogoMcrit$ criteria, Fogo AHP weights, Fogo group partition)
 to the whole island of Santiago
 (${\approx}\SantSTAreaGIS$\,km\textsuperscript{2}).
-The \textit{wells} layer was dropped under the pre-registered contingency
+The \textit{wells} layer was dropped under the \prereg{} contingency
 C-2 (fewer than \SantContCTwoThresh{} mapped features), leaving
 $\SantSTMcrit$ criteria whose weights were renormalised proportionally.
 \textbf{S-N (native)} applies the value model of \citet{Cabral2012}
@@ -56,7 +56,7 @@ Agricultural exclusions in S-N use irrigated perimeters (Regadios) only
 plans and appear to cover more.
 
 Supplementary Table~\ref{tab:sant-dev} lists every departure from the
-pre-registration, with its date and whether the affected quantity had
+\preregdoc, with its date and whether the affected quantity had
 been seen.
 Before the Monte Carlo runs, criterion A2 was dropped under contingency
 C-4 because its WFS layer returned HTTP\,500 on download;
@@ -79,25 +79,26 @@ None alters sealed data.
 Two were made after the affected quantities had been seen:
 the E1 cells, which returned $Q_2=100\%$ by construction,
 and the pooled contrast, whose four-cell values were in the sealed log.
-The $\kappa\!\to\!\infty$ side of K5, which the pre-registration assigned
+The $\kappa\!\to\!\infty$ side of K5, which the \preregdoc{} assigned
 to the Stage~3 descriptors, was first computed in the Monte Carlo run
 (Section~\ref{sec:santiago-instances}).
 The Holm adjustment was recomputed after the evaluation; it changes one
 reported $p$-value and no verdict.
 The Fogo reference fraction of zero-regret E1-B draws cited in the
-pre-registration was corrected from 28\% to $\RegretEoneBfracZero$\%.
+\preregdoc{} was corrected from 28\% to $\RegretEoneBfracZero$\%.
 
-The pre-specification documents were committed to a public GitHub
-repository (\url{https://github.com/Jazancort/mcdm-landfill-pareto-paper},
-created 2026-10-26, two days before the Stage~4 Monte Carlo runs on
-2026-10-28) and are time-stamped in the git history.
-All documents except \texttt{PRESPEC\_E6.md} pre-date the first result
-they govern; \texttt{PRESPEC\_E6.md} was committed on 2026-10-20,
-seventeen days after the first E6 results (2026-10-03), and its
-predictions are therefore treated as post-hoc.
-The Zenodo archive (DOI~\texttt{10.5281/zenodo.23688817}) was published
-on 2026-11-01, after the runs; it provides a citable snapshot but does
-not establish priority.
+The \preregdoc{} documents were committed to a local git repository and published
+on GitHub (\url{https://github.com/Jazancort/mcdm-landfill-pareto-paper}; public since
+2026-10-26, two days before the Stage~4 Monte Carlo runs on 2026-10-28). We call them
+\emph{\prereg} rather than \emph{pre-registered}: they were not lodged with an
+independent registry, and git commit timestamps are set by the author's machine, so
+the history documents the order of work but cannot by itself prove it. In that
+history, all documents except \texttt{PRESPEC\_E6.md} pre-date the first result they
+govern; \texttt{PRESPEC\_E6.md} was committed on 2026-10-20, seventeen days after the
+first E6 results (2026-10-03), and E6 is treated as post hoc throughout
+(Section~\ref{sec:e6}). The Zenodo archive (DOI~\texttt{10.5281/zenodo.23688817}) was
+published on 2026-11-01, after the runs; it provides a citable snapshot but does not
+establish priority.
 
 The replication is internal: the same author and software pipeline
 produced all three instances.
@@ -182,8 +183,8 @@ K5 is purely descriptive; no verdict is affected.
 % -----------------------------------------------------------------------
 
 % Vocabulary defined per pre-specification §6 and amendment A5
-Each prediction is judged by its own pre-registered rule
-(pre-specification §6 and amendment A5, replication archive):
+Each prediction is judged by its own \prereg{} rule
+(\preregdoc{} \S6 and amendment A5, replication archive):
 a 95\% CI excluding zero in the predicted direction (S1, S2, S6, S7a, K4);
 the sign of the point estimate (S3b, S7b);
 a threshold (S3a, S5);
@@ -192,8 +193,8 @@ or an exact count (S0, K1, K2).
 Outcomes are \textit{confirmed} or \textit{not confirmed} under those
 rules; \textit{opposite sign} when the CI excludes zero in the opposite
 direction; \textit{effect absent} when both cells always select the same
-portfolio; \textit{not testable} when a pre-registered condition fails;
-and \textit{descriptive} when no rule was pre-registered (S4, K5, K6).
+portfolio; \textit{not testable} when a \prereg{} condition fails;
+and \textit{descriptive} when no rule was \prereg{} (S4, K5, K6).
 For S3b and S7b the rule is the sign of the estimate; $p$-values are
 descriptive.
 
@@ -241,7 +242,7 @@ S2  & $Q_2(\text{SAW,vec,grd}) > Q_2(\text{SAW,vec,opt})$; CI~$\not\ni 0$
     & \QtwovecGreedy{} vs \QtwovecOptimal\% (\S\ref{sec:assembly})
     & effect absent: diff $= \SantSTStwoDiff$\,pp;
       \SantSTStwoSoloGrd{} vs \SantSTStwoSoloOpt{} discordant draws
-    & opposite sign: $-\SantSNStwoDiff$\,pp [$-\SantSNStwoCIhi$, $-\SantSNStwoCIlo$];
+    & opposite sign: $+\SantSNStwoDiff$\,pp [$+\SantSNStwoCIlo$, $+\SantSNStwoCIhi$];
       \SantSNStwoSoloGrd{} vs \SantSNStwoSoloOpt{} discordant draws \\[2pt]
 %
 % S3a: PRESPEC_SANTIAGO.md §6 "E1-W optimal < 100% and E1-V optimal < 100%"
@@ -409,9 +410,9 @@ non-dominated, against $\FrontFracFogo$\% on Fogo.
 $Q_2$ levels are therefore not comparable across instances, and the tested
 quantities are within-branch contrasts.
 $Q_2(\text{SAW,vec,opt})=\SantSNSfiveQvec$\% on S-N exceeds the
-pre-registered threshold of \QtwovecOptimal\% (S-T: not testable,
+\prereg{} threshold of \QtwovecOptimal\% (S-T: not testable,
 $p_\text{max}^c=\SantSTSfivePerm>\SantSfiveThresh$).
-S5 is confirmed under its pre-registered rule, but because it compares
+S5 is confirmed under its \prereg{} rule, but because it compares
 an S-N level with a Fogo level, it is the weakest of the confirmed
 predictions.
 The within-branch contrasts (S1, S6, S7a, S7b) compare cells
@@ -427,8 +428,8 @@ $\RegrDiffSAWvec$\,pp, below the equivalence margin
 (Section~\ref{sec:factorial}).
 S2 and S6 predicted that both patterns would recur.
 On S-N, the two measures agree that exact assembly is better:
-S2 shows the opposite sign ($-\SantSNStwoDiff$\,pp,
-CI $[-\SantSNStwoCIhi, -\SantSNStwoCIlo]$;
+S2 shows the opposite sign ($+\SantSNStwoDiff$\,pp,
+CI $[+\SantSNStwoCIlo, +\SantSNStwoCIhi]$;
 $\SantSNStwoSoloGrd$ vs $\SantSNStwoSoloOpt$ discordant draws) and
 S6 is confirmed ($-\SantSNSsixDiff$\,pp,
 CI $[-\SantSNSsixCIhi, -\SantSNSsixCIlo]$).
@@ -501,11 +502,11 @@ The reversal is absent on S-T, where SAW leads at every tested~$\kappa$.
   no CI; not connected to the curves.
   % Fogo CIs: run_e7_kappa_sweep.py, B=\nboot, seed=\EsevenBootSeed (paired by draw)
   % Santiago CIs: santiago_k6_ci.py, B=\nboot, SeedSequence(\SantBootSeedCI)
-  % Computed after evaluation sealed; not part of pre-registered predictions
+  % Computed after evaluation sealed; not part of \prereg{} predictions
   Shaded bands: 95\% bootstrap CI ($B=\nboot$, percentile; Fogo seed
   $\EsevenBootSeed$, Section~\ref{sec:kappa}).
   Santiago intervals were computed after the evaluation was sealed and
-  are descriptive; the K6 contrasts were pre-registered without a
+  are descriptive; the K6 contrasts were \prereg{} without a
   directional prediction.
   Fogo intervals are exploratory (Section~\ref{sec:kappa}).
   Grey band: the $\pm\eqmargin$\,pp equivalence margin used for the
