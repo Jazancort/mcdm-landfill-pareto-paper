@@ -62,11 +62,11 @@ from aspect_utils import aspect_geographic  # arctan2(-dx, dy) — Rule 4b
 CRS_SANTIAGO = "EPSG:32627"     # UTM Zone 27N
 CRS_GEO      = "EPSG:4326"
 
-PRESPEC_LOCK = PAPER / "corpus" / "PRESPEC_SANTIAGO_F1.lock"
+PRESPEC_LOCK = PAPER / "corpus" / "prespec" / "PRESPEC_SANTIAGO_F1.lock"
 
 # Declared data paths — must exist before Stage 2 begins
-GEOL_GEOJSON = PAPER / "05-referencia" / "geologia_santiago_wfs.geojson"
-AGRI_GEOJSON = PAPER / "05-referencia" / "carta_agricola_st_wfs.geojson"
+GEOL_GEOJSON = PAPER / "data" / "geo" / "geologia_santiago_wfs.geojson"
+AGRI_GEOJSON = PAPER / "data" / "geo" / "carta_agricola_st_wfs.geojson"
 
 # These must be downloaded by the user before running
 DEM_UTM_TIF    = PAPER / "data" / "santiago" / "dem_santiago_utm27.tif"  # gdalwarp output
@@ -215,13 +215,43 @@ def build_santiago_grid(boundary_path: Path, crs: str, spacing: float = None) ->
 # 4. DEM / slope / aspect
 # ---------------------------------------------------------------------------
 
+def _compute_aspect_raster(dem_tif: Path, expected_epsg: int) -> tuple[np.ndarray, "rasterio.Affine", tuple[int, int]]:
+    """Compute Horn/Sobel geographic descent azimuth (degrees CW from N; -1 flat) on a North-up DEM."""
+    import rasterio
+    from scipy.ndimage import sobel
+
+    with rasterio.open(dem_tif) as src:
+        assert src.transform.e < 0, "DEM is not North-up — aspect formula would swap N/S"
+        assert abs(src.transform.b) < 1e-12 and abs(src.transform.d) < 1e-12, \
+            "DEM has rotation — aspect formula assumes rectilinear grid"
+        assert src.crs.to_epsg() == expected_epsg, f"Expected EPSG:{expected_epsg} DEM, got {src.crs}"
+
+        dem_arr = src.read(1).astype(np.float32)
+        assert (dem_arr == 0).sum() > 0, \
+            "No zero-valued cells found — check that ocean is coded as 0 (not nodata)"
+        if src.nodata is not None:
+            nodata_frac = np.sum(dem_arr == src.nodata) / dem_arr.size
+            assert nodata_frac < 0.05, \
+                f"Nodata fraction {nodata_frac:.1%} > 5% — expected only corner triangles"
+
+        px = abs(src.transform.a)
+        py = abs(src.transform.e)
+        dx = sobel(dem_arr, axis=1, mode="reflect") / (8 * px)
+        dy = sobel(dem_arr, axis=0, mode="reflect") / (8 * py)
+        asp_arr = (np.degrees(np.arctan2(-dx, dy)) + 360.0) % 360.0
+        flat_mask = (np.abs(dx) < 1e-9) & (np.abs(dy) < 1e-9)
+        asp_arr[flat_mask] = -1.0
+        return asp_arr, src.transform, (src.height, src.width)
+
+
 def extract_dem_values(candidates: gpd.GeoDataFrame,
-                        dem_geo_tif: Path) -> tuple[np.ndarray, np.ndarray]:
+                        dem_geo_tif: Path | None = None,
+                        dem_utm_tif: Path | None = DEM_UTM_TIF) -> tuple[np.ndarray, np.ndarray]:
     """Extract slope (degrees) and aspect (geographic azimuth, degrees) at candidate points.
 
     Slope is extracted from slope_tif (pre-computed with gdaldem slope on UTM DEM).
-    Aspect is computed at extraction time from the EPSG:4326 DEM via Sobel gradient
-    (Rule 4b — correct formula: arctan2(-dx, dy)).
+    Aspect is computed via Horn/Sobel gradient (Rule 4b: arctan2(-dx, dy)) on the projected
+    EPSG:32627 DEM (equal metric x/y pixel spacing), avoiding EPSG:4326 cos(lat) anisotropy.
 
     Returns
     -------
@@ -229,8 +259,6 @@ def extract_dem_values(candidates: gpd.GeoDataFrame,
     aspect_deg : (N,) float64   geographic azimuth, -1 for flat cells
     """
     import rasterio
-    from rasterio.transform import rowcol
-    from scipy.ndimage import sobel
 
     # --- Slope from UTM DEM (gdaldem slope output) ---
     slope_vals = np.full(len(candidates), np.nan)
@@ -248,47 +276,24 @@ def extract_dem_values(candidates: gpd.GeoDataFrame,
                 v = float(band[r, c])
                 slope_vals[i] = np.nan if v == src.nodata else v
 
-    # --- Aspect from EPSG:4326 DEM (Sobel on geographic grid) ---
+    # --- Aspect from metric EPSG:32627 DEM (or explicit EPSG:4326 fallback if dem_utm_tif is None) ---
     aspect_vals = np.full(len(candidates), -1.0)
-    if dem_geo_tif.exists():
-        with rasterio.open(dem_geo_tif) as src:
-            # Assert geotransform (PRESPEC §3 DEM step 4)
-            assert src.transform.e < 0, "DEM is not North-up — aspect formula would swap N/S"
-            assert abs(src.transform.b) < 1e-12 and abs(src.transform.d) < 1e-12, \
-                "DEM has rotation — aspect formula assumes rectilinear grid"
-            assert src.crs.to_epsg() == 4326, f"Expected EPSG:4326 DEM, got {src.crs}"
-
-            # Ocean assert (PRESPEC §3 DEM step 8): ocean = value 0, not nodata
-            dem_arr = src.read(1).astype(np.float32)
-            assert (dem_arr == 0).sum() > 0, \
-                "No zero-valued cells found — check that ocean is coded as 0 (not nodata)"
-            nodata_frac = np.sum(dem_arr == src.nodata) / dem_arr.size
-            assert nodata_frac < 0.05, \
-                f"Nodata fraction {nodata_frac:.1%} > 5% — expected only corner triangles"
-
-            # Sobel gradient on EPSG:4326 DEM (pixel size in degrees)
-            px = abs(src.transform.a)   # degrees per pixel, E-W
-            py = abs(src.transform.e)   # degrees per pixel, N-S
-            dx = sobel(dem_arr, axis=1, mode="reflect") / (8 * px)    # dz/dE
-            dy = sobel(dem_arr, axis=0, mode="reflect") / (8 * py)    # dz/dS
-
-            # Correct formula (Rule 4b, PRESPEC amend3): arctan2(-dx, dy)
-            # descent direction: 0°=N, clockwise
-            asp_arr = (np.degrees(np.arctan2(-dx, dy)) + 360.0) % 360.0
-            flat_mask = (np.abs(dx) < 1e-9) & (np.abs(dy) < 1e-9)
-            asp_arr[flat_mask] = -1.0   # → norm_asp = 0.5
-
-            # Candidates in EPSG:32627 → reproject to EPSG:4326 for raster lookup
-            cands_geo = candidates.to_crs(CRS_GEO)
-            xs_geo = cands_geo.geometry.x.values
-            ys_geo = cands_geo.geometry.y.values
-
-            rs_geo, cs_geo = rasterio.transform.rowcol(src.transform, xs_geo, ys_geo)
-            rs_geo = np.clip(rs_geo, 0, src.height - 1)
-            cs_geo = np.clip(cs_geo, 0, src.width - 1)
-
-            for i, (r, c) in enumerate(zip(rs_geo, cs_geo)):
-                aspect_vals[i] = float(asp_arr[r, c])
+    if dem_utm_tif is not None and dem_utm_tif.exists():
+        asp_arr, transform, (h, w) = _compute_aspect_raster(dem_utm_tif, 32627)
+        pts = candidates if (candidates.crs and candidates.crs.to_epsg() == 32627) else candidates.to_crs(CRS_SANTIAGO)
+        rs, cs = rasterio.transform.rowcol(transform, pts.geometry.x.values, pts.geometry.y.values)
+        rs = np.clip(rs, 0, h - 1)
+        cs = np.clip(cs, 0, w - 1)
+        for i, (r, c) in enumerate(zip(rs, cs)):
+            aspect_vals[i] = float(asp_arr[r, c])
+    elif dem_geo_tif is not None and dem_geo_tif.exists():
+        asp_arr, transform, (h, w) = _compute_aspect_raster(dem_geo_tif, 4326)
+        cands_geo = candidates.to_crs(CRS_GEO)
+        rs_geo, cs_geo = rasterio.transform.rowcol(transform, cands_geo.geometry.x.values, cands_geo.geometry.y.values)
+        rs_geo = np.clip(rs_geo, 0, h - 1)
+        cs_geo = np.clip(cs_geo, 0, w - 1)
+        for i, (r, c) in enumerate(zip(rs_geo, cs_geo)):
+            aspect_vals[i] = float(asp_arr[r, c])
 
     return slope_vals, aspect_vals
 
@@ -428,7 +433,8 @@ def apply_exclusion_sn(candidates: gpd.GeoDataFrame,
         "dist_A3": ("lt", 80),   "dist_A4": ("lt", 500),
         "dist_A5": ("eq", 0),    "dist_A6": ("lt", 3000),
         "dist_A7": ("lt", 500),  "slope":   ("gt", 20),
-        "dist_B3": ("lt", 20),   "dist_D2": ("lt", 500),
+        "dist_B2": ("lt", 400),  "dist_B3": ("lt", 20),
+        "dist_D2": ("lt", 500),
     }
     for col, (op, thresh) in rules.items():
         if col in criterion_arrays:
@@ -472,8 +478,8 @@ def extract_st(candidates_path: Path | None = None,
         for f in missing:
             print(f"  MISSING: {f}")
         sys.exit(f"ABORT: {len(missing)} required file(s) missing. See MISSING list above.")
-    elif missing and dry_run:
-        print(f"  [DRY-RUN] {len(missing)} files missing — skipping criterion extraction")
+    elif dry_run:
+        print("  [DRY-RUN] Required S-T files verified — skipping criterion extraction")
         return pd.DataFrame()
 
     candidates = build_santiago_grid(BOUNDARY_ST, CRS_SANTIAGO, GRID_SPACING_ST)
@@ -485,9 +491,9 @@ def extract_st(candidates_path: Path | None = None,
     dist_perm = compute_dist_to_polygons(candidates, baixa)
     flat_count = None
 
-    # DEM: slope + aspect
-    print("Extracting slope and aspect from ASTER GDEM v3...")
-    slope_vals, aspect_vals = extract_dem_values(candidates, DEM_GEO_TIF)
+    # DEM: slope + aspect (projected EPSG:32627 DEM)
+    print("Extracting slope and aspect from ASTER GDEM v3 (EPSG:32627)...")
+    slope_vals, aspect_vals = extract_dem_values(candidates, DEM_GEO_TIF, DEM_UTM_TIF)
     flat_count = int(np.sum(aspect_vals == -1))
     print(f"  Flat cells (aspect=-1): {flat_count}")
 
@@ -552,6 +558,11 @@ def extract_st(candidates_path: Path | None = None,
         "admissible":                  excl.astype(int),
     })
 
+    df.attrs["extract_extra"] = {
+        "flat_count": flat_count,
+        "aspect_crs": "EPSG:32627",
+        "c2_triggered": True,
+    }
     df.to_csv(out_csv, index=False)
     print(f"Saved S-T CSV: {out_csv}  ({len(df)} rows)")
     return df
@@ -699,16 +710,17 @@ def classify_b1_pc(cod_form: str | None) -> tuple[str, float]:
     """Return (P-C unit, B1 score) for a geology polygon.
 
     Null cod_form: submarine hyaloclastites → Intermédia (stratigraphic rule).
-    Unknown cod_form: Base (by group membership in Complexo eruptivo interno).
+    Unknown cod_form raises ValueError (no silent fallback).
 
     @param cod_form - cod_form field from IDECV geologia_santiago layer.
     @returns tuple (unit_name, score): score in {1.000, 0.472, 0.000}.
     """
-    if not cod_form or (isinstance(cod_form, float)):
+    if cod_form is None or (isinstance(cod_form, float) and np.isnan(cod_form)) or str(cod_form).strip() == "":
         return "Intermedia", B1_SCORES["Intermedia"]  # null/NaN → Plio-Miocénico rule
-    unit = _PC_UNIT.get(cod_form.strip())
+    code = str(cod_form).strip()
+    unit = _PC_UNIT.get(code)
     if unit is None:
-        return "Base", B1_SCORES["Base"]   # default for unknown: Base (conservative)
+        raise ValueError(f"Unknown cod_form in P-C B1 mapping: {code!r}")
     return unit, B1_SCORES[unit]
 
 
@@ -724,9 +736,13 @@ _W_CABRAL_ORIG = {
     "C1": 7.35, "C2": 2.45,
     "D1": 9.50, "D2": 19.30,
 }
+_OMIT_SN_DEFAULT = ("A2", "B2")  # C-4 (A2 ZDTI absent) + C-5 (B2 OSM < 20, INGRH unavailable)
 _W_CABRAL_C4 = {k: v for k, v in _W_CABRAL_ORIG.items() if k != "A2"}
 _TOTAL_C4 = sum(_W_CABRAL_C4.values())
-W_CABRAL = {k: v / _TOTAL_C4 for k, v in _W_CABRAL_C4.items()}  # renorm, sum=1
+W_CABRAL_C4 = {k: v / _TOTAL_C4 for k, v in _W_CABRAL_C4.items()}
+_W_CABRAL_C4_C5 = {k: v for k, v in _W_CABRAL_ORIG.items() if k not in _OMIT_SN_DEFAULT}
+_TOTAL_C4_C5 = sum(_W_CABRAL_C4_C5.values())
+W_CABRAL = {k: v / _TOTAL_C4_C5 for k, v in _W_CABRAL_C4_C5.items()}  # 12 criteria, sum=1
 
 # S-N data paths
 BAIRRO_CIDADE_FILE = PAPER / "data" / "santiago" / "bairro_cidade.geojson"
@@ -767,11 +783,11 @@ def extract_sn(dry_run: bool = False) -> "pd.DataFrame":
         for f in missing:
             print(f"  MISSING: {f}")
         sys.exit(f"ABORT: {len(missing)} required file(s) missing.")
-    elif missing and dry_run:
-        print(f"  [DRY-RUN] {len(missing)} files missing — skipping S-N criterion extraction")
+    elif dry_run:
+        print("  [DRY-RUN] Required S-N files verified — skipping S-N criterion extraction")
         return pd.DataFrame()
 
-    # Build S-N grid (1.25 km, floor1m, land centroid, S-N boundary)
+    # Build S-N grid (1.0 km per DEV-SANT-SPACING-001, floor1m, land centroid, S-N boundary)
     print(f"Building S-N grid (spacing={GRID_SPACING_SN:.0f}m, DEV-SANT-SPACING-001)...")
     candidates = build_santiago_grid(BOUNDARY_SN, CRS_SANTIAGO, GRID_SPACING_SN)
     print(f"  N_cand = {len(candidates)}")
@@ -795,9 +811,9 @@ def extract_sn(dry_run: bool = False) -> "pd.DataFrame":
     n_inter   = int(np.sum(b1_scores == 0.472))
     print(f"  Base={n_base}  Intermédia={n_inter}  Recente(excl)={n_recente}")
 
-    # --- DEM: slope + aspect ---
-    print("Extracting slope and C2 continuous aspect from ASTER GDEM v3...")
-    slope_vals, aspect_geo = extract_dem_values(candidates, DEM_GEO_TIF)
+    # --- DEM: slope + aspect (projected EPSG:32627 DEM) ---
+    print("Extracting slope and C2 continuous aspect from ASTER GDEM v3 (EPSG:32627)...")
+    slope_vals, aspect_geo = extract_dem_values(candidates, DEM_GEO_TIF, DEM_UTM_TIF)
     # C2 continuous: v(θ) = (1 - cos(θ - 22.5°)) / 2
     # θ = geographic descent azimuth (0°=N, clockwise)
     # aspect_geo = -1 for flat cells → v = 0.5 (neutral)
@@ -817,10 +833,10 @@ def extract_sn(dry_run: bool = False) -> "pd.DataFrame":
     agri_gdf = gpd.read_file(AGRI_GEOJSON).to_crs(CRS_SANTIAGO)
     # Only Regadios (irrigated) are exclusion zones — other tipos are distance only
     regadios = agri_gdf[agri_gdf["tipo_agric"] == "Regadios"].copy()
-    agri_all_utm = agri_gdf  # for distance criterion
+    agri_all_utm = agri_gdf  # all agricultural zones for A5 evaluation distance
     regadios_gdf = regadios if len(regadios) > 0 else gpd.GeoDataFrame(geometry=[], crs=CRS_SANTIAGO)
-    dist_A5_criterion = compute_dist_to_polygons(candidates, regadios_gdf)
-    dist_A5_exclusion = dist_A5_criterion  # same: exclusion = inside Regadios
+    dist_A5_criterion = compute_dist_to_polygons(candidates, agri_all_utm)
+    dist_A5_exclusion = compute_dist_to_polygons(candidates, regadios_gdf)  # Regadios-only exclusion per DEV-SANT-A5-001
     print(f"  {len(regadios)} Regadios polygons (exclusion); {len(agri_gdf)} total (distance)")
 
     # --- A1: Built-up areas (bairro_cidade + bairro_vila) ---
@@ -878,12 +894,19 @@ def extract_sn(dry_run: bool = False) -> "pd.DataFrame":
     # --- OSM criteria ---
     boundary_gdf = gpd.read_file(BOUNDARY_SN)
     osm_dists = {}
+    b2_osm_count = None
+    c5_triggered = False
     if OSM_PBF.exists():
         for crit, tags in OSM_TAGS_SN.items():
             print(f"Extracting OSM {crit}...")
             feats = load_osm_features(OSM_PBF, boundary_gdf, crit, tags, buffer_m=1000)
             n_feat = len(feats)
             print(f"  {crit}: {n_feat} features")
+            if crit == "B2":
+                b2_osm_count = int(n_feat)
+                if n_feat < 20:
+                    c5_triggered = True
+                    print(f"  [C-5] B2 water points < 20 OSM features ({n_feat}), INGRH unavailable — C-5 triggered (omit B2 criterion; retain dist_B2 for 400 m buffer check)")
             if crit == "B3" and n_feat < 20:
                 print(f"  [C-6] B3 streams < 20 OSM features — using IDECV ribeiras")
                 if RIBEIRAS_FILE.exists():
@@ -901,26 +924,21 @@ def extract_sn(dry_run: bool = False) -> "pd.DataFrame":
         for crit in OSM_TAGS_SN:
             osm_dists[crit] = np.full(len(candidates), 9999.0)
 
-    # --- Exclusion rules (Cabral buffers, PRESPEC §5.3) ---
-    # Note: A3 < 80m (coast), A4 < 500m, A5 inside (dist=0), A7 < 500m, B1=Recente,
-    #       C1 > 20°, D2 < 500m, A1 < 500m, A6 < 3000m (but A6 is benefit so just distance)
-    adm = np.ones(len(candidates), dtype=bool)
-    # B1 Recente → excluded
-    adm &= (b1_scores > 0)
-    # A3 coast < 80m
-    adm &= (osm_dists.get("A3", np.full(len(candidates), 9999.0)) >= 80)
-    # A4 heritage < 500m
-    adm &= (dist_A4 >= 500)
-    # A5 agriculture: inside zones (dist=0) → excluded (DEV-SANT-A5-001: Regadios only)
-    adm &= (dist_A5_exclusion > 0)
-    # A7 protected < 500m
-    adm &= (dist_A7 >= 500)
-    # A1 built-up < 500m
-    adm &= (dist_A1 >= 500)
-    # C1 slope > 20°
-    adm &= (slope_vals <= 20.0)
-    # D2 Praia < 500m
-    adm &= (dist_D2 >= 500)
+    # --- Exclusion rules (Cabral buffers, PRESPEC §5.3 + R13 amendment) ---
+    criterion_arrays = {
+        "dist_A1":  dist_A1,
+        "dist_A3":  osm_dists.get("A3", np.full(len(candidates), 9999.0)),
+        "dist_A4":  dist_A4,
+        "dist_A5":  dist_A5_exclusion,
+        "dist_A6":  osm_dists.get("A6", np.full(len(candidates), 9999.0)),
+        "dist_A7":  dist_A7,
+        "B1_score": b1_scores,
+        "dist_B2":  osm_dists.get("B2", np.full(len(candidates), 9999.0)),
+        "dist_B3":  osm_dists.get("B3", np.full(len(candidates), 9999.0)),
+        "slope":    slope_vals,
+        "dist_D2":  dist_D2,
+    }
+    adm = apply_exclusion_sn(candidates, criterion_arrays)
 
     n_adm = int(np.sum(adm))
     print(f"  N_adm = {n_adm}  (excl = {len(candidates) - n_adm})")
@@ -952,6 +970,12 @@ def extract_sn(dry_run: bool = False) -> "pd.DataFrame":
         "admissible":                adm.astype(int),
     })
 
+    df.attrs["extract_extra"] = {
+        "flat_count": flat_count,
+        "aspect_crs": "EPSG:32627",
+        "b2_osm_count": b2_osm_count,
+        "c5_triggered": c5_triggered,
+    }
     df.to_csv(out_csv, index=False)
     print(f"Saved S-N CSV: {out_csv}  ({len(df)} rows)")
     return df
@@ -1020,15 +1044,15 @@ def main():
         print("=" * 60)
         df_st = extract_st(dry_run=args.dry_run)
         if len(df_st) > 0:
-            write_report("ST", df_st)
+            write_report("ST", df_st, extra=df_st.attrs.get("extract_extra"))
 
     if args.branch in ("SN", "both"):
         print("\n" + "=" * 60)
-        print("S-N extraction (14 criteria, Cabral 2012 weights)")
+        print("S-N extraction (Cabral 2012 weights, C-4/C-5 rules)")
         print("=" * 60)
         df_sn = extract_sn(dry_run=args.dry_run)
         if len(df_sn) > 0:
-            write_report("SN", df_sn)
+            write_report("SN", df_sn, extra=df_sn.attrs.get("extract_extra"))
 
 
 if __name__ == "__main__":
