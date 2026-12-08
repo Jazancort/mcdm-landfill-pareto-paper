@@ -37,7 +37,7 @@ JSON_PATH    = ROOT / "results" / "santiago" / "santiago_predictions_v2.json"
 STAGE3B_PATH = ROOT / "results" / "santiago" / "stage3b_descriptors.json"
 EVALLOG_PATH = ROOT / "results" / "santiago" / "eval_r13_full.log"
 
-SHA_JSON     = "ef3e3b9bac7ba7bfda9e5f4c9154b71442878e63771533f9b5a2167b36a414f3"
+SHA_JSON     = "ca9db64b934976cb497494dc0541bcbbae93478ec155feb049ba1848bb7b2531"
 SHA_STAGE3B  = "863faf7b6635df5d62509f827d09f87216273b3d2d37f677355238682d1f5a0c"
 SHA_K6CI     = "ad45949110797cffe1ab2bb3e239c5494e1bfafd80f570bdaef7257c29a32229"
 SHA_ST_E1    = "82db91915b5ac1b334892d79fac2467f2acf0e39cc23ebb8ef1d8ce5a98e0469"

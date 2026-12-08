@@ -129,6 +129,7 @@
 ^Eeight.*; E8 high-cardinality Benson MILP — generator produces full 8-cell grid
 ^IdNad.*; Ideal/nadir sensitivity — generator produces full 8-cell grid
 ^SantSTExcl.*; Exploratory S-T exclusion sensitivity — generator produces full family
+^NormSAWKthousand$; Signed SAW kappa=1000 contrast — unsigned NormSAWKthousandAbs cited in prose to avoid double negative
 
 # ── LaTeX native commands used in longtable setup ────────────────────────────
 ^LTcapwidth$; LaTeX longtable native length — not a project macro

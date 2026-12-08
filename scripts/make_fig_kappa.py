@@ -35,7 +35,7 @@ import numpy as np
 
 JSON_PATH  = ROOT / "results" / "santiago" / "santiago_predictions_v2.json"
 K6CI_PATH  = ROOT / "results" / "santiago" / "santiago_k6_ci.json"
-SHA_JSON   = "ef3e3b9bac7ba7bfda9e5f4c9154b71442878e63771533f9b5a2167b36a414f3"
+SHA_JSON   = "ca9db64b934976cb497494dc0541bcbbae93478ec155feb049ba1848bb7b2531"
 SHA_K6CI   = "ad45949110797cffe1ab2bb3e239c5494e1bfafd80f570bdaef7257c29a32229"
 
 # ── SHA-verify ─────────────────────────────────────────────────────────────────
@@ -113,7 +113,7 @@ ax.plot(xk, fg_y, color=C_FOGO, lw=2.0, zorder=5)
 xk_fg_non200 = [k for k in KAPPAS if k != 200]
 fg_y_non200  = [FOGO_K6[k] for k in xk_fg_non200]
 ax.plot(xk_fg_non200, fg_y_non200, color=C_FOGO, marker="o", mec="white", mew=0.8,
-        ms=7.0, ls="", zorder=6, label="Fogo (95% CI; open diamond: CI $\\ni 0$)")
+        ms=7.0, ls="", zorder=6, label=r"Fogo (95% CI; diamond: $0 \in \mathrm{CI}$)")
 ax.plot([200], [FOGO_K6[200]], color=C_FOGO, marker="D", mfc="white",
         mec=C_FOGO, mew=1.6, ms=7.0, ls="", zorder=6)
 
@@ -147,6 +147,7 @@ ax.plot([], [], color="#333333", marker="+", ms=7.5, mew=1.8, ls="",
 
 # ── Axes ───────────────────────────────────────────────────────────────────────
 ax.set_xscale("log")
+ax.xaxis.set_minor_locator(mticker.NullLocator())
 ax.set_xticks([*KAPPAS, x_inf])
 ax.set_xticklabels([str(k) for k in KAPPAS] + [r"$\infty$"])
 ax.set_yticks([-10, 0, 10, 20, 30])

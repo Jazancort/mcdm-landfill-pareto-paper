@@ -2099,9 +2099,9 @@ if main_tex.exists():
     else:
         print("  [OK  ] R14: no inverted intervals")
 
-# R15: 'pre-registered'/'pre-registration' outside the definitional sentence
+# R15: 'pre-registered'/'pre-registration' outside an explicit contrast
 if main_tex.exists():
-    _allowed_r15 = tex.count("rather than")
+    _allowed_r15 = len(re.findall(r'rather than\s+[Pp]re-?\s?regist', tex))
     _r15_count = len(re.findall(r'[Pp]re-?\s?regist', tex))
     if _r15_count > _allowed_r15:
         FAIL.append(f"R15: 'pre-registered/registration' appears {_r15_count}x in main.tex (allowed: {_allowed_r15} in definitional sentence)")

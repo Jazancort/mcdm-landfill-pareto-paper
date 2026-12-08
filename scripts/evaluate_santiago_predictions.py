@@ -237,6 +237,10 @@ def _bs_ci(a, b, seed, n=B_BOOT, alpha=0.05):
     """Paired bootstrap CI for mean(a-b). Returns (mean_diff, ci_lo, ci_hi, p_one_sided).
     p_one_sided: H0: mean(a-b) <= 0. p = count(boot_mean <= 0) / B.
     """
+    a = np.asarray(a, dtype=np.float64)
+    b = np.asarray(b, dtype=np.float64)
+    if np.allclose(a, b, rtol=0.0, atol=1e-12):
+        return 0.0, 0.0, 0.0, 1.0
     rng = np.random.default_rng(seed)
     d = a - b
     mean_d = float(d.mean())
@@ -1438,6 +1442,8 @@ def main():
                         help="Run Gate 3 Q2 reconstruction only (both branches).")
     parser.add_argument("--skip-fogo-gate", action="store_true",
                         help="Skip Gate 1 Fogo data check (when running inside workspace sandbox).")
+    parser.add_argument("--use-sealed-gate3", action="store_true",
+                        help="Use SHA-verified gate3_trios_*.npz and skip K5 re-run (faster when only CI/postproc changed).")
     args = parser.parse_args()
     t0 = time.time()
 
@@ -1463,40 +1469,60 @@ def main():
     st_regret = compute_value_regret_santiago("ST", kappa=200)
     sn_regret = compute_value_regret_santiago("SN", kappa=200)
 
-    # Gate 3: full Q2 reconstruction (runs before any verdict); returns trio_indices
-    g3_st, g3_st_inf, trios_st = gate_3_q2_reconstruction("ST")
-    g3_sn, g3_sn_inf, trios_sn = gate_3_q2_reconstruction("SN")
+    if args.use_sealed_gate3:
+        from run_santiago_mc import load_branch_data as _lbd
+        _loaded = {}
+        for _tag in ("ST", "SN"):
+            _npz_p = ROOT / "results" / "santiago" / f"gate3_trios_{_tag}.npz"
+            if not _npz_p.exists():
+                raise RuntimeError(f"Missing {_npz_p}")
+            with np.load(_npz_p) as _z:
+                _arrs = {k: _z[k] for k in _z.files}
+            _got_h = _npz_content_hash(_arrs)
+            _exp_h = SHA_NPZ_GATE3[_tag]
+            if _got_h != _exp_h:
+                raise RuntimeError(f"Gate 4a sealed npz hash mismatch for {_tag}: {_got_h} != {_exp_h}")
+            print(f"  Gate 4a ({_tag}): sealed npz verified ({_got_h[:16]}) PASS", flush=True)
+            _keys7 = ("SAW_mm_opt", "SAW_vec_opt", "SAW_vec_grd", "E1M_opt", "E1B_opt", "E1W_opt", "E1V_opt")
+            _g3 = {d: {k: int(_arrs[k][d]) for k in _keys7} for d in range(len(_arrs["SAW_mm_opt"]))}
+            _loaded[_tag] = (_g3, _lbd(_tag)["trios"])
+        g3_st, trios_st = _loaded["ST"]
+        g3_sn, trios_sn = _loaded["SN"]
+    else:
+        # Gate 3: full Q2 reconstruction (runs before any verdict); returns trio_indices
+        g3_st, g3_st_inf, trios_st = gate_3_q2_reconstruction("ST")
+        g3_sn, g3_sn_inf, trios_sn = gate_3_q2_reconstruction("SN")
 
-    # Verify Gate 4a npz canonical hash against in-memory Gate 3 arrays
-    print("=== Gate 4a npz hash check ===", flush=True)
-    for tag, g3, g3_inf in [("ST", g3_st, g3_st_inf), ("SN", g3_sn, g3_sn_inf)]:
-        npz_p = ROOT / "results" / "santiago" / f"gate3_trios_{tag}.npz"
-        if not npz_p.exists():
-            raise RuntimeError(
-                f"Gate 4a: {npz_p.name} not found. Run --gate3-only first."
-            )
-        _n = len(g3)
-        _fresh: dict = {}
-        for _k in ("SAW_mm_opt", "SAW_vec_opt", "SAW_vec_grd",
-                   "E1M_opt", "E1B_opt", "E1W_opt", "E1V_opt"):
-            _fresh[_k] = np.array([g3[d][_k] for d in range(_n)], dtype=np.int32)
-            _fresh[f"{_k}_inf"] = np.array([g3_inf[_k]], dtype=np.int32)
-        fresh_hash = _npz_content_hash(_fresh)
-        sealed_hash = SHA_NPZ_GATE3.get(tag, "PENDING_R13_GATE3")
-        if sealed_hash.startswith("PENDING"):
-            print(f"  Gate 4a ({tag}): R13 content hash computed ({fresh_hash[:16]}) [UPDATED]", flush=True)
-        else:
-            if fresh_hash != sealed_hash:
+        # Verify Gate 4a npz canonical hash against in-memory Gate 3 arrays
+        print("=== Gate 4a npz hash check ===", flush=True)
+        for tag, g3, g3_inf in [("ST", g3_st, g3_st_inf), ("SN", g3_sn, g3_sn_inf)]:
+            npz_p = ROOT / "results" / "santiago" / f"gate3_trios_{tag}.npz"
+            if not npz_p.exists():
                 raise RuntimeError(
-                    f"Gate 4a: npz canonical hash mismatch for {tag}.\n"
-                    f"  sealed (--gate3-only run): {sealed_hash[:16]}\n"
-                    f"  this run:                  {fresh_hash[:16]}\n"
-                    "Seeds or data changed between runs."
+                    f"Gate 4a: {npz_p.name} not found. Run --gate3-only first."
                 )
-            print(
-                f"  Gate 4a ({tag}): sealed hash matches ({fresh_hash[:16]}) PASS",
-                flush=True,
-            )
+            _n = len(g3)
+            _fresh: dict = {}
+            for _k in ("SAW_mm_opt", "SAW_vec_opt", "SAW_vec_grd",
+                       "E1M_opt", "E1B_opt", "E1W_opt", "E1V_opt"):
+                _fresh[_k] = np.array([g3[d][_k] for d in range(_n)], dtype=np.int32)
+                _fresh[f"{_k}_inf"] = np.array([g3_inf[_k]], dtype=np.int32)
+            fresh_hash = _npz_content_hash(_fresh)
+            sealed_hash = SHA_NPZ_GATE3.get(tag, "PENDING_R13_GATE3")
+            if sealed_hash.startswith("PENDING"):
+                print(f"  Gate 4a ({tag}): R13 content hash computed ({fresh_hash[:16]}) [UPDATED]", flush=True)
+            else:
+                if fresh_hash != sealed_hash:
+                    raise RuntimeError(
+                        f"Gate 4a: npz canonical hash mismatch for {tag}.\n"
+                        f"  sealed (--gate3-only run): {sealed_hash[:16]}\n"
+                        f"  this run:                  {fresh_hash[:16]}\n"
+                        "Seeds or data changed between runs."
+                    )
+                print(
+                    f"  Gate 4a ({tag}): sealed hash matches ({fresh_hash[:16]}) PASS",
+                    flush=True,
+                )
 
     # Gate 4a identity: all 7 Gate 3 trio arrays must match compute_value_regret output
     print("=== Gate 4a identity (Gate 3 vs EVAL-R, all 7 arrays) ===", flush=True)
@@ -1545,13 +1571,14 @@ def main():
     print(f"\nPredictions written: {out}")
 
     # K5 greedy analysis
-    for branch_key in ["ST", "SN"]:
-        print(f"\n=== K5 greedy analysis: {branch_key} ===", flush=True)
-        k5_res = analyze_k5_greedy(branch_key)
-        out_k5 = SEALED / f"st_k5_greedy_{branch_key}_v2.json"
-        with open(out_k5, "w") as f:
-            json.dump(k5_res, f, indent=2)
-        print(f"  Written: {out_k5}")
+    if not args.use_sealed_gate3:
+        for branch_key in ["ST", "SN"]:
+            print(f"\n=== K5 greedy analysis: {branch_key} ===", flush=True)
+            k5_res = analyze_k5_greedy(branch_key)
+            out_k5 = SEALED / f"st_k5_greedy_{branch_key}_v2.json"
+            with open(out_k5, "w") as f:
+                json.dump(k5_res, f, indent=2)
+            print(f"  Written: {out_k5}")
 
     # Print summary table
     print("\n" + "="*70)

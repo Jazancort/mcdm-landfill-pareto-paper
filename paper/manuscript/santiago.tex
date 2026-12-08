@@ -61,9 +61,9 @@ GitHub\footnote{\url{https://github.com/Jazancort/mcdm-landfill-pareto-paper}}
 (Concept DOI~\texttt{10.5281/zenodo.23676428}) prior to Stage~4 runs (with local git
 timestamps documenting workflow order rather than independent third-party
 priority, and E6 treated as post hoc; Supplementary Section~\ref{sec:e6}).
-S-N lies inside S-T using the same pipeline; the thirteen empirical
-predictions are evaluated independently per branch without cross-item
-multiplicity adjustment.
+S-N lies inside S-T using the same pipeline; the thirteen empirical items
+(10 directional predictions and 3 exploratory descriptors) are evaluated
+independently per branch without cross-item multiplicity adjustment.
 
 % -----------------------------------------------------------------------
 \subsection{Instance descriptors}
@@ -105,7 +105,7 @@ $\mathrm{TV}_B$                   & \FogoRefTVB         & \SantSTTVB            
 $\mathrm{TV}_W$                   & \FogoRefTVW         & \SantSTTVW                 & \SantSNTVW \\[3pt]
 $m$                               & \FogoMcrit          & \SantSTMcrit               & \SantSNMcrit \\
 $m_\text{eff}$                    & \FogoRefMeff        & \SantSTMeff                & \SantSNMeff \\[3pt]
-$p_\text{max}^c$ (crit.)          & \FogoRefPermPM~(perm) & \SantSTSfivePerm~(perm)  & \SantSNSfivePerm~(C1) \\
+$p_\text{max}^c$ (crit.)          & \FogoRefPermPM~(perm) & \SantSTSfivePerm~(perm)  & \SantSNSfivePerm~(C2) \\
 $d_\text{grid}$ (km)              & \FogoGridSpacingKm  & \SantSTSpacingKm           & \SantSNSpacingKm \\
 $d_\text{min}$ (km)               & \dmin               & \SantMCDmin                & \SantMCDmin \\
 Area (km\textsuperscript{2})      & ${\approx}\FogoAreaGIS$ & ${\approx}\SantSTAreaGIS$ & $\SantSNAreaGIS$ \\
@@ -128,8 +128,7 @@ verdicts in Supplementary Table~\ref{tab:sant-excl-rest}).
 \label{sec:santiago-outcomes}
 % -----------------------------------------------------------------------
 
-Each prediction follows its \prereg{} decision rule (\preregdoc{} \S6,
-amendment A5): 95\% CI excluding zero (S1, S2, S6, S7a, K4), estimate sign
+Each prediction follows its \prereg{} decision rule: 95\% CI excluding zero (S1, S2, S6, S7a, K4), estimate sign
 (S3b, S7b), threshold (S3a, S5), upper bound $\ge 0$ across all $\kappa$ (K3),
 or exact attainment (S0, K1, K2), using \textit{not testable} when pre-specified
 $\mathrm{TV}_W$ or $p_{\max}^c$ gates fail and \textit{descriptive} for
@@ -169,7 +168,7 @@ S1  & $Q_2[\text{SAW,mm,grd}] > Q_2[\text{SAW,vec,grd}]$; CI~$\not\ni 0$
     % Fogo: QtwommGreedy=86.0%, QtwovecGreedy=66.2% at kappa=200 (macros.tex:108,110)
     & \QtwommGreedy\% vs \QtwovecGreedy\% (\S\ref{sec:factorial})
     & confirmed: $+\SantSTSoneDiff$\,pp [$\SantSTSoneCIlo$, $\SantSTSoneCIhi$]
-    & inconclusive: $\SantSNSoneDiff$\,pp [$\SantSNSoneCIlo$, $\SantSNSoneCIhi$] at $\kappa=200$ ($p_\text{Holm}=\SantSNKfourHolmP$ at $\kappa=25$) \\[2pt]
+    & inconclusive across $\kappa$ ($0.0$\,pp at $\kappa=200$; $p_\text{Holm}=\SantSNKfourHolmP$ at $\kappa=25$)$^\ddagger$ \\[2pt]
 %
 % S2: PRESPEC_SANTIAGO.md §6 "Q2(SAW,vec,grd) > Q2(SAW,vec,opt), 95% CI"
 S2  & $Q_2[\text{SAW,vec,grd}] > Q_2[\text{SAW,vec,opt}]$; CI~$\not\ni 0$
@@ -326,16 +325,19 @@ min CI lower bound $\SantSTKthreeMinCIlo$\,pp), K4 achieves
 $p_\text{Holm}=\SantSTKfourHolmP$ ($B=\nboot$, minimum resolution floor $1/B$),
 and S3a is confirmed ($\SantSTSthreeaWloss$\,pp and $\SantSTSthreeaVloss$\,pp
 losses). On S-N ($\mathrm{TV}=\SantSNTV$, $\mathrm{TV}_W=\SantSNTVW$), K3 holds
-(exact zero-tie boundary case: min CI upper bound $0.0$\,pp with $0$ draws entirely negative,
-min CI lower bound $\SantSNKthreeMinCIlo$\,pp),
-greedy SAW ties at $\kappa=200$ ($\SantSNSoneDiff$\,pp; Supplementary
-Table~\ref{tab:sant-s4}), and the $\kappa=25$ contrast (Supplementary
-Table~\ref{tab:sant-kappa}) gives $p_\text{Holm}=\SantSNKfourHolmP$, leaving
-S1 inconclusive and K4 not confirmed (globally across all $\SantGlobalHolmTests$
-testable empirical contrasts with formal $p$-values, excluding threshold/sign
-checks S-T~S3a, S-T~S7b, and S-N~S5, $\SantGlobalHolmSig$ survive step-down Holm
-adjustment: S-T~S1 across all six $\kappa$ values plus S-T~S7a and S-N~S7a,
-each $p_\text{Holm}=0.011$ at the $1/B$ two-sided resolution floor); S3a is
+(exact zero-tie boundary case: min CI upper bound $0.0$\,pp with $0$ $\kappa$
+levels showing CIs entirely below zero, min CI lower bound
+$\SantSNKthreeMinCIlo$\,pp), greedy SAW ties at $\kappa=200$ ($\SantSNSoneDiff$\,pp;
+Supplementary Table~\ref{tab:sant-s4}), and the $\kappa=25$ contrast
+(Supplementary Table~\ref{tab:sant-kappa}) gives
+$p_\text{Holm}=\SantSNKfourHolmP$. Under a strict fixed-$\kappa=200$ S1 rule
+the S-N effect is absent ($0.0$\,pp), whereas the joint $\kappa$-grid criterion
+labels S1 inconclusive and leaves K4 not confirmed; globally across all
+$\SantGlobalHolmTests$ testable empirical contrasts with formal $p$-values
+(excluding threshold/sign checks S-T~S3a, S-T~S7b, and S-N~S5),
+$\SantGlobalHolmSig$ survive step-down Holm adjustment (S-T~S1 across all six
+$\kappa$ values plus S-T~S7a and S-N~S7a, each reaching $p_\text{Holm}=0.011$
+from the $1/B=0.0005$ one-sided bootstrap resolution floor); S3a is
 not testable (exploratory E1-W/V optimal cells both hit
 $\SantSNSthreeaEoneW\%$/$\SantSNSthreeaEoneV\%$).
 Meanwhile, S-N's four-objective frontier and smaller feasible space
@@ -343,7 +345,7 @@ Meanwhile, S-N's four-objective frontier and smaller feasible space
 $\FrontFracFogo\%$ nominal frontier share) raise $Q_2$ overall, confirming S5
 ($Q_2[\text{SAW,vec,opt}]=\SantSNSfiveQvec\%>\QtwovecOptimal\%$; S-T not
 testable, $p_\text{max}^c=\SantSTSfivePerm>\SantSfiveThresh$). Continuous
-four-objective additive $\varepsilon$-indicator (minimax) gaps over all
+four-objective additive $\varepsilon$-indicator (minimax) gaps \citep{Zitzler2003} over all
 $\SantNdraws$ draws at $\kappa=200$ avoid binary saturation on S-N, confirming
 greedy-vs.-optimal gap improvements (SAW/vec $\SantSNGapSawVecGrd\%$ vs.\
 $\SantSNGapSawVecOpt\%$, diff $\SantSNGapAsmDiff$~pp; TOPSIS/vec
@@ -375,7 +377,9 @@ $\SantSTSthreebSoloW$, $p=\SantSTSthreebPval$) and not testable on S-N
 \subsubsection*{Weight-concentration sensitivity (K5, K6)}
 K5(a) and K5(b) have undefined signs on both branches due to zero endpoints
 (S-T: K5(a) $\SantSTKfiveaKThousand$ and $\SantSTKfiveaInf$\,pp, K5(b)
-$\SantSTKsixInf$\,pp; S-N: $\SantSNKfiveaInf$\,pp, $\SantSNKsixKThousand$\,pp).
+$\SantSTKsixKThousand$ and $\SantSTKsixInf$\,pp; S-N: K5(a)
+$\SantSNKfiveaKThousand$ and $\SantSNKfiveaInf$\,pp, K5(b)
+$\SantSNKsixKThousand$ and $\SantSNKsixInf$\,pp).
 K6 stays positive across all stochastic $\kappa$ on S-T
 ($\SantSTKsixMin$--$\SantSTKsixMax$\,pp) but reverses sign on S-N between
 $\kappa=25$ ($+\SantSNKsixKTwentyFive$\,pp, $[\SantSNKsixKTwentyFiveLo,+\SantSNKsixKTwentyFiveHi]$)

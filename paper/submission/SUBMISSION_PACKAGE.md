@@ -25,7 +25,7 @@ Texto exato para o campo de *Highlights* no portal (máximo medido `78` caracter
 
 * `Normalisation re-weights criteria: effective weight is proportional to w_j A_j`
 * `Under fixed affine maps, exact assembly is efficient iff group-constant`
-* `Pooled min-max leads on Fogo (kappa<=400) and Santiago S-T under Convention A`
+* `Min-max greedy leads on Fogo (pooled, kappa<=400) and Santiago S-T (SAW)`
 * `Assembly reversal and SAW-TOPSIS sign reversal are instance-dependent`
 * `Indices (TV, m_eff) and (TV_B, TV_W) separate frontier loss from regret`
 

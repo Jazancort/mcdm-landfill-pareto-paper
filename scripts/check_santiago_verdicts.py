@@ -58,7 +58,13 @@ def _load_macro_verdicts():
 
 def check_verdicts():
     fails = []
-    json_v  = _load_json_verdicts()
+    data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+    json_v = {}
+    for branch_key, branch_label in [("S-T", "ST"), ("S-N", "SN")]:
+        for pred in data[branch_key]["predictions"]:
+            pid = pred["prediction"]
+            if pid in _PRED_TO_MACRO:
+                json_v[(branch_label, pid)] = pred["result"]
     macro_v = _load_macro_verdicts()
 
     for (branch, pid), expected in json_v.items():
@@ -69,6 +75,35 @@ def check_verdicts():
             fails.append(f"  MISSING macro \\{macro_name}")
         elif got != expected:
             fails.append(f"  MISMATCH \\{macro_name}: macro={got!r}  json={expected!r}")
+
+    # K1..K4 verdicts derived from S0, S3a, S1 in santiago_predictions_v2.json
+    for branch_key, br in [("S-T", "ST"), ("S-N", "SN")]:
+        preds = {p["prediction"]: p for p in data[branch_key]["predictions"]}
+        k1_exp = preds["S0"]["result"]
+        k2_exp = "PASS" if int(preds["S3a"]["E1B_opt_count_k200"]) == 500 else "FAIL"
+        kp = preds["S1"]["per_kappa"]
+        min_hi = min(kp[k]["ci"][1] for k in kp)
+        k3_exp = "CONFIRMED" if min_hi >= 0 else "NOT CONFIRMED"
+        raw_ps = [kp[k]["p_one_sided"] for k in sorted(kp.keys())]
+        m = len(raw_ps)
+        order = sorted(range(m), key=lambda i: raw_ps[i])
+        adj = [0.0] * m
+        cummax = 0.0
+        for rank, idx in enumerate(order):
+            cummax = max(cummax, min(raw_ps[idx] * (m - rank), 1.0))
+            adj[idx] = cummax
+        k4_exp = "CONFIRMED" if min(adj) < 0.05 else "NOT CONFIRMED"
+        for macro_name, exp in [
+            (f"Sant{br}KoneResult", k1_exp),
+            (f"Sant{br}KtwoResult", k2_exp),
+            (f"Sant{br}KthreeResult", k3_exp),
+            (f"Sant{br}KfourResult", k4_exp),
+        ]:
+            got = macro_v.get(macro_name)
+            if got is None:
+                fails.append(f"  MISSING macro \\{macro_name}")
+            elif got != exp:
+                fails.append(f"  MISMATCH \\{macro_name}: macro={got!r}  expected={exp!r}")
 
     return fails
 

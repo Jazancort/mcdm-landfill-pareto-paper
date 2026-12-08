@@ -129,7 +129,7 @@ deterministic SAW/mm/opt) or the greedy-only pooled contrast of
 $+\NormGreedyContrast$~pp.
 The model in $\lVert\delta\rVert_2$, fitted on the synthetic cells
 alone, predicts $22.0$~pp at Fogo's $\lVert\delta\rVert_2=\DeltaLtwoshift$
-(using $\DeltaLtwoshift=0.3101$), with a $95\%$ prediction interval for a new
+(using unrounded $\lVert\delta\rVert_2=0.3101$), with a $95\%$ prediction interval for a new
 instance of $[7.4,\,36.6]$~pp;
 the model in $\mathrm{TV}$ predicts $13.9$~pp at $\mathrm{TV}=0.3113$ with
 interval $[-4.8,\,32.6]$~pp.
@@ -250,11 +250,7 @@ threshold ($\EsixPtwoPreregPctZinf\%$), whereas continuous families did not
 $\EsixPtwoPreregPctUnif\%$ uniform) because $27$--$40\%$ of continuous instances
 suffered zero loss at every $\mathrm{TV}_W$ level. Conditionally among
 informative instances (excluding uninformative zero-loss instances), $r_s<0$ held
-in $100\%$ of lossy instances per family; under the stricter monotone ordering
-criterion ($L\ge F\ge H$ with $H<L$, one-sided Poisson-binomial amendment),
-\EsixPtwoMonoAll{} of \EsixPtwoLossyNAll{} lossy instances ($96.6\%$) satisfied the
-ordering (two three-way ties and one reversal counted as failures;
-$\EsixPtwoPAll$).
+Conditionally on lossy instances (excluding uninformative zero-loss instances), Spearman $r_s<0$ over the four-level series $\{0,L,F,H\}$ (which includes the P1-pinned $\mathrm{TV}_W=0$ baseline fixed at $100\%$) held in $100\%$ of cases per family; under the stricter post hoc monotone ordering criterion evaluated on the three distorted levels $\{L,F,H\}$ alone ($L\ge F\ge H$ with $H<L$, one-sided Poisson-binomial amendment), \EsixPtwoMonoAll{} of \EsixPtwoLossyNAll{} lossy instances ($96.6\%$) satisfied the ordering (two three-way ties and one Beta reversal counted as failures; $\EsixPtwoPAll$).
 
 P3 (TV\textsubscript{B} aggravates loss) met the pre-specified criterion in all
 four families, but most successes were ties at $Q_2[\cdot]=100\%$;
@@ -577,8 +573,8 @@ $n_j^{\Ncand}(a)=b_j+r_j\,n_j^{\Nvia}(a)$.
   Across Table~\ref{tab:coding2x2}, continuous-azimuth coding alone accounts for
   the $\RaspLoss$~pp drop under $\Nvia$-site constants, while $\Ncand$-site
   constants add $\ResidualRefOptDelta$~pp optimal ($\ResidualRefGrdDelta$~pp
-  greedy) only when the coding is inconsistent (interaction $-4.0$~pp optimal,
-  $-17.4$~pp greedy). An earlier claim of asymmetric $r_j$ vs.\ $1/r_j$
+  greedy) only when the coding is inconsistent (interaction $-9.4$~pp optimal,
+  $-21.2$~pp greedy). An earlier claim of asymmetric $r_j$ vs.\ $1/r_j$
   directional loss stemmed from this unaligned coding and was withdrawn.
 \end{description}
 
@@ -969,7 +965,7 @@ each raw min--max column $\tilde{x}_j\in[0,1]$ by its Euclidean norm
 $\lVert\tilde{\mathbf{x}}_j\rVert_2$ ($\rho_j^A=1/\lVert\tilde{\mathbf{x}}_j\rVert_2$)
 and reverses cost criteria afterwards via $1-c_j$ in SAW or NIS/PIS bounds in
 TOPSIS. Complementing the raw Fogo matrix over $G_1\cup G_2$ via $1-\tilde{x}_j$
-prior to $L_2$ normalisation yields $\rho_j^B=1/\lVert 1-\tilde{\mathbf{x}}_j\rVert_2$
+prior to dividing by the $L_2$ norm yields $\rho_j^{G_1\cup G_2}=1/\lVert 1-\tilde{\mathbf{x}}_j\rVert_2$
 (converting $G_1$ into benefit orientation and $G_2$ into cost orientation
 before dividing by the $L_2$ norm, leaving $G_3$ unchanged; Table~\ref{tab:orient_conv}),
 whereas uniform pre-norm benefit orientation (Convention~B) divides already
@@ -1122,8 +1118,9 @@ metric grid via Horn/Sobel gradients (\texttt{aspect\_utils.aspect\_geographic};
 \texttt{EPSG:4326} baseline calculation ($46/601$ S-T admissible sites change
 SE-facing class; median azimuth shift $5.60^\circ$).
 For S-T, the \textit{aspect} criterion uses the same SE-facing binary encoding
-($90^\circ\le\theta\le180^\circ$, closed) and \texttt{slope\_aspect} reflection
-convention as Fogo.
+($90^\circ\le\theta\le180^\circ$, closed) stored via Fogo's reflected
+\texttt{slope\_aspect} azimuth (which leaves $[90^\circ,180^\circ]$ invariant
+about $135^\circ$).
 For S-N, criterion~C2 (\textit{Aspect}) uses the continuous cosine score
 $v(\theta)=(1-\cos(\theta-22.5^\circ))/2$ directly in benefit orientation
 (flat cells set to $0.5$), without binarisation or azimuth reflection.
@@ -1170,7 +1167,7 @@ A5 & Agricultural protection zones & $G_A$ & 0.0182 & 0.225 & 1.28 \\
 A6 & Distance to airport           & $G_A$ & 0.0362 & 0.146 & 0.83 \\
 A7 & Distance to protected areas   & $G_A$ & 0.0302 & 0.160 & 0.91 \\
 B1 & Hydrogeological unit          & $G_B$ & 0.2341 & 0.192 & 1.09 \\
-B2 & Distance to water points      & $G_B$ & \multicolumn{3}{c}{\textit{Dropped under fallback rule (2 OSM features)}} \\
+B2 & Distance to water points      & $G_B$ & \multicolumn{3}{c}{\textit{Dropped under fallback rule (2 OSM features $<$ 20; INGRH unavail.)}} \\
 B3 & Distance to streams           & $G_B$ & 0.1171 & 0.265 & 1.51 \\
 C1 & Slope                         & $G_C$ & 0.0848 & 0.157 & 0.89 \\
 C2 & Aspect                        & $G_C$ & 0.0283 & 0.109 & 0.62 \\
@@ -1332,7 +1329,7 @@ SD-2 (A5 excl.) & 2026-10-28 & Before MC &
   All-type exclusion made S-N degenerate ($N_\text{adm}=0$). &
   No (degeneracy) & None \\[2pt]
 SD-3 (A4 point) & 2026-10-28 & Before MC &
-  A4 cultural heritage: single-point $100$~m polygon centred at $(-23.605,\,14.922)$,
+  A4 cultural heritage: single-point $100$~m-radius circular buffer centred at $(-23.605,\,14.922)$,
   to which Cabral's $500$~m buffer applies for an effective $600$~m exclusion radius
   (Cidade Velha; UNESCO boundary shapefile unavailable). & No & None \\[2pt]
 SD-4 (Spacing) & 2026-10-28 & Before MC &
@@ -1377,9 +1374,6 @@ SD-16 (K5 $\kappa\!=\!\infty$) & 2026-10-28 & After seal &
   Deterministic $\kappa\!=\!\infty$ K5 check evaluated in Stage~4 from
   nominal weights. &
   After (Stage 4) & None (K5 descriptive) \\[2pt]
-SD-22 (Holm adj.) & 2026-11-04 & After eval &
-  Holm adjustment recomputed after verdicts were first obtained. &
-  After & One $p$-value \\[2pt]
 SD-17 (A6 buf.) & 2026-11-04 & After eval &
   Post-seal audit flagged omitted $3\,\mathrm{km}$ aerodrome buffer on A6,
   retaining $\SantSNExclRemovedA$ sites at $\SantSNExclAsixMin$--$\SantSNExclAsixMax\,\mathrm{m}$. &
@@ -1401,7 +1395,10 @@ SD-21 (Restored) & 2026-12-07 & Excl.\ amend &
   A6 $\ge 3{,}000\,\mathrm{m}$, sparse-feature rule omitting B2, $\SantSNm$ criteria,
   $N=\SantSNNadm$), projected UTM \texttt{EPSG:32627} aspect in S-T/S-N
   ($46/601$ S-T flips), and strict B1 mapping. &
-  Before rest. & $\mathrm{TV}_W$ in S-N drops to $0.0460<0.05$ (S2, S3a, S3b, S6, S7b $\to$ \textsc{Not Testable}; S1 $\to$ \textsc{Inconclusive}; S5, S7a \textsc{Confirmed}) \\
+  Before rest. & $\mathrm{TV}_W$ in S-N drops to $0.0460<0.05$ (S2, S3a, S3b, S6, S7b $\to$ \textsc{Not Testable}; S1 $\to$ \textsc{Inconclusive}; S5, S7a \textsc{Confirmed}) \\[2pt]
+SD-22 (Holm adj.) & 2026-11-04 & After eval &
+  Holm adjustment recomputed after verdicts were first obtained. &
+  After & One $p$-value \\
 \end{longtable}
 
 In the Fogo section, the E1-B zero-regret fraction was updated from
@@ -1607,7 +1604,7 @@ Table~\ref{tab:milp-cliques} separates dense and sparse regimes cleanly:
 on dense Fogo ($10\,\mathrm{km}$), clique inequalities reduce both HiGHS
 solve time and end-to-end runtime ($\MilpSwFogoTenKThreeClqTotalMs$\,ms vs.\
 $\MilpSwFogoTenKThreePwTotalMs$\,ms at $k=3$), whereas on sparser Santiago~S-T
-(whose pairwise LP gap is already $0.00\%$ at $k=3$) clique-cover setup
+(whose pairwise LP gap is already $0.00\%$ at $k=3$) clique-cover plus ILP solve
 ($\MilpSwSTTenKTenClqTotalMs$--$\MilpSwSTTenKFiveClqTotalMs$\,ms total across $k\in\{3,5,10\}$)
 runs slower end-to-end than the pairwise 0--1 ILP. Notice that clique cover
 can be reused across Monte Carlo weight draws on a fixed conflict graph.
@@ -1766,7 +1763,7 @@ TOPSIS & vec, opt & \textbf{\IdNadFogoTOPvecOptQthreeT} & \textbf{\IdNadFogoTOPv
 \end{tabular}
 \end{table*}
 
-Table~\ref{tab:ideal-nadir-supp} shows that tightening spans from $\Lambda_\ell$ to exact $k=3$ Pareto ideal--nadir ranges inflates $Q_3$ and $R$ uniformly across cells while leaving method regret orderings unchanged and flipping only the near-tied TOPSIS/vec optimal--greedy $Q_3$ pair on Fogo and Santiago~S-T.
+Table~\ref{tab:ideal-nadir-supp} shows that tightening spans from $\Lambda_\ell$ to exact $k=3$ Pareto ideal--nadir ranges inflates $Q_3$ and $R$ uniformly across cells while leaving method regret orderings unchanged, reversing only the Fogo TOPSIS/vec optimal--greedy $Q_3$ pair and leaving the near-tied Santiago~S-T pair nearly equal ($\IdNadSTTOPvecGrdQthreePF$ vs.\ $\IdNadSTTOPvecOptQthreePF$\,pp).
 
 \subsection{Parametric outranking and Santiago Convention~B}
 On Fogo ($\kappa=200$, $N_{\mathrm{draws}}=\ndraws$ draws; Table~\ref{tab:vikor-prom-supp}),
@@ -1793,7 +1790,7 @@ converging to affine min--max SAW equivalence at $(0,1.0)$
   $Q_2$ (\%), value regret $R$ (pp), and paired assembly 95\% CIs.}
 \label{tab:vikor-prom-supp}
 \scriptsize
-\begin{tabular}{@{}llrrrrrr@{}}
+\begin{tabular}{@{}llrrrrr@{}}
 \toprule
 Method & Setting & Grd $Q_2$ & Opt $Q_2$ & Opt$-$Grd (95\% CI) & Grd $R$ & Opt $R$ \\
 \midrule

@@ -139,7 +139,7 @@ Analytically, under additive aggregation and fixed-amplitude affine
 normalisation, effective weights scale as nominal weight times column
 amplitude; exact assembly is Pareto-efficient on all instances if and only if
 amplitudes are constant within each objective group. Empirically, under
-Convention~A against $\mathcal{F}_{\mathrm{mm}}$ on Fogo, pooled greedy
+Convention~A against $\mathcal{F}(\mathrm{mm})$ on Fogo, pooled greedy
 normalisation favours min--max by $\NormSigMin$--$\NormSigMax$~pp whenever
 detectable ($\kappa\le400$; at $\kappa=1000$, SAW favours vector by
 $\NormSAWKthousandAbs$~pp whereas TOPSIS favours min--max by
@@ -268,7 +268,7 @@ spaces, including Robust Portfolio Modelling \citep{Liesio2007,Liesio2008,Mild20
 SMAA-PO \citep{Yang2015SMAAPO}, multi-objective integer programming
 \citep{Carazo2010,Barbati2018,Barra2026}, and recent Choquet or fuzzy
 portfolio frameworks \citep{Brunelli2024,Banerjee2024,Souza2022}. Reviews by
-\citet{Liesio2021} and \citet{Salo2024} highlight the dominance of scalar
+\citet{Liesio2021} and \citet{Salo2024} document the dominance of scalar
 value aggregation; none integrates pairwise spatial dispersion across
 multi-objective MCDM method comparisons.
 
@@ -325,7 +325,7 @@ formalises next.
 \caption{Positioning of the present study relative to the closest lines of work.}
 \label{tab:closest}
 \centering\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.3cm}ccccc@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.5cm}ccccc@{}}
 \toprule
 Line of work & Representative studies & Multi-site & Spatial & Exact Pareto & Norm./agg. & Closed-form \\
              &                        & portfolio  & $r$-sep. & benchmark    & factorial  & mechanism \\
@@ -336,9 +336,11 @@ Portfolio decision analysis (RPM, SMAA-PO) & \citet{Liesio2007,Liesio2021,Barra2
 MCDM normalisation \& ranking benchmarks & \citet{Chakraborty2009,Salabun2020Sym,Ciardiello2023,ShyurShih2024} & No & No & No & Rank-only & No \\
 Bi-objective MIP siting \& dispersion & \citet{EiseltMarianov2014,Oh2023} & Yes & Partial & Bi-obj. & No & No \\
 GIS-MCDM \& NSGA-II landfill siting & \citet{Demesouka2019,Bechroune2024,AzancortNeto2026} & Partial & Partial & Heuristic & No & No \\
+\midrule
 Present paper & This study & Yes & Yes & Yes & Yes & Yes \\
 \bottomrule
-\end{tabular}
+\multicolumn{7}{@{}p{\textwidth}@{}}{\footnotesize \textit{Scalar}: exact programme in aggregated scalar value space; \textit{Bi-obj.}: exact two-objective frontier; \textit{Heuristic}: metaheuristic frontier approximation.} \\
+\end{tabular*}
 \end{table*}
 
 Table~\ref{tab:closest} confirms that no prior study combines combinatorial
@@ -397,7 +399,7 @@ weight $w_j$. The three group objectives are
   F_3(t) &= \sum_{i\in t}\sum_{j\in G_3} w_j\,c_j(i),
     && \text{(social safety, max)} \label{eq:F3}
 \end{align}
-written $\mathbf{F}(t;w)=(F_1,F_2,F_3)$ when highlighting weight dependence.
+written $\mathbf{F}(t;w)=(F_1,F_2,F_3)$ when marking weight dependence.
 
 \begin{table}[!t]
 \centering
@@ -519,7 +521,8 @@ azimuth~$\theta$ vs.\ $-0.102$ for $\theta_{\text{pub}}$; Supplementary
 Material). Because $135^\circ$ is the midpoint of $[90^\circ,180^\circ]$
 \citep[wind-driven SE-facing suitability from][]{Andrade2015}, the $n_1=94$
 SE-facing indicators and all factorial outputs are invariant; Section~\ref{sec:coding}
-uses geographic~$\theta$. Three missing entries (sites~41, 385, 429) are
+uses geographic~$\theta$. Three missing entries (sites~41 on
+\textit{roads}, 385 on \textit{urban}, and 429 on \textit{aero}) are
 imputed by $\Ncand$-site midpoints, leaving min--max bounds unchanged and
 never entering $\Fset(\wahp)$. Removing the $\Nexcl$ protected-area sites
 (\texttt{dist\_protected}$=0$) leaves $\Nvia=\Ncand-\Nexcl$ admissible
@@ -534,8 +537,8 @@ sites (Figure~\ref{fig:map}).
   Blue diamonds mark the portfolio $\{184,\,430,\,460\}$ returned by SAW under
   min--max normalisation with optimal assembly; dashed circles show the
   $d_{\min}=\dmin$~km separation radius around each selected site.
-  The green hatched polygon marks the central protected area encompassing
-  the $\Nexcl$ excluded candidates (WGS~84 / \texttt{EPSG:4326}).}
+  The translucent green polygon with a dashed border marks the central
+  protected area encompassing the $\Nexcl$ excluded candidates (WGS~84 / \texttt{EPSG:4326}).}
 \label{fig:map}
 \end{figure*}
 
@@ -559,18 +562,17 @@ Three normalisations are compared, spanning the standard taxonomies of
 \citet{Jahan2015} and \citet{Aytekin2021}:
 \begin{align}
   \text{min--max:} \quad &
-    c_j(i) = \frac{x_{ij}-\min_j}{\max_j-\min_j}, \label{eq:mm} \\
+    u_j(i) = \frac{x_{ij}-\min_j}{\max_j-\min_j}, \label{eq:mm} \\
   \text{vector:} \quad &
-    c_j(i) = \frac{\tilde{x}_{ij}}{\lVert\tilde{\mathbf{x}}_j\rVert_2},
+    u_j(i) = \frac{\tilde{x}_{ij}}{\lVert\tilde{\mathbf{x}}_j\rVert_2},
     \label{eq:vec}\\
   &\quad\tilde{x}_{ij} = \frac{x_{ij}-\min_k x_{kj}}{\max_k x_{kj}-\min_k x_{kj}},
     \notag\\
   \text{ranks:} \quad &
-    c_j(i) = \frac{r_j(i)}{N+1}, \label{eq:ranks}
+    u_j(i) = \frac{r_j(i)}{N+1}, \label{eq:ranks}
 \end{align}
-where $r_j(i)\in[1,N]$ are ascending benefit-oriented midranks (ascending, worst to best, ties averaged).
-Cost criteria are complemented in~\eqref{eq:mm} (subtracted from unity after
-normalisation) and assigned descending midranks in~\eqref{eq:ranks}.
+where $\tilde{x}_{ij}\in[0,1]$ is the raw min--max transform and $r_j(i)\in[1,N]$
+are ascending benefit-oriented midranks (worst to best, ties averaged), keeping $c_j(i)$ reserved for the oriented partial values of Section~\ref{sec:problem}. In the raw decision matrix, continuous $G_2$ distances, binarised \textit{aspect}, and $G_3$ criteria are already benefit-oriented, whereas $G_1$ criteria remain costs; thus~\eqref{eq:mm} defines $c_j(i)=u_j(i)$ on $G_1$ and $1-u_j(i)$ on continuous $G_2$, while orienting $G_1$ into benefit ($1-u_j(i)$) for SAW and assigning descending midranks to $G_1$ in~\eqref{eq:ranks}.
 For \textit{aspect}, the binarisation follows Table~\ref{tab:criteria};
 under vector normalisation its amplitude reduces to $1/\sqrt{n_1}$
 (Section~\ref{sec:three_norms}), whereas under rank normalisation the heavy tie
@@ -578,9 +580,10 @@ structure contracts its amplitude to $N/[2(N+1)]$ (Eq.~\eqref{eq:Arank_binary})
 rather than the tie-free continuous limit
 (Supplementary Figure~\ref{fig:binary_amplitude}).
 
-Under Convention~A, \eqref{eq:vec} normalises $\tilde{x}_j$ before
-complementation (matching classical TOPSIS orientation on normalised
-columns; \citealp{Hwang1981}), so $A_j=\rho_j=1/\lVert\tilde{\mathbf{x}}_j\rVert_2$;
+Under Convention~A, \eqref{eq:vec} divides $\tilde{x}_j$ by its $L_2$ norm before
+any orientation step (matching classical TOPSIS normalisation on raw columns;
+\citealp{Hwang1981}), complementing only raw $G_1$ columns afterwards via
+$1-u_j(i)$ in SAW while leaving $G_2$ and $G_3$ uncomplemented, so $A_j=\rho_j=1/\lVert\tilde{\mathbf{x}}_j\rVert_2$;
 Section~\ref{sec:alignment} contrasts this with uniform pre-norm benefit
 orientation (Convention~B), while Supplementary Table~\ref{tab:orient_conv}
 reports raw $G_1\cup G_2$ complementation amplitudes. Compared with raw
@@ -685,9 +688,7 @@ at rate $\Fmmsize/\Ntrios\approx\RandomAttainPct\%$ (cells span
 $\QtwoTOPSISvecOpt\%$--$100\%$). SAW/mm/opt satisfies $Q_2=1$, $Q_3=0$, and $R=0$ identically as a regression check.
 
 Pre-specified analysis fixes $Q_2$ as primary outcome ($Q_3$ secondary), paired bootstrap CIs ($B=10{,}000$
-replicates at $\kappa=200$ for the main contrasts and for the E1~P2 $Q_2$ test; $\nboot$ replicates at
-$\kappa=50$, for E1 regret contrasts, and on Santiago, with a $1/B$ minimum resolution floor for
-zero-crossing comparisons), and TOST equivalence for SAW$-$TOPSIS
+replicates for Table~\ref{tab:contrasts} at $\kappa=200$ and the E1~P2 $Q_2$ test; $\nboot$ replicates for all remaining bootstrap intervals and Holm $p$-values across $\kappa=50$, the $\kappa$ sweep, F8, VIKOR/PROMETHEE~II, E1 regret, and Santiago, with a $1/B$ one-sided resolution floor for zero-crossing comparisons), and TOST equivalence for SAW$-$TOPSIS
 against $\eqmargin=2.5$~pp ($\approx12$ of $\ndraws$ draws for $Q_2$;
 descriptive negligibility benchmark only for continuous $R$ and $Q_3$).
 
@@ -875,7 +876,7 @@ $\mathrm{TV}$ & & & 0.000 & $\TVvec$ & $\TVrnk$ & & \\
 \end{tabular}
 \end{table*}
 
-Comparing the two rightmost columns of Table~\ref{tab:amplitude} highlights how
+Comparing the two rightmost columns of Table~\ref{tab:amplitude} shows how
 tie concentration under vector normalisation amplifies \textit{perm} while
 midranks compress both \textit{perm} and \textit{aspect}; Figure~\ref{fig:slope_weights}
 visualises the resulting shifts across all eleven criteria.
@@ -1026,7 +1027,10 @@ $\tilde c_q(a)=\tfrac12$ for all $q$; and $\tilde c_q(a')=\tfrac12$ for all $q\n
 $w_j[\tilde c_j(a')-\tfrac12]=x=\tfrac{\eta}{2}(1+A_r/A_j)$ and
 $w_r[\tilde c_r(a')-\tfrac12]=y=-\eta$, choosing
 $0<\eta<\min\bigl(w_r/2,\,w_j/(1+A_r/A_j)\bigr)$ so that $\tilde c_j(a'),\tilde c_r(a')\in(0,1)$
-(which uses continuous interior perturbation and therefore excludes purely binary criteria from the necessity construction).
+(which uses continuous interior perturbation and therefore excludes purely
+binary criteria from the necessity construction; in Fogo, $G_2$ contains four
+continuous criteria alongside binary \textit{aspect}, so the construction still
+applies within every multi-criterion group).
 Because $w_q>0$, $A_q>0$, and
 $s(a)-s(a')=-(A_j x+A_r y)=\tfrac{\eta}{2}(A_r-A_j)>0$, the site scores strictly satisfy
 $s(z_0)<s(a')<s(a)<s(u)$ for every $u\in U$.
@@ -1180,7 +1184,9 @@ Section~\ref{sec:coding}.
   red crosses: dominated portfolios in~$\mathcal{A}'$.
   Panel~(a): siting cost ($F_1$) vs.\ environmental impact ($F_2$);
   (b): siting cost vs.\ social safety ($F_3$);
-  (c): environmental impact vs.\ social safety.
+  (c): environmental impact vs.\ social safety (labels denote SAW-g/o:
+  SAW greedy/optimal; TOP-m/vg/vo: TOPSIS min--max greedy, vector greedy/optimal;
+  VIK: VIKOR greedy; PROM: PROMETHEE~II greedy).
   $F_1$ and $F_2$ are minimised; $F_3$ is maximised.
   Portfolios inside the frontier in any panel may still be efficient in
   the full three-objective space; classification is based on
@@ -1257,7 +1263,7 @@ TOPSIS & mm, greedy   & $\QtwoTOPSISmmGrd$\% (\QtwoSETOPSISmmGrd)  & \RegrTOPSIS
 \end{tabular}
 \end{table*}
 
-Table~\ref{tab:contrasts} formalises the marginal and interaction contrasts
+Under $\kappa=200$ in Table~\ref{tab:factorial}, min--max cells attain $\QtwommGreedy\%$--$100\%$ for SAW and $\QtwoTOPSISmmGrd\%$--$\QtwoTOPSISmmOpt\%$ for TOPSIS, whereas vector normalisation reduces attainment to $\QtwovecOptimal\%$--$\QtwovecGreedy\%$ and $\QtwoTOPSISvecOpt\%$--$\QtwoTOPSISvecGrd\%$. Table~\ref{tab:contrasts} formalises the marginal and interaction contrasts
 underlying Table~\ref{tab:factorial} at both $\kappa=200$ and $\kappa=50$
 using paired draw-level bootstrap intervals.
 
@@ -1335,7 +1341,7 @@ $\PromOptKtwoQtwo\%$ optimal ($R=\PromOptKtwoR$~pp; gain $+\PromAsmDiffKtwo$~pp,
 CI $[\PromAsmCILoKtwo,\,\PromAsmCIHiKtwo]$; $\PromGrdKfiftyQtwo\%$ vs.\
 $\PromOptKfiftyQtwo\%$ at $\kappa=50$); narrow Type~V thresholds $(0.05,0.25)$
 drop attainment ($\PromMidGrd\%$/$\PromMidOpt\%$) below Type~I $(0,0)$
-($\PromTypeOneGrd\%$/$\PromTypeOneOpt\%$) by saturating small site differences
+($\PromTypeOneGrd\%$/$\PromTypeOneOpt\%$) by suppressing small site differences below $q=0.05$ and saturating differences above $p=0.25$
 before Type~III $(0,1.0)$ recovers exact affine SAW/min--max equivalence
 ($\PromAffineGrd\%$/$\PromAffineOpt\%$; Supplementary
 Table~\ref{tab:vikor-prom-supp}). Notably, Type~I PROMETHEE~II reproduces the
@@ -1450,10 +1456,10 @@ benefit and $G_2$ into cost) happens to dampen zero-inflated \textit{perm}
 SAW/vec to $\ConvBSawVecGrd\%$/$\ConvBSawVecOpt\%$ on Fogo
 ($\mathrm{TV}=\ConvBTV$; TOPSIS/vec $\ConvBTopVecGrd\%$/$\ConvBTopVecOpt\%$)
 and $\SantSTConvBGoneGtwoSawVecGrd\%$/$\SantSTConvBGoneGtwoSawVecOpt\%$ on S-T
-($\mathrm{TV}=\SantSTConvBGoneGtwoTV$; TOPSIS/vec
-$\SantSTConvBGoneGtwoTopVecGrd\%$/$\SantSTConvBGoneGtwoTopVecOpt\%$). This
-diagnostic confirms that vector gains come from jointly compressing extreme
-column amplitudes rather than from uniform benefit orientation, and is not
+(TOPSIS/vec $\SantSTConvBGoneGtwoTopVecGrd\%$/$\SantSTConvBGoneGtwoTopVecOpt\%$):
+on S-T, overall $\mathrm{TV}$ edges up slightly ($\SantSTConvBTV\to\SantSTConvBGoneGtwoTV$) only because between-group shift $\mathrm{TV}_B$ increases ($\SantSTConvBTVB\to\SantSTConvBGoneGtwoTVB$), whereas within-group distortion $\mathrm{TV}_W$ drops by $40\%$ ($\SantSTConvBTVW\to\SantSTConvBGoneGtwoTVW$), eliminating vector loss under Theorem~\ref{thm:groupconst}. This
+diagnostic confirms that vector gains come from jointly compressing within-group
+column amplitude spread rather than from uniform benefit orientation, and is not
 proposed as a coding convention.
 
 \subsection{Coding, reference sets, and shortfall}
@@ -1577,10 +1583,16 @@ $\EsixNinst$ instances in $\EsixNfam$ families (Experiment~E6; Supplementary
 Section~\ref{sec:e6}, Table~\ref{tab:e6-sens}), $r_s<0$ failed unconditionally
 in three continuous families ($\EsixPtwoPreregPctBeta$--$\EsixPtwoPreregPctUnif\%$
 vs.\ $\EsixPtwoPreregPctZinf\%$ zero-inflated) due to zero-loss draws. Across
-the $\EsixPtwoLossyNAll$ lossy instances, $r_s<0$ held in $100\%$ of instances
-within every family, whereas the stricter monotone ordering $L\ge F\ge H$
-($H<L$) held in $\EsixPtwoMonoAll/\EsixPtwoLossyNAll$ ($96.6\%$; two ties and
-one reversal, $\EsixPtwoPAll$). Meanwhile, P4 failed, and at
+the $\EsixPtwoLossyNAll$ lossy instances, Spearman $r_s<0$ over the four-level
+series $\{0,L,F,H\}$ held in $100\%$ of cases within every family because the
+P1-pinned baseline level ($Q_2=100\%$ at $\mathrm{TV}_W=0$) forces a negative
+correlation whenever positive loss occurs; over the three distorted levels
+$\{L,F,H\}$ alone, the monotone ordering $L\ge F\ge H$ ($H<L$) held in
+$\EsixPtwoMonoAll/\EsixPtwoLossyNAll$ instances ($96.6\%$; two three-way ties
+and one Beta reversal, $\EsixPtwoPAll$). Five post hoc E6 protocol amendments
+(lossy-instance conditioning, non-tied P3 filtering, pooled two-sided P4
+testing, $200$ draws per instance, and shifted-vector target sensitivity) are
+detailed in Supplementary Section~\ref{sec:e6}. Meanwhile, P4 failed, and at
 $\mathrm{TV}_W=\EsixTargetTVW$ zero-inflated losses ($\EsixLossZinfWinfF$~pp)
 were $\EsixLossLognRatio\times$--$\EsixLossBetaRatio\times$ those of continuous
 families ($\EsixLossBetaWinfF$--$\EsixLossLognWinfF$~pp).
@@ -1601,7 +1613,7 @@ and $\AggKonehundred$~pp ($\kappa=100$), through TOST equivalence at
 $\kappa=200$ ($\AggContrast$~pp, $p=\TOSTp$), to $\AggKfourhundred$~pp
 ($\kappa=400$) and $\AggKthousand$~pp ($\kappa=1000$; $5/6$ CIs exclude zero),
 returning to $0.0$~pp at nominal $\kappa\to\infty$ as SAW drops from
-$\SAWmeanKtwentyfive\%$ to $\SAWmeanKtwohundred\%$ while TOPSIS rises from
+$\SAWmeanKtwentyfive\%$ to $\SAWmeanKfourhundred\%$ ($\kappa=400$; $\SAWmeanKthousand\%$ at $\kappa=1000$) while TOPSIS rises from
 $\TOPmeanKtwentyfive\%$ to $\TOPmeanKthousand\%$ ($\TOPmeanKfifty\%$ at $\kappa=50$).
 Fixed-effects slopes on $N_{\mathrm{eff}}=1/\sum_j w_j^2$ within $\kappa$
 ($\NeffWithinSlope$~pp, CI $[\NeffWithinLo,\,\NeffWithinHi]$) oppose the
@@ -1612,8 +1624,8 @@ distinguishable from zero: $\NormKtwentyfive$~pp ($\kappa=25$),
 $+\NormGreedyContrastKfifty$~pp ($\kappa=50$), $\NormKfourhundred$~pp ($\kappa=400$),
 and non-significant $\NormKthousand$~pp at $\kappa=1000$. At $\kappa=1000$,
 SAW favours vector by $\NormSAWKthousandAbs$~pp ($\mathrm{SE}=\NormSAWKthousandSE$~pp),
-whereas TOPSIS still favours min--max by $\NormTOPKthousand$~pp; nominal
-$\kappa\to\infty$ ties at $0$).
+whereas TOPSIS still favours min--max ($\NormTOPKthousand$~pp); nominal
+$\kappa\to\infty$ ties at $0.0$~pp.
 Third, vector assembly (opt$-$grd) shifts from $+\AsmVecSAWKtwentyfiveMag$~pp
 (SAW at $\kappa=25$, CI $[\AsmVecSAWKtwentyfiveLo,\,\AsmVecSAWKtwentyfiveHi]$)
 to $-\AsmVecSAW$~pp / $-\AsmVecTOPSIS$~pp ($\kappa=200$) and
@@ -1623,7 +1635,8 @@ Across all $36$ exploratory intervals ($6\times 6$), $\ESevenUnadjSigCount/36$
 exclude zero, $\ESevenGlobalHolmSigCount/36$ survive global step-down Holm
 control ($m=36$), and $\ESevenHolmSigCount/36$ survive per-contrast Holm
 control ($m=6$: $\ESevenAggHolmSig/6$ aggregation, $\ESevenNormGrdHolmSig/6$
-greedy normalisation, and $\ESevenAsmMmTopHolmSig/6$ TOPSIS/mm assembly,
+greedy normalisation, $6/6$ optimal normalisation, $4/6$ SAW/vec assembly,
+$3/6$ TOPSIS/vec assembly, and $\ESevenAsmMmTopHolmSig/6$ TOPSIS/mm assembly,
 dropping only $\kappa=200$).
 
 In high-cardinality Experiment~E8 ($k\in\{5,10\}$), binary \citet{Benson1978}
@@ -1632,11 +1645,14 @@ Pareto-efficiency and minimax-gap MILPs over clique constraints~\eqref{eq:milp}
 Section~\ref{sec:e8-milp-supp}) confirm that vector loss persists above $k=3$
 (Supplementary Table~\ref{tab:e8-highk}). The MILPs match exhaustive $k=3$
 enumeration across $\EeightValDraws$ draws ($\EeightValChecked$ evaluations) to
-within $5\times 10^{-11}$. Under these larger portfolios, any draw where
-greedy scanning fails feasibility is counted as $0\%$ attainment in
-unconditional $Q_2$ (and omitted from conditional regret), and $d_{\min}$ is
-relaxed from $\dmin\;\mathrm{km}$ to $5\;\mathrm{km}$ on Fogo for $k=10$ because
-no ten-site portfolio is feasible at $10\;\mathrm{km}$
+within $5\times 10^{-11}$. Where greedy scanning exhibits $0\%$ infeasibility
+($d_{\min}=5\;\mathrm{km}$ on Fogo and Santiago~S-T), all $\EeightDraws$ draws
+enter $Q_2$ and $Q_3$; on Fogo at $d_{\min}=\dmin\;\mathrm{km}$ ($k=5$), where
+greedy assembly fails feasibility in $\EeightFogoDtenKfiveTopsisVectorGrdInfeas\%$--$\EeightFogoDtenKfiveSawVectorGrdInfeas\%$
+of draws, greedy $Q_2$ and minimax gap ($Q_3$) are omitted from
+Supplementary Table~\ref{tab:e8-highk} (leaving optimal assembly only); and
+$d_{\min}$ is relaxed to $5\;\mathrm{km}$ on Fogo for $k=10$ because no
+ten-site portfolio is feasible at $\dmin\;\mathrm{km}$
 (Supplementary Table~\ref{tab:milp-cliques}).
 
 On Fogo at $d_{\min}=5\;\mathrm{km}$, greedy SAW favours min--max by
@@ -1792,7 +1808,8 @@ distances via Remark~\ref{rem:exponent}, excluding non-linear outranking).
 Furthermore, Weitendorf's linear map reduces identically to min--max
 ($\mathrm{TV}=0$), leaving $\mathrm{TV}\in(0.10,0.30)$ unpopulated by standard
 rules unless amplitudes are interpolated continuously as $A_j(t)=\rho_j^t$
-(Supplementary Table~\ref{tab:external}).
+(not evaluated empirically here; Supplementary Table~\ref{tab:external} tests
+synthetic lognormal and bimodal marginals instead).
 
 Second, joint $(\mathrm{TV}_B,\mathrm{TV}_W)$ distributions in applied studies
 remain unknown. In 405 synthetic instances ($N\le200$, Experiment~E5, seven
@@ -1817,8 +1834,7 @@ software pipeline as S-T, substitutes the unavailable ZDTI layer~A2 via its
 fallback rule, and enforces Regadios agricultural exclusions
 ($\SantSNRegadiosPct\%$ area), while S-T's $p_{\max}^c$ fell outside S5's
 testability criterion. Under $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$, S2,
-S3a, S3b, S6, and S7b lay outside S-N's testability window; S1 remained
-inconclusive at $\kappa=25$ ($p_{\mathrm{Holm}}=\SantSNKfourHolmP$) and S7a was
+S3a, S3b, S6, and S7b lay outside S-N's testability window; S1 showed zero contrast at $\kappa=200$ ($\SantSNSoneDiff$~pp) while K4 stayed unconfirmed across $\kappa$ ($p_{\mathrm{Holm}}=\SantSNKfourHolmP$ at $\kappa=25$), and S7a was
 confirmed ($\SantSNSsvnaREoneB$~pp).
 
 Meanwhile, S-T ($N=\SantSTNadm$) serves as a methodological transfer benchmark
@@ -1826,8 +1842,8 @@ preserving Fogo admissibility rules; under an exploratory realistic-exclusion
 filter ($N=\SantSTExclN$; Supplementary Section~\ref{sec:sens-st-exclusions}),
 S1, S2, S3a, S6 (\MakeLowercase{\SantSTExclSsixResult}), S7a, and S7b keep
 their verdicts, whereas S3b shifts to \MakeLowercase{\SantSTExclSthreebResult}.
-On S-N heritage criterion~A4, the fallback proxy uses a $100$~m polygon
-around point $(-23.605,\,14.922)$, giving an effective $600$~m exclusion
+On S-N heritage criterion~A4, the fallback proxy uses a $100$~m-radius
+circular buffer around point $(-23.605,\,14.922)$, giving an effective $600$~m exclusion
 radius with Cabral's $500$~m buffer instead of the full $209.1$~ha UNESCO core
 and $1{,}795.6$~ha buffer zone. Wind-aspect coding also reflects prior authorial
 choices: $[90^\circ,180^\circ]$ SE in \citet{Andrade2015} on Fogo and S-T vs.\
@@ -1879,8 +1895,8 @@ confirmed, P3 falsified). Across exploratory weight dispersions
 and minimax-gap MILPs), pooled greedy normalisation under Convention~A
 against $\mathcal{F}(\mathrm{mm})$ consistently favoured min--max whenever
 detectable ($\NormSigMin$--$\NormSigMax$~pp on Fogo $\kappa\le400$ and on
-Santiago~S-T; at $\kappa=1000$, SAW flipped toward vector at
-$\NormSAWKthousand$~pp while TOPSIS remained at $\NormTOPKthousand$~pp),
+Santiago~S-T; at $\kappa=1000$, SAW flipped toward vector by
+$\NormSAWKthousandAbs$~pp while TOPSIS remained at $\NormTOPKthousand$~pp),
 whereas SAW--TOPSIS rankings reversed with $\kappa$, optimal vs.\ greedy
 reversals depended on instance geometry, and non-monotone criterion
 coding caused a $\RaspLoss$~pp drop independently of Theorem~\ref{thm:groupconst}
@@ -1948,20 +1964,20 @@ and GitHub.\footnote{\nolinkurl{github.com/Jazancort/NSGA2-GIS-Landfill-Optimiza
 The Santiago Island replication uses elevation data from ASTER GDEM~v3
 (NASA/METI/AIST/Japan Spacesystems and U.S./Japan ASTER Science Team, 2019;
 \url{https://doi.org/10.5067/ASTER/ASTGTM.003});
-vector infrastructure, coastline, primary stream (\texttt{waterways}), and land-use features extracted
+vector infrastructure, coastline, primary stream (\texttt{waterway}), and land-use features extracted
 from OpenStreetMap via Geofabrik
 (\url{https://download.geofabrik.de/africa/cabo-verde-latest.osm.pbf},
 snapshot 2026-10-27; \copyright~OpenStreetMap contributors, ODbL);
 the AHP weight vector and geological/lithological classification scheme (B1) for the S-N branch directly from \citet{Cabral2012} (Annex~C);
-administrative boundaries, protected areas, geology (\texttt{geologia}),
-contingency stream layer (\texttt{ribeiras}), urban-locality layers
+administrative boundaries, protected areas, geology (\texttt{geologia\_santiago}),
+contingency stream layer (\texttt{ribeiras\_e\_eixos\_principais\_agua0}), urban-locality layers
 (\texttt{divisao\_admin}: \texttt{bairro\_cidade}, \texttt{bairro\_vila},
 \texttt{cidade}), and irrigated agricultural perimeters
 (\texttt{carta\_agricola\_st}, class \texttt{Regadios}) from the IDECV WFS
 service (\url{https://idecv.cv}, accessed 2026-10-27);
 and the Cidade Velha cultural-heritage reference point (UNESCO World Heritage
 Property~1310, inscribed 2009; \url{https://whc.unesco.org/en/list/1310},
-approximated by a $100$~m polygon centred at $(-23.605,\,14.922)$, to which the
+approximated by a $100$~m-radius circular buffer centred at $(-23.605,\,14.922)$, to which the
 Cabral~$500$~m exclusion buffer applies for an effective $600$~m radius, in
 \texttt{scripts/santiago\_extract.py}). Code and author-computed derivative
 tables are released under the MIT licence, whereas derived OpenStreetMap

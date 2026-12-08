@@ -235,10 +235,10 @@
             "R_opt_mean": 2.65,
             "mean_diff_R_grd_minus_opt": 0.0,
             "ci": [
-              -0.0,
+              0.0,
               0.0
             ],
-            "p_one_sided": 0.0405
+            "p_one_sided": 1.0
           }
         },
         "result": "NOT CONFIRMED",
@@ -556,10 +556,10 @@
     ]
   },
   "B_BOOT": 2000,
-  "elapsed_s": 454.9,
+  "elapsed_s": 174.7,
   "provenance": {
     "script": "evaluate_santiago_predictions.py",
-    "git_commit": "99e59e0029fa0ae260503fcd6f6b2cfd58577976",
+    "git_commit": "90f77b13c818777bb0e3f00656dd7630406c63f3",
     "repo_clean": false,
     "sealed_csvs": {
       "mc_ST_raw.csv": "df9a1ad0fdcca3ec3cf33e560fd25363bdc074838752f82ae3020d36472f6969",

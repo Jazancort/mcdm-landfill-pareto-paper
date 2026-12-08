@@ -177,9 +177,10 @@ def compute_value_regret(
         f"[EVAL-R {label}] Gate 4e PRE: E1-M amplitude A_M != ones."
     )
     if use_gpu:
-        X_trio_e1b = X_trio * A_B
-        X_trio_e1w = X_trio * A_W
-        X_trio_e1v = X_trio * A_V
+        import cupy as cp
+        _gd["A_B"] = cp.asarray(A_B)
+        _gd["A_W"] = cp.asarray(A_W)
+        _gd["A_V"] = cp.asarray(A_V)
 
     R_mm_opt  = np.zeros(B, dtype=np.float64)
     R_vec_grd = np.zeros(B, dtype=np.float64)
@@ -222,9 +223,9 @@ def compute_value_regret(
             V_vec_sites = cp.asnumpy((_gd["X_mm"] * _gd["rho_j"] * w_gpu).sum(1))
             opt_vec_idx = int(cp.argmax((_gd["X_trio_rho"] * w_gpu).sum(1)))
             v_opt_vec = float(V_all[opt_vec_idx])
-            opt_e1b_idx = int(np.argmax((X_trio_e1b * w).sum(1)))
-            opt_e1w_idx = int(np.argmax((X_trio_e1w * w).sum(1)))
-            opt_e1v_idx = int(np.argmax((X_trio_e1v * w).sum(1)))
+            opt_e1b_idx = int(cp.argmax((_gd["X_trio"] * (w_gpu * _gd["A_B"])).sum(1)))
+            opt_e1w_idx = int(cp.argmax((_gd["X_trio"] * (w_gpu * _gd["A_W"])).sum(1)))
+            opt_e1v_idx = int(cp.argmax((_gd["X_trio"] * (w_gpu * _gd["A_V"])).sum(1)))
             opt_e1m_idx = opt_mm_idx
             v_e1b = float(V_all[opt_e1b_idx])
             v_e1w = float(V_all[opt_e1w_idx])

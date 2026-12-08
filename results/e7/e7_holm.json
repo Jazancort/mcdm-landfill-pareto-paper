@@ -579,9 +579,9 @@
     {
       "branch": "S-T",
       "test": "S6-k200",
-      "p_raw": 0.0405,
+      "p_raw": 1.0,
       "status": "NOT CONFIRMED",
-      "p_holm_global": 0.5265,
+      "p_holm_global": 1.0,
       "sig_holm_global": false
     },
     {
@@ -613,7 +613,7 @@
       "test": "S1-k100",
       "p_raw": 0.048,
       "status": "INCONCLUSIVE",
-      "p_holm_global": 0.576,
+      "p_holm_global": 0.624,
       "sig_holm_global": false
     },
     {

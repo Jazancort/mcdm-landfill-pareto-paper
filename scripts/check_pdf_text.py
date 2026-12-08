@@ -84,6 +84,7 @@ def check_pdf_must_fail() -> None:
         (r"leaving\s+affine\s+proportionality\s+intact", "R15-P0-5: false claim that 473-site normalisation leaves affine proportionality intact"),
         (r"favours\s+vector\s+by\s+[-\u2212]", "R15-P1-2: double-negative 'favours vector by -X pp'"),
         (r"Andrade\s*\(2015\)", "R15-P1-8: manual 'Andrade (2015)' instead of BibTeX citation"),
+        (r"\bamendment\s+A\d+\b", "R16-P2-1: internal 'amendment A5' leaked into main.pdf"),
         (r"Grant\s+001", "R15-P1-17: 'Grant 001' instead of CAPES 'Finance Code 001'"),
         (r"regardless\s+of\s+weight\s+dispersion", "R15-P0-2: circular unconditional min--max SAW recommendation"),
         (r"Type\s+V\s+\(0,\s*1\.0\)", "R15-P1-19: PROMETHEE (0, 1.0) mislabelled Type V instead of Type III"),
@@ -228,7 +229,7 @@ def check_supp_crossrefs() -> None:
     suppl_labels = set(re.findall(r"\\label\{([^}]+)\}", suppl_text))
     for tex_name in ("main.tex", "santiago.tex"):
         txt = (MSRC / tex_name).read_text(encoding="utf-8")
-        refs = re.findall(r"Supplementary\s+(?:Table|Figure|Section|Material)[^.\n]*?\\ref\{([^}]+)\}", txt)
+        refs = re.findall(r"Supplementary[\s\n]+(?:Table|Figure|Section|Material)[^.]*?\\ref\{([^}]+)\}", txt, re.S)
         for lbl in refs:
             if lbl not in suppl_labels:
                 FAILS.append(f"{tex_name}: Supplementary \\ref{{{lbl}}} not found in supplementary.tex or results/*.tex")
