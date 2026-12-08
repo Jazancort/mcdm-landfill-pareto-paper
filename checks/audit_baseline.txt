@@ -1,173 +1,172 @@
   main.tex:209  '0.075'       w_aspect = 0.075 (AHP weight, Andrade2015 Table 5)
   main.tex:278  '288'         288 multi-objective facility location studies reviewed in Fugaro2026
-  main.tex:384  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:401  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:430  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:464  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:495  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:511  '270'         reflected convention theta_pub = (270 - theta) mod 360 (AzancortNeto2026 dataset)
-  main.tex:512  '0.805'       mean cosine between aspect and summit-to-site bearing for theta from DEM (structural verification)
-  main.tex:513  '-0.102'      mean cosine for theta_pub (reflected convention, structural verification)
-  main.tex:514  '135'         reflection axis 135 degrees = midpoint of SE-facing interval [90,180] (structural)
-  main.tex:517  '41'          site 41 has missing roads value (structural, AzancortNeto2026)
-  main.tex:517  '385'         site 385 has missing urban distance value (structural, AzancortNeto2026)
-  main.tex:517  '429'         site 429 has missing aerodromes value (structural, AzancortNeto2026)
-  main.tex:520  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:583  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:596  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:599  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:607  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:621  '0.2'         Q3 below 0.2% in every min-max cell (structural, from macros QthreeSAWmmGrdPct=0.18)
-  main.tex:636  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:657  '0.15'        w_j=0.15 used as generic example in Dirichlet SD formula (illustrative)
-  main.tex:677  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:678  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:690  '2.90'        approximately 2.90e6 feasible trios from all Ncand candidates (AzancortNeto2026)
-  main.tex:721  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:755  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:757  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:818  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
-  main.tex:832  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
-  main.tex:833  '0.547'       A_j^rank for perm = 0.547 (structural, from amplitudes.json)
-  main.tex:834  '0.499'       A_j^rank for binary criterion = N/[2(N+1)] approx 0.499 (structural formula)
-  main.tex:844  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
-  main.tex:845  '0.499'       A_j^rank for binary criterion = N/[2(N+1)] approx 0.499 (structural formula)
-  main.tex:846  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
-  main.tex:846  '0.547'       A_j^rank for perm = 0.547 (structural, from amplitudes.json)
-  main.tex:855  '0.152'       w_perm = 0.152 (AHP weight, Andrade2015 Table 5)
-  main.tex:855  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:855  '0.583'       rho_perm = 0.583 = 1/L2(mm_perm) (structural, from amplitudes.json)
-  main.tex:855  '0.547'       A_j^rank for perm = 0.547 (structural, from amplitudes.json)
-  main.tex:855  '0.62'        factor 0.62x deflation of perm under rank normalisation (structural, from amplitudes.json)
-  main.tex:856  '0.113'       w_slope = 0.113 (AHP weight, Andrade2015 Table 5)
-  main.tex:856  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:856  '0.139'       rho_slope = 0.139 (structural, from amplitudes.json)
-  main.tex:856  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
-  main.tex:856  '0.68'        w_eff/w for slope under vector (structural)
-  main.tex:856  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
-  main.tex:857  '0.030'       w_roads = 0.030 (AHP weight, Andrade2015 Table 5)
-  main.tex:857  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:857  '0.206'       rho_roads = 0.206 (structural, from amplitudes.json)
-  main.tex:857  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
-  main.tex:857  '1.02'        w_eff/w for roads under vector (structural)
-  main.tex:857  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
-  main.tex:858  '0.091'       w_rivers = 0.091 (AHP weight, Andrade2015 Table 5)
-  main.tex:858  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:858  '0.265'       rho_rivers = 0.265 (structural, from amplitudes.json)
-  main.tex:858  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
-  main.tex:858  '1.31'        w_eff/w for rivers under vector (structural)
-  main.tex:858  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
-  main.tex:859  '0.075'       w_aspect = 0.075 (AHP weight, Andrade2015 Table 5)
-  main.tex:859  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:859  '0.103'       rho_aspect = 0.103 = 1/sqrt(94) (structural, from amplitudes.json)
-  main.tex:859  '0.499'       A_j^rank for binary criterion = N/[2(N+1)] approx 0.499 (structural formula)
-  main.tex:860  '0.069'       w_coast = 0.069 (AHP weight, Andrade2015 Table 5)
-  main.tex:860  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:860  '0.131'       rho_coast = 0.131 (structural, from amplitudes.json)
-  main.tex:860  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
-  main.tex:860  '0.64'        w_eff/w for coast under vector (structural)
-  main.tex:860  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
-  main.tex:861  '0.066'       w_protected = 0.066 (AHP weight, Andrade2015 Table 5)
+  main.tex:388  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:405  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:434  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
+  main.tex:469  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:500  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:516  '270'         reflected convention theta_pub = (270 - theta) mod 360 (AzancortNeto2026 dataset)
+  main.tex:517  '0.805'       mean cosine between aspect and summit-to-site bearing for theta from DEM (structural verification)
+  main.tex:518  '-0.102'      mean cosine for theta_pub (reflected convention, structural verification)
+  main.tex:519  '135'         reflection axis 135 degrees = midpoint of SE-facing interval [90,180] (structural)
+  main.tex:522  '41'          site 41 has missing roads value (structural, AzancortNeto2026)
+  main.tex:522  '385'         site 385 has missing urban distance value (structural, AzancortNeto2026)
+  main.tex:522  '429'         site 429 has missing aerodromes value (structural, AzancortNeto2026)
+  main.tex:525  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:588  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:603  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:606  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:614  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:628  '0.2'         Q3 below 0.2% in every min-max cell (structural, from macros QthreeSAWmmGrdPct=0.18)
+  main.tex:644  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:665  '0.15'        w_j=0.15 used as generic example in Dirichlet SD formula (illustrative)
+  main.tex:685  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:698  '2.90'        approximately 2.90e6 feasible trios from all Ncand candidates (AzancortNeto2026)
+  main.tex:727  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:761  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:763  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:824  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
+  main.tex:838  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
+  main.tex:839  '0.547'       A_j^rank for perm = 0.547 (structural, from amplitudes.json)
+  main.tex:840  '0.499'       A_j^rank for binary criterion = N/[2(N+1)] approx 0.499 (structural formula)
+  main.tex:850  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
+  main.tex:851  '0.499'       A_j^rank for binary criterion = N/[2(N+1)] approx 0.499 (structural formula)
+  main.tex:852  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
+  main.tex:852  '0.547'       A_j^rank for perm = 0.547 (structural, from amplitudes.json)
+  main.tex:861  '0.152'       w_perm = 0.152 (AHP weight, Andrade2015 Table 5)
   main.tex:861  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:861  '0.105'       rho_protected = 0.105 (structural, from amplitudes.json)
-  main.tex:861  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
-  main.tex:861  '0.52'        w_eff/w for protected under vector (structural)
-  main.tex:861  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
-  main.tex:862  '0.055'       w_wells = 0.055 (AHP weight, Andrade2015 Table 5)
+  main.tex:861  '0.583'       rho_perm = 0.583 = 1/L2(mm_perm) (structural, from amplitudes.json)
+  main.tex:861  '0.547'       A_j^rank for perm = 0.547 (structural, from amplitudes.json)
+  main.tex:861  '0.62'        factor 0.62x deflation of perm under rank normalisation (structural, from amplitudes.json)
+  main.tex:862  '0.113'       w_slope = 0.113 (AHP weight, Andrade2015 Table 5)
   main.tex:862  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:862  '0.084'       rho_wells = 0.084 (structural, from amplitudes.json)
+  main.tex:862  '0.139'       rho_slope = 0.139 (structural, from amplitudes.json)
   main.tex:862  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
-  main.tex:862  '0.41'        w_eff/w for wells under vector (structural)
+  main.tex:862  '0.68'        w_eff/w for slope under vector (structural)
   main.tex:862  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
-  main.tex:863  '0.166'       w_urban = 0.166 (AHP weight, Andrade2015 Table 5)
+  main.tex:863  '0.030'       w_roads = 0.030 (AHP weight, Andrade2015 Table 5)
   main.tex:863  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:863  '0.107'       rho_urban = 0.107 (structural, from amplitudes.json)
-  main.tex:863  '0.989'       A_j^rank for urban = 0.989 (structural, from amplitudes.json)
-  main.tex:863  '1.11'        w_eff/w for urban/cult under rank (structural, from amplitudes.json)
-  main.tex:864  '0.102'       w_aero = 0.102 (AHP weight, Andrade2015 Table 5)
+  main.tex:863  '0.206'       rho_roads = 0.206 (structural, from amplitudes.json)
+  main.tex:863  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
+  main.tex:863  '1.02'        w_eff/w for roads under vector (structural)
+  main.tex:863  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
+  main.tex:864  '0.091'       w_rivers = 0.091 (AHP weight, Andrade2015 Table 5)
   main.tex:864  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:864  '0.088'       rho_aero = 0.088 (structural, from amplitudes.json)
+  main.tex:864  '0.265'       rho_rivers = 0.265 (structural, from amplitudes.json)
   main.tex:864  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
-  main.tex:864  '0.43'        w_eff/w for aero under vector (structural)
+  main.tex:864  '1.31'        w_eff/w for rivers under vector (structural)
   main.tex:864  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
-  main.tex:865  '0.081'       w_cult = 0.081 (AHP weight, Andrade2015 Table 5)
+  main.tex:865  '0.075'       w_aspect = 0.075 (AHP weight, Andrade2015 Table 5)
   main.tex:865  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
-  main.tex:865  '0.171'       rho_cult = 0.171 (structural, from amplitudes.json)
-  main.tex:865  '0.981'       A_j^rank for cult = 0.981 (structural, from amplitudes.json)
-  main.tex:865  '0.85'        w_eff/w for cult under vector (structural)
-  main.tex:865  '1.11'        w_eff/w for urban/cult under rank (structural, from amplitudes.json)
-  main.tex:867  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
-  main.tex:888  '0.616'       factor 0.616x deflation of perm effective weight under rank normalisation (structural)
-  main.tex:888  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
-  main.tex:1055  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1056  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1146  '0.1273'      F1 for SAW/mm/greedy portfolio {184,279,320} (tab:canonical, AzancortNeto2026)
-  main.tex:1146  '0.5963'      F2 for SAW/mm/greedy portfolio {184,279,320} (tab:canonical, AzancortNeto2026)
-  main.tex:1146  '0.6207'      F3 for SAW/mm/greedy portfolio {184,279,320} (tab:canonical, AzancortNeto2026)
-  main.tex:1146  '0.032'       gap for SAW/mm/greedy portfolio (tab:canonical, AzancortNeto2026)
-  main.tex:1147  '0.0811'      F1 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
-  main.tex:1147  '0.5568'      F2 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
-  main.tex:1147  '0.6170'      F3 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
-  main.tex:1147  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
-  main.tex:1148  '0.1113'      F1 for TOPSIS/vec/greedy portfolio {233,320,355} (tab:canonical)
-  main.tex:1148  '0.5669'      F2 for TOPSIS/vec/greedy portfolio {233,320,355} (tab:canonical)
-  main.tex:1148  '0.5358'      F3 for TOPSIS/vec/greedy portfolio {233,320,355} (tab:canonical)
-  main.tex:1148  '0.048'       gap for TOPSIS/vec/greedy portfolio (tab:canonical)
-  main.tex:1149  '0.0865'      F1 for TOPSIS/vec/optimal portfolio {227,233,345} (tab:canonical)
-  main.tex:1149  '0.5955'      F2 for TOPSIS/vec/optimal portfolio {227,233,345} (tab:canonical)
-  main.tex:1149  '0.5715'      F3 for TOPSIS/vec/optimal portfolio {227,233,345} (tab:canonical)
-  main.tex:1149  '0.024'       gap for TOPSIS/vec/optimal portfolio (tab:canonical)
-  main.tex:1150  '0.1104'      F1 for TOPSIS/mm/greedy portfolio {184,227,460} (tab:canonical)
-  main.tex:1150  '0.6712'      F2 for TOPSIS/mm/greedy portfolio {184,227,460} (tab:canonical)
-  main.tex:1150  '0.6883'      F3 for TOPSIS/mm/greedy portfolio {184,227,460} (tab:canonical)
-  main.tex:1150  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
-  main.tex:1151  '0.1190'      F1 for VIKOR/greedy portfolio {233,279,320} (tab:canonical)
-  main.tex:1151  '0.5819'      F2 for VIKOR/greedy portfolio {233,279,320} (tab:canonical)
-  main.tex:1151  '0.5879'      F3 for VIKOR/greedy portfolio {233,279,320} (tab:canonical)
-  main.tex:1151  '0.052'       gap for VIKOR/greedy portfolio (tab:canonical)
-  main.tex:1152  '0.0447'      F1 for PROMETHEE/greedy portfolio {51,233,345} (tab:canonical)
-  main.tex:1152  '0.5900'      F2 for PROMETHEE/greedy portfolio {51,233,345} (tab:canonical)
-  main.tex:1152  '0.4852'      F3 for PROMETHEE/greedy portfolio {51,233,345} (tab:canonical)
-  main.tex:1152  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
-  main.tex:1154  '0.0811'      F1 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
-  main.tex:1154  '0.5568'      F2 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
-  main.tex:1154  '0.6170'      F3 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
-  main.tex:1154  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
-  main.tex:1205  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
-  main.tex:1287  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1298  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1331  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1333  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1338  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1441  '0.583'       rho_perm = 0.583 = 1/L2(mm_perm) (structural, from amplitudes.json)
-  main.tex:1441  '0.052'       gap for VIKOR/greedy portfolio (tab:canonical)
-  main.tex:1441  '0.265'       rho_rivers = 0.265 (structural, from amplitudes.json)
-  main.tex:1454  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1456  '359'         example azimuth near 360 degrees (illustrative, structural)
-  main.tex:1508  '302'         draw 302 used as concrete example of greedy shortfall (illustrative)
-  main.tex:1537  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1538  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1539  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1542  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:865  '0.103'       rho_aspect = 0.103 = 1/sqrt(94) (structural, from amplitudes.json)
+  main.tex:865  '0.499'       A_j^rank for binary criterion = N/[2(N+1)] approx 0.499 (structural formula)
+  main.tex:866  '0.069'       w_coast = 0.069 (AHP weight, Andrade2015 Table 5)
+  main.tex:866  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
+  main.tex:866  '0.131'       rho_coast = 0.131 (structural, from amplitudes.json)
+  main.tex:866  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
+  main.tex:866  '0.64'        w_eff/w for coast under vector (structural)
+  main.tex:866  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
+  main.tex:867  '0.066'       w_protected = 0.066 (AHP weight, Andrade2015 Table 5)
+  main.tex:867  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
+  main.tex:867  '0.105'       rho_protected = 0.105 (structural, from amplitudes.json)
+  main.tex:867  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
+  main.tex:867  '0.52'        w_eff/w for protected under vector (structural)
+  main.tex:867  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
+  main.tex:868  '0.055'       w_wells = 0.055 (AHP weight, Andrade2015 Table 5)
+  main.tex:868  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
+  main.tex:868  '0.084'       rho_wells = 0.084 (structural, from amplitudes.json)
+  main.tex:868  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
+  main.tex:868  '0.41'        w_eff/w for wells under vector (structural)
+  main.tex:868  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
+  main.tex:869  '0.166'       w_urban = 0.166 (AHP weight, Andrade2015 Table 5)
+  main.tex:869  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
+  main.tex:869  '0.107'       rho_urban = 0.107 (structural, from amplitudes.json)
+  main.tex:869  '0.989'       A_j^rank for urban = 0.989 (structural, from amplitudes.json)
+  main.tex:869  '1.11'        w_eff/w for urban/cult under rank (structural, from amplitudes.json)
+  main.tex:870  '0.102'       w_aero = 0.102 (AHP weight, Andrade2015 Table 5)
+  main.tex:870  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
+  main.tex:870  '0.088'       rho_aero = 0.088 (structural, from amplitudes.json)
+  main.tex:870  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
+  main.tex:870  '0.43'        w_eff/w for aero under vector (structural)
+  main.tex:870  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
+  main.tex:871  '0.081'       w_cult = 0.081 (AHP weight, Andrade2015 Table 5)
+  main.tex:871  '1.000'       top-100 rank agreement = 1.000 under min-max (structural verification)
+  main.tex:871  '0.171'       rho_cult = 0.171 (structural, from amplitudes.json)
+  main.tex:871  '0.981'       A_j^rank for cult = 0.981 (structural, from amplitudes.json)
+  main.tex:871  '0.85'        w_eff/w for cult under vector (structural)
+  main.tex:871  '1.11'        w_eff/w for urban/cult under rank (structural, from amplitudes.json)
+  main.tex:873  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
+  main.tex:894  '0.616'       factor 0.616x deflation of perm effective weight under rank normalisation (structural)
+  main.tex:894  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
+  main.tex:1061  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1062  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1152  '0.1273'      F1 for SAW/mm/greedy portfolio {184,279,320} (tab:canonical, AzancortNeto2026)
+  main.tex:1152  '0.5963'      F2 for SAW/mm/greedy portfolio {184,279,320} (tab:canonical, AzancortNeto2026)
+  main.tex:1152  '0.6207'      F3 for SAW/mm/greedy portfolio {184,279,320} (tab:canonical, AzancortNeto2026)
+  main.tex:1152  '0.032'       gap for SAW/mm/greedy portfolio (tab:canonical, AzancortNeto2026)
+  main.tex:1153  '0.0811'      F1 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
+  main.tex:1153  '0.5568'      F2 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
+  main.tex:1153  '0.6170'      F3 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
+  main.tex:1153  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
+  main.tex:1154  '0.1113'      F1 for TOPSIS/vec/greedy portfolio {233,320,355} (tab:canonical)
+  main.tex:1154  '0.5669'      F2 for TOPSIS/vec/greedy portfolio {233,320,355} (tab:canonical)
+  main.tex:1154  '0.5358'      F3 for TOPSIS/vec/greedy portfolio {233,320,355} (tab:canonical)
+  main.tex:1154  '0.048'       gap for TOPSIS/vec/greedy portfolio (tab:canonical)
+  main.tex:1155  '0.0865'      F1 for TOPSIS/vec/optimal portfolio {227,233,345} (tab:canonical)
+  main.tex:1155  '0.5955'      F2 for TOPSIS/vec/optimal portfolio {227,233,345} (tab:canonical)
+  main.tex:1155  '0.5715'      F3 for TOPSIS/vec/optimal portfolio {227,233,345} (tab:canonical)
+  main.tex:1155  '0.024'       gap for TOPSIS/vec/optimal portfolio (tab:canonical)
+  main.tex:1156  '0.1104'      F1 for TOPSIS/mm/greedy portfolio {184,227,460} (tab:canonical)
+  main.tex:1156  '0.6712'      F2 for TOPSIS/mm/greedy portfolio {184,227,460} (tab:canonical)
+  main.tex:1156  '0.6883'      F3 for TOPSIS/mm/greedy portfolio {184,227,460} (tab:canonical)
+  main.tex:1156  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
+  main.tex:1157  '0.1190'      F1 for VIKOR/greedy portfolio {233,279,320} (tab:canonical)
+  main.tex:1157  '0.5819'      F2 for VIKOR/greedy portfolio {233,279,320} (tab:canonical)
+  main.tex:1157  '0.5879'      F3 for VIKOR/greedy portfolio {233,279,320} (tab:canonical)
+  main.tex:1157  '0.052'       gap for VIKOR/greedy portfolio (tab:canonical)
+  main.tex:1158  '0.0447'      F1 for PROMETHEE/greedy portfolio {51,233,345} (tab:canonical)
+  main.tex:1158  '0.5900'      F2 for PROMETHEE/greedy portfolio {51,233,345} (tab:canonical)
+  main.tex:1158  '0.4852'      F3 for PROMETHEE/greedy portfolio {51,233,345} (tab:canonical)
+  main.tex:1158  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
+  main.tex:1160  '0.0811'      F1 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
+  main.tex:1160  '0.5568'      F2 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
+  main.tex:1160  '0.6170'      F3 for SAW/mm/optimal portfolio {184,430,460} (tab:canonical, AzancortNeto2026)
+  main.tex:1160  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
+  main.tex:1211  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
+  main.tex:1293  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1304  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1337  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1339  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1344  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1449  '0.583'       rho_perm = 0.583 = 1/L2(mm_perm) (structural, from amplitudes.json)
+  main.tex:1449  '0.052'       gap for VIKOR/greedy portfolio (tab:canonical)
+  main.tex:1449  '0.265'       rho_rivers = 0.265 (structural, from amplitudes.json)
+  main.tex:1462  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1464  '359'         example azimuth near 360 degrees (illustrative, structural)
+  main.tex:1514  '302'         draw 302 used as concrete example of greedy shortfall (illustrative)
+  main.tex:1543  '0'           exit code 0 in code availability section (technical description, not a result)
   main.tex:1544  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1557  '0.295'       S=0.295*f1+0.356*f2+0.349*(1-f3) coefficient for f1 (AzancortNeto2026 Table 10)
-  main.tex:1557  '0.544'       weight of G1 under E1-B amplitudes (from 0.295 to 0.544, post hoc)
-  main.tex:1588  '0.03'        SD(w_i) approx 0.03 at kappa=25 for w_j=0.15 (structural Dirichlet formula)
-  main.tex:1588  '0.07'        SD(w_i) approx 0.07 at kappa=25 for w_j=0.15 (structural Dirichlet formula)
-  main.tex:1588  '0.005'       SD(w_i) approx 0.005 at kappa=1000 for w_j=0.15 (structural Dirichlet formula)
-  main.tex:1588  '0.012'       SD(w_i) approx 0.012 at kappa=1000 for w_j=0.15 (structural Dirichlet formula)
-  main.tex:1610  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1748  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1772  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
-  main.tex:1796  '0.1'         TV_W increment = 0.1 units (E5 slope description, structural)
-  main.tex:1888  '0'           exit code 0 in code availability section (technical description, not a result)
-  main.tex:1917  '001'         CAPES Finance Code 001 (administrative metadata, funding section)
-  main.tex:1921  '40900'       CNPq Grant number prefix 409001/2024-4 (funding section, administrative)
-  main.tex:1921  '024'         CNPq Grant number suffix 409001/2024-4 (funding section, administrative)
-  main.tex:1931  '244943'      CNPq research group ID 244943 (acknowledgements section, administrative)
-  main.tex:1961  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1545  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1548  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1550  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1563  '0.295'       S=0.295*f1+0.356*f2+0.349*(1-f3) coefficient for f1 (AzancortNeto2026 Table 10)
+  main.tex:1563  '0.544'       weight of G1 under E1-B amplitudes (from 0.295 to 0.544, post hoc)
+  main.tex:1594  '0.03'        SD(w_i) approx 0.03 at kappa=25 for w_j=0.15 (structural Dirichlet formula)
+  main.tex:1594  '0.07'        SD(w_i) approx 0.07 at kappa=25 for w_j=0.15 (structural Dirichlet formula)
+  main.tex:1594  '0.005'       SD(w_i) approx 0.005 at kappa=1000 for w_j=0.15 (structural Dirichlet formula)
+  main.tex:1594  '0.012'       SD(w_i) approx 0.012 at kappa=1000 for w_j=0.15 (structural Dirichlet formula)
+  main.tex:1616  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1753  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1778  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
+  main.tex:1802  '0.1'         TV_W increment = 0.1 units (E5 slope description, structural)
+  main.tex:1896  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1924  '001'         CAPES Finance Code 001 (administrative metadata, funding section)
+  main.tex:1928  '40900'       CNPq Grant number prefix 409001/2024-4 (funding section, administrative)
+  main.tex:1928  '024'         CNPq Grant number suffix 409001/2024-4 (funding section, administrative)
+  main.tex:1938  '244943'      CNPq research group ID 244943 (acknowledgements section, administrative)
   main.tex:1968  '0'           exit code 0 in code availability section (technical description, not a result)
   main.tex:1975  '0'           exit code 0 in code availability section (technical description, not a result)
+  main.tex:1982  '0'           exit code 0 in code availability section (technical description, not a result)
   santiago.tex:46  '0'           exit code 0 in code availability section (technical description, not a result)
   santiago.tex:56  '001'         CAPES Finance Code 001 (administrative metadata, funding section)
   santiago.tex:168  '0'           exit code 0 in code availability section (technical description, not a result)
@@ -198,81 +197,79 @@
   supplementary.tex:436  '0'           exit code 0 in code availability section (technical description, not a result)
   supplementary.tex:437  '0'           exit code 0 in code availability section (technical description, not a result)
   supplementary.tex:445  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:681  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:772  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:773  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:830  '40'          upper bound of no-loss instance range in E6 (27-40%, structural E6 result)
-  supplementary.tex:836  '0.1'         TV_W increment = 0.1 units (E5 slope description, structural)
-  supplementary.tex:842  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
-  supplementary.tex:847  '0.1'         TV_W increment = 0.1 units (E5 slope description, structural)
-  supplementary.tex:852  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:683  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:774  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:775  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:832  '40'          upper bound of no-loss instance range in E6 (27-40%, structural E6 result)
+  supplementary.tex:838  '0.1'         TV_W increment = 0.1 units (E5 slope description, structural)
+  supplementary.tex:844  '0.000'       TV=0.000 for min-max normalisation by construction (structural)
+  supplementary.tex:849  '0.1'         TV_W increment = 0.1 units (E5 slope description, structural)
   supplementary.tex:854  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:859  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:864  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:966  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:982  '0.583'       rho_perm = 0.583 = 1/L2(mm_perm) (structural, from amplitudes.json)
-  supplementary.tex:982  '0.052'       gap for VIKOR/greedy portfolio (tab:canonical)
-  supplementary.tex:983  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
-  supplementary.tex:1000  '0.583'       rho_perm = 0.583 = 1/L2(mm_perm) (structural, from amplitudes.json)
-  supplementary.tex:1000  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
-  supplementary.tex:1001  '0.139'       rho_slope = 0.139 (structural, from amplitudes.json)
-  supplementary.tex:1002  '0.206'       rho_roads = 0.206 (structural, from amplitudes.json)
-  supplementary.tex:1003  '0.265'       rho_rivers = 0.265 (structural, from amplitudes.json)
-  supplementary.tex:1004  '0.103'       rho_aspect = 0.103 = 1/sqrt(94) (structural, from amplitudes.json)
-  supplementary.tex:1005  '0.131'       rho_coast = 0.131 (structural, from amplitudes.json)
-  supplementary.tex:1006  '0.105'       rho_protected = 0.105 (structural, from amplitudes.json)
-  supplementary.tex:1007  '0.084'       rho_wells = 0.084 (structural, from amplitudes.json)
-  supplementary.tex:1008  '0.107'       rho_urban = 0.107 (structural, from amplitudes.json)
-  supplementary.tex:1009  '0.088'       rho_aero = 0.088 (structural, from amplitudes.json)
-  supplementary.tex:1010  '0.171'       rho_cult = 0.171 (structural, from amplitudes.json)
-  supplementary.tex:1025  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1037  '0.499'       A_j^rank for binary criterion = N/[2(N+1)] approx 0.499 (structural formula)
-  supplementary.tex:1038  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
-  supplementary.tex:1052  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1065  '6.7'         6.7e-16 maximum absolute error in PROMETHEE identity verification (structural)
-  supplementary.tex:1093  '0.616'       factor 0.616x deflation of perm effective weight under rank normalisation (structural)
-  supplementary.tex:1105  '270'         reflected convention theta_pub = (270 - theta) mod 360 (AzancortNeto2026 dataset)
-  supplementary.tex:1107  '0.805'       mean cosine between aspect and summit-to-site bearing for theta from DEM (structural verification)
-  supplementary.tex:1107  '-0.102'      mean cosine for theta_pub (reflected convention, structural verification)
-  supplementary.tex:1117  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:856  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:861  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:866  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:968  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:984  '0.583'       rho_perm = 0.583 = 1/L2(mm_perm) (structural, from amplitudes.json)
+  supplementary.tex:984  '0.052'       gap for VIKOR/greedy portfolio (tab:canonical)
+  supplementary.tex:985  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
+  supplementary.tex:1002  '0.583'       rho_perm = 0.583 = 1/L2(mm_perm) (structural, from amplitudes.json)
+  supplementary.tex:1002  '350'         perm criterion has 350 tied zeros (structural property of dataset, AzancortNeto2026)
+  supplementary.tex:1003  '0.139'       rho_slope = 0.139 (structural, from amplitudes.json)
+  supplementary.tex:1004  '0.206'       rho_roads = 0.206 (structural, from amplitudes.json)
+  supplementary.tex:1005  '0.265'       rho_rivers = 0.265 (structural, from amplitudes.json)
+  supplementary.tex:1006  '0.103'       rho_aspect = 0.103 = 1/sqrt(94) (structural, from amplitudes.json)
+  supplementary.tex:1007  '0.131'       rho_coast = 0.131 (structural, from amplitudes.json)
+  supplementary.tex:1008  '0.105'       rho_protected = 0.105 (structural, from amplitudes.json)
+  supplementary.tex:1009  '0.084'       rho_wells = 0.084 (structural, from amplitudes.json)
+  supplementary.tex:1010  '0.107'       rho_urban = 0.107 (structural, from amplitudes.json)
+  supplementary.tex:1011  '0.088'       rho_aero = 0.088 (structural, from amplitudes.json)
+  supplementary.tex:1012  '0.171'       rho_cult = 0.171 (structural, from amplitudes.json)
+  supplementary.tex:1027  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1039  '0.499'       A_j^rank for binary criterion = N/[2(N+1)] approx 0.499 (structural formula)
+  supplementary.tex:1040  '0.995'       A_j^rank for continuous criterion without ties = (N-1)/(N+1) approx 0.995 (structural)
+  supplementary.tex:1054  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1067  '6.7'         6.7e-16 maximum absolute error in PROMETHEE identity verification (structural)
+  supplementary.tex:1095  '0.616'       factor 0.616x deflation of perm effective weight under rank normalisation (structural)
+  supplementary.tex:1107  '270'         reflected convention theta_pub = (270 - theta) mod 360 (AzancortNeto2026 dataset)
+  supplementary.tex:1109  '0.805'       mean cosine between aspect and summit-to-site bearing for theta from DEM (structural verification)
+  supplementary.tex:1109  '-0.102'      mean cosine for theta_pub (reflected convention, structural verification)
   supplementary.tex:1119  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1172  '0.265'       rho_rivers = 0.265 (structural, from amplitudes.json)
-  supplementary.tex:1172  '1.51'        RI=1.51 (AHP random index for 11 criteria, Saaty1990)
-  supplementary.tex:1174  '0.62'        factor 0.62x deflation of perm under rank normalisation (structural, from amplitudes.json)
-  supplementary.tex:1183  '1.51'        RI=1.51 (AHP random index for 11 criteria, Saaty1990)
-  supplementary.tex:1183  '0.62'        factor 0.62x deflation of perm under rank normalisation (structural, from amplitudes.json)
-  supplementary.tex:1330  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1386  '40'          upper bound of no-loss instance range in E6 (27-40%, structural E6 result)
-  supplementary.tex:1442  '0.2'         Q3 below 0.2% in every min-max cell (structural, from macros QthreeSAWmmGrdPct=0.18)
-  supplementary.tex:1446  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1507  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1547  '40'          upper bound of no-loss instance range in E6 (27-40%, structural E6 result)
-  supplementary.tex:1564  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1567  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1578  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1609  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1620  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1622  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1639  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1646  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1648  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1659  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1665  '40'          upper bound of no-loss instance range in E6 (27-40%, structural E6 result)
-  supplementary.tex:1736  '1.31'        w_eff/w for rivers under vector (structural)
-  supplementary.tex:1750  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
-  supplementary.tex:1756  '0.07'        SD(w_i) approx 0.07 at kappa=25 for w_j=0.15 (structural Dirichlet formula)
-  supplementary.tex:1757  '0.07'        SD(w_i) approx 0.07 at kappa=25 for w_j=0.15 (structural Dirichlet formula)
-  supplementary.tex:1757  '0.29'        prefix of 0.295 (AzancortNeto2026 scalarisation coefficient, already accepted)
-  supplementary.tex:1759  '0.03'        SD(w_i) approx 0.03 at kappa=25 for w_j=0.15 (structural Dirichlet formula)
+  supplementary.tex:1121  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1174  '0.265'       rho_rivers = 0.265 (structural, from amplitudes.json)
+  supplementary.tex:1174  '1.51'        RI=1.51 (AHP random index for 11 criteria, Saaty1990)
+  supplementary.tex:1176  '0.62'        factor 0.62x deflation of perm under rank normalisation (structural, from amplitudes.json)
+  supplementary.tex:1185  '1.51'        RI=1.51 (AHP random index for 11 criteria, Saaty1990)
+  supplementary.tex:1185  '0.62'        factor 0.62x deflation of perm under rank normalisation (structural, from amplitudes.json)
+  supplementary.tex:1332  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1388  '40'          upper bound of no-loss instance range in E6 (27-40%, structural E6 result)
+  supplementary.tex:1444  '0.2'         Q3 below 0.2% in every min-max cell (structural, from macros QthreeSAWmmGrdPct=0.18)
+  supplementary.tex:1448  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1509  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1549  '40'          upper bound of no-loss instance range in E6 (27-40%, structural E6 result)
+  supplementary.tex:1581  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1612  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1623  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1625  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1642  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1649  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1651  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1662  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1668  '40'          upper bound of no-loss instance range in E6 (27-40%, structural E6 result)
+  supplementary.tex:1739  '1.31'        w_eff/w for rivers under vector (structural)
+  supplementary.tex:1753  '1.12'        w_eff/w for continuous criteria under rank (structural, approx 1.12x)
   supplementary.tex:1759  '0.07'        SD(w_i) approx 0.07 at kappa=25 for w_j=0.15 (structural Dirichlet formula)
-  supplementary.tex:1761  '0.35'        prefix of 0.356 (AzancortNeto2026 scalarisation coefficient, already accepted)
-  supplementary.tex:1775  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1777  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1783  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1798  '4.6'         Claude Sonnet version 4.6 (AI declaration section, administrative metadata)
-  supplementary.tex:1802  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1760  '0.07'        SD(w_i) approx 0.07 at kappa=25 for w_j=0.15 (structural Dirichlet formula)
+  supplementary.tex:1760  '0.29'        prefix of 0.295 (AzancortNeto2026 scalarisation coefficient, already accepted)
+  supplementary.tex:1762  '0.03'        SD(w_i) approx 0.03 at kappa=25 for w_j=0.15 (structural Dirichlet formula)
+  supplementary.tex:1762  '0.07'        SD(w_i) approx 0.07 at kappa=25 for w_j=0.15 (structural Dirichlet formula)
+  supplementary.tex:1764  '0.35'        prefix of 0.356 (AzancortNeto2026 scalarisation coefficient, already accepted)
+  supplementary.tex:1778  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1780  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1786  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1801  '4.6'         Claude Sonnet version 4.6 (AI declaration section, administrative metadata)
   supplementary.tex:1805  '0'           exit code 0 in code availability section (technical description, not a result)
-  supplementary.tex:1811  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1808  '0'           exit code 0 in code availability section (technical description, not a result)
+  supplementary.tex:1814  '0'           exit code 0 in code availability section (technical description, not a result)
   tab_kappa_supp.tex:15  '0'           exit code 0 in code availability section (technical description, not a result)
 [FAIL] Class (c) NEW — results written by hand (639 occurrences):
   main.tex: 103 occurrence(s)
@@ -287,99 +284,99 @@
   [FAIL] main.tex:124  '1'           context: '[1]{organization={Instituto de Tecnologia, Universi'
   [FAIL] main.tex:128  '1'           context: '[1]{Corresponding author}'
   [FAIL] main.tex:194  '1'           context: 'amplitude: min--max preserves weights ($A_j       1$), vector normalisation'
-  [FAIL] main.tex:384  '1'           context: "$c_j(i)   [0,1]$ be site~$i$'s partial value on criterion~$j$,"
-  [FAIL] main.tex:386  '1'           context: '$1-\\hat{x}_j$) and as a benefit for $G  $ (larger i'
-  [FAIL] main.tex:402  '1'           context: 'the SAW score uses $1-c_j(a)$ to orient them as benefits.'
-  [FAIL] main.tex:405  '1'           context: '($n  =94$) directly in the score; $F  $ uses $1-b_\\mathrm{asp}$.'
-  [FAIL] main.tex:406  '1'           context: 'Criteria in $G  $ are benefits ($c_j(i)=1$ most favourable); score and'
-  [FAIL] main.tex:413  '1'           context: '\\textit{perm}      & $G  $ & min & $1-c_j(a)$ \\\\'
-  [FAIL] main.tex:414  '1'           context: '\\textit{slope}     & $G  $ & min & $1-c_j(a)$ \\\\'
-  [FAIL] main.tex:415  '1'           context: '\\textit{roads}     & $G  $ & min & $1-c_j(a)$ \\\\'
-  [FAIL] main.tex:416  '1'           context: '\\textit{rivers}    & $G  $ & min & $1-c_j(a)$ \\\\'
-  [FAIL] main.tex:418  '1'           context: '\\textit{coast}     & $G  $ & min & $1-c_j(a)$ \\\\'
-  [FAIL] main.tex:419  '1'           context: '\\textit{protected} & $G  $ & min & $1-c_j(a)$ \\\\'
-  [FAIL] main.tex:420  '1'           context: '\\textit{wells}     & $G  $ & min & $1-c_j(a)$ \\\\'
-  [FAIL] main.tex:428  '1'           context: '{aspect}, decision-matrix coding ($b_\\mathrm{asp}=1$ for'
-  [FAIL] main.tex:429  '1'           context: ', $n  =94$) and objective coding ($c_\\mathrm{asp}=1-b_\\mathrm{asp}$)'
-  [FAIL] main.tex:434  '1'           context: '$s(a)=                        w_j(1-c_j(a))+                w_j c_j(a)$.'
-  [FAIL] main.tex:482  '1'           context: 'that follow correspond to Stages~1--6 in order.'
-  [FAIL] main.tex:487  '1'           context: 'on{Six-stage MCDM and replication workflow. Stage~1 constructs admissible'
-  [FAIL] main.tex:495  '1'           context: 'against exact $0$--$1$ ILP over maximal cliques. Stage~6 audits effici'
-  [FAIL] main.tex:505  '1'           context: 'Stage~1 provides $      $ centroids of 1~km $      $ 1~k'
-  [FAIL] main.tex:505  '1'           context: 'Stage~1 provides $      $ centroids of 1~km $      $ 1~km cells ($     \\%$'
-  [FAIL] main.tex:505  '1'           context: 'ge~1 provides $      $ centroids of 1~km $      $ 1~km cells ($     \\%$'
-  [FAIL] main.tex:567  '1'           context: 'where $r_j(i)   [1,N]$ are ascending benefit-oriented midranks (asc'
-  [FAIL] main.tex:573  '1'           context: 'structure contracts its amplitude to $N/[2(N+1)]$ (Eq.~                       )'
-  [FAIL] main.tex:596  '1'           context: 'vidual regret $R_i$ via compromise weight $v   [0,1]$ ($v=0.50$ primary,'
-  [FAIL] main.tex:596  '0.50'        context: 'egret $R_i$ via compromise weight $v   [0,1]$ ($v=0.50$ primary,'
-  [FAIL] main.tex:597  '0.7'         context: 'parametric sweep $v   \\{0.25,0.75\\}$), oriented as $1-Q_i$ so larger values'
-  [FAIL] main.tex:597  '1'           context: 'rametric sweep $v   \\{0.25,0.75\\}$), oriented as $1-Q_i$ so larger values'
-  [FAIL] main.tex:599  '1.0'         context: '05$, $p   \\{0.25,0.50\\}$) and Type~III ($q=0$, $p=1.0$) linear'
-  [FAIL] main.tex:621  '9.4'         context: '$0.28\\%$--$9.44\\%$ ($k=3$; $0.00\\%$ on sparser Santiago~S-T)'
-  [FAIL] main.tex:621  '0.0'         context: '$0.28\\%$--$9.44\\%$ ($k=3$; $0.00\\%$ on sparser Santiago~S-T) and'
-  [FAIL] main.tex:623  '0.0'         context: 'down to $0.00\\%$ across every tested instance (not guarante'
-  [FAIL] main.tex:677  '1'           context: '\\%$--$100\\%$). SAW/mm/opt satisfies $Q  =1$, $Q  =0$, and'
-  [FAIL] main.tex:679  '000'         context: '($Q  $ secondary), paired bootstrap CIs ($B=10{,}000$'
-  [FAIL] main.tex:754  '1'           context: 'and $1-n_j(x     )$ after cost complementation), with'
-  [FAIL] main.tex:757  '1'           context: '_j \\tilde{n}_j(x     )$ ($w_j > 0$, $    _j w_j = 1$),'
-  [FAIL] main.tex:811  '1'           context: 'le-invariant in $(A_j)$ (unlike $D=    _j w_j|A_j-1|$).'
-  [FAIL] main.tex:813  '1'           context: '\\emph{Min--max} has $A_j       1$, uniquely preserving elicited weights'
-  [FAIL] main.tex:819  '1'           context: '\\emph{Midranks scaled by $N+1$} give $A_j=(r_j       -r_j       )/(N+1)$,'
-  [FAIL] main.tex:819  '1'           context: 'ed by $N+1$} give $A_j=(r_j       -r_j       )/(N+1)$,'
-  [FAIL] main.tex:820  '1'           context: 'approaching~$1$ without ties; any binary indicator ($n  $ zeros'
-  [FAIL] main.tex:821  '1'           context: 'ones) has midranks $(1+n  )/2$ and $(n  +1+N)/2$, yielding'
-  [FAIL] main.tex:833  '616'         context: '($A_j=0.547$, $\\mathbf{0.616      }$), \\textit{aspect} contracts to'
-  [FAIL] main.tex:834  '562'         context: '$0.499$ ($\\mathbf{0.562      }$), and continuous tie-free criteria gai'
-  [FAIL] main.tex:842  '1'           context: 'Min--max gives $A_j=1$ by construction.'
-  [FAIL] main.tex:843  '1'           context: 'Under midranks scaled by $N+1$, a continuous criterion without ties has'
-  [FAIL] main.tex:844  '1'           context: '$A_j=(N-1)/(N+1)=0.995$, while a binary criterion has'
-  [FAIL] main.tex:845  '1'           context: '$A_j=N/[2(N+1)]=0.499$ by                        ;'
-  [FAIL] main.tex:859  '51'          context: '$G  $ & 0.075 & 1.000 & 0.103 & 0.499 & \\textbf{0.51} & \\textbf{0.56} \\\\'
-  [FAIL] main.tex:859  '56'          context: '1.000 & 0.103 & 0.499 & \\textbf{0.51} & \\textbf{0.56} \\\\'
-  [FAIL] main.tex:863  '53'          context: '$G  $ & 0.166 & 1.000 & 0.107 & 0.989 & \\textbf{0.53} & 1.11 \\\\'
-  [FAIL] main.tex:1062  '1'           context: "Beyond SAW ($          =1$), TOPSIS's squared Euclidean distances induce"
-  [FAIL] main.tex:1121  '1'           context: '$ from                          (Case~1) to $10      $,'
-  [FAIL] main.tex:1205  '1'           context: 'min--max & $       1$                        & 0.000 & $'
-  [FAIL] main.tex:1206  '1'           context: 'ks & ${            (r_j       {-}r_j       )/(N{+}1)}$ & $      $ & $                $\\% & $'
-  [FAIL] main.tex:1225  '000'         context: 'intervals ($B=10{,}000$ at $          $ and $B=      $ at $         $'
-  [FAIL] main.tex:1232  '1'           context: 'percent of the attainable range; CG $= Q  /(1-Q  )$ is the mean shortfall'
-  [FAIL] main.tex:1262  '000'         context: 'aired draw-level bootstrap replicates use $B=10{,}000$'
-  [FAIL] main.tex:1290  '1'           context: 'average $1$--$3\\%$ of the feasible span (Table~'
-  [FAIL] main.tex:1319  '0.50'        context: 'VIKOR ($v=0.50$) attains $Q  =               \\%$ greedy ($R='
-  [FAIL] main.tex:1323  '0.50'        context: 'inment increases monotonically across $v   \\{0.25,0.50,0.75\\}$'
-  [FAIL] main.tex:1323  '0.7'         context: 't increases monotonically across $v   \\{0.25,0.50,0.75\\}$'
-  [FAIL] main.tex:1325  '0.50'        context: '$v=0.50$ exact assembly trails greedy slightly inside'
-  [FAIL] main.tex:1333  '1.0'         context: 'before Type~III $(0,1.0)$ recovers exact affine SAW/min--max equivalen'
-  [FAIL] main.tex:1338  '1.0'         context: 'identity), while the Type~III $(0,1.0)$ linear preference rule reproduces'
-  [FAIL] main.tex:1352  '000'         context: '$[+              ,\\,+              ]$ at $B=10{,}000$; $p=                       $'
-  [FAIL] main.tex:1353  '000'         context: 'at $B=2{,}000$, below $         =2.5$~pp'
-  [FAIL] main.tex:1439  '1'           context: 'raw inputs via $1-\\tilde{x}_j$ before $L  $ normalisation (reversi'
-  [FAIL] main.tex:1441  '0.057'       context: 'j$ $0.583   0.052$) and \\textit{rivers} ($0.265   0.057$), lifting'
-  [FAIL] main.tex:1456  '1'           context: 'one discontinuity at due north ($359^     $ vs.\\ $1^     $),'
-  [FAIL] main.tex:1517  '1'           context: "$ draws, space~$       '$): cell~M ($A_j      1$),"
-  [FAIL] main.tex:1538  '0.0'         context: '0       & $             $\\% & $             $\\% & 0.0 & $\\RegretEoneB{}    $ & $               $ \\\\'
-  [FAIL] main.tex:1597  '0.0'         context: 'returning to $0.0$~pp at nominal $               $ as SAW drops'
-  [FAIL] main.tex:1633  '1'           context: 'no ten-site portfolio is feasible at $10\\;\\mathrm{km}$'
-  [FAIL] main.tex:1720  '1'           context: 'SAW ($          =1$) and TOPSIS ($          =2$, Remarks~'
-  [FAIL] main.tex:1743  '4.0'         context: '$m              }=4.0$ on $[2,m-1/m]$) and declare orientation-befor'
-  [FAIL] main.tex:1751  '1'           context: '$          =(1-    _j     w_j  )/    _j\\widehat{\\mathrm{Var}}(w'
-  [FAIL] main.tex:1824  '-23.605'     context: 'around point $(-23.605,\\,14.922)$, giving an effective $600$~m ex'
-  [FAIL] main.tex:1824  '14.922'      context: 'around point $(-23.605,\\,14.922)$, giving an effective $600$~m exclusion'
-  [FAIL] main.tex:1824  '600'         context: 'point $(-23.605,\\,14.922)$, giving an effective $600$~m exclusion'
-  [FAIL] main.tex:1825  '209.1'       context: "with Cabral's $500$~m buffer instead of the full $209.1$~ha UNESCO core"
-  [FAIL] main.tex:1826  '1'           context: 'and $1{,}795.6$~ha buffer zone. Wind-aspect coding also'
-  [FAIL] main.tex:1826  '795.6'       context: 'and $1{,}795.6$~ha buffer zone. Wind-aspect coding also ref'
-  [FAIL] main.tex:1828  '202.5'       context: 'a cosine preference peaking at SSW $202.5^     $ and bottoming at NNE $22.5^     $'
-  [FAIL] main.tex:1828  '22.5'        context: 'eaking at SSW $202.5^     $ and bottoming at NNE $22.5^     $'
-  [FAIL] main.tex:1852  '1.29'        context: '($1.29      $--$1.49      $; SAW/vec/opt'
-  [FAIL] main.tex:1852  '1.49'        context: '($1.29      $--$1.49      $; SAW/vec/opt'
-  [FAIL] main.tex:1854  '1.73'        context: '($1.73      $--$1.77      $; $'
-  [FAIL] main.tex:1854  '1.77'        context: '($1.73      $--$1.77      $; $'
-  [FAIL] main.tex:1866  '1'           context: 'weights ($A_j       1$), and exact assembly is Pareto-efficient on all'
-  [FAIL] main.tex:1956  '1310'        context: 'Property~1310, inscribed 2009;'
-  [FAIL] main.tex:1957  '-23.605'     context: 'approximated by a $100$~m polygon centred at $(-23.605,\\,14.922)$, to which the'
-  [FAIL] main.tex:1957  '14.922'      context: 'mated by a $100$~m polygon centred at $(-23.605,\\,14.922)$, to which the'
-  [FAIL] main.tex:1958  '600'         context: '500$~m exclusion buffer applies for an effective $600$~m radius, in'
+  [FAIL] main.tex:388  '1'           context: "$c_j(i)   [0,1]$ be site~$i$'s partial value on criterion~$j$,"
+  [FAIL] main.tex:390  '1'           context: '$1-\\hat{x}_j$) and as a benefit for $G  $ (larger i'
+  [FAIL] main.tex:406  '1'           context: 'the SAW score uses $1-c_j(a)$ to orient them as benefits.'
+  [FAIL] main.tex:409  '1'           context: '($n  =94$) directly in the score; $F  $ uses $1-b_\\mathrm{asp}$.'
+  [FAIL] main.tex:410  '1'           context: 'Criteria in $G  $ are benefits ($c_j(i)=1$ most favourable); score and'
+  [FAIL] main.tex:417  '1'           context: '\\textit{perm}      & $G  $ & min & $1-c_j(a)$ \\\\'
+  [FAIL] main.tex:418  '1'           context: '\\textit{slope}     & $G  $ & min & $1-c_j(a)$ \\\\'
+  [FAIL] main.tex:419  '1'           context: '\\textit{roads}     & $G  $ & min & $1-c_j(a)$ \\\\'
+  [FAIL] main.tex:420  '1'           context: '\\textit{rivers}    & $G  $ & min & $1-c_j(a)$ \\\\'
+  [FAIL] main.tex:422  '1'           context: '\\textit{coast}     & $G  $ & min & $1-c_j(a)$ \\\\'
+  [FAIL] main.tex:423  '1'           context: '\\textit{protected} & $G  $ & min & $1-c_j(a)$ \\\\'
+  [FAIL] main.tex:424  '1'           context: '\\textit{wells}     & $G  $ & min & $1-c_j(a)$ \\\\'
+  [FAIL] main.tex:432  '1'           context: '{aspect}, decision-matrix coding ($b_\\mathrm{asp}=1$ for'
+  [FAIL] main.tex:433  '1'           context: ', $n  =94$) and objective coding ($c_\\mathrm{asp}=1-b_\\mathrm{asp}$)'
+  [FAIL] main.tex:438  '1'           context: '$s(a)=                        w_j(1-c_j(a))+                w_j c_j(a)$.'
+  [FAIL] main.tex:487  '1'           context: 'that follow correspond to Stages~1--6 in order.'
+  [FAIL] main.tex:492  '1'           context: 'on{Six-stage MCDM and replication workflow. Stage~1 constructs admissible'
+  [FAIL] main.tex:500  '1'           context: 'against exact $0$--$1$ ILP over maximal cliques. Stage~6 audits effici'
+  [FAIL] main.tex:510  '1'           context: 'Stage~1 provides $      $ centroids of 1~km $      $ 1~k'
+  [FAIL] main.tex:510  '1'           context: 'Stage~1 provides $      $ centroids of 1~km $      $ 1~km cells ($     \\%$'
+  [FAIL] main.tex:510  '1'           context: 'ge~1 provides $      $ centroids of 1~km $      $ 1~km cells ($     \\%$'
+  [FAIL] main.tex:571  '1'           context: 'where $r_j(i)   [1,N]$ are ascending benefit-oriented midranks (asc'
+  [FAIL] main.tex:577  '1'           context: 'structure contracts its amplitude to $N/[2(N+1)]$ (Eq.~                       )'
+  [FAIL] main.tex:603  '1'           context: 'vidual regret $R_i$ via compromise weight $v   [0,1]$ ($v=0.50$ primary,'
+  [FAIL] main.tex:603  '0.50'        context: 'egret $R_i$ via compromise weight $v   [0,1]$ ($v=0.50$ primary,'
+  [FAIL] main.tex:604  '0.7'         context: 'parametric sweep $v   \\{0.25,0.75\\}$), oriented as $1-Q_i$ so larger values'
+  [FAIL] main.tex:604  '1'           context: 'rametric sweep $v   \\{0.25,0.75\\}$), oriented as $1-Q_i$ so larger values'
+  [FAIL] main.tex:606  '1.0'         context: '05$, $p   \\{0.25,0.50\\}$) and Type~III ($q=0$, $p=1.0$) linear'
+  [FAIL] main.tex:628  '9.4'         context: '$0.28\\%$--$9.44\\%$ ($k=3$; $0.00\\%$ on sparser Santiago~S-T)'
+  [FAIL] main.tex:628  '0.0'         context: '$0.28\\%$--$9.44\\%$ ($k=3$; $0.00\\%$ on sparser Santiago~S-T) and'
+  [FAIL] main.tex:630  '0.0'         context: 'down to $0.00\\%$ across every tested instance (not guarante'
+  [FAIL] main.tex:685  '1'           context: '\\%$--$100\\%$). SAW/mm/opt satisfies $Q  =1$, $Q  =0$, and $R=0$ identically as a regression'
+  [FAIL] main.tex:687  '000'         context: '($Q  $ secondary), paired bootstrap CIs ($B=10{,}000$'
+  [FAIL] main.tex:760  '1'           context: 'and $1-n_j(x     )$ after cost complementation), with'
+  [FAIL] main.tex:763  '1'           context: '_j \\tilde{n}_j(x     )$ ($w_j > 0$, $    _j w_j = 1$),'
+  [FAIL] main.tex:817  '1'           context: 'le-invariant in $(A_j)$ (unlike $D=    _j w_j|A_j-1|$).'
+  [FAIL] main.tex:819  '1'           context: '\\emph{Min--max} has $A_j       1$, uniquely preserving elicited weights'
+  [FAIL] main.tex:825  '1'           context: '\\emph{Midranks scaled by $N+1$} give $A_j=(r_j       -r_j       )/(N+1)$,'
+  [FAIL] main.tex:825  '1'           context: 'ed by $N+1$} give $A_j=(r_j       -r_j       )/(N+1)$,'
+  [FAIL] main.tex:826  '1'           context: 'approaching~$1$ without ties; any binary indicator ($n  $ zeros'
+  [FAIL] main.tex:827  '1'           context: 'ones) has midranks $(1+n  )/2$ and $(n  +1+N)/2$, yielding'
+  [FAIL] main.tex:839  '616'         context: '($A_j=0.547$, $\\mathbf{0.616      }$), \\textit{aspect} contracts to'
+  [FAIL] main.tex:840  '562'         context: '$0.499$ ($\\mathbf{0.562      }$), and continuous tie-free criteria gai'
+  [FAIL] main.tex:848  '1'           context: 'Min--max gives $A_j=1$ by construction.'
+  [FAIL] main.tex:849  '1'           context: 'Under midranks scaled by $N+1$, a continuous criterion without ties has'
+  [FAIL] main.tex:850  '1'           context: '$A_j=(N-1)/(N+1)=0.995$, while a binary criterion has'
+  [FAIL] main.tex:851  '1'           context: '$A_j=N/[2(N+1)]=0.499$ by                        ;'
+  [FAIL] main.tex:865  '51'          context: '$G  $ & 0.075 & 1.000 & 0.103 & 0.499 & \\textbf{0.51} & \\textbf{0.56} \\\\'
+  [FAIL] main.tex:865  '56'          context: '1.000 & 0.103 & 0.499 & \\textbf{0.51} & \\textbf{0.56} \\\\'
+  [FAIL] main.tex:869  '53'          context: '$G  $ & 0.166 & 1.000 & 0.107 & 0.989 & \\textbf{0.53} & 1.11 \\\\'
+  [FAIL] main.tex:1068  '1'           context: "Beyond SAW ($          =1$), TOPSIS's squared Euclidean distances induce"
+  [FAIL] main.tex:1127  '1'           context: '$ from                          (Case~1) to $10      $,'
+  [FAIL] main.tex:1211  '1'           context: 'min--max & $       1$                        & 0.000 & $'
+  [FAIL] main.tex:1212  '1'           context: 'ks & ${            (r_j       {-}r_j       )/(N{+}1)}$ & $      $ & $                $\\% & $'
+  [FAIL] main.tex:1231  '000'         context: 'intervals ($B=10{,}000$ at $          $ and $B=      $ at $         $'
+  [FAIL] main.tex:1238  '1'           context: 'percent of the attainable range; CG $= Q  /(1-Q  )$ is the mean shortfall'
+  [FAIL] main.tex:1268  '000'         context: 'aired draw-level bootstrap replicates use $B=10{,}000$'
+  [FAIL] main.tex:1296  '1'           context: 'average $1$--$3\\%$ of the feasible span (Table~'
+  [FAIL] main.tex:1325  '0.50'        context: 'VIKOR ($v=0.50$) attains $Q  =               \\%$ greedy ($R='
+  [FAIL] main.tex:1329  '0.50'        context: 'inment increases monotonically across $v   \\{0.25,0.50,0.75\\}$'
+  [FAIL] main.tex:1329  '0.7'         context: 't increases monotonically across $v   \\{0.25,0.50,0.75\\}$'
+  [FAIL] main.tex:1331  '0.50'        context: '$v=0.50$ exact assembly trails greedy slightly inside'
+  [FAIL] main.tex:1339  '1.0'         context: 'before Type~III $(0,1.0)$ recovers exact affine SAW/min--max equivalen'
+  [FAIL] main.tex:1344  '1.0'         context: 'identity), while the Type~III $(0,1.0)$ linear preference rule reproduces'
+  [FAIL] main.tex:1358  '000'         context: '$[+              ,\\,+              ]$ at $B=10{,}000$; $p=                       $'
+  [FAIL] main.tex:1359  '000'         context: 'at $B=2{,}000$, below $         =2.5$~pp'
+  [FAIL] main.tex:1447  '1'           context: 'raw inputs via $1-\\tilde{x}_j$ before $L  $ normalisation (reversi'
+  [FAIL] main.tex:1449  '0.057'       context: 'j$ $0.583   0.052$) and \\textit{rivers} ($0.265   0.057$), lifting'
+  [FAIL] main.tex:1464  '1'           context: 'one discontinuity at due north ($359^     $ vs.\\ $1^     $),'
+  [FAIL] main.tex:1523  '1'           context: "$ draws, space~$       '$): cell~M ($A_j      1$),"
+  [FAIL] main.tex:1544  '0.0'         context: '0       & $             $\\% & $             $\\% & 0.0 & $\\RegretEoneB{}    $ & $               $ \\\\'
+  [FAIL] main.tex:1603  '0.0'         context: 'returning to $0.0$~pp at nominal $               $ as SAW drops'
+  [FAIL] main.tex:1639  '1'           context: 'no ten-site portfolio is feasible at $10\\;\\mathrm{km}$'
+  [FAIL] main.tex:1725  '1'           context: 'SAW ($          =1$) and TOPSIS ($          =2$, Remarks~'
+  [FAIL] main.tex:1748  '4.0'         context: '$m              }=4.0$ on $[2,m-1/m]$) and declare orientation-befor'
+  [FAIL] main.tex:1756  '1'           context: '$          =(1-    _j     w_j  )/    _j\\widehat{\\mathrm{Var}}(w'
+  [FAIL] main.tex:1830  '-23.605'     context: 'around point $(-23.605,\\,14.922)$, giving an effective $600$~m ex'
+  [FAIL] main.tex:1830  '14.922'      context: 'around point $(-23.605,\\,14.922)$, giving an effective $600$~m exclusion'
+  [FAIL] main.tex:1830  '600'         context: 'point $(-23.605,\\,14.922)$, giving an effective $600$~m exclusion'
+  [FAIL] main.tex:1831  '209.1'       context: "with Cabral's $500$~m buffer instead of the full $209.1$~ha UNESCO core"
+  [FAIL] main.tex:1832  '1'           context: 'and $1{,}795.6$~ha buffer zone. Wind-aspect coding also'
+  [FAIL] main.tex:1832  '795.6'       context: 'and $1{,}795.6$~ha buffer zone. Wind-aspect coding also ref'
+  [FAIL] main.tex:1834  '202.5'       context: 'a cosine preference peaking at SSW $202.5^     $ and bottoming at NNE $22.5^     $'
+  [FAIL] main.tex:1834  '22.5'        context: 'eaking at SSW $202.5^     $ and bottoming at NNE $22.5^     $'
+  [FAIL] main.tex:1858  '1.29'        context: '($1.29      $--$1.49      $; SAW/vec/opt'
+  [FAIL] main.tex:1858  '1.49'        context: '($1.29      $--$1.49      $; SAW/vec/opt'
+  [FAIL] main.tex:1860  '1.73'        context: '($1.73      $--$1.77      $; $'
+  [FAIL] main.tex:1860  '1.77'        context: '($1.73      $--$1.77      $; $'
+  [FAIL] main.tex:1872  '1'           context: 'weights ($A_j       1$), and exact assembly is Pareto-efficient on all'
+  [FAIL] main.tex:1963  '1310'        context: 'Property~1310, inscribed 2009;'
+  [FAIL] main.tex:1964  '-23.605'     context: 'approximated by a $100$~m polygon centred at $(-23.605,\\,14.922)$, to which the'
+  [FAIL] main.tex:1964  '14.922'      context: 'mated by a $100$~m polygon centred at $(-23.605,\\,14.922)$, to which the'
+  [FAIL] main.tex:1965  '600'         context: '500$~m exclusion buffer applies for an effective $600$~m radius, in'
   [FAIL] santiago.tex:38  '1'           context: 'available~A2, single-point heritage~A4 fallback, $1{,}000$\\,m'
   [FAIL] santiago.tex:38  '000'         context: 'lable~A2, single-point heritage~A4 fallback, $1{,}000$\\,m'
   [FAIL] santiago.tex:43  '00'          context: '$       \\,\\mathrm{m}$, A6 $     {,}000\\,\\mathrm{m}$, dropping sparse~B2 to'
@@ -540,333 +537,333 @@
   [FAIL] supplementary.tex:450  '0.1157'      context: 'carries $W      =0.3490$ and $     A      =0.1157$.'
   [FAIL] supplementary.tex:635  '1'           context: 'Rule~1 & R-V$^*$ opt $-$ R-M opt & $                $~p'
   [FAIL] supplementary.tex:656  '1'           context: '(1)~the balanced $2  $ factorial evaluation, Theore'
-  [FAIL] supplementary.tex:679  '1'           context: 'which caused two errors: (1)~the injected column values were re-normalised a'
-  [FAIL] supplementary.tex:681  '1'           context: 'and (2)~the \\textit{aspect} column values ($   [0,1]$) were no longer'
-  [FAIL] supplementary.tex:703  '94.4'        context: 'mm  & optimal &  94.4 & --- \\\\'
-  [FAIL] supplementary.tex:704  '72.4'        context: 'mm  & greedy  &  72.4 & --- \\\\'
-  [FAIL] supplementary.tex:711  '5.6'         context: 'enous vector-normalised frontier, min--max loses $5.6$~pp'
-  [FAIL] supplementary.tex:712  '27.6'        context: '(optimal) and $27.6$~pp (greedy) relative to the aligned vector s'
-  [FAIL] supplementary.tex:718  '5.6'         context: 'luated against $\\mathcal{F}(\\mathrm{vec})$ loses $5.6$~pp, whereas vector'
-  [FAIL] supplementary.tex:719  '43.2'        context: 'aluated against $\\mathcal{F}(\\mathrm{mm})$ loses $43.2$~pp ($100.0-56.8\\%$)'
-  [FAIL] supplementary.tex:719  '-56'         context: '$\\mathcal{F}(\\mathrm{mm})$ loses $43.2$~pp ($100.0-56.8\\%$)'
-  [FAIL] supplementary.tex:758  '0.0'         context: '$s_B$ (between-group spread) & 0.0, 0.5, 1.0 \\\\'
-  [FAIL] supplementary.tex:758  '1.0'         context: '$s_B$ (between-group spread) & 0.0, 0.5, 1.0 \\\\'
-  [FAIL] supplementary.tex:759  '0.0'         context: '$s_W$ (within-group spread) & 0.0, 0.25, 0.5, 0.75, 1.0 \\\\'
-  [FAIL] supplementary.tex:759  '1.0'         context: '_W$ (within-group spread) & 0.0, 0.25, 0.5, 0.75, 1.0 \\\\'
-  [FAIL] supplementary.tex:769  '80'          context: 'Sites are generated randomly within an $80        $~km bounding box.'
-  [FAIL] supplementary.tex:772  '1'           context: 'litude vectors are imposed directly via $s_W   [0,1]$, ensuring'
-  [FAIL] supplementary.tex:773  '0.096'       context: '$\\mathrm{TV}_W$ spans $[0,\\,0.096]$ independently of $N$'
-  [FAIL] supplementary.tex:835  '1'           context: 'W + \\mathrm{TV}_B +      N + \\mathrm{geometry} + (1    \\mathrm{rep})$,'
-  [FAIL] supplementary.tex:836  '-1.3'        context: 'the coefficient on $\\mathrm{TV}_W$ is $-1.3$~pp per $0.1$ of $\\mathrm{TV}_W$'
-  [FAIL] supplementary.tex:837  '-5.1'        context: '(95\\% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$), and adding'
-  [FAIL] supplementary.tex:837  '2.4'         context: '(95\\% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$), and adding'
-  [FAIL] supplementary.tex:837  '0.47'        context: '% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$), and adding'
-  [FAIL] supplementary.tex:838  '-1.3'        context: 'thrm{geometry}$ leaves it essentially unchanged ($-1.3$~pp, CI'
-  [FAIL] supplementary.tex:839  '-4.7'        context: '$[-4.7,\\,+2.1]$). Instance size ($+6.2$~pp per unit'
-  [FAIL] supplementary.tex:839  '2.1'         context: '$[-4.7,\\,+2.1]$). Instance size ($+6.2$~pp per unit $     N$'
-  [FAIL] supplementary.tex:839  '6.2'         context: '$[-4.7,\\,+2.1]$). Instance size ($+6.2$~pp per unit $     N$, $p<0.001$) and'
-  [FAIL] supplementary.tex:840  '8.1'         context: 'geometry (grid $+8.1$~pp, uniform $+8.6$~pp relative to clustered,'
-  [FAIL] supplementary.tex:840  '8.6'         context: 'geometry (grid $+8.1$~pp, uniform $+8.6$~pp relative to clustered, both'
-  [FAIL] supplementary.tex:846  '0.034'       context: '0\\%$), and pooled $r(\\mathrm{TV}_W,\\,\\text{loss})=0.034$'
-  [FAIL] supplementary.tex:847  '0.50'        context: '($p=0.50$), leaving effects larger than roughly $5$~pp'
-  [FAIL] supplementary.tex:850  '31.8'        context: 'in the $N=50$ clustered stratum (mean 75.6\\%, SD 31.8, vs.\\'
-  [FAIL] supplementary.tex:852  '1'           context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
-  [FAIL] supplementary.tex:852  '69.8'        context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
-  [FAIL] supplementary.tex:852  '89.3'        context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
-  [FAIL] supplementary.tex:852  '85.8'        context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
-  [FAIL] supplementary.tex:852  '59.9'        context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
-  [FAIL] supplementary.tex:852  '73'          context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
-  [FAIL] supplementary.tex:879  '389'         context: 'size ($N=389$, Departure~1), it serves as a greedy-heuristi'
-  [FAIL] supplementary.tex:879  '1'           context: 'size ($N=389$, Departure~1), it serves as a greedy-heuristic pipeline test'
-  [FAIL] supplementary.tex:943  '84'          context: '$      /\\mathcal{A}$ greedy $=84.6\\%$ &'
-  [FAIL] supplementary.tex:945  '58'          context: '$     /\\mathcal{A}$ greedy $=58.8\\%$ &'
-  [FAIL] supplementary.tex:966  '1'           context: 'each raw min--max column $\\tilde{x}_j   [0,1]$ by its Euclidean norm'
-  [FAIL] supplementary.tex:968  '1'           context: 'and reverses cost criteria afterwards via $1-c_j$ in SAW or NIS/PIS bounds in'
-  [FAIL] supplementary.tex:969  '1'           context: 'nting the raw Fogo matrix over $G       G  $ via $1-\\tilde{x}_j$'
-  [FAIL] supplementary.tex:970  '1'           context: 'to $L  $ normalisation yields $    _j^B=1/\\lVert 1-\\tilde{\\mathbf{x}}_j\\rVert  $'
-  [FAIL] supplementary.tex:979  '1'           context: 'e the complemented column concentrates mass near $1$'
-  [FAIL] supplementary.tex:980  '1'           context: '(large $\\lVert 1-\\tilde{x}_j\\rVert  $ $           $ small $    _j'
-  [FAIL] supplementary.tex:991  '1'           context: '$G       G  $ complementation: $1-\\tilde{x}_j$ applied before forming'
-  [FAIL] supplementary.tex:992  '1'           context: 'the norm; $    _j               = 1/\\lVert 1-\\tilde{\\mathbf{x}}_j\\rVert  $ (distinct from uni'
-  [FAIL] supplementary.tex:1000  '052'         context: '\\textit{perm}      & $G  $ & 0.583 & \\textbf{0.052} & zero-inflated (350 tied zeros) \\\\'
-  [FAIL] supplementary.tex:1001  '072'         context: '\\textit{slope}     & $G  $ & 0.139 & \\textbf{0.072} & \\\\'
-  [FAIL] supplementary.tex:1002  '059'         context: '\\textit{roads}     & $G  $ & 0.206 & \\textbf{0.059} & \\\\'
-  [FAIL] supplementary.tex:1003  '057'         context: '\\textit{rivers}    & $G  $ & 0.265 & \\textbf{0.057} & \\\\'
-  [FAIL] supplementary.tex:1004  '058'         context: '\\textit{aspect}    & $G  $ & 0.103 & \\textbf{0.058} & binary ($n  =94$ SE-facing) \\\\'
-  [FAIL] supplementary.tex:1005  '069'         context: '\\textit{coast}     & $G  $ & 0.131 & \\textbf{0.069} & \\\\'
-  [FAIL] supplementary.tex:1006  '078'         context: '\\textit{protected} & $G  $ & 0.105 & \\textbf{0.078} & \\\\'
-  [FAIL] supplementary.tex:1007  '098'         context: '\\textit{wells}     & $G  $ & 0.084 & \\textbf{0.098} & negatively skewed \\\\'
-  [FAIL] supplementary.tex:1037  '1'           context: 'f ones), with $N=     $. The amplitude is $N/[2(N+1)]=0.499$'
-  [FAIL] supplementary.tex:1038  '1'           context: 'for any class balance (solid line); $(N-1)/(N+1)=0.995$ for continuous'
-  [FAIL] supplementary.tex:1053  '1'           context: 'With $r_j(a)   [1,N]$ the ascending benefit-oriented midrank of si'
-  [FAIL] supplementary.tex:1120  '01'          context: 'baseline calculation ($46/601$ S-T admissible sites change'
-  [FAIL] supplementary.tex:1121  '5.60'        context: 'SE-facing class; median azimuth shift $5.60^     $).'
-  [FAIL] supplementary.tex:1126  '1'           context: '$v(      )=(1-    (      -22.5^     ))/2$ directly in benefit'
-  [FAIL] supplementary.tex:1126  '-22.5'       context: '$v(      )=(1-    (      -22.5^     ))/2$ directly in benefit orientation'
-  [FAIL] supplementary.tex:1131  '76'          context: 'entries ($136/976$ geological polygons) to the intermediate'
-  [FAIL] supplementary.tex:1132  '0.472'       context: 'permeability class (\\textit{Intermedia}, $0.472$) according to local'
-  [FAIL] supplementary.tex:1133  '256'         context: 'stratigraphic notes. Input SHA-256 verification spans the GeoJSON, OSM, and'
-  [FAIL] supplementary.tex:1164  '0.0444'      context: 'A1 & Built-up areas                & $G_A$ & 0.0444 & 0.156 & 0.89 \\\\'
-  [FAIL] supplementary.tex:1164  '0.156'       context: 'Built-up areas                & $G_A$ & 0.0444 & 0.156 & 0.89 \\\\'
-  [FAIL] supplementary.tex:1164  '0.89'        context: 'p areas                & $G_A$ & 0.0444 & 0.156 & 0.89 \\\\'
-  [FAIL] supplementary.tex:1165  '0.0302'      context: 'A3 & Distance to coast             & $G_A$ & 0.0302 & 0.147 & 0.83 \\\\'
-  [FAIL] supplementary.tex:1165  '0.147'       context: 'Distance to coast             & $G_A$ & 0.0302 & 0.147 & 0.83 \\\\'
-  [FAIL] supplementary.tex:1165  '0.83'        context: 'e to coast             & $G_A$ & 0.0302 & 0.147 & 0.83 \\\\'
-  [FAIL] supplementary.tex:1166  '0.0444'      context: 'A4 & Cultural heritage             & $G_A$ & 0.0444 & 0.140 & 0.79 \\\\'
-  [FAIL] supplementary.tex:1166  '0.140'       context: 'Cultural heritage             & $G_A$ & 0.0444 & 0.140 & 0.79 \\\\'
-  [FAIL] supplementary.tex:1166  '0.79'        context: 'l heritage             & $G_A$ & 0.0444 & 0.140 & 0.79 \\\\'
-  [FAIL] supplementary.tex:1167  '0.0182'      context: 'A5 & Agricultural protection zones & $G_A$ & 0.0182 & 0.225 & 1.28 \\\\'
-  [FAIL] supplementary.tex:1167  '0.225'       context: 'Agricultural protection zones & $G_A$ & 0.0182 & 0.225 & 1.28 \\\\'
-  [FAIL] supplementary.tex:1167  '1.28'        context: 'tural protection zones & $G_A$ & 0.0182 & 0.225 & 1.28 \\\\'
-  [FAIL] supplementary.tex:1168  '0.0362'      context: 'A6 & Distance to airport           & $G_A$ & 0.0362 & 0.146 & 0.83 \\\\'
-  [FAIL] supplementary.tex:1168  '0.146'       context: 'Distance to airport           & $G_A$ & 0.0362 & 0.146 & 0.83 \\\\'
-  [FAIL] supplementary.tex:1168  '0.83'        context: 'e to airport           & $G_A$ & 0.0362 & 0.146 & 0.83 \\\\'
-  [FAIL] supplementary.tex:1169  '0.0302'      context: 'A7 & Distance to protected areas   & $G_A$ & 0.0302 & 0.160 & 0.91 \\\\'
-  [FAIL] supplementary.tex:1169  '0.160'       context: 'Distance to protected areas   & $G_A$ & 0.0302 & 0.160 & 0.91 \\\\'
-  [FAIL] supplementary.tex:1169  '0.91'        context: 'e to protected areas   & $G_A$ & 0.0302 & 0.160 & 0.91 \\\\'
-  [FAIL] supplementary.tex:1170  '0.2341'      context: 'B1 & Hydrogeological unit          & $G_B$ & 0.2341 & 0.192 & 1.09 \\\\'
-  [FAIL] supplementary.tex:1170  '0.192'       context: 'Hydrogeological unit          & $G_B$ & 0.2341 & 0.192 & 1.09 \\\\'
-  [FAIL] supplementary.tex:1170  '1.09'        context: 'ological unit          & $G_B$ & 0.2341 & 0.192 & 1.09 \\\\'
-  [FAIL] supplementary.tex:1172  '0.1171'      context: 'B3 & Distance to streams           & $G_B$ & 0.1171 & 0.265 & 1.51 \\\\'
-  [FAIL] supplementary.tex:1173  '0.0848'      context: 'C1 & Slope                         & $G_C$ & 0.0848 & 0.157 & 0.89 \\\\'
-  [FAIL] supplementary.tex:1173  '0.157'       context: 'Slope                         & $G_C$ & 0.0848 & 0.157 & 0.89 \\\\'
-  [FAIL] supplementary.tex:1173  '0.89'        context: '& $G_C$ & 0.0848 & 0.157 & 0.89 \\\\'
-  [FAIL] supplementary.tex:1174  '0.0283'      context: 'C2 & Aspect                        & $G_C$ & 0.0283 & 0.109 & 0.62 \\\\'
-  [FAIL] supplementary.tex:1174  '0.109'       context: 'Aspect                        & $G_C$ & 0.0283 & 0.109 & 0.62 \\\\'
-  [FAIL] supplementary.tex:1175  '0.1096'      context: 'D1 & Main roads                    & $G_D$ & 0.1096 & 0.162 & 0.92 \\\\'
-  [FAIL] supplementary.tex:1175  '0.162'       context: 'Main roads                    & $G_D$ & 0.1096 & 0.162 & 0.92 \\\\'
-  [FAIL] supplementary.tex:1175  '0.92'        context: 'ads                    & $G_D$ & 0.1096 & 0.162 & 0.92 \\\\'
-  [FAIL] supplementary.tex:1176  '0.2226'      context: 'D2 & MSW centre (Praia limit)      & $G_D$ & 0.2226 & 0.153 & 0.87 \\\\'
-  [FAIL] supplementary.tex:1176  '0.153'       context: 'MSW centre (Praia limit)      & $G_D$ & 0.2226 & 0.153 & 0.87 \\\\'
-  [FAIL] supplementary.tex:1176  '0.87'        context: 'tre (Praia limit)      & $G_D$ & 0.2226 & 0.153 & 0.87 \\\\'
-  [FAIL] supplementary.tex:1208  '71.0'        context: 'SAW    & mm, greedy   & 100.0 & 71.0 \\\\'
-  [FAIL] supplementary.tex:1210  '88.6'        context: '& vec, greedy  &  88.6 &  71.0 \\\\'
-  [FAIL] supplementary.tex:1210  '71.0'        context: '& vec, greedy  &  88.6 &  71.0 \\\\'
-  [FAIL] supplementary.tex:1211  '88.6'        context: '& vec, optimal &  88.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1213  '95.8'        context: 'TOPSIS & mm, greedy   &  95.8 &  74.0 \\\\'
-  [FAIL] supplementary.tex:1213  '74.0'        context: 'TOPSIS & mm, greedy   &  95.8 &  74.0 \\\\'
-  [FAIL] supplementary.tex:1214  '96.0'        context: '& mm, optimal  &  96.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1215  '51.4'        context: '& vec, greedy  &  51.4 &  70.8 \\\\'
-  [FAIL] supplementary.tex:1215  '70.8'        context: '& vec, greedy  &  51.4 &  70.8 \\\\'
-  [FAIL] supplementary.tex:1216  '52.0'        context: '& vec, optimal &  52.0 &  99.4 \\\\'
-  [FAIL] supplementary.tex:1216  '99.4'        context: '& vec, optimal &  52.0 &  99.4 \\\\'
-  [FAIL] supplementary.tex:1250  '99.8'        context: 'SAW/mm/grd    &  99.8 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100'
-  [FAIL] supplementary.tex:1252  '88.0'        context: 'SAW/vec/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100'
-  [FAIL] supplementary.tex:1252  '85.4'        context: 'SAW/vec/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1252  '82.6'        context: 'SAW/vec/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1252  '88.6'        context: 'SAW/vec/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1252  '88.8'        context: 'SAW/vec/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1252  '95.0'        context: '/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1253  '88.4'        context: 'SAW/vec/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100'
-  [FAIL] supplementary.tex:1253  '86.0'        context: 'SAW/vec/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1253  '82.6'        context: 'SAW/vec/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1253  '88.6'        context: 'SAW/vec/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1253  '88.8'        context: 'SAW/vec/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1253  '95.0'        context: '/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1254  '88.0'        context: 'TOPSIS/mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100'
-  [FAIL] supplementary.tex:1254  '87.2'        context: 'TOPSIS/mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1254  '92.8'        context: 'TOPSIS/mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1254  '95.8'        context: 'TOPSIS/mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1254  '97.0'        context: 'TOPSIS/mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1254  '98.6'        context: 'mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1255  '88.4'        context: 'TOPSIS/mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100'
-  [FAIL] supplementary.tex:1255  '87.6'        context: 'TOPSIS/mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1255  '93.2'        context: 'TOPSIS/mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1255  '96.0'        context: 'TOPSIS/mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1255  '97.0'        context: 'TOPSIS/mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1255  '98.6'        context: 'mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1256  '59.4'        context: 'TOPSIS/vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100'
-  [FAIL] supplementary.tex:1256  '53.8'        context: 'TOPSIS/vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1256  '47.2'        context: 'TOPSIS/vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1256  '51.4'        context: 'TOPSIS/vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1256  '58.2'        context: 'TOPSIS/vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1256  '63.2'        context: 'vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1257  '59.6'        context: 'TOPSIS/vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100'
-  [FAIL] supplementary.tex:1257  '54.4'        context: 'TOPSIS/vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1257  '47.6'        context: 'TOPSIS/vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1257  '52.0'        context: 'TOPSIS/vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1257  '59.0'        context: 'TOPSIS/vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1257  '63.6'        context: 'vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1259  '23.1'        context: 'K6 (SAW$-$TOPSIS) & $+23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+'
-  [FAIL] supplementary.tex:1259  '25.3'        context: 'K6 (SAW$-$TOPSIS) & $+23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0'
-  [FAIL] supplementary.tex:1259  '25.9'        context: 'K6 (SAW$-$TOPSIS) & $+23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0.0$ \\\\'
-  [FAIL] supplementary.tex:1259  '26.0'        context: '(SAW$-$TOPSIS) & $+23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0.0$ \\\\'
-  [FAIL] supplementary.tex:1259  '21.1'        context: 'PSIS) & $+23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0.0$ \\\\'
-  [FAIL] supplementary.tex:1259  '21.5'        context: '23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0.0$ \\\\'
-  [FAIL] supplementary.tex:1259  '0.0'         context: '+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0.0$ \\\\'
-  [FAIL] supplementary.tex:1262  '80.6'        context: 'SAW/mm/grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100'
-  [FAIL] supplementary.tex:1262  '74.0'        context: 'SAW/mm/grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1262  '71.6'        context: 'SAW/mm/grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1262  '71.0'        context: 'SAW/mm/grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1262  '72.4'        context: 'SAW/mm/grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1262  '83.0'        context: 'grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1264  '77.8'        context: 'SAW/vec/grd   &  77.8 &  73.2 &  71.0 &  71.0 &  72.4 &  83.0 & 100'
-  [FAIL] supplementary.tex:1264  '73.2'        context: 'SAW/vec/grd   &  77.8 &  73.2 &  71.0 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1264  '71.0'        context: 'SAW/vec/grd   &  77.8 &  73.2 &  71.0 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1264  '72.4'        context: 'SAW/vec/grd   &  77.8 &  73.2 &  71.0 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1264  '83.0'        context: '/grd   &  77.8 &  73.2 &  71.0 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1265  '99.8'        context: 'SAW/vec/opt   & 100.0 &  99.8 &  99.8 & 100.0 & 100.0 & 100.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1266  '82.4'        context: 'TOPSIS/mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100'
-  [FAIL] supplementary.tex:1266  '81.0'        context: 'TOPSIS/mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1266  '76.2'        context: 'TOPSIS/mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1266  '74.0'        context: 'TOPSIS/mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1266  '72.8'        context: 'TOPSIS/mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1266  '83.0'        context: 'mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1267  '99.6'        context: 'TOPSIS/mm/opt &  99.6 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100'
-  [FAIL] supplementary.tex:1268  '76.0'        context: 'TOPSIS/vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100'
-  [FAIL] supplementary.tex:1268  '73.6'        context: 'TOPSIS/vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1268  '71.2'        context: 'TOPSIS/vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1268  '70.8'        context: 'TOPSIS/vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1268  '72.4'        context: 'TOPSIS/vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1268  '83.0'        context: 'vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1269  '97.4'        context: 'TOPSIS/vec/opt & 97.4 &  97.4 &  99.0 &  99.4 &  99.8 & 100.0 & 100'
-  [FAIL] supplementary.tex:1269  '97.4'        context: 'TOPSIS/vec/opt & 97.4 &  97.4 &  99.0 &  99.4 &  99.8 & 100.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1269  '99.0'        context: 'TOPSIS/vec/opt & 97.4 &  97.4 &  99.0 &  99.4 &  99.8 & 100.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1269  '99.4'        context: 'TOPSIS/vec/opt & 97.4 &  97.4 &  99.0 &  99.4 &  99.8 & 100.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1269  '99.8'        context: 'TOPSIS/vec/opt & 97.4 &  97.4 &  99.0 &  99.4 &  99.8 & 100.0 & 100.0 \\\\'
-  [FAIL] supplementary.tex:1271  '0.9'         context: 'K6 (SAW$-$TOPSIS) & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ &'
-  [FAIL] supplementary.tex:1271  '-1.7'        context: 'K6 (SAW$-$TOPSIS) & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\'
-  [FAIL] supplementary.tex:1271  '-1.3'        context: 'K6 (SAW$-$TOPSIS) & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\\\'
-  [FAIL] supplementary.tex:1271  '-0.7'        context: 'K6 (SAW$-$TOPSIS) & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\\\'
-  [FAIL] supplementary.tex:1271  '-0.1'        context: '$-$TOPSIS) & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\\\'
-  [FAIL] supplementary.tex:1271  '0.0'         context: ') & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\\\'
-  [FAIL] supplementary.tex:1271  '0.0'         context: '9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\\\'
-  [FAIL] supplementary.tex:1276  '0.9'         context: 'ls on S-T but crosses zero between $         $ ($+0.9$\\,pp) and $         $ ($-1.7$\\,pp) on S-N befo'
-  [FAIL] supplementary.tex:1276  '-1.7'        context: 'etween $         $ ($+0.9$\\,pp) and $         $ ($-1.7$\\,pp) on S-N before converging to $0.0$\\,pp u'
-  [FAIL] supplementary.tex:1276  '0.0'         context: '$ ($-1.7$\\,pp) on S-N before converging to $0.0$\\,pp under concentrated weights.'
-  [FAIL] supplementary.tex:1325  '1'           context: 'SD-1 (ZDTI) &            & Before MC &'
-  [FAIL] supplementary.tex:1333  '-23.605'     context: 'ritage: single-point $100$~m polygon centred at $(-23.605,\\,14.922)$,'
-  [FAIL] supplementary.tex:1333  '14.922'      context: 'ngle-point $100$~m polygon centred at $(-23.605,\\,14.922)$,'
-  [FAIL] supplementary.tex:1334  '600'         context: "Cabral's $500$~m buffer applies for an effective $600$~m exclusion radius"
-  [FAIL] supplementary.tex:1337  '1'           context: 'S-N spacing 1{,}250\\,m $   $ 1{,}000\\,m per \\prereg{} rule;'
-  [FAIL] supplementary.tex:1337  '00'          context: 'S-N spacing 1{,}250\\,m $   $ 1{,}000\\,m per \\prereg{} rule;'
-  [FAIL] supplementary.tex:1338  '1'           context: 'S-T stayed at 1{,}250\\,m. & No & None \\\\[   ]'
-  [FAIL] supplementary.tex:1343  '1'           context: 'S-T extraction initially ran before Stage~1 confirmation using'
-  [FAIL] supplementary.tex:1349  '1'           context: '$      \\!=\\!      $: 1 deterministic draw instead of 500.'
-  [FAIL] supplementary.tex:1350  '1'           context: 'All 500 would be identical; 1 is sufficient. & No & None \\\\[   ]'
-  [FAIL] supplementary.tex:1368  '1'           context: '$R = 1-Q  $ replaced by continuous value regret. & Befo'
-  [FAIL] supplementary.tex:1378  '22'          context: 'SD-22 (Holm adj.) &            & After eval &'
-  [FAIL] supplementary.tex:1396  '1.28'        context: 'd; lowest nominal weight in S-N, effective ratio $1.28      $ in Table~                    , residua'
-  [FAIL] supplementary.tex:1397  '21'          context: 'SD-21 (Restored) &            & Excl.\\ amend &'
-  [FAIL] supplementary.tex:1399  '00'          context: 'A6 $     {,}000\\,\\mathrm{m}$, sparse-feature rule omitting B2,'
-  [FAIL] supplementary.tex:1401  '01'          context: '($46/601$ S-T flips), and strict B1 mapping. &'
-  [FAIL] supplementary.tex:1402  '0.0460'      context: 'Before rest. & $\\mathrm{TV}_W$ in S-N drops to $0.0460<0.05$ (S2, S3a, S3b, S6, S7b $   $ \\textsc{'
-  [FAIL] supplementary.tex:1424  '1'           context: 'ivity analysis is pre-specified conditionally (SD-1), descriptive'
-  [FAIL] supplementary.tex:1429  '1'           context: 'returned HTTP~500 (SD-1).'
-  [FAIL] supplementary.tex:1430  '0.0314'      context: 'y repeats Stage~4 S-N with the A2 weight ($w     =0.0314$)'
-  [FAIL] supplementary.tex:1433  '0.20'        context: 'The scale factor is $0.208/(0.208-0.0314)=1.17780$.'
-  [FAIL] supplementary.tex:1433  '0.208'       context: 'The scale factor is $0.208/(0.208-0.0314)=1.17780$.'
-  [FAIL] supplementary.tex:1433  '-0.0314'     context: 'The scale factor is $0.208/(0.208-0.0314)=1.17780$.'
-  [FAIL] supplementary.tex:1433  '1.17780'     context: 'The scale factor is $0.208/(0.208-0.0314)=1.17780$.'
-  [FAIL] supplementary.tex:1441  '2.2'         context: 'at most $2.2$\\,pp overall (TOPSIS/vec/opt at $         $; a'
-  [FAIL] supplementary.tex:1443  '5.2'         context: 'Greedy-assembly cells differ by up to $5.2$\\,pp (SAW/mm/grd at $         $),'
-  [FAIL] supplementary.tex:1445  '161'         context: 'at $         $ (draw~$161$), sequential greedy deadlocked once'
-  [FAIL] supplementary.tex:1446  '00'          context: 'under TOPSIS/mm ($1/500$ draws across $12{,}004$ greedy calls), assigne'
-  [FAIL] supplementary.tex:1454  '1.17780'     context: 'eight redistributed within Group~A (scale factor $1.17780$).'
-  [FAIL] supplementary.tex:1502  '190'         context: '{adm}$ & $            $ / $           $ & $13$ / $190$ & $        $ / $           $ \\\\'
-  [FAIL] supplementary.tex:1503  '0.098'       context: 'W$ & $         $ / $          $ / $          $ & $0.098$ / $0.085$ / $0.057$ & $         $ / $'
-  [FAIL] supplementary.tex:1503  '0.085'       context: '$ / $          $ / $          $ & $0.098$ / $0.085$ / $0.057$ & $         $ / $          $ / $'
-  [FAIL] supplementary.tex:1503  '0.057'       context: '$ / $          $ & $0.098$ / $0.085$ / $0.057$ & $         $ / $          $ / $          $'
-  [FAIL] supplementary.tex:1546  '190'         context: '($N=190$, $13$ criteria prior to dropping B2), enforci'
-  [FAIL] supplementary.tex:1552  '71.2'        context: '$                   $\\,pp, i.e.\\ $+71.2$\\,pp optimal$-$greedy),'
-  [FAIL] supplementary.tex:1554  '-13.50'      context: 'i.e.\\ $-13.50$\\,pp optimal$-$greedy), S7a ($'
-  [FAIL] supplementary.tex:1573  '0.0'         context: '; $0.00\\%$ gaps are empirical on these'
-  [FAIL] supplementary.tex:1581  '1'           context: 'configurations. On Fogo ($d       =10\\,\\mathrm{km}$), $k=10$ is infeasible. Single-ca'
-  [FAIL] supplementary.tex:1589  '1'           context: "Fogo~$\\mathcal{A}'$ ($10\\,\\mathrm{km}$) & 3  &"
-  [FAIL] supplementary.tex:1590  '1'           context: "Fogo~$\\mathcal{A}'$ ($10\\,\\mathrm{km}$) & 5  &"
-  [FAIL] supplementary.tex:1591  '1'           context: "Fogo~$\\mathcal{A}'$ ($10\\,\\mathrm{km}$) & 7  &"
-  [FAIL] supplementary.tex:1595  '1'           context: 'Santiago~S-T ($10\\,\\mathrm{km}$) & 3  &'
-  [FAIL] supplementary.tex:1596  '1'           context: 'Santiago~S-T ($10\\,\\mathrm{km}$) & 5  &                         &'
-  [FAIL] supplementary.tex:1597  '1'           context: 'Santiago~S-T ($10\\,\\mathrm{km}$) & 10 &                        &'
-  [FAIL] supplementary.tex:1598  '1'           context: 'Santiago~S-N ($10\\,\\mathrm{km}$) & 3  &'
-  [FAIL] supplementary.tex:1604  '1'           context: 'on dense Fogo ($10\\,\\mathrm{km}$), clique inequalities reduce both'
-  [FAIL] supplementary.tex:1607  '0.0'         context: '(whose pairwise LP gap is already $0.00\\%$ at $k=3$) clique-cover setup'
-  [FAIL] supplementary.tex:1643  '1'           context: '($Q  =1$) iff $      (t)              $ ($'
-  [FAIL] supplementary.tex:1648  '1'           context: 'Over $(x,      )   \\mathcal{X}_k      [0,1]$, solve'
-  [FAIL] supplementary.tex:1665  '00'          context: '$400/400$ times in $Q  $ and matched~               to m'
-  [FAIL] supplementary.tex:1679  '1'           context: '\\mathrm{km}$, $k=10$)} &                {c}{S-T ($10\\,\\mathrm{km}$, $k=5$)} &                {c}{Fog'
-  [FAIL] supplementary.tex:1679  '1'           context: '\\mathrm{km}$, $k=5$)} &                {c}{Fogo ($10\\,\\mathrm{km}$, $k=5$)} \\\\'
-  [FAIL] supplementary.tex:1700  '1'           context: '$+                           $~pp (S-T $10\\,\\mathrm{km}, k=5$, CI'
-  [FAIL] supplementary.tex:1728  '1'           context: '}$ (unused in any tested cell, which stay below $17\\%$).'
-  [FAIL] supplementary.tex:1736  '2.73'        context: '$                      $ on Fogo and $2.73      $ on S-T vs.\\ $1.28      $--$1.31      $'
-  [FAIL] supplementary.tex:1736  '1.28'        context: '$ on Fogo and $2.73      $ on S-T vs.\\ $1.28      $--$1.31      $ on $F  $).'
-  [FAIL] supplementary.tex:1744  '352.7'       context: 'S-T ($352.7$), and S-N ($954.8$). Bold pair marks the $Q'
-  [FAIL] supplementary.tex:1744  '954.8'       context: 'S-T ($352.7$), and S-N ($954.8$). Bold pair marks the $Q  $ TOPSIS/vec rank'
-  [FAIL] supplementary.tex:1750  '2.73'        context: '$)} &                {c}{Santiago S-T ($2.73      $, $V$ $2.20      $)} &                {'
-  [FAIL] supplementary.tex:1750  '2.20'        context: '{c}{Santiago S-T ($2.73      $, $V$ $2.20      $)} &                {c}{Santiago S-N ($'
-  [FAIL] supplementary.tex:1750  '1.04'        context: '2.20      $)} &                {c}{Santiago S-N ($1.04      $, $V$ $1.12      $)} \\\\'
-  [FAIL] supplementary.tex:1754  '0.00'        context: '&                      &                       & 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 &'
-  [FAIL] supplementary.tex:1754  '0.00'        context: '&                       & 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\'
-  [FAIL] supplementary.tex:1754  '0.00'        context: '&                       & 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
-  [FAIL] supplementary.tex:1754  '0.45'        context: '& 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
-  [FAIL] supplementary.tex:1754  '0.48'        context: '& 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
-  [FAIL] supplementary.tex:1754  '12.57'       context: '& 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
-  [FAIL] supplementary.tex:1754  '14.02'       context: '0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
-  [FAIL] supplementary.tex:1755  '0.00'        context: 'SAW    & mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0'
-  [FAIL] supplementary.tex:1755  '0.00'        context: 'SAW    & mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0'
-  [FAIL] supplementary.tex:1755  '0.00'        context: 'SAW    & mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0'
-  [FAIL] supplementary.tex:1755  '0.00'        context: 'SAW    & mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0'
-  [FAIL] supplementary.tex:1755  '0.00'        context: 'SAW    & mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0'
-  [FAIL] supplementary.tex:1755  '0.00'        context: '& mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
-  [FAIL] supplementary.tex:1755  '0.00'        context: 'opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
-  [FAIL] supplementary.tex:1755  '0.00'        context: '0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
-  [FAIL] supplementary.tex:1755  '0.00'        context: '0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
-  [FAIL] supplementary.tex:1755  '0.00'        context: '0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
-  [FAIL] supplementary.tex:1755  '0.00'        context: '0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
-  [FAIL] supplementary.tex:1755  '0.00'        context: '0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
-  [FAIL] supplementary.tex:1756  '2.65'        context: '&                        & 0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
-  [FAIL] supplementary.tex:1756  '5.76'        context: '&                        & 0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
-  [FAIL] supplementary.tex:1756  '0.45'        context: '& 0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
-  [FAIL] supplementary.tex:1756  '0.48'        context: '& 0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
-  [FAIL] supplementary.tex:1756  '12.57'       context: '& 0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
-  [FAIL] supplementary.tex:1756  '14.02'       context: '0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
-  [FAIL] supplementary.tex:1757  '2.65'        context: '&                        & 0.05 & 0.07 & 2.65 & 5.76 & 0.00 & 0.00 & 0.25 & 0.29 \\\\'
-  [FAIL] supplementary.tex:1757  '5.76'        context: '&                        & 0.05 & 0.07 & 2.65 & 5.76 & 0.00 & 0.00 & 0.25 & 0.29 \\\\'
-  [FAIL] supplementary.tex:1757  '0.00'        context: '& 0.05 & 0.07 & 2.65 & 5.76 & 0.00 & 0.00 & 0.25 & 0.29 \\\\'
-  [FAIL] supplementary.tex:1758  '0.04'        context: '&                      &                       & 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 &'
-  [FAIL] supplementary.tex:1758  '2.42'        context: '&                       & 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
-  [FAIL] supplementary.tex:1758  '5.37'        context: '&                       & 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
-  [FAIL] supplementary.tex:1758  '0.39'        context: '& 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
-  [FAIL] supplementary.tex:1758  '0.42'        context: '& 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
-  [FAIL] supplementary.tex:1758  '10.88'       context: '& 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
-  [FAIL] supplementary.tex:1758  '12.15'       context: '0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
-  [FAIL] supplementary.tex:1759  '2.42'        context: '&                       & 0.03 & 0.05 & 2.42 & 5.36 & 0.00 & 0.00 & 0.06 & 0.07 \\\\'
-  [FAIL] supplementary.tex:1759  '5.36'        context: '&                       & 0.03 & 0.05 & 2.42 & 5.36 & 0.00 & 0.00 & 0.06 & 0.07 \\\\'
-  [FAIL] supplementary.tex:1759  '0.00'        context: '& 0.03 & 0.05 & 2.42 & 5.36 & 0.00 & 0.00 & 0.06 & 0.07 \\\\'
-  [FAIL] supplementary.tex:1759  '0.06'        context: '& 0.03 & 0.05 & 2.42 & 5.36 & 0.00 & 0.00 & 0.06 & 0.07 \\\\'
-  [FAIL] supplementary.tex:1760  '7.48'        context: '&                           & 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
-  [FAIL] supplementary.tex:1760  '16.47'       context: '&                           & 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
-  [FAIL] supplementary.tex:1760  '0.45'        context: '&                           & 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
-  [FAIL] supplementary.tex:1760  '0.49'        context: '& 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
-  [FAIL] supplementary.tex:1760  '12.60'       context: '& 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
-  [FAIL] supplementary.tex:1760  '14.05'       context: '& 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
-  [FAIL] supplementary.tex:1761  '7.43'        context: '&                           & 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\\\'
-  [FAIL] supplementary.tex:1761  '16.35'       context: '&                           & 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\\\'
-  [FAIL] supplementary.tex:1761  '0.00'        context: '&                           & 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\\\'
-  [FAIL] supplementary.tex:1761  '0.00'        context: '& 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\\\'
-  [FAIL] supplementary.tex:1761  '0.40'        context: '& 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\\\'
-  [FAIL] supplementary.tex:1771  '0.50'        context: '\\%$ at $v=0.25$, $               \\%$ at $v=0.50$, and'
-  [FAIL] supplementary.tex:1772  '0.50'        context: '$                \\%$ at $v=0.75$); at $v=0.50$, greedy reaches'
-  [FAIL] supplementary.tex:1776  '1'           context: 'compromise scalar $Q_i$ (equivalently maximising $1-Q_i$) more'
-  [FAIL] supplementary.tex:1781  '0.50'        context: '$(0.05,0.50)$ ($                \\%$ / $                \\%'
-  [FAIL] supplementary.tex:1783  '1.0'         context: 'verging to affine min--max SAW equivalence at $(0,1.0)$'
-  [FAIL] supplementary.tex:1798  '0.50'        context: 'VIKOR ($          $) & $v=0.50$ (prim.) &                 &'
-  [FAIL] supplementary.tex:1798  '1.4'         context: '&                 & $               $ [$-\\!4.6,\\,1.4$] &              &              \\\\'
-  [FAIL] supplementary.tex:1800  '0.50'        context: 'VIKOR ($         $)  & $v=0.50$ &                   &                   & $0'
-  [FAIL] supplementary.tex:1800  '0.0'         context: '=0.50$ &                   &                   & $0.0$ [$-3.2,\\,3.2$] & $5.93$ & $5.32$ \\\\'
-  [FAIL] supplementary.tex:1800  '-3.2'        context: '&                   &                   & $0.0$ [$-3.2,\\,3.2$] & $5.93$ & $5.32$ \\\\'
-  [FAIL] supplementary.tex:1800  '3.2'         context: '&                   & $0.0$ [$-3.2,\\,3.2$] & $5.93$ & $5.32$ \\\\'
-  [FAIL] supplementary.tex:1800  '5.93'        context: '&                   & $0.0$ [$-3.2,\\,3.2$] & $5.93$ & $5.32$ \\\\'
-  [FAIL] supplementary.tex:1800  '5.32'        context: '& $0.0$ [$-3.2,\\,3.2$] & $5.93$ & $5.32$ \\\\'
-  [FAIL] supplementary.tex:1804  '0.50'        context: 'PROMETHEE II ($          $) & Type~V $(0.05,0.50)$ &                  &                  & $+'
-  [FAIL] supplementary.tex:1805  '1.0'         context: 'PROMETHEE II ($          $) & Type~III $(0,1.0)$ &                &                & --- & --'
-  [FAIL] supplementary.tex:1806  '0.50'        context: 'PROMETHEE II ($         $)  & Type~V $(0.05,0.50)$ &                    &                    &'
-  [FAIL] supplementary.tex:1806  '10.8'        context: '0)$ &                    &                    & $+10.8$ [$8.2,\\,13.8$] & $2.36$ & $0.91$ \\\\'
-  [FAIL] supplementary.tex:1806  '8.2'         context: '&                    & $+10.8$ [$8.2,\\,13.8$] & $2.36$ & $0.91$ \\\\'
-  [FAIL] supplementary.tex:1806  '13.8'        context: '&                    & $+10.8$ [$8.2,\\,13.8$] & $2.36$ & $0.91$ \\\\'
-  [FAIL] supplementary.tex:1806  '2.36'        context: '&                    & $+10.8$ [$8.2,\\,13.8$] & $2.36$ & $0.91$ \\\\'
-  [FAIL] supplementary.tex:1806  '0.91'        context: '& $+10.8$ [$8.2,\\,13.8$] & $2.36$ & $0.91$ \\\\'
-  [FAIL] supplementary.tex:1815  '1'           context: 'to $1=\\text{best}$ before dividing by the $L  $ norm),'
+  [FAIL] supplementary.tex:681  '1'           context: 'which caused two errors: (1)~the injected column values were re-normalised a'
+  [FAIL] supplementary.tex:683  '1'           context: 'and (2)~the \\textit{aspect} column values ($   [0,1]$) were no longer'
+  [FAIL] supplementary.tex:705  '94.4'        context: 'mm  & optimal &  94.4 & --- \\\\'
+  [FAIL] supplementary.tex:706  '72.4'        context: 'mm  & greedy  &  72.4 & --- \\\\'
+  [FAIL] supplementary.tex:713  '5.6'         context: 'enous vector-normalised frontier, min--max loses $5.6$~pp'
+  [FAIL] supplementary.tex:714  '27.6'        context: '(optimal) and $27.6$~pp (greedy) relative to the aligned vector s'
+  [FAIL] supplementary.tex:720  '5.6'         context: 'luated against $\\mathcal{F}(\\mathrm{vec})$ loses $5.6$~pp, whereas vector'
+  [FAIL] supplementary.tex:721  '43.2'        context: 'aluated against $\\mathcal{F}(\\mathrm{mm})$ loses $43.2$~pp ($100.0-56.8\\%$)'
+  [FAIL] supplementary.tex:721  '-56'         context: '$\\mathcal{F}(\\mathrm{mm})$ loses $43.2$~pp ($100.0-56.8\\%$)'
+  [FAIL] supplementary.tex:760  '0.0'         context: '$s_B$ (between-group spread) & 0.0, 0.5, 1.0 \\\\'
+  [FAIL] supplementary.tex:760  '1.0'         context: '$s_B$ (between-group spread) & 0.0, 0.5, 1.0 \\\\'
+  [FAIL] supplementary.tex:761  '0.0'         context: '$s_W$ (within-group spread) & 0.0, 0.25, 0.5, 0.75, 1.0 \\\\'
+  [FAIL] supplementary.tex:761  '1.0'         context: '_W$ (within-group spread) & 0.0, 0.25, 0.5, 0.75, 1.0 \\\\'
+  [FAIL] supplementary.tex:771  '80'          context: 'Sites are generated randomly within an $80        $~km bounding box.'
+  [FAIL] supplementary.tex:774  '1'           context: 'litude vectors are imposed directly via $s_W   [0,1]$, ensuring'
+  [FAIL] supplementary.tex:775  '0.096'       context: '$\\mathrm{TV}_W$ spans $[0,\\,0.096]$ independently of $N$'
+  [FAIL] supplementary.tex:837  '1'           context: 'W + \\mathrm{TV}_B +      N + \\mathrm{geometry} + (1    \\mathrm{rep})$,'
+  [FAIL] supplementary.tex:838  '-1.3'        context: 'the coefficient on $\\mathrm{TV}_W$ is $-1.3$~pp per $0.1$ of $\\mathrm{TV}_W$'
+  [FAIL] supplementary.tex:839  '-5.1'        context: '(95\\% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$), and adding'
+  [FAIL] supplementary.tex:839  '2.4'         context: '(95\\% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$), and adding'
+  [FAIL] supplementary.tex:839  '0.47'        context: '% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$), and adding'
+  [FAIL] supplementary.tex:840  '-1.3'        context: 'thrm{geometry}$ leaves it essentially unchanged ($-1.3$~pp, CI'
+  [FAIL] supplementary.tex:841  '-4.7'        context: '$[-4.7,\\,+2.1]$). Instance size ($+6.2$~pp per unit'
+  [FAIL] supplementary.tex:841  '2.1'         context: '$[-4.7,\\,+2.1]$). Instance size ($+6.2$~pp per unit $     N$'
+  [FAIL] supplementary.tex:841  '6.2'         context: '$[-4.7,\\,+2.1]$). Instance size ($+6.2$~pp per unit $     N$, $p<0.001$) and'
+  [FAIL] supplementary.tex:842  '8.1'         context: 'geometry (grid $+8.1$~pp, uniform $+8.6$~pp relative to clustered,'
+  [FAIL] supplementary.tex:842  '8.6'         context: 'geometry (grid $+8.1$~pp, uniform $+8.6$~pp relative to clustered, both'
+  [FAIL] supplementary.tex:848  '0.034'       context: '0\\%$), and pooled $r(\\mathrm{TV}_W,\\,\\text{loss})=0.034$'
+  [FAIL] supplementary.tex:849  '0.50'        context: '($p=0.50$), leaving effects larger than roughly $5$~pp'
+  [FAIL] supplementary.tex:852  '31.8'        context: 'in the $N=50$ clustered stratum (mean 75.6\\%, SD 31.8, vs.\\'
+  [FAIL] supplementary.tex:854  '1'           context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
+  [FAIL] supplementary.tex:854  '69.8'        context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
+  [FAIL] supplementary.tex:854  '89.3'        context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
+  [FAIL] supplementary.tex:854  '85.8'        context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
+  [FAIL] supplementary.tex:854  '59.9'        context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
+  [FAIL] supplementary.tex:854  '73'          context: '$s_W=0,      ,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\\%).'
+  [FAIL] supplementary.tex:881  '389'         context: 'size ($N=389$, Departure~1), it serves as a greedy-heuristi'
+  [FAIL] supplementary.tex:881  '1'           context: 'size ($N=389$, Departure~1), it serves as a greedy-heuristic pipeline test'
+  [FAIL] supplementary.tex:945  '84'          context: '$      /\\mathcal{A}$ greedy $=84.6\\%$ &'
+  [FAIL] supplementary.tex:947  '58'          context: '$     /\\mathcal{A}$ greedy $=58.8\\%$ &'
+  [FAIL] supplementary.tex:968  '1'           context: 'each raw min--max column $\\tilde{x}_j   [0,1]$ by its Euclidean norm'
+  [FAIL] supplementary.tex:970  '1'           context: 'and reverses cost criteria afterwards via $1-c_j$ in SAW or NIS/PIS bounds in'
+  [FAIL] supplementary.tex:971  '1'           context: 'nting the raw Fogo matrix over $G       G  $ via $1-\\tilde{x}_j$'
+  [FAIL] supplementary.tex:972  '1'           context: 'to $L  $ normalisation yields $    _j^B=1/\\lVert 1-\\tilde{\\mathbf{x}}_j\\rVert  $'
+  [FAIL] supplementary.tex:981  '1'           context: 'e the complemented column concentrates mass near $1$'
+  [FAIL] supplementary.tex:982  '1'           context: '(large $\\lVert 1-\\tilde{x}_j\\rVert  $ $           $ small $    _j'
+  [FAIL] supplementary.tex:993  '1'           context: '$G       G  $ complementation: $1-\\tilde{x}_j$ applied before forming'
+  [FAIL] supplementary.tex:994  '1'           context: 'the norm; $    _j               = 1/\\lVert 1-\\tilde{\\mathbf{x}}_j\\rVert  $ (distinct from uni'
+  [FAIL] supplementary.tex:1002  '052'         context: '\\textit{perm}      & $G  $ & 0.583 & \\textbf{0.052} & zero-inflated (350 tied zeros) \\\\'
+  [FAIL] supplementary.tex:1003  '072'         context: '\\textit{slope}     & $G  $ & 0.139 & \\textbf{0.072} & \\\\'
+  [FAIL] supplementary.tex:1004  '059'         context: '\\textit{roads}     & $G  $ & 0.206 & \\textbf{0.059} & \\\\'
+  [FAIL] supplementary.tex:1005  '057'         context: '\\textit{rivers}    & $G  $ & 0.265 & \\textbf{0.057} & \\\\'
+  [FAIL] supplementary.tex:1006  '058'         context: '\\textit{aspect}    & $G  $ & 0.103 & \\textbf{0.058} & binary ($n  =94$ SE-facing) \\\\'
+  [FAIL] supplementary.tex:1007  '069'         context: '\\textit{coast}     & $G  $ & 0.131 & \\textbf{0.069} & \\\\'
+  [FAIL] supplementary.tex:1008  '078'         context: '\\textit{protected} & $G  $ & 0.105 & \\textbf{0.078} & \\\\'
+  [FAIL] supplementary.tex:1009  '098'         context: '\\textit{wells}     & $G  $ & 0.084 & \\textbf{0.098} & negatively skewed \\\\'
+  [FAIL] supplementary.tex:1039  '1'           context: 'f ones), with $N=     $. The amplitude is $N/[2(N+1)]=0.499$'
+  [FAIL] supplementary.tex:1040  '1'           context: 'for any class balance (solid line); $(N-1)/(N+1)=0.995$ for continuous'
+  [FAIL] supplementary.tex:1055  '1'           context: 'With $r_j(a)   [1,N]$ the ascending benefit-oriented midrank of si'
+  [FAIL] supplementary.tex:1122  '01'          context: 'baseline calculation ($46/601$ S-T admissible sites change'
+  [FAIL] supplementary.tex:1123  '5.60'        context: 'SE-facing class; median azimuth shift $5.60^     $).'
+  [FAIL] supplementary.tex:1128  '1'           context: '$v(      )=(1-    (      -22.5^     ))/2$ directly in benefit'
+  [FAIL] supplementary.tex:1128  '-22.5'       context: '$v(      )=(1-    (      -22.5^     ))/2$ directly in benefit orientation'
+  [FAIL] supplementary.tex:1133  '76'          context: 'entries ($136/976$ geological polygons) to the intermediate'
+  [FAIL] supplementary.tex:1134  '0.472'       context: 'permeability class (\\textit{Intermedia}, $0.472$) according to local'
+  [FAIL] supplementary.tex:1135  '256'         context: 'stratigraphic notes. Input SHA-256 verification spans the GeoJSON, OSM, and'
+  [FAIL] supplementary.tex:1166  '0.0444'      context: 'A1 & Built-up areas                & $G_A$ & 0.0444 & 0.156 & 0.89 \\\\'
+  [FAIL] supplementary.tex:1166  '0.156'       context: 'Built-up areas                & $G_A$ & 0.0444 & 0.156 & 0.89 \\\\'
+  [FAIL] supplementary.tex:1166  '0.89'        context: 'p areas                & $G_A$ & 0.0444 & 0.156 & 0.89 \\\\'
+  [FAIL] supplementary.tex:1167  '0.0302'      context: 'A3 & Distance to coast             & $G_A$ & 0.0302 & 0.147 & 0.83 \\\\'
+  [FAIL] supplementary.tex:1167  '0.147'       context: 'Distance to coast             & $G_A$ & 0.0302 & 0.147 & 0.83 \\\\'
+  [FAIL] supplementary.tex:1167  '0.83'        context: 'e to coast             & $G_A$ & 0.0302 & 0.147 & 0.83 \\\\'
+  [FAIL] supplementary.tex:1168  '0.0444'      context: 'A4 & Cultural heritage             & $G_A$ & 0.0444 & 0.140 & 0.79 \\\\'
+  [FAIL] supplementary.tex:1168  '0.140'       context: 'Cultural heritage             & $G_A$ & 0.0444 & 0.140 & 0.79 \\\\'
+  [FAIL] supplementary.tex:1168  '0.79'        context: 'l heritage             & $G_A$ & 0.0444 & 0.140 & 0.79 \\\\'
+  [FAIL] supplementary.tex:1169  '0.0182'      context: 'A5 & Agricultural protection zones & $G_A$ & 0.0182 & 0.225 & 1.28 \\\\'
+  [FAIL] supplementary.tex:1169  '0.225'       context: 'Agricultural protection zones & $G_A$ & 0.0182 & 0.225 & 1.28 \\\\'
+  [FAIL] supplementary.tex:1169  '1.28'        context: 'tural protection zones & $G_A$ & 0.0182 & 0.225 & 1.28 \\\\'
+  [FAIL] supplementary.tex:1170  '0.0362'      context: 'A6 & Distance to airport           & $G_A$ & 0.0362 & 0.146 & 0.83 \\\\'
+  [FAIL] supplementary.tex:1170  '0.146'       context: 'Distance to airport           & $G_A$ & 0.0362 & 0.146 & 0.83 \\\\'
+  [FAIL] supplementary.tex:1170  '0.83'        context: 'e to airport           & $G_A$ & 0.0362 & 0.146 & 0.83 \\\\'
+  [FAIL] supplementary.tex:1171  '0.0302'      context: 'A7 & Distance to protected areas   & $G_A$ & 0.0302 & 0.160 & 0.91 \\\\'
+  [FAIL] supplementary.tex:1171  '0.160'       context: 'Distance to protected areas   & $G_A$ & 0.0302 & 0.160 & 0.91 \\\\'
+  [FAIL] supplementary.tex:1171  '0.91'        context: 'e to protected areas   & $G_A$ & 0.0302 & 0.160 & 0.91 \\\\'
+  [FAIL] supplementary.tex:1172  '0.2341'      context: 'B1 & Hydrogeological unit          & $G_B$ & 0.2341 & 0.192 & 1.09 \\\\'
+  [FAIL] supplementary.tex:1172  '0.192'       context: 'Hydrogeological unit          & $G_B$ & 0.2341 & 0.192 & 1.09 \\\\'
+  [FAIL] supplementary.tex:1172  '1.09'        context: 'ological unit          & $G_B$ & 0.2341 & 0.192 & 1.09 \\\\'
+  [FAIL] supplementary.tex:1174  '0.1171'      context: 'B3 & Distance to streams           & $G_B$ & 0.1171 & 0.265 & 1.51 \\\\'
+  [FAIL] supplementary.tex:1175  '0.0848'      context: 'C1 & Slope                         & $G_C$ & 0.0848 & 0.157 & 0.89 \\\\'
+  [FAIL] supplementary.tex:1175  '0.157'       context: 'Slope                         & $G_C$ & 0.0848 & 0.157 & 0.89 \\\\'
+  [FAIL] supplementary.tex:1175  '0.89'        context: '& $G_C$ & 0.0848 & 0.157 & 0.89 \\\\'
+  [FAIL] supplementary.tex:1176  '0.0283'      context: 'C2 & Aspect                        & $G_C$ & 0.0283 & 0.109 & 0.62 \\\\'
+  [FAIL] supplementary.tex:1176  '0.109'       context: 'Aspect                        & $G_C$ & 0.0283 & 0.109 & 0.62 \\\\'
+  [FAIL] supplementary.tex:1177  '0.1096'      context: 'D1 & Main roads                    & $G_D$ & 0.1096 & 0.162 & 0.92 \\\\'
+  [FAIL] supplementary.tex:1177  '0.162'       context: 'Main roads                    & $G_D$ & 0.1096 & 0.162 & 0.92 \\\\'
+  [FAIL] supplementary.tex:1177  '0.92'        context: 'ads                    & $G_D$ & 0.1096 & 0.162 & 0.92 \\\\'
+  [FAIL] supplementary.tex:1178  '0.2226'      context: 'D2 & MSW centre (Praia limit)      & $G_D$ & 0.2226 & 0.153 & 0.87 \\\\'
+  [FAIL] supplementary.tex:1178  '0.153'       context: 'MSW centre (Praia limit)      & $G_D$ & 0.2226 & 0.153 & 0.87 \\\\'
+  [FAIL] supplementary.tex:1178  '0.87'        context: 'tre (Praia limit)      & $G_D$ & 0.2226 & 0.153 & 0.87 \\\\'
+  [FAIL] supplementary.tex:1210  '71.0'        context: 'SAW    & mm, greedy   & 100.0 & 71.0 \\\\'
+  [FAIL] supplementary.tex:1212  '88.6'        context: '& vec, greedy  &  88.6 &  71.0 \\\\'
+  [FAIL] supplementary.tex:1212  '71.0'        context: '& vec, greedy  &  88.6 &  71.0 \\\\'
+  [FAIL] supplementary.tex:1213  '88.6'        context: '& vec, optimal &  88.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1215  '95.8'        context: 'TOPSIS & mm, greedy   &  95.8 &  74.0 \\\\'
+  [FAIL] supplementary.tex:1215  '74.0'        context: 'TOPSIS & mm, greedy   &  95.8 &  74.0 \\\\'
+  [FAIL] supplementary.tex:1216  '96.0'        context: '& mm, optimal  &  96.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1217  '51.4'        context: '& vec, greedy  &  51.4 &  70.8 \\\\'
+  [FAIL] supplementary.tex:1217  '70.8'        context: '& vec, greedy  &  51.4 &  70.8 \\\\'
+  [FAIL] supplementary.tex:1218  '52.0'        context: '& vec, optimal &  52.0 &  99.4 \\\\'
+  [FAIL] supplementary.tex:1218  '99.4'        context: '& vec, optimal &  52.0 &  99.4 \\\\'
+  [FAIL] supplementary.tex:1252  '99.8'        context: 'SAW/mm/grd    &  99.8 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100'
+  [FAIL] supplementary.tex:1254  '88.0'        context: 'SAW/vec/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100'
+  [FAIL] supplementary.tex:1254  '85.4'        context: 'SAW/vec/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1254  '82.6'        context: 'SAW/vec/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1254  '88.6'        context: 'SAW/vec/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1254  '88.8'        context: 'SAW/vec/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1254  '95.0'        context: '/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1255  '88.4'        context: 'SAW/vec/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100'
+  [FAIL] supplementary.tex:1255  '86.0'        context: 'SAW/vec/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1255  '82.6'        context: 'SAW/vec/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1255  '88.6'        context: 'SAW/vec/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1255  '88.8'        context: 'SAW/vec/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1255  '95.0'        context: '/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1256  '88.0'        context: 'TOPSIS/mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100'
+  [FAIL] supplementary.tex:1256  '87.2'        context: 'TOPSIS/mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1256  '92.8'        context: 'TOPSIS/mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1256  '95.8'        context: 'TOPSIS/mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1256  '97.0'        context: 'TOPSIS/mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1256  '98.6'        context: 'mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1257  '88.4'        context: 'TOPSIS/mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100'
+  [FAIL] supplementary.tex:1257  '87.6'        context: 'TOPSIS/mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1257  '93.2'        context: 'TOPSIS/mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1257  '96.0'        context: 'TOPSIS/mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1257  '97.0'        context: 'TOPSIS/mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1257  '98.6'        context: 'mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1258  '59.4'        context: 'TOPSIS/vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100'
+  [FAIL] supplementary.tex:1258  '53.8'        context: 'TOPSIS/vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1258  '47.2'        context: 'TOPSIS/vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1258  '51.4'        context: 'TOPSIS/vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1258  '58.2'        context: 'TOPSIS/vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1258  '63.2'        context: 'vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1259  '59.6'        context: 'TOPSIS/vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100'
+  [FAIL] supplementary.tex:1259  '54.4'        context: 'TOPSIS/vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1259  '47.6'        context: 'TOPSIS/vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1259  '52.0'        context: 'TOPSIS/vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1259  '59.0'        context: 'TOPSIS/vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1259  '63.6'        context: 'vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1261  '23.1'        context: 'K6 (SAW$-$TOPSIS) & $+23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+'
+  [FAIL] supplementary.tex:1261  '25.3'        context: 'K6 (SAW$-$TOPSIS) & $+23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0'
+  [FAIL] supplementary.tex:1261  '25.9'        context: 'K6 (SAW$-$TOPSIS) & $+23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0.0$ \\\\'
+  [FAIL] supplementary.tex:1261  '26.0'        context: '(SAW$-$TOPSIS) & $+23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0.0$ \\\\'
+  [FAIL] supplementary.tex:1261  '21.1'        context: 'PSIS) & $+23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0.0$ \\\\'
+  [FAIL] supplementary.tex:1261  '21.5'        context: '23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0.0$ \\\\'
+  [FAIL] supplementary.tex:1261  '0.0'         context: '+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0.0$ \\\\'
+  [FAIL] supplementary.tex:1264  '80.6'        context: 'SAW/mm/grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100'
+  [FAIL] supplementary.tex:1264  '74.0'        context: 'SAW/mm/grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1264  '71.6'        context: 'SAW/mm/grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1264  '71.0'        context: 'SAW/mm/grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1264  '72.4'        context: 'SAW/mm/grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1264  '83.0'        context: 'grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1266  '77.8'        context: 'SAW/vec/grd   &  77.8 &  73.2 &  71.0 &  71.0 &  72.4 &  83.0 & 100'
+  [FAIL] supplementary.tex:1266  '73.2'        context: 'SAW/vec/grd   &  77.8 &  73.2 &  71.0 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1266  '71.0'        context: 'SAW/vec/grd   &  77.8 &  73.2 &  71.0 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1266  '72.4'        context: 'SAW/vec/grd   &  77.8 &  73.2 &  71.0 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1266  '83.0'        context: '/grd   &  77.8 &  73.2 &  71.0 &  71.0 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1267  '99.8'        context: 'SAW/vec/opt   & 100.0 &  99.8 &  99.8 & 100.0 & 100.0 & 100.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1268  '82.4'        context: 'TOPSIS/mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100'
+  [FAIL] supplementary.tex:1268  '81.0'        context: 'TOPSIS/mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1268  '76.2'        context: 'TOPSIS/mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1268  '74.0'        context: 'TOPSIS/mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1268  '72.8'        context: 'TOPSIS/mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1268  '83.0'        context: 'mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1269  '99.6'        context: 'TOPSIS/mm/opt &  99.6 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100'
+  [FAIL] supplementary.tex:1270  '76.0'        context: 'TOPSIS/vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100'
+  [FAIL] supplementary.tex:1270  '73.6'        context: 'TOPSIS/vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1270  '71.2'        context: 'TOPSIS/vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1270  '70.8'        context: 'TOPSIS/vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1270  '72.4'        context: 'TOPSIS/vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1270  '83.0'        context: 'vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1271  '97.4'        context: 'TOPSIS/vec/opt & 97.4 &  97.4 &  99.0 &  99.4 &  99.8 & 100.0 & 100'
+  [FAIL] supplementary.tex:1271  '97.4'        context: 'TOPSIS/vec/opt & 97.4 &  97.4 &  99.0 &  99.4 &  99.8 & 100.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1271  '99.0'        context: 'TOPSIS/vec/opt & 97.4 &  97.4 &  99.0 &  99.4 &  99.8 & 100.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1271  '99.4'        context: 'TOPSIS/vec/opt & 97.4 &  97.4 &  99.0 &  99.4 &  99.8 & 100.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1271  '99.8'        context: 'TOPSIS/vec/opt & 97.4 &  97.4 &  99.0 &  99.4 &  99.8 & 100.0 & 100.0 \\\\'
+  [FAIL] supplementary.tex:1273  '0.9'         context: 'K6 (SAW$-$TOPSIS) & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ &'
+  [FAIL] supplementary.tex:1273  '-1.7'        context: 'K6 (SAW$-$TOPSIS) & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\'
+  [FAIL] supplementary.tex:1273  '-1.3'        context: 'K6 (SAW$-$TOPSIS) & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\\\'
+  [FAIL] supplementary.tex:1273  '-0.7'        context: 'K6 (SAW$-$TOPSIS) & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\\\'
+  [FAIL] supplementary.tex:1273  '-0.1'        context: '$-$TOPSIS) & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\\\'
+  [FAIL] supplementary.tex:1273  '0.0'         context: ') & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\\\'
+  [FAIL] supplementary.tex:1273  '0.0'         context: '9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\\\'
+  [FAIL] supplementary.tex:1278  '0.9'         context: 'ls on S-T but crosses zero between $         $ ($+0.9$\\,pp) and $         $ ($-1.7$\\,pp) on S-N befo'
+  [FAIL] supplementary.tex:1278  '-1.7'        context: 'etween $         $ ($+0.9$\\,pp) and $         $ ($-1.7$\\,pp) on S-N before converging to $0.0$\\,pp u'
+  [FAIL] supplementary.tex:1278  '0.0'         context: '$ ($-1.7$\\,pp) on S-N before converging to $0.0$\\,pp under concentrated weights.'
+  [FAIL] supplementary.tex:1327  '1'           context: 'SD-1 (ZDTI) &            & Before MC &'
+  [FAIL] supplementary.tex:1335  '-23.605'     context: 'ritage: single-point $100$~m polygon centred at $(-23.605,\\,14.922)$,'
+  [FAIL] supplementary.tex:1335  '14.922'      context: 'ngle-point $100$~m polygon centred at $(-23.605,\\,14.922)$,'
+  [FAIL] supplementary.tex:1336  '600'         context: "Cabral's $500$~m buffer applies for an effective $600$~m exclusion radius"
+  [FAIL] supplementary.tex:1339  '1'           context: 'S-N spacing 1{,}250\\,m $   $ 1{,}000\\,m per \\prereg{} rule;'
+  [FAIL] supplementary.tex:1339  '00'          context: 'S-N spacing 1{,}250\\,m $   $ 1{,}000\\,m per \\prereg{} rule;'
+  [FAIL] supplementary.tex:1340  '1'           context: 'S-T stayed at 1{,}250\\,m. & No & None \\\\[   ]'
+  [FAIL] supplementary.tex:1345  '1'           context: 'S-T extraction initially ran before Stage~1 confirmation using'
+  [FAIL] supplementary.tex:1351  '1'           context: '$      \\!=\\!      $: 1 deterministic draw instead of 500.'
+  [FAIL] supplementary.tex:1352  '1'           context: 'All 500 would be identical; 1 is sufficient. & No & None \\\\[   ]'
+  [FAIL] supplementary.tex:1370  '1'           context: '$R = 1-Q  $ replaced by continuous value regret. & Befo'
+  [FAIL] supplementary.tex:1380  '22'          context: 'SD-22 (Holm adj.) &            & After eval &'
+  [FAIL] supplementary.tex:1398  '1.28'        context: 'd; lowest nominal weight in S-N, effective ratio $1.28      $ in Table~                    , residua'
+  [FAIL] supplementary.tex:1399  '21'          context: 'SD-21 (Restored) &            & Excl.\\ amend &'
+  [FAIL] supplementary.tex:1401  '00'          context: 'A6 $     {,}000\\,\\mathrm{m}$, sparse-feature rule omitting B2,'
+  [FAIL] supplementary.tex:1403  '01'          context: '($46/601$ S-T flips), and strict B1 mapping. &'
+  [FAIL] supplementary.tex:1404  '0.0460'      context: 'Before rest. & $\\mathrm{TV}_W$ in S-N drops to $0.0460<0.05$ (S2, S3a, S3b, S6, S7b $   $ \\textsc{'
+  [FAIL] supplementary.tex:1426  '1'           context: 'ivity analysis is pre-specified conditionally (SD-1), descriptive'
+  [FAIL] supplementary.tex:1431  '1'           context: 'returned HTTP~500 (SD-1).'
+  [FAIL] supplementary.tex:1432  '0.0314'      context: 'y repeats Stage~4 S-N with the A2 weight ($w     =0.0314$)'
+  [FAIL] supplementary.tex:1435  '0.20'        context: 'The scale factor is $0.208/(0.208-0.0314)=1.17780$.'
+  [FAIL] supplementary.tex:1435  '0.208'       context: 'The scale factor is $0.208/(0.208-0.0314)=1.17780$.'
+  [FAIL] supplementary.tex:1435  '-0.0314'     context: 'The scale factor is $0.208/(0.208-0.0314)=1.17780$.'
+  [FAIL] supplementary.tex:1435  '1.17780'     context: 'The scale factor is $0.208/(0.208-0.0314)=1.17780$.'
+  [FAIL] supplementary.tex:1443  '2.2'         context: 'at most $2.2$\\,pp overall (TOPSIS/vec/opt at $         $; a'
+  [FAIL] supplementary.tex:1445  '5.2'         context: 'Greedy-assembly cells differ by up to $5.2$\\,pp (SAW/mm/grd at $         $),'
+  [FAIL] supplementary.tex:1447  '161'         context: 'at $         $ (draw~$161$), sequential greedy deadlocked once'
+  [FAIL] supplementary.tex:1448  '00'          context: 'under TOPSIS/mm ($1/500$ draws across $12{,}004$ greedy calls), assigne'
+  [FAIL] supplementary.tex:1456  '1.17780'     context: 'eight redistributed within Group~A (scale factor $1.17780$).'
+  [FAIL] supplementary.tex:1504  '190'         context: '{adm}$ & $            $ / $           $ & $13$ / $190$ & $        $ / $           $ \\\\'
+  [FAIL] supplementary.tex:1505  '0.098'       context: 'W$ & $         $ / $          $ / $          $ & $0.098$ / $0.085$ / $0.057$ & $         $ / $'
+  [FAIL] supplementary.tex:1505  '0.085'       context: '$ / $          $ / $          $ & $0.098$ / $0.085$ / $0.057$ & $         $ / $          $ / $'
+  [FAIL] supplementary.tex:1505  '0.057'       context: '$ / $          $ & $0.098$ / $0.085$ / $0.057$ & $         $ / $          $ / $          $'
+  [FAIL] supplementary.tex:1548  '190'         context: '($N=190$, $13$ criteria prior to dropping B2), enforci'
+  [FAIL] supplementary.tex:1555  '71.2'        context: '$                   $\\,pp, i.e.\\ $+71.2$\\,pp optimal$-$greedy),'
+  [FAIL] supplementary.tex:1557  '-13.50'      context: 'i.e.\\ $-13.50$\\,pp optimal$-$greedy), S7a ($'
+  [FAIL] supplementary.tex:1576  '0.0'         context: '; $0.00\\%$ gaps are empirical on these'
+  [FAIL] supplementary.tex:1584  '1'           context: 'configurations. On Fogo ($d       =10\\,\\mathrm{km}$), $k=10$ is infeasible. Single-ca'
+  [FAIL] supplementary.tex:1592  '1'           context: "Fogo~$\\mathcal{A}'$ ($10\\,\\mathrm{km}$) & 3  &"
+  [FAIL] supplementary.tex:1593  '1'           context: "Fogo~$\\mathcal{A}'$ ($10\\,\\mathrm{km}$) & 5  &"
+  [FAIL] supplementary.tex:1594  '1'           context: "Fogo~$\\mathcal{A}'$ ($10\\,\\mathrm{km}$) & 7  &"
+  [FAIL] supplementary.tex:1598  '1'           context: 'Santiago~S-T ($10\\,\\mathrm{km}$) & 3  &'
+  [FAIL] supplementary.tex:1599  '1'           context: 'Santiago~S-T ($10\\,\\mathrm{km}$) & 5  &                         &'
+  [FAIL] supplementary.tex:1600  '1'           context: 'Santiago~S-T ($10\\,\\mathrm{km}$) & 10 &                        &'
+  [FAIL] supplementary.tex:1601  '1'           context: 'Santiago~S-N ($10\\,\\mathrm{km}$) & 3  &'
+  [FAIL] supplementary.tex:1607  '1'           context: 'on dense Fogo ($10\\,\\mathrm{km}$), clique inequalities reduce both'
+  [FAIL] supplementary.tex:1610  '0.0'         context: '(whose pairwise LP gap is already $0.00\\%$ at $k=3$) clique-cover setup'
+  [FAIL] supplementary.tex:1646  '1'           context: '($Q  =1$) iff $      (t)              $ ($'
+  [FAIL] supplementary.tex:1651  '1'           context: 'Over $(x,      )   \\mathcal{X}_k      [0,1]$, solve'
+  [FAIL] supplementary.tex:1668  '00'          context: '$400/400$ times in $Q  $ and matched~               to m'
+  [FAIL] supplementary.tex:1682  '1'           context: '\\mathrm{km}$, $k=10$)} &                {c}{S-T ($10\\,\\mathrm{km}$, $k=5$)} &                {c}{Fog'
+  [FAIL] supplementary.tex:1682  '1'           context: '\\mathrm{km}$, $k=5$)} &                {c}{Fogo ($10\\,\\mathrm{km}$, $k=5$)} \\\\'
+  [FAIL] supplementary.tex:1703  '1'           context: '$+                           $~pp (S-T $10\\,\\mathrm{km}, k=5$, CI'
+  [FAIL] supplementary.tex:1731  '1'           context: '}$ (unused in any tested cell, which stay below $17\\%$).'
+  [FAIL] supplementary.tex:1739  '2.73'        context: '$                      $ on Fogo and $2.73      $ on S-T vs.\\ $1.28      $--$1.31      $'
+  [FAIL] supplementary.tex:1739  '1.28'        context: '$ on Fogo and $2.73      $ on S-T vs.\\ $1.28      $--$1.31      $ on $F  $).'
+  [FAIL] supplementary.tex:1747  '352.7'       context: 'S-T ($352.7$), and S-N ($954.8$). Bold pair marks the $Q'
+  [FAIL] supplementary.tex:1747  '954.8'       context: 'S-T ($352.7$), and S-N ($954.8$). Bold pair marks the $Q  $ TOPSIS/vec rank'
+  [FAIL] supplementary.tex:1753  '2.73'        context: '$)} &                {c}{Santiago S-T ($2.73      $, $V$ $2.20      $)} &                {'
+  [FAIL] supplementary.tex:1753  '2.20'        context: '{c}{Santiago S-T ($2.73      $, $V$ $2.20      $)} &                {c}{Santiago S-N ($'
+  [FAIL] supplementary.tex:1753  '1.04'        context: '2.20      $)} &                {c}{Santiago S-N ($1.04      $, $V$ $1.12      $)} \\\\'
+  [FAIL] supplementary.tex:1757  '0.00'        context: '&                      &                       & 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 &'
+  [FAIL] supplementary.tex:1757  '0.00'        context: '&                       & 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\'
+  [FAIL] supplementary.tex:1757  '0.00'        context: '&                       & 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
+  [FAIL] supplementary.tex:1757  '0.45'        context: '& 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
+  [FAIL] supplementary.tex:1757  '0.48'        context: '& 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
+  [FAIL] supplementary.tex:1757  '12.57'       context: '& 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
+  [FAIL] supplementary.tex:1757  '14.02'       context: '0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
+  [FAIL] supplementary.tex:1758  '0.00'        context: 'SAW    & mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0'
+  [FAIL] supplementary.tex:1758  '0.00'        context: 'SAW    & mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0'
+  [FAIL] supplementary.tex:1758  '0.00'        context: 'SAW    & mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0'
+  [FAIL] supplementary.tex:1758  '0.00'        context: 'SAW    & mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0'
+  [FAIL] supplementary.tex:1758  '0.00'        context: 'SAW    & mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0'
+  [FAIL] supplementary.tex:1758  '0.00'        context: '& mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
+  [FAIL] supplementary.tex:1758  '0.00'        context: 'opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
+  [FAIL] supplementary.tex:1758  '0.00'        context: '0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
+  [FAIL] supplementary.tex:1758  '0.00'        context: '0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
+  [FAIL] supplementary.tex:1758  '0.00'        context: '0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
+  [FAIL] supplementary.tex:1758  '0.00'        context: '0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
+  [FAIL] supplementary.tex:1758  '0.00'        context: '0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\\\'
+  [FAIL] supplementary.tex:1759  '2.65'        context: '&                        & 0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
+  [FAIL] supplementary.tex:1759  '5.76'        context: '&                        & 0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
+  [FAIL] supplementary.tex:1759  '0.45'        context: '& 0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
+  [FAIL] supplementary.tex:1759  '0.48'        context: '& 0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
+  [FAIL] supplementary.tex:1759  '12.57'       context: '& 0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
+  [FAIL] supplementary.tex:1759  '14.02'       context: '0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\\\'
+  [FAIL] supplementary.tex:1760  '2.65'        context: '&                        & 0.05 & 0.07 & 2.65 & 5.76 & 0.00 & 0.00 & 0.25 & 0.29 \\\\'
+  [FAIL] supplementary.tex:1760  '5.76'        context: '&                        & 0.05 & 0.07 & 2.65 & 5.76 & 0.00 & 0.00 & 0.25 & 0.29 \\\\'
+  [FAIL] supplementary.tex:1760  '0.00'        context: '& 0.05 & 0.07 & 2.65 & 5.76 & 0.00 & 0.00 & 0.25 & 0.29 \\\\'
+  [FAIL] supplementary.tex:1761  '0.04'        context: '&                      &                       & 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 &'
+  [FAIL] supplementary.tex:1761  '2.42'        context: '&                       & 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
+  [FAIL] supplementary.tex:1761  '5.37'        context: '&                       & 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
+  [FAIL] supplementary.tex:1761  '0.39'        context: '& 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
+  [FAIL] supplementary.tex:1761  '0.42'        context: '& 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
+  [FAIL] supplementary.tex:1761  '10.88'       context: '& 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
+  [FAIL] supplementary.tex:1761  '12.15'       context: '0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\\\'
+  [FAIL] supplementary.tex:1762  '2.42'        context: '&                       & 0.03 & 0.05 & 2.42 & 5.36 & 0.00 & 0.00 & 0.06 & 0.07 \\\\'
+  [FAIL] supplementary.tex:1762  '5.36'        context: '&                       & 0.03 & 0.05 & 2.42 & 5.36 & 0.00 & 0.00 & 0.06 & 0.07 \\\\'
+  [FAIL] supplementary.tex:1762  '0.00'        context: '& 0.03 & 0.05 & 2.42 & 5.36 & 0.00 & 0.00 & 0.06 & 0.07 \\\\'
+  [FAIL] supplementary.tex:1762  '0.06'        context: '& 0.03 & 0.05 & 2.42 & 5.36 & 0.00 & 0.00 & 0.06 & 0.07 \\\\'
+  [FAIL] supplementary.tex:1763  '7.48'        context: '&                           & 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
+  [FAIL] supplementary.tex:1763  '16.47'       context: '&                           & 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
+  [FAIL] supplementary.tex:1763  '0.45'        context: '&                           & 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
+  [FAIL] supplementary.tex:1763  '0.49'        context: '& 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
+  [FAIL] supplementary.tex:1763  '12.60'       context: '& 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
+  [FAIL] supplementary.tex:1763  '14.05'       context: '& 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\\\'
+  [FAIL] supplementary.tex:1764  '7.43'        context: '&                           & 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\\\'
+  [FAIL] supplementary.tex:1764  '16.35'       context: '&                           & 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\\\'
+  [FAIL] supplementary.tex:1764  '0.00'        context: '&                           & 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\\\'
+  [FAIL] supplementary.tex:1764  '0.00'        context: '& 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\\\'
+  [FAIL] supplementary.tex:1764  '0.40'        context: '& 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\\\'
+  [FAIL] supplementary.tex:1774  '0.50'        context: '\\%$ at $v=0.25$, $               \\%$ at $v=0.50$, and'
+  [FAIL] supplementary.tex:1775  '0.50'        context: '$                \\%$ at $v=0.75$); at $v=0.50$, greedy reaches'
+  [FAIL] supplementary.tex:1779  '1'           context: 'compromise scalar $Q_i$ (equivalently maximising $1-Q_i$) more'
+  [FAIL] supplementary.tex:1784  '0.50'        context: '$(0.05,0.50)$ ($                \\%$ / $                \\%'
+  [FAIL] supplementary.tex:1786  '1.0'         context: 'verging to affine min--max SAW equivalence at $(0,1.0)$'
+  [FAIL] supplementary.tex:1801  '0.50'        context: 'VIKOR ($          $) & $v=0.50$ (prim.) &                 &'
+  [FAIL] supplementary.tex:1801  '1.4'         context: '&                 & $               $ [$-\\!4.6,\\,1.4$] &              &              \\\\'
+  [FAIL] supplementary.tex:1803  '0.50'        context: 'VIKOR ($         $)  & $v=0.50$ &                   &                   & $0'
+  [FAIL] supplementary.tex:1803  '0.0'         context: '=0.50$ &                   &                   & $0.0$ [$-3.2,\\,3.2$] & $5.93$ & $5.32$ \\\\'
+  [FAIL] supplementary.tex:1803  '-3.2'        context: '&                   &                   & $0.0$ [$-3.2,\\,3.2$] & $5.93$ & $5.32$ \\\\'
+  [FAIL] supplementary.tex:1803  '3.2'         context: '&                   & $0.0$ [$-3.2,\\,3.2$] & $5.93$ & $5.32$ \\\\'
+  [FAIL] supplementary.tex:1803  '5.93'        context: '&                   & $0.0$ [$-3.2,\\,3.2$] & $5.93$ & $5.32$ \\\\'
+  [FAIL] supplementary.tex:1803  '5.32'        context: '& $0.0$ [$-3.2,\\,3.2$] & $5.93$ & $5.32$ \\\\'
+  [FAIL] supplementary.tex:1807  '0.50'        context: 'PROMETHEE II ($          $) & Type~V $(0.05,0.50)$ &                  &                  & $+'
+  [FAIL] supplementary.tex:1808  '1.0'         context: 'PROMETHEE II ($          $) & Type~III $(0,1.0)$ &                &                & --- & --'
+  [FAIL] supplementary.tex:1809  '0.50'        context: 'PROMETHEE II ($         $)  & Type~V $(0.05,0.50)$ &                    &                    &'
+  [FAIL] supplementary.tex:1809  '10.8'        context: '0)$ &                    &                    & $+10.8$ [$8.2,\\,13.8$] & $2.36$ & $0.91$ \\\\'
+  [FAIL] supplementary.tex:1809  '8.2'         context: '&                    & $+10.8$ [$8.2,\\,13.8$] & $2.36$ & $0.91$ \\\\'
+  [FAIL] supplementary.tex:1809  '13.8'        context: '&                    & $+10.8$ [$8.2,\\,13.8$] & $2.36$ & $0.91$ \\\\'
+  [FAIL] supplementary.tex:1809  '2.36'        context: '&                    & $+10.8$ [$8.2,\\,13.8$] & $2.36$ & $0.91$ \\\\'
+  [FAIL] supplementary.tex:1809  '0.91'        context: '& $+10.8$ [$8.2,\\,13.8$] & $2.36$ & $0.91$ \\\\'
+  [FAIL] supplementary.tex:1818  '1'           context: 'to $1=\\text{best}$ before dividing by the $L  $ norm),'
   [FAIL] tab_kappa_supp.tex:22  '97.4'        context: '\\textit{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &'
   [FAIL] tab_kappa_supp.tex:22  '97.6'        context: '\\textit{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &'
   [FAIL] tab_kappa_supp.tex:22  '92.4'        context: '\\textit{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &                \\\\'

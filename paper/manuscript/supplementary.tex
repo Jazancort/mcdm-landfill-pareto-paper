@@ -57,7 +57,7 @@ $n_{\mathrm{eff}}\approx50$ against the nominal $240$; reporting on
 $240$ rows would understate the standard errors by roughly a factor
 of two.
 
-\subsubsection*{Total variation alone does not order the loss}
+\subsubsection*{Total variation and loss ordering}
 Over all $20$ cells the loss correlates with $\mathrm{TV}$ at
 $r=0.600$ ($95\%$ CI by Fisher transformation $[0.214,\,0.824]$,
 $n=20$), but the relation is not monotone: $21.6\%$ of the $190$ cell
@@ -209,7 +209,7 @@ Table~\ref{tab:external} demonstrates that within each level of $p_0$ the loss d
 % S2  Experiment E6 -- Post hoc synthetic test of the TV_W prediction
 % =======================================================================
 
-\subsection{Post hoc synthetic test of the \texorpdfstring{$\mathrm{TV}_W$}{TV\_W} prediction (E6)}
+\subsection{Synthetic test of \texorpdfstring{$\mathrm{TV}_W$}{TV\_W} prediction}
 \label{sec:e6}
 
 Experiment~E1 establishes the cost of within-group distortion on the Fogo
@@ -299,7 +299,7 @@ across all criteria is not tested here.
 % S2b  Experiment E6 -- Mechanism Generalisation: sensitivity analysis
 % =======================================================================
 
-\subsubsection{Experiment E6: Sensitivity to the \texorpdfstring{$\mathrm{TV}_W$}{TV_W} target}
+\subsubsection{\texorpdfstring{$\mathrm{TV}_W$}{TV_W} target sensitivity}
 \label{sec:e6-sensit}
 
 The primary synthetic run used the historical raw-vector target
@@ -586,7 +586,7 @@ $n_j^{\Ncand}(a)=b_j+r_j\,n_j^{\Nvia}(a)$.
 % S2  Post Hoc Decision Rules for Exploratory Recalculation
 % =======================================================================
 
-\subsection{Post Hoc Decision Rules for Exploratory Reference-Set Recalculation}
+\subsection{Exploratory reference-set recalculation rules}
 \label{sec:prespec_r1}
 
 Automatic decision thresholds were fixed \emph{post hoc} after diagnosing the
@@ -655,7 +655,9 @@ The audit records collected in this document cover five analytical stages
 prior to submission:
 (1)~the balanced $2^3$ factorial evaluation, Theorem~\ref{thm:groupconst}, and Experiment~E1;
 (2)~the coding-inconsistency audit and exploratory reference-set recalculation separating encoding errors from reference-set shifts;
-(3)~analytical refinements covering optimality-gap definitions, PROMETHEE~II exact rank scaling, and benchmark alignment (Experiment~F8);
+(3)~analytical refinements covering optimality-gap definitions, PROMETHEE~II exact rank scaling, and benchmark alignment (Experiment~F8).
+
+Later sections document
 (4)~the extended $\kappa$ sweep (Experiment~E7), VIKOR/PROMETHEE sensitivity, maximal-clique MILP scaling, Experiment~E8 ($k\in\{5,10\}$), and $k=3$ ideal/nadir checks; and
 (5)~the internal Santiago replication across S-T and restored S-N.
 
@@ -663,7 +665,7 @@ prior to submission:
 % S4  Data provenance
 % =======================================================================
 
-\subsection{Post Hoc Experiment: Benchmark Circularity (F8)}
+\subsection{Benchmark circularity check (F8)}
 \label{sec:dev_f8}
 
 This experiment is post hoc exploratory, declared and run after the main
@@ -736,7 +738,7 @@ because the two endogenous frontiers differ.
 % S5  Experiment E5 -- Synthetic Grid for Generalisation
 % =======================================================================
 
-\subsection{Post Hoc Experiment: Synthetic Grid for Generalisation (E5)}
+\subsection{Synthetic generalisation grid (E5)}
 \label{sec:e5}
 
 This post hoc exploratory design specification was archived prior to execution
@@ -775,11 +777,11 @@ $\mathrm{TV}_W$ spans $[0,\,0.096]$ independently of $N$
 
 \subsubsection*{Pre-specified decision rules}
 
-Rule E5-R1 checks $Q_2^{\mathrm{mm\,opt}} = 100\%$ on every instance as an
-implementation regression; Rule E5-R2 classifies $\mathrm{TV}_W$ as a robust
-predictor when the $Q_2^{\mathrm{grd}}$ slope excludes zero in at least $70\%$ of
-strata, whereas E5-R3 classifies it as non-robust if the confidence interval
-spans zero in more than $30\%$ of strata.
+The regression check verifies $Q_2^{\mathrm{mm\,opt}} = 100\%$ on every instance;
+the primary classification rule treats $\mathrm{TV}_W$ as a consistent
+predictor when the $Q_2^{\mathrm{grd}}$ slope excludes zero in at least $70\%$
+of strata, whereas the negative classification rule applies if the confidence
+interval spans zero in more than $30\%$ of strata.
 
 \subsubsection*{Departures from initial E5 specification}
 \label{sec:dev_e5}
@@ -829,7 +831,7 @@ departs from it in seven respects:
 
 The regression check ($Q_2^{\mathrm{mm,opt}}=100\%$) passes on all 405/405
 instances; because score and objective matrices share the imposed amplitudes
-(Departure~5), this verifies implementation rather than testing amplitude
+(matching score and evaluator amplitudes), this verifies implementation rather than testing amplitude
 distortion (Remark~\ref{rem:definitional} in the main text). In the declared
 mixed-effects specification
 $Q_2^{\mathrm{grd}} \sim \mathrm{TV}_W + \mathrm{TV}_B + \log N + \mathrm{geometry} + (1\mid\mathrm{rep})$,
@@ -840,7 +842,7 @@ $[-4.7,\,+2.1]$). Instance size ($+6.2$~pp per unit $\log N$, $p<0.001$) and
 geometry (grid $+8.1$~pp, uniform $+8.6$~pp relative to clustered, both
 $p<0.001$) are the only significant terms; because the replicate
 random-intercept variance is estimated at zero ($0.000$), the fit reduces to
-OLS with cluster-robust standard errors (Departure~6). Across the strata check,
+OLS with cluster-adjusted standard errors (boundary variance fit). Across the strata check,
 the confidence interval for the slope of $Q_2^{\mathrm{grd}}$ on $\mathrm{TV}_W$
 includes zero in 25 of 25 non-degenerate $N\times\mathrm{geometry}\times s_B$
 strata (two strata sit at $100\%$), and pooled $r(\mathrm{TV}_W,\,\text{loss})=0.034$
@@ -1046,7 +1048,7 @@ Figure~\ref{fig:binary_amplitude} confirms analytically that binary class balanc
 % =======================================================================
 % S3  PROMETHEE II with usual criterion equals rank-weighted SAW
 % =======================================================================
-\subsection{PROMETHEE~II with usual criterion equals rank-weighted SAW}
+\subsection{PROMETHEE~II Type~I rank equivalence}
 \label{sec:p2}
 
 Let $P_j(d) = \mathbf{1}[d > 0]$ (the usual criterion).
@@ -1097,7 +1099,7 @@ the tie structure.
 % =======================================================================
 % Santiago replication: data extraction and weights
 % =======================================================================
-\subsection{Santiago replication: data extraction and criterion weights}
+\subsection{Santiago extraction and criterion weights}
 \label{sec:sant-extraction}
 
 \subsubsection*{Elevation data and aspect extraction}
@@ -1134,7 +1136,7 @@ stratigraphic notes. Input SHA-256 verification spans the GeoJSON, OSM, and
 DEM files of both branches in the extraction reporter
 (\texttt{extract\_report\_st.json} and \texttt{extract\_report\_sn.json}).
 
-\subsubsection*{S-N criterion weights (Cabral 2012, Annex~C)}
+\subsubsection*{S-N criterion weights}
 
 The S-N value model follows Cabral (2012), who elicited AHP weights for
 landfill site selection in southern Santiago (Praia, S\~ao Domingos, and
@@ -1185,7 +1187,7 @@ Table~\ref{tab:sn-weights} reflects a much flatter amplitude profile than Fogo (
 % =======================================================================
 % Santiago replication: S4 per-cell Q2 table
 % =======================================================================
-\subsection{S4: SAW--TOPSIS contrast per cell (Santiago replication)}
+\subsection{S4 aggregation contrast per cell}
 \label{sec:sant-s4}
 
 Prediction~S4 is descriptive (no directional prediction).
@@ -1418,7 +1420,7 @@ $0.05$ and shifts S2, S3a, S3b, S6, and S7b to non-testable.
 % =======================================================================
 % Santiago replication: SENS-ZDTI-DISTRIB
 % =======================================================================
-\subsection{Sensitivity: S-N with A2 weight redistributed (SENS-ZDTI-DISTRIB)}
+\subsection{S-N with redistributed A2 weight}
 \label{sec:sens-zdti}
 
 This sensitivity analysis is pre-specified conditionally (SD-1), descriptive
@@ -1537,7 +1539,7 @@ Under realistic exclusions, S1 ($+\SantSTExclSoneDiff$\,pp, 95\%~CI $[\SantSTExc
 % =======================================================================
 % Santiago replication: Historical A6/B2 buffer audit
 % =======================================================================
-\subsection{Baseline sensitivity: S-N aerodrome and water-point buffers}
+\subsection{S-N aerodrome and water-point sensitivity}
 \label{sec:sens-sn-buffers}
 
 Triggered by a post-seal audit of A6 and B2 buffers prior to full exclusion
@@ -1547,6 +1549,7 @@ restoration, this exploratory post hoc sensitivity is descriptive only
 aerodrome buffer and $400\,\mathrm{m}$ B2 buffer removed $\SantSNExclRemovedA$
 and $\SantSNExclRemovedB$ sites respectively (leaving $\SantSNExclN$ sites and
 $\SantSNExclTrios$ trios; $\mathrm{TV}=\SantSNExclTV$, $\mathrm{TV}_W=\SantSNExclTVW$).
+
 Directional verdicts remained unchanged on S1 ($\SantSNExclSoneDiff$\,pp,
 CI $[\SantSNExclSoneCIlo,\,\SantSNExclSoneCIhi]$), S2 (greedy minus optimal
 $\SantSNExclStwoDiff$\,pp, i.e.\ $+71.2$\,pp optimal$-$greedy),
@@ -1561,10 +1564,10 @@ authoritative $\SantSNNadm$-site S-N instance.
 % =======================================================================
 % OR extensions: Clique-cover 0-1 ILP, Experiment E8 (k in {5,10}), Ideal/Nadir, VIKOR/PROMETHEE, S-T/S-N Conv B
 % =======================================================================
-\subsection{Clique-cover 0--1 ILP scaling, Experiment~E8 (\texorpdfstring{$k\in\{5,10\}$}{k in {5,10}}), and extensions}
+\subsection{Clique ILP scaling and Experiment~E8}
 \label{sec:e8-milp-supp}
 
-\subsubsection*{Maximal-clique edge-cover 0--1 ILP vs.\ pairwise inequalities}
+\subsubsection*{Maximal-clique vs.\ pairwise ILP formulations}
 Following Erkut et~al.~(1996), replacing pairwise conflict inequalities
 $x_i+x_j\le 1$ with an edge-covering family $\mathcal{C}$ of maximal cliques
 ($\sum_{i\in C} x_i \le 1$, $\forall C\in\mathcal{C}$) generated by a greedy
@@ -1609,7 +1612,7 @@ $\MilpSwFogoTenKThreePwTotalMs$\,ms at $k=3$), whereas on sparser Santiago~S-T
 runs slower end-to-end than the pairwise 0--1 ILP. Notice that clique cover
 can be reused across Monte Carlo weight draws on a fixed conflict graph.
 
-\subsubsection*{Exact MILP formulations for Experiment~E8 ($k\in\{5,10\}$)}
+\subsubsection*{Exact MILP formulations for Experiment~E8}
 Let $\mathcal{X}_k=\bigl\{x\in\{0,1\}^{|\mathcal{S}|} : \sum_{i\in\mathcal{S}} x_i = k,\;
 \sum_{i\in C} x_i \le 1\ \forall C\in\mathcal{C}\bigr\}$ denote the feasible
 set~\eqref{eq:T} over clique cuts, and write $F_\ell(x)=\sum_{i\in\mathcal{S}} f_{\ell,i} x_i$
@@ -1708,7 +1711,7 @@ $k=10$, whereas TOPSIS/vec optimal$-$greedy stays tiny
 $+\EeightFogoDfiveKtenTopVecAsmMean$~pp, $[\EeightFogoDfiveKtenTopVecAsmLo,\,\EeightFogoDfiveKtenTopVecAsmHi]$;
 $\EeightSTfiveTopVecAsmMean$~pp, $[\EeightSTfiveTopVecAsmLo,\,\EeightSTfiveTopVecAsmHi]$ on S-T).
 
-\subsection{Ideal/nadir Pareto range normalisation sensitivity (\texorpdfstring{$k=3$}{k=3})}
+\subsection{Ideal/nadir Pareto range sensitivity}
 In \texttt{scripts/run\_k3\_ideal\_nadir.py} ($N_{\mathrm{draws}}=\ndraws$ at
 $\kappa=200$), each feasible-set range $\Lambda_\ell(\mathcal{T})$ and
 feasible utility span $\max_{\mathcal{T}}V_{\mathrm{mm}}-\min_{\mathcal{T}}V_{\mathrm{mm}}$
@@ -1765,7 +1768,7 @@ TOPSIS & vec, opt & \textbf{\IdNadFogoTOPvecOptQthreeT} & \textbf{\IdNadFogoTOPv
 
 Table~\ref{tab:ideal-nadir-supp} shows that tightening spans from $\Lambda_\ell$ to exact $k=3$ Pareto ideal--nadir ranges inflates $Q_3$ and $R$ uniformly across cells while leaving method regret orderings unchanged and flipping only the near-tied TOPSIS/vec optimal--greedy $Q_3$ pair on Fogo and Santiago~S-T.
 
-\subsection{Parametric VIKOR and PROMETHEE~II sensitivity and Santiago Convention~B}
+\subsection{Parametric outranking and Santiago Convention~B}
 On Fogo ($\kappa=200$, $N_{\mathrm{draws}}=\ndraws$ draws; Table~\ref{tab:vikor-prom-supp}),
 optimal VIKOR attainment increases monotonically with group-utility weight~$v$
 ($\VikSensVLowOpt\%$ at $v=0.25$, $\VikOptKtwoQtwo\%$ at $v=0.50$, and
