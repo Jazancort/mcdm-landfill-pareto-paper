@@ -76,11 +76,21 @@ def check_verdicts():
         elif got != expected:
             fails.append(f"  MISMATCH \\{macro_name}: macro={got!r}  json={expected!r}")
 
-    # K1..K4 verdicts derived from S0, S3a, S1 in santiago_predictions_v2.json
+    # K1..K4 verdicts derived from S0, S3a, S1 in santiago_predictions_v2.json + mc_*_e1.csv (k=inf)
+    import csv as _csv
+    import math as _math
     for branch_key, br in [("S-T", "ST"), ("S-N", "SN")]:
         preds = {p["prediction"]: p for p in data[branch_key]["predictions"]}
+        e1_csv = ROOT / "results" / "santiago" / f"mc_{br}_e1.csv"
+        e1b_inf_ok = False
+        with e1_csv.open(encoding="utf-8") as _ef:
+            for _row in _csv.DictReader(_ef):
+                if _row.get("e1_cell") == "B" and _math.isinf(float(_row["kappa"])):
+                    e1b_inf_ok = (int(float(_row["Q2_opt"])) == 1)
+                    break
         k1_exp = preds["S0"]["result"]
-        k2_exp = "PASS" if int(preds["S3a"]["E1B_opt_count_k200"]) == 500 else "FAIL"
+        k2_inf_exp = "PASS" if e1b_inf_ok else "FAIL"
+        k2_exp = "PASS" if (int(preds["S3a"]["E1B_opt_count_k200"]) == 500 and e1b_inf_ok) else "FAIL"
         kp = preds["S1"]["per_kappa"]
         min_hi = min(kp[k]["ci"][1] for k in kp)
         k3_exp = "CONFIRMED" if min_hi >= 0 else "NOT CONFIRMED"
@@ -96,6 +106,7 @@ def check_verdicts():
         for macro_name, exp in [
             (f"Sant{br}KoneResult", k1_exp),
             (f"Sant{br}KtwoResult", k2_exp),
+            (f"Sant{br}KtwoInfResult", k2_inf_exp),
             (f"Sant{br}KthreeResult", k3_exp),
             (f"Sant{br}KfourResult", k4_exp),
         ]:

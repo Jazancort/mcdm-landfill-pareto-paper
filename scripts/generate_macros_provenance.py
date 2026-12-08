@@ -71,10 +71,28 @@ def extract_generator(text):
 # §3  Extract macros from a .tex file
 # ─────────────────────────────────────────────────────────────────────────────
 
-_NEWCMD_RE = re.compile(
-    r'\\(?:re)?newcommand\{\\([A-Za-z0-9]+)\}(?:\[\d+\])?\{([^}]*)\}'
-    r'|\\providecommand\{\\([A-Za-z0-9]+)\}(?:\[\d+\])?\{([^}]*)\}'
+_NEWCMD_HEAD_RE = re.compile(
+    r'\\(?:(?:re)?new|provide)command\{\\([A-Za-z0-9]+)\}(?:\[\d+\])?\{'
 )
+
+def _extract_braced(text, start_idx):
+    """Extract balanced-brace body starting immediately after the opening '{'."""
+    depth = 1
+    i = start_idx
+    n = len(text)
+    while i < n and depth > 0:
+        ch = text[i]
+        if ch == "\\":
+            i += 2
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start_idx:i]
+        i += 1
+    return text[start_idx:]
 
 def extract_macros(path):
     if not path.exists():
@@ -83,12 +101,14 @@ def extract_macros(path):
     text = path.read_text(encoding="utf-8", errors="replace")
     sha = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
     generator = extract_generator(text)
+    clean_text = "\n".join(
+        re.sub(r'(?<!\\)%.*', '', line) for line in text.splitlines()
+    )
     rel_path = str(path.relative_to(ROOT)).replace("\\", "/")
     macros = []
-    for m in _NEWCMD_RE.finditer(text):
-        # Handle both \newcommand and \providecommand patterns
-        name = m.group(1) or m.group(3)
-        value = (m.group(2) or m.group(4) or "").strip()
+    for m in _NEWCMD_HEAD_RE.finditer(clean_text):
+        name = m.group(1)
+        value = _extract_braced(clean_text, m.end()).strip()
         if name:
             macros.append({
                 "macro": name,

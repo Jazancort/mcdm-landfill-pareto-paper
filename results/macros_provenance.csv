@@ -2,7 +2,7 @@ macro,value,source_tex,generator,sha256_16
 Ncand,473,macros/macros_structural.tex,manually maintained,381bf633674f7107
 Nexcl,84,macros/macros_structural.tex,manually maintained,381bf633674f7107
 Nvia,389,macros/macros_structural.tex,manually maintained,381bf633674f7107
-Ntrios,"1{,",macros/macros_structural.tex,manually maintained,381bf633674f7107
+Ntrios,"1{,}944{,}653",macros/macros_structural.tex,manually maintained,381bf633674f7107
 dmin,10,macros/macros_structural.tex,manually maintained,381bf633674f7107
 kk,3,macros/macros_structural.tex,manually maintained,381bf633674f7107
 Fmmsize,181,macros/macros_structural.tex,manually maintained,381bf633674f7107
@@ -10,10 +10,10 @@ RandomAttainPct,0.0093,macros/macros_structural.tex,manually maintained,381bf633
 FAsize,213,macros/macros_structural.tex,manually maintained,381bf633674f7107
 FAinter,132,macros/macros_structural.tex,manually maintained,381bf633674f7107
 ndraws,500,macros/macros_structural.tex,manually maintained,381bf633674f7107
-nboot,"2{,",macros/macros_structural.tex,manually maintained,381bf633674f7107
-nbootEone,"10{,",macros/macros_structural.tex,manually maintained,381bf633674f7107
-Tset,\mathcal{T,macros/macros_structural.tex,manually maintained,381bf633674f7107
-Fset,\mathcal{F,macros/macros_structural.tex,manually maintained,381bf633674f7107
+nboot,"2{,}000",macros/macros_structural.tex,manually maintained,381bf633674f7107
+nbootEone,"10{,}000",macros/macros_structural.tex,manually maintained,381bf633674f7107
+Tset,\mathcal{T},macros/macros_structural.tex,manually maintained,381bf633674f7107
+Fset,\mathcal{F},macros/macros_structural.tex,manually maintained,381bf633674f7107
 TVvec,0.3113,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
 TVBvec,0.2479,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
 TVWvec,0.1954,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
@@ -202,19 +202,17 @@ RawSensTopsisGrdSame,489,macros/macros_raw_sens.tex,scripts/generate_macros_raw_
 RawSensTopsisOptDiff,13,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
 RawSensTopsisGrdDiff,11,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
 RawSensMaxDeltaQtwo,1.0,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
-EsixPthreeP,"%
-  \ifcsname EsixPthreeP#1\endcsname\csname EsixPthreeP#1\endcsname
-  \else\errmessage{E6 macro EsixPthreeP#1 undefined",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
-EsixPfourP,"%
-  \ifcsname EsixPfourP#1\endcsname\csname EsixPfourP#1\endcsname
-  \else\errmessage{E6 macro EsixPfourP#1 undefined",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeP,"\ifcsname EsixPthreeP#1\endcsname\csname EsixPthreeP#1\endcsname
+  \else\errmessage{E6 macro EsixPthreeP#1 undefined}\fi",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourP,"\ifcsname EsixPfourP#1\endcsname\csname EsixPfourP#1\endcsname
+  \else\errmessage{E6 macro EsixPfourP#1 undefined}\fi",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
 EsixTargetTVW,0.199,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
 EsixNinst,120,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
 EsixNfam,4,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
 EsixPiZinf,0.90,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
-EsixPoneHits,"48{,",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
-EsixPoneTotal,"48{,",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
-EsixPoneNDesign,"24{,",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPoneHits,"48{,}000",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPoneTotal,"48{,}000",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPoneNDesign,"24{,}000",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
 EsixPtwoLossyNLogn,20,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
 EsixPtwoMonoLogn,19,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
 EsixPtwoTiesLogn,1,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
@@ -615,7 +613,7 @@ EeightFogoDfiveKfiveSawVecAsmHi,2.0,macros/macros_e8.tex,scripts/run_e8_highk.py
 EeightFogoDfiveKtenSawVecAsmMean,24.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
 EeightFogoDfiveKtenSawVecAsmLo,20.4,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
 EeightFogoDfiveKtenSawVecAsmHi,29.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
-MilpFogoConf,"29{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpFogoConf,"29{,}234",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpFogoMs,861.9,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 EnumFogoSec,0.18,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpFogoApMs,861.9,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
@@ -628,20 +626,20 @@ MilpFogoClqCoverMs,268.9,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e
 MilpFogoClqTotalMs,419.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpFogoPwLPGap,2.04,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpFogoClqLPGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSTConf,"39{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSTMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTConf,"39{,}289",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTMs,"1{,}668.3",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 EnumSTSec,1.30,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSTCliques,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSTClqSolveMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSTClqTotalMs,"2{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTCliques,"1{,}711",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTClqSolveMs,"1{,}743.8",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTClqTotalMs,"2{,}537.9",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSTPwLPGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSTClqLPGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSNConf,"8{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSNConf,"8{,}090",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSNMs,148.4,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 EnumSNSec,0.01,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSNCliques,209,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSNClqTotalMs,120.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwFogoTenKThreePwConf,"29{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKThreePwConf,"29{,}234",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKThreeClqCount,591,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKThreePwGap,2.04,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKThreeClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
@@ -649,15 +647,15 @@ MilpSwFogoTenKThreePwSolveMs,842.5,macros/macros_milp.tex,scripts/run_milp_bench
 MilpSwFogoTenKThreePwTotalMs,845.3,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKThreeClqSolveMs,134.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKThreeClqTotalMs,393.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwFogoTenKFivePwConf,"29{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKFivePwConf,"29{,}234",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKFiveClqCount,591,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKFivePwGap,7.44,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKFiveClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwFogoTenKFivePwSolveMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwFogoTenKFivePwTotalMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKFivePwSolveMs,"1{,}143.4",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKFivePwTotalMs,"1{,}146.2",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKFiveClqSolveMs,123.6,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKFiveClqTotalMs,382.6,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwFogoTenKSevenPwConf,"29{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKSevenPwConf,"29{,}234",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKSevenClqCount,591,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKSevenPwGap,11.90,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKSevenClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
@@ -665,7 +663,7 @@ MilpSwFogoTenKSevenPwSolveMs,811.1,macros/macros_milp.tex,scripts/run_milp_bench
 MilpSwFogoTenKSevenPwTotalMs,813.8,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKSevenClqSolveMs,150.8,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoTenKSevenClqTotalMs,409.8,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwFogoFiveKThreePwConf,"9{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKThreePwConf,"9{,}840",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKThreeClqCount,634,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKThreePwGap,0.28,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKThreeClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
@@ -673,7 +671,7 @@ MilpSwFogoFiveKThreePwSolveMs,147.2,macros/macros_milp.tex,scripts/run_milp_benc
 MilpSwFogoFiveKThreePwTotalMs,149.0,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKThreeClqSolveMs,121.7,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKThreeClqTotalMs,210.7,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwFogoFiveKFivePwConf,"9{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKFivePwConf,"9{,}840",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKFiveClqCount,634,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKFivePwGap,1.56,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKFiveClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
@@ -681,7 +679,7 @@ MilpSwFogoFiveKFivePwSolveMs,137.0,macros/macros_milp.tex,scripts/run_milp_bench
 MilpSwFogoFiveKFivePwTotalMs,138.8,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKFiveClqSolveMs,101.3,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKFiveClqTotalMs,190.3,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwFogoFiveKTenPwConf,"9{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKTenPwConf,"9{,}840",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKTenClqCount,634,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKTenPwGap,4.92,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKTenClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
@@ -689,31 +687,31 @@ MilpSwFogoFiveKTenPwSolveMs,147.8,macros/macros_milp.tex,scripts/run_milp_benchm
 MilpSwFogoFiveKTenPwTotalMs,149.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKTenClqSolveMs,101.3,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwFogoFiveKTenClqTotalMs,190.3,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKThreePwConf,"39{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKThreeClqCount,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreePwConf,"39{,}289",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreeClqCount,"1{,}711",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwSTTenKThreePwGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwSTTenKThreeClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKThreePwSolveMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKThreePwTotalMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKThreeClqSolveMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKThreeClqTotalMs,"2{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKFivePwConf,"39{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKFiveClqCount,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreePwSolveMs,"1{,}243.0",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreePwTotalMs,"1{,}247.8",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreeClqSolveMs,"1{,}574.3",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreeClqTotalMs,"2{,}176.9",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFivePwConf,"39{,}289",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFiveClqCount,"1{,}711",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwSTTenKFivePwGap,1.17,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwSTTenKFiveClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKFivePwSolveMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKFivePwTotalMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKFiveClqSolveMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKFiveClqTotalMs,"2{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKTenPwConf,"39{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKTenClqCount,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFivePwSolveMs,"1{,}297.4",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFivePwTotalMs,"1{,}302.1",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFiveClqSolveMs,"1{,}908.6",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFiveClqTotalMs,"2{,}511.2",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenPwConf,"39{,}289",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenClqCount,"1{,}711",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwSTTenKTenPwGap,4.70,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwSTTenKTenClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKTenPwSolveMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKTenPwTotalMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKTenClqSolveMs,"1{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSTTenKTenClqTotalMs,"2{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
-MilpSwSNTenKThreePwConf,"8{,",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenPwSolveMs,"1{,}462.3",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenPwTotalMs,"1{,}467.1",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenClqSolveMs,"1{,}507.1",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenClqTotalMs,"2{,}109.7",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSNTenKThreePwConf,"8{,}090",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwSNTenKThreeClqCount,209,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwSNTenKThreePwGap,9.44,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
 MilpSwSNTenKThreeClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
@@ -984,7 +982,7 @@ SantSNKfourResult,NOT CONFIRMED,results/santiago/macros_santiago.tex,scripts/mak
 SantSNKfourHolmP,0.057,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSTNcand,650,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSTNadm,601,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
-SantSTNtrios,"16{,",results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTNtrios,"16{,}699{,}705",results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSTTV,0.232,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSTTVB,0.196,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSTTVW,0.156,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
@@ -994,7 +992,7 @@ SantSTMaxPMKey,perm,results/santiago/macros_santiago.tex,scripts/make_santiago_m
 SantSTSpacing,1250,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSNNcand,387,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSNNadm,178,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
-SantSNNtrios,"64{,",results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNNtrios,"64{,}489",results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSNTV,0.086,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSNTVB,0.081,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSNTVW,0.046,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
@@ -1007,7 +1005,7 @@ FogoRefTVB,0.248,results/santiago/macros_santiago.tex,scripts/make_santiago_macr
 FogoRefTVW,0.195,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 FogoRefMeff,4.03,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 FogoRefNadm,389,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
-FogoRefNtrios,"1{,",results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+FogoRefNtrios,"1{,}944{,}653",results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSTMcrit,10,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSTSpacingKm,1.25,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
 SantSNMcrit,12,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
@@ -1052,7 +1050,6 @@ AreaMaxDevPct,2.1,results/santiago/macros_descriptive.tex,scripts/compute_descri
 SantContCTwoThresh,20,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
 FrontFracFogo,0.0093,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
 FrontFracSN,1.47,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
-FrontFracST,...,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
 SensZdtiSAWmmGrdkXXV,80.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
 SensZdtiSAWmmOptkXXV,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
 SensZdtiSAWvecGrdkXXV,77.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
@@ -1112,10 +1109,10 @@ SensZdtiTOPvecOptkInf,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_s
 SantSNExclN,185,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
 SantSNExclRemovedA,5,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
 SantSNExclRemovedB,0,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
-SantSNExclAsixMin,"1{,",results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
-SantSNExclAsixMax,"2{,",results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclAsixMin,"1{,}688.4",results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclAsixMax,"2{,}298.5",results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
 SantSNExclBtwoMin,468.2,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
-SantSNExclTrios,"70{,",results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclTrios,"70{,}090",results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
 SantSNExclTV,0.081,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
 SantSNExclTVB,0.062,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
 SantSNExclTVW,0.053,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
@@ -1149,7 +1146,7 @@ SantSNGapAggDiffTwo,-0.01,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsi
 SantSNGapAggDiffThou,0.00,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
 SantSTExclN,362,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
 SantSTExclRemoved,239,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
-SantSTExclTrios,"3{,",results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclTrios,"3{,}641{,}716",results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
 SantSTExclTV,0.263,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
 SantSTExclTVB,0.201,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
 SantSTExclTVW,0.161,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
