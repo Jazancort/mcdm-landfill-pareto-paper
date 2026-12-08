@@ -99,6 +99,9 @@
 # Frontier fraction family
 ^FrontFrac.*; Frontier fraction — generator produces all three instances
 
+# Terminology family (Fase 0, commit 3b7a287)
+^Preregdoc$; Terminology family companion to \prereg/\Prereg/\preregdoc (sentence-initial form)
+
 # ── Category (b): script/check-only ──────────────────────────────────────────
 # Used by verify_* or check_* scripts, not in manuscript text.
 # Criterion: macro is READ AND COMPARED by a check (verify_macros_permanent,
@@ -116,6 +119,16 @@
 # RoneOneOptDelta/RoneTwoGrdDelta: read and compared by generate_macros_r1.py assertions
 ^RoneOneOptDelta$; generate_macros_r1.py — asserted diff_opt_pp==0.0 and diff_grd_pp==11.8
 ^RoneTwoGrdDelta$; generate_macros_r1.py — asserted diff_grd_pp==11.8 against r1_bootstrap.csv
+
+# R13 family-generated tables/diagnostics (E5 compact text cites summary subset)
+^ConvBCostTop.*; Convention B cost-space TOPSIS — generator produces full 4-cell set
+^ESevenHolmDroppedCount$; E7 Holm complement count — generator produces full family
+^ESevenGlobalHolmSigCount$; E7 global m=36 Holm family count — generator produces full family
+^Milp.*; Clique-cover MILP benchmark — generator produces full 3-instance summary
+^Enum.*; Enumeration timing benchmark — generator produces full 3-instance summary
+^Eeight.*; E8 high-cardinality Benson MILP — generator produces full 8-cell grid
+^IdNad.*; Ideal/nadir sensitivity — generator produces full 8-cell grid
+^SantSTExcl.*; Exploratory S-T exclusion sensitivity — generator produces full family
 
 # ── LaTeX native commands used in longtable setup ────────────────────────────
 ^LTcapwidth$; LaTeX longtable native length — not a project macro

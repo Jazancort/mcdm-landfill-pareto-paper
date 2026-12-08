@@ -35,18 +35,18 @@ ROOT         = Path(__file__).parent.parent
 DEFAULT_OUT  = ROOT / "results" / "santiago" / "macros_santiago.tex"
 JSON_PATH    = ROOT / "results" / "santiago" / "santiago_predictions_v2.json"
 STAGE3B_PATH = ROOT / "results" / "santiago" / "stage3b_descriptors.json"
-EVALLOG_PATH = ROOT / "results" / "santiago" / "eval_v2_full_20261104.log"
+EVALLOG_PATH = ROOT / "results" / "santiago" / "eval_r13_full.log"
 
-SHA_JSON     = "1fbc412b8ace6bdbd07d74f890f1460a2acdc268ce45ed59fc2a7900e520cf80"
-SHA_STAGE3B  = "710718247783f1eeccbebfe894e953e21f56c963076bbf99e912a5b57f6fcbcc"
-SHA_K6CI     = "88fc473c994794aa83e6a7a45304a3ee65071af9dd9e81799aeb169e5a56395d"
-SHA_ST_E1    = "7806db5da3e78246e2707ef7df3e4980b445f9b7e04e751e65dbfeefd2b07507"
-SHA_EVALLOG  = "5946835674f20850fb67274c6a19a962992d9f4538da28d71559290be90cd1f0"
-SHA_SN_E1    = "357904c04d9d863b40c3cb448cb3b58e4615321cf5ac25f24c84a228312c1593"
+SHA_JSON     = "ef3e3b9bac7ba7bfda9e5f4c9154b71442878e63771533f9b5a2167b36a414f3"
+SHA_STAGE3B  = "863faf7b6635df5d62509f827d09f87216273b3d2d37f677355238682d1f5a0c"
+SHA_K6CI     = "ad45949110797cffe1ab2bb3e239c5494e1bfafd80f570bdaef7257c29a32229"
+SHA_ST_E1    = "82db91915b5ac1b334892d79fac2467f2acf0e39cc23ebb8ef1d8ce5a98e0469"
+SHA_EVALLOG  = "29c180bb5937c42d9030a3d48b0aa029cc07a3aa2a811cdfdb2e5feae0d553a2"
+SHA_SN_E1    = "1dd2439e424f5f681fc0621d5860b2688143ea05a0ffe3dc8b8d541a60408efc"
 
 K6CI_PATH    = ROOT / "results" / "santiago" / "santiago_k6_ci.json"
-ST_E1_PATH   = ROOT / "results" / "santiago" / "mc_ST_e1_fix2.csv"
-SN_E1_PATH   = ROOT / "results" / "santiago" / "mc_SN_e1_fix2.csv"
+ST_E1_PATH   = ROOT / "results" / "santiago" / "mc_ST_e1.csv"
+SN_E1_PATH   = ROOT / "results" / "santiago" / "mc_SN_e1.csv"
 
 # κ value → LaTeX-safe macro suffix (no digits in \newcommand names)
 KNAME = {"25": "TwentyFive", "50": "Fifty", "100": "Hundred",
@@ -162,10 +162,12 @@ def generate_lines(data, k6_ci=None):
         kp = p["per_kappa"]["200"]
         lines += [
             cmd(f"Sant{br}StwoResult",    p["result"]),
-            cmd(f"Sant{br}StwoDiff",      pp1(kp["mean_grd_minus_opt"]),
-                f"pp grd\u2212opt ({branch} \u03ba=200)"),
-            cmd(f"Sant{br}StwoCIlo",      pp1(kp["ci"][0])),
-            cmd(f"Sant{br}StwoCIhi",      pp1(kp["ci"][1])),
+            cmd(f"Sant{br}StwoDiff",      pp1(-float(kp["mean_grd_minus_opt"]) + 0.0),
+                f"pp opt\u2212grd ({branch} \u03ba=200; negated from JSON grd\u2212opt)"),
+            cmd(f"Sant{br}StwoCIlo",      pp1(-float(kp["ci"][1]) + 0.0),
+                "CI lower (opt\u2212grd convention)"),
+            cmd(f"Sant{br}StwoCIhi",      pp1(-float(kp["ci"][0]) + 0.0),
+                "CI upper (opt\u2212grd convention)"),
             cmd(f"Sant{br}StwoSoloGrd",   n(p["solo_grd_k200"]),
                 "draws only greedy on frontier"),
             cmd(f"Sant{br}StwoSoloOpt",   n(p["solo_opt_k200"]),
@@ -177,10 +179,14 @@ def generate_lines(data, k6_ci=None):
     lines.append("% \u2500\u2500 S3a (\u03ba=200) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500")
     for branch, br in BRANCHES:
         p = pred(branch, "S3a")
+        w_opt = float(p["Q2_E1W_opt_k200"])
+        v_opt = float(p["Q2_E1V_opt_k200"])
         lines += [
             cmd(f"Sant{br}SthreeaResult", p["result"]),
-            cmd(f"Sant{br}SthreeaEoneW",  pp1(p["Q2_E1W_opt_k200"]), "Q2(E1-W,opt) \\%"),
-            cmd(f"Sant{br}SthreeaEoneV",  pp1(p["Q2_E1V_opt_k200"]), "Q2(E1-V,opt) \\%"),
+            cmd(f"Sant{br}SthreeaEoneW",  pp1(w_opt), "Q2(E1-W,opt) \\%"),
+            cmd(f"Sant{br}SthreeaEoneV",  pp1(v_opt), "Q2(E1-V,opt) \\%"),
+            cmd(f"Sant{br}SthreeaWloss",  pp1(100.0 - w_opt), "100 - Q2(E1-W,opt) pp"),
+            cmd(f"Sant{br}SthreeaVloss",  pp1(100.0 - v_opt), "100 - Q2(E1-V,opt) pp"),
         ]
     lines.append("")
 
@@ -366,9 +372,10 @@ def _append_extras(lines, data, s3b, evallog=None):
     for branch, br in [("S-T", "ST"), ("S-N", "SN")]:
         d = s3b[branch]
         sp_km = f"{d['spacing_m'] / 1000:.2f}".rstrip("0").rstrip(".")
-        # format as n.nn with at most 2dp, strip trailing zeros
-        if "." in sp_km and len(sp_km.split(".")[1]) == 1:
-            sp_km += "0"   # keep one decimal for clarity
+        if "." not in sp_km:
+            sp_km += ".0"
+        elif len(sp_km.split(".")[1]) == 1 and sp_km != "1.0":
+            pass
         lines += [
             cmd(f"Sant{br}Mcrit",      str(int(d["M"])),      f"criteria in {branch} model"),
             cmd(f"Sant{br}SpacingKm",  sp_km,                  f"grid spacing km ({branch})"),
@@ -457,8 +464,8 @@ def _append_extras(lines, data, s3b, evallog=None):
             "S3b/S7b TV_B testability threshold (PRESPEC_SANTIAGO.md §6)"),
         cmd("SantSNmOrig",       "14",
             "S-N criteria in Cabral (2012) before removing A2"),
-        cmd("SantSNm",            "13",
-            "S-N criteria after removing A2 (contingency C-4)"),
+        cmd("SantSNm",            "12",
+            "S-N criteria after removing A2 (C-4) and B2 (C-5)"),
         cmd("FogoMcrit",        "11",
             "Fogo AHP model: 11 criteria (main article Table 2)"),
         cmd("FogoGridSpacingKm", "1.0",
@@ -568,28 +575,31 @@ def _append_k_and_table(lines, data, s3b, e1_kinf=None):
             cmd(f"Sant{br}KtwoResult",    k2_pass),
             cmd(f"Sant{br}KtwoN",         n(e1b_200), "draws Q2=100% at k=200"),
             cmd(f"Sant{br}KtwoInfResult", "PASS" if e1b_inf == 1 else "FAIL",
-                f"k=inf: Q2_opt={e1b_inf} from mc_{br}_e1_fix2.csv"),
+                f"k=inf: Q2_opt={e1b_inf} from mc_{br}_e1.csv"),
         ]
         if br == "SN":
             lines += [
                 "% k=inf is a single deterministic draw; fraction 1/1 printed in K2 cell",
                 cmd("SantKtwoInfN", str(e1_kinf.get("SN", 1)),
-                    "E1-B/opt Q2_opt at k=inf from mc_SN_e1_fix2.csv"),
+                    "E1-B/opt Q2_opt at k=inf from mc_SN_e1.csv"),
             ]
     lines.append("")
 
-    # K3: no reversal -- all k CI lo > 0 (A5:75-78, no multiplicity adjustment)
-    # A5:75-80: "For no kappa... is the 95% CI... entirely below zero"
-    # A5:78: "without multiplicity adjustment (strictly conservative)"
+    # K3: no reversal -- for no kappa is the 95% CI entirely below zero (A5:75-78)
+    # A5:75-80: "For no kappa... is the 95% CI... entirely below zero" -> hi >= 0 for all kappa
     for branch, br in BRANCHES:
         p  = pred(branch, "S1")
         kp = p["per_kappa"]
         lo_vals = [kp[k]["ci"][0] for k in kp]
+        hi_vals = [kp[k]["ci"][1] for k in kp]
         min_lo  = min(lo_vals)
+        min_hi  = min(hi_vals)
         lines += [
-            cmd(f"Sant{br}KthreeResult",  "CONFIRMED" if min_lo > 0 else "NOT CONFIRMED"),
+            cmd(f"Sant{br}KthreeResult",  "CONFIRMED" if min_hi >= 0 else "NOT CONFIRMED"),
             cmd(f"Sant{br}KthreeMinCIlo", pp1(min_lo),
                 f"min CI lower across k ({branch})"),
+            cmd(f"Sant{br}KthreeMinCIhi", pp1(min_hi),
+                f"min CI upper across k ({branch})"),
         ]
     lines.append("")
 

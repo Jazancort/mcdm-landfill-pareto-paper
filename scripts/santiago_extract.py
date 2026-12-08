@@ -4,8 +4,8 @@ santiago_extract.py
 ===================
 Stage 2 extraction pipeline for Santiago de Cabo Verde.
 
-Extracts all criteria for branch S-T (11 criteria, Fogo AHP weights) and
-optionally S-N (14 criteria, Cabral 2012 weights) following the protocol
+Extracts all criteria for branch S-T (10 active criteria, Fogo AHP weights) and
+optionally S-N (12 active criteria, Cabral 2012 weights) following the protocol
 declared in PRESPEC_SANTIAGO.md and amendments A5, A5a, A5b.
 
 Pre-conditions (checked at startup):
@@ -14,9 +14,10 @@ Pre-conditions (checked at startup):
   - Geofabrik Cabo Verde PBF snapshot must exist (snapshot-once rule)
 
 Output:
-  results/santiago/df_santiago_st.csv  — S-T data (11 criteria + lat/lon + excl flag)
-  results/santiago/df_santiago_sn.csv  — S-N data (14 criteria + lat/lon + excl flag)
-  results/santiago/extract_report.json — provenance: SHA-256, feature counts, flat-cell count
+  results/santiago/df_santiago_st.csv       — S-T data (10 active criteria + lat/lon + excl flag)
+  results/santiago/df_santiago_sn.csv       — S-N data (12 active criteria + lat/lon + excl flag)
+  results/santiago/extract_report_st.json   — S-T provenance: SHA-256, counts, flat-cell count
+  results/santiago/extract_report_sn.json   — S-N provenance: SHA-256, counts, flat-cell count
 
 Usage:
   uv run python scripts/santiago_extract.py --branch ST
@@ -728,7 +729,7 @@ def classify_b1_pc(cod_form: str | None) -> tuple[str, float]:
 # 10. S-N extraction
 # ---------------------------------------------------------------------------
 
-# Cabral (2012) Annex C leaf weights — C-4 applied (A2 ZDTI omitted, 13 criteria)
+# Cabral (2012) Annex C leaf weights — 14 total keys (12 active after C-4 & C-5 omissions)
 _W_CABRAL_ORIG = {
     "A1": 3.85, "A2": 3.14,   # A2 omitted (C-4)
     "A3": 2.62, "A4": 3.85, "A5": 1.58, "A6": 3.14, "A7": 2.62,
@@ -762,16 +763,9 @@ OSM_TAGS_SN = {
 
 
 def extract_sn(dry_run: bool = False) -> "pd.DataFrame":
-    """Extract S-N criteria for all candidate sites in the Southern Region.
-
-    Uses 13 criteria after C-4 (A2 ZDTI omitted). Cabral weights renormalised.
-    """
+    """Extract 12 active criteria for S-N (C-4 A2 omitted and C-5 B2 omitted; Cabral weights renormalised)."""
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out_csv = RESULTS_DIR / "df_santiago_sn.csv"
-
-    if out_csv.exists() and out_csv.stat().st_size > 0:
-        existing = pd.read_csv(out_csv)
-        print(f"  Resume: {len(existing)} sites already computed")
 
     # Check required files
     missing = []
@@ -795,17 +789,35 @@ def extract_sn(dry_run: bool = False) -> "pd.DataFrame":
     # --- B1: Hydrogeological unit score (P-C, categorical) ---
     print("Extracting B1 (hydrogeological unit, P-C mapping)...")
     geol = gpd.read_file(GEOL_GEOJSON).to_crs(CRS_SANTIAGO)
-    b1_scores = np.full(len(candidates), 0.472)  # default Intermédia
-    b1_units  = np.full(len(candidates), "Intermedia", dtype=object)
+    b1_scores = np.full(len(candidates), np.nan, dtype=np.float64)
+    b1_units  = np.full(len(candidates), "", dtype=object)
+    multi_poly_sites = 0
     for idx, pt in enumerate(candidates.geometry):
         covering = geol[geol.geometry.covers(pt)]
         if len(covering) == 0:
             covering = geol[geol.geometry.intersects(pt.buffer(50))]
-        if len(covering) > 0:
-            row = covering.iloc[0]
-            unit, score = classify_b1_pc(row.get("cod_form"))
-            b1_scores[idx] = score
-            b1_units[idx]  = unit
+        if len(covering) == 0:
+            raise ValueError(
+                f"S-N candidate {idx} at ({pt.x:.1f}, {pt.y:.1f}) not covered by geology polygons "
+                "even after 50 m buffer (no silent B1 fallback)"
+            )
+        if len(covering) > 1:
+            scored_rows = [
+                (*classify_b1_pc(r.get("cod_form")), r)
+                for _, r in covering.iterrows()
+            ]
+            units_hit = {u for u, _, _ in scored_rows}
+            if len(units_hit) > 1:
+                multi_poly_sites += 1
+                print(f"  [WARN] S-N site {idx} intersects {len(covering)} polygons with differing B1 units {sorted(units_hit)}; selecting conservative min B1")
+            # Deterministic rule independent of GeoJSON feature order: conservative min B1 score
+            unit, score, _ = min(scored_rows, key=lambda item: (item[1], item[0]))
+        else:
+            unit, score = classify_b1_pc(covering.iloc[0].get("cod_form"))
+        b1_scores[idx] = score
+        b1_units[idx]  = unit
+    if multi_poly_sites:
+        print(f"  Total multi-unit geology overlaps: {multi_poly_sites}")
     n_recente = int(np.sum(b1_scores == 0.0))
     n_base    = int(np.sum(b1_scores == 1.0))
     n_inter   = int(np.sum(b1_scores == 0.472))
@@ -828,16 +840,14 @@ def extract_sn(dry_run: bool = False) -> "pd.DataFrame":
     prot_gdf = gpd.read_file(PROTECTED_FILE).to_crs(CRS_SANTIAGO)
     dist_A7 = compute_dist_to_polygons(candidates, prot_gdf)
 
-    # --- A5: Agriculture (DEV-SANT-A5-001: only Regadios excluded, not all tipos) ---
-    print("Extracting A5 (agriculture, Regadios exclusion only per DEV-SANT-A5-001)...")
+    # --- A5: Agriculture (DEV-SANT-A5-001: Regadios for both exclusion and distance; wall-to-wall WFS covers all sites) ---
+    print("Extracting A5 (agriculture, Regadios per DEV-SANT-A5-001)...")
     agri_gdf = gpd.read_file(AGRI_GEOJSON).to_crs(CRS_SANTIAGO)
-    # Only Regadios (irrigated) are exclusion zones — other tipos are distance only
     regadios = agri_gdf[agri_gdf["tipo_agric"] == "Regadios"].copy()
-    agri_all_utm = agri_gdf  # all agricultural zones for A5 evaluation distance
     regadios_gdf = regadios if len(regadios) > 0 else gpd.GeoDataFrame(geometry=[], crs=CRS_SANTIAGO)
-    dist_A5_criterion = compute_dist_to_polygons(candidates, agri_all_utm)
-    dist_A5_exclusion = compute_dist_to_polygons(candidates, regadios_gdf)  # Regadios-only exclusion per DEV-SANT-A5-001
-    print(f"  {len(regadios)} Regadios polygons (exclusion); {len(agri_gdf)} total (distance)")
+    dist_A5_criterion = compute_dist_to_polygons(candidates, regadios_gdf)
+    dist_A5_exclusion = dist_A5_criterion  # DEV-SANT-A5-001: distance & exclusion both defined vs Regadios
+    print(f"  {len(regadios)} Regadios polygons (exclusion & distance); {len(agri_gdf)} total island partition classes")
 
     # --- A1: Built-up areas (bairro_cidade + bairro_vila) ---
     print("Extracting A1 (built-up)...")
@@ -992,8 +1002,11 @@ def write_report(branch: str, df: pd.DataFrame, extra: dict | None = None) -> No
     n_adm  = int(df["admissible"].sum()) if "admissible" in df.columns else None
     flat_c = extra.get("flat_count") if extra else None
 
+    sha_files = [GEOL_GEOJSON, AGRI_GEOJSON, BOUNDARY_ST, PROTECTED_FILE, OSM_PBF, DEM_GEO_TIF, DEM_UTM_TIF, SLOPE_TIF]
+    if branch == "SN":
+        sha_files.extend([BOUNDARY_SN, BAIRRO_CIDADE_FILE, BAIRRO_VILA_FILE, RIBEIRAS_FILE, CIDADE_FILE])
     sha_sources = {}
-    for f in [GEOL_GEOJSON, AGRI_GEOJSON, BOUNDARY_ST, PROTECTED_FILE, OSM_PBF]:
+    for f in sha_files:
         if f.exists():
             sha_sources[f.name] = sha256_lf(f)
 

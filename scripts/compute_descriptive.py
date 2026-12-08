@@ -59,7 +59,7 @@ EXPECTED_SHA = {
     "fogo_boundary_geol.geojson":    "80e0fc8282aaff7b",   # first 16 hex chars
     "santiago_sn_boundary.geojson": "d550883cad23e0d5",   # first 16 hex chars
     "df_santiago_sn.csv":            None,   # sealed MC data — SHA checked below
-    "stage3b_descriptors.json":      "710718247783f1ee",   # first 16 hex chars
+    "stage3b_descriptors.json":      "863faf7b6635df5d",   # first 16 hex chars (R13)
 }
 
 # Cited published area for S-N (Cabral 2012, p. 45) — used in text only, not as denominator
@@ -190,29 +190,13 @@ def compute_regadios_fraction() -> dict:
 # (b) Frontier fraction for S-N (4 objectives; n=77,995 trios)
 # ─────────────────────────────────────────────────────────────────────────────
 
-# S-N configuration (from run_santiago_mc.py)
-SN_CRIT_COLS = [
-    "dist_A1_buildup (m)",      # A1  group A  BENEFIT
-    "dist_A3_coast (m)",        # A3  group A  BENEFIT
-    "dist_A4_heritage (m)",     # A4  group A  BENEFIT
-    "dist_A5_agriculture (m)",  # A5  group A  BENEFIT
-    "dist_A6_aerodrome (m)",    # A6  group A  BENEFIT
-    "dist_A7_protected (m)",    # A7  group A  BENEFIT
-    "B1_score",                 # B1  group B  BENEFIT
-    "dist_B2_waterpoints (m)",  # B2  group B  BENEFIT
-    "dist_B3_streams (m)",      # B3  group B  BENEFIT
-    "slope (degrees)",          # C1  group C  COST
-    "aspect_continuous",        # C2  group C  BENEFIT
-    "dist_D1_mainroads (m)",    # D1  group D  COST
-    "dist_D2_praia (m)",        # D2  group D  COST
-]
-SN_BENEFIT = [True,True,True,True,True,True,True,True,True,False,True,False,False]
-SN_GROUPS  = [[0,1,2,3,4,5], [6,7,8], [9,10], [11,12]]   # A,B,C,D
-SN_W0 = np.array([0.0397,0.0270,0.0397,0.0163,0.0324,0.0270,
-                  0.2096,0.1048,0.1048,
-                  0.0759,0.0253,
-                  0.0981,0.1993], dtype=np.float64)
-SN_W0 = SN_W0 / SN_W0.sum()
+sys.path.insert(0, str(SCRIPTS))
+from run_santiago_mc import (  # noqa: E402
+    SN_CRIT_COLS,
+    SN_BENEFIT,
+    SN_GROUPS,
+    SN_W0,
+)
 D_MIN_SN = 10.0   # km — portfolio separation, A5 §1: d_min = 10 km
 
 
@@ -367,7 +351,7 @@ def compute_sn_frontier() -> dict:
     df = pd.read_csv(csv_path)
     df_via = df[df["admissible"] == 1].copy().reset_index(drop=True)
 
-    print(f"  N_adm={len(df_via)} (expected 190 from stage3b_descriptors)")
+    print(f"  N_adm={len(df_via)}")
 
     # Criterion matrix
     X = df_via[SN_CRIT_COLS].values.astype(np.float64)
@@ -385,7 +369,7 @@ def compute_sn_frontier() -> dict:
     print(f"  Building trio array (N={len(df_via)}, d_min={D_MIN_SN} km)...", flush=True)
     trios = build_trio_array(lat, lon, D_MIN_SN)
     n_trios = len(trios)
-    print(f"  n_trios={n_trios:,} (expected 77,995 from stage3b_descriptors)")
+    print(f"  n_trios={n_trios:,}")
 
     # Portfolio group objectives: sum over 3 sites
     i0, i1, i2 = trios[:,0], trios[:,1], trios[:,2]
@@ -524,6 +508,13 @@ def write_macros(out: dict, macros_path: Path):
             "",
         ]
 
+    lines += [
+        "% C-2 contingency threshold (PRESPEC_SANTIAGO.md L305: \"< 20 features\")",
+        "% Source: git show prespec-santiago-f0-amend-final:corpus/PRESPEC_SANTIAGO.md",
+        "\\newcommand{\\SantContCTwoThresh}{20}  % wells OSM feature count threshold for C-2",
+        "",
+    ]
+
     if fogo_f:
         lines += [
             "% Fogo Pareto frontier fraction |F(w0)| / |T| (mm-frontier)",
@@ -541,11 +532,21 @@ def write_macros(out: dict, macros_path: Path):
             f"% |F|={sn_f['front_size']}, |T|={sn_f['n_trios']}",
             "",
         ]
+
+    st_f = out.get("frontier_st")
+    if st_f:
+        lines += [
+            "% S-T Pareto frontier fraction |F(w0)| / |T| (3-objective, nominal w0)",
+            f"% df_santiago_st.csv SHA: {st_f['sha_csv'][:16]}",
+            f"% |F|={st_f['front_size']}, |T|={st_f['n_trios']}",
+            "",
+            f"\\newcommand{{\\FrontFracST}}{{{st_f['fraction_pct']}}}",
+            f"% |F|={st_f['front_size']}, |T|={st_f['n_trios']}",
+        ]
     else:
         lines += [
             "% S-T frontier fraction: pending (run on Athena)",
             "% \\newcommand{\\FrontFracST}{...}",
-            "",
         ]
 
     with open(macros_path, "w", encoding="utf-8", newline="\n") as fh:

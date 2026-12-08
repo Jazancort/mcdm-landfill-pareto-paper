@@ -40,9 +40,9 @@ import pandas as pd
 ROOT   = Path(__file__).parent.parent
 SEALED = ROOT / "results" / "santiago"
 
-# SHAs from santiago_predictions_v2.json provenance (eval run d02a324)
-SHA_ST_RAW = "123a5421d81b7bdd5d405ddb4a60edde1eeaa2f7da5cefbb640812aeed67bd80"
-SHA_SN_RAW = "dbfa2f00b6f3f98e3a900f9020f98ecb55ef98dfdeed199a334f7b299013d492"
+# SHAs from R13 amended Stage 4 run
+SHA_ST_RAW = "df9a1ad0fdcca3ec3cf33e560fd25363bdc074838752f82ae3020d36472f6969"
+SHA_SN_RAW = "92201bde1ccd6fcf8eb7ed00d2fa0f5897723bafcf361e24e05e89ffe4b47153"
 
 B_BOOT    = 2000
 KAPPAS    = [25, 50, 100, 200, 400, 1000]

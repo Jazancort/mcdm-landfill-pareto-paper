@@ -21,7 +21,7 @@ import re, sys, time, json, pathlib, urllib.request, urllib.error
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = pathlib.Path(__file__).parent.parent
-BIB  = ROOT / "src" / "refs.bib"
+BIB  = ROOT / "paper" / "manuscript" / "refs.bib"
 OUT  = ROOT / "results" / "refs_check.csv"
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -48,9 +48,28 @@ def parse_bib(path: pathlib.Path) -> list[dict]:
             continue
 
         def field(name: str) -> str:
-            pat = rf'\b{name}\s*=\s*[{{\"](.*?)[}}\"]'
-            fm = re.search(pat, block, re.IGNORECASE | re.DOTALL)
-            return _clean(fm.group(1)) if fm else ""
+            pat = rf'\b{name}\s*=\s*'
+            fm = re.search(pat, block, re.IGNORECASE)
+            if not fm:
+                return ""
+            vstart = fm.end()
+            if vstart >= len(block):
+                return ""
+            ch = block[vstart]
+            if ch == "{":
+                depth, i = 1, vstart + 1
+                while i < len(block) and depth > 0:
+                    if block[i] == "{":
+                        depth += 1
+                    elif block[i] == "}":
+                        depth -= 1
+                    i += 1
+                return _clean(block[vstart + 1 : i - 1])
+            if ch == '"':
+                i = block.find('"', vstart + 1)
+                return _clean(block[vstart + 1 : i]) if i != -1 else ""
+            em = re.match(r"[^,\n}]+", block[vstart:])
+            return _clean(em.group(0)) if em else ""
 
         # DOI: accept only lines with doi = {10....}
         doi_m = re.search(r'\bdoi\s*=\s*\{(10\.[^\s}]+)\}', block, re.IGNORECASE)
@@ -93,7 +112,8 @@ import urllib.parse  # noqa: E402 (needed above)
 
 def _title_from_cr(msg: dict) -> str:
     titles = msg.get("title") or []
-    return _clean(titles[0]) if titles else ""
+    t = re.sub(r"<[^>]+>", "", titles[0]) if titles else ""
+    return _clean(t)
 
 def _year_from_cr(msg: dict) -> str:
     dp = (msg.get("published") or msg.get("published-print") or

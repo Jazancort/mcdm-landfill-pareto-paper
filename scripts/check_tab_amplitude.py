@@ -53,7 +53,7 @@ ROW_PATTERN = re.compile(
 # Also match TV row: $\mathrm{TV}$ & & & TV_mm & TV_vec & TV_rank
 # TV_vec may be a literal number or a macro like $\TVvec$
 TV_PATTERN = re.compile(
-    r"\\mathrm\{TV\}.*?&\s*&\s*&\s*([\d.]+)\s*&\s*(\$?\\?[\w{}$]+)\s*&\s*([\d.]+)",
+    r"\\mathrm\{TV\}.*?&\s*&\s*&\s*([\d.]+)\s*&\s*(\$?\\?[\w{}$]+)\s*&\s*(\$?\\?[\w{}$]+|[\d.]+)",
     re.DOTALL
 )
 

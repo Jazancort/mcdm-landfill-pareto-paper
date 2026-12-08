@@ -1,0 +1,158 @@
+{
+  "25": {
+    "SAW_mm_opt": {
+      "frac_same_trio": 0.974,
+      "n_diff": 13,
+      "Q2_grd_when_diff": 92.3,
+      "Q2_opt_when_diff": 100.0
+    },
+    "SAW_vec_opt": {
+      "frac_same_trio": 0.98,
+      "n_diff": 10,
+      "Q2_grd_when_diff": 40.0,
+      "Q2_opt_when_diff": 60.0
+    },
+    "TOPSIS_mm_opt": {
+      "frac_same_trio": 0.948,
+      "n_diff": 26,
+      "Q2_grd_when_diff": 61.5,
+      "Q2_opt_when_diff": 69.2
+    },
+    "TOPSIS_vec_opt": {
+      "frac_same_trio": 0.966,
+      "n_diff": 17,
+      "Q2_grd_when_diff": 35.3,
+      "Q2_opt_when_diff": 41.2
+    }
+  },
+  "50": {
+    "SAW_mm_opt": {
+      "frac_same_trio": 0.984,
+      "n_diff": 8,
+      "Q2_grd_when_diff": 100.0,
+      "Q2_opt_when_diff": 100.0
+    },
+    "SAW_vec_opt": {
+      "frac_same_trio": 0.988,
+      "n_diff": 6,
+      "Q2_grd_when_diff": 33.3,
+      "Q2_opt_when_diff": 83.3
+    },
+    "TOPSIS_mm_opt": {
+      "frac_same_trio": 0.946,
+      "n_diff": 27,
+      "Q2_grd_when_diff": 51.9,
+      "Q2_opt_when_diff": 59.3
+    },
+    "TOPSIS_vec_opt": {
+      "frac_same_trio": 0.956,
+      "n_diff": 22,
+      "Q2_grd_when_diff": 13.6,
+      "Q2_opt_when_diff": 27.3
+    }
+  },
+  "100": {
+    "SAW_mm_opt": {
+      "frac_same_trio": 0.998,
+      "n_diff": 1,
+      "Q2_grd_when_diff": 100.0,
+      "Q2_opt_when_diff": 100.0
+    },
+    "SAW_vec_opt": {
+      "frac_same_trio": 1.0,
+      "n_diff": 0,
+      "Q2_grd_when_diff": null,
+      "Q2_opt_when_diff": null
+    },
+    "TOPSIS_mm_opt": {
+      "frac_same_trio": 0.982,
+      "n_diff": 9,
+      "Q2_grd_when_diff": 66.7,
+      "Q2_opt_when_diff": 88.9
+    },
+    "TOPSIS_vec_opt": {
+      "frac_same_trio": 0.96,
+      "n_diff": 20,
+      "Q2_grd_when_diff": 5.0,
+      "Q2_opt_when_diff": 15.0
+    }
+  },
+  "200": {
+    "SAW_mm_opt": {
+      "frac_same_trio": 1.0,
+      "n_diff": 0,
+      "Q2_grd_when_diff": null,
+      "Q2_opt_when_diff": null
+    },
+    "SAW_vec_opt": {
+      "frac_same_trio": 1.0,
+      "n_diff": 0,
+      "Q2_grd_when_diff": null,
+      "Q2_opt_when_diff": null
+    },
+    "TOPSIS_mm_opt": {
+      "frac_same_trio": 0.994,
+      "n_diff": 3,
+      "Q2_grd_when_diff": 66.7,
+      "Q2_opt_when_diff": 100.0
+    },
+    "TOPSIS_vec_opt": {
+      "frac_same_trio": 0.982,
+      "n_diff": 9,
+      "Q2_grd_when_diff": 0.0,
+      "Q2_opt_when_diff": 33.3
+    }
+  },
+  "400": {
+    "SAW_mm_opt": {
+      "frac_same_trio": 1.0,
+      "n_diff": 0,
+      "Q2_grd_when_diff": null,
+      "Q2_opt_when_diff": null
+    },
+    "SAW_vec_opt": {
+      "frac_same_trio": 1.0,
+      "n_diff": 0,
+      "Q2_grd_when_diff": null,
+      "Q2_opt_when_diff": null
+    },
+    "TOPSIS_mm_opt": {
+      "frac_same_trio": 0.998,
+      "n_diff": 1,
+      "Q2_grd_when_diff": 0.0,
+      "Q2_opt_when_diff": 0.0
+    },
+    "TOPSIS_vec_opt": {
+      "frac_same_trio": 0.982,
+      "n_diff": 9,
+      "Q2_grd_when_diff": 0.0,
+      "Q2_opt_when_diff": 44.4
+    }
+  },
+  "1000": {
+    "SAW_mm_opt": {
+      "frac_same_trio": 1.0,
+      "n_diff": 0,
+      "Q2_grd_when_diff": null,
+      "Q2_opt_when_diff": null
+    },
+    "SAW_vec_opt": {
+      "frac_same_trio": 1.0,
+      "n_diff": 0,
+      "Q2_grd_when_diff": null,
+      "Q2_opt_when_diff": null
+    },
+    "TOPSIS_mm_opt": {
+      "frac_same_trio": 1.0,
+      "n_diff": 0,
+      "Q2_grd_when_diff": null,
+      "Q2_opt_when_diff": null
+    },
+    "TOPSIS_vec_opt": {
+      "frac_same_trio": 0.982,
+      "n_diff": 9,
+      "Q2_grd_when_diff": 0.0,
+      "Q2_opt_when_diff": 22.2
+    }
+  }
+}

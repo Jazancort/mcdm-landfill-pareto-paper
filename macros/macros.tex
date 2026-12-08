@@ -27,40 +27,41 @@
 
 % Kappa=200 informative cells defined in macros_structural.tex — not duplicating here
 
-% ── Contrastes κ=50 (robustez; bootstrap emparelhado, B=2000, seed=43) ────────
-% Source: results/bootstrap_k50_k200.csv (2026-10-28)
+% ── Contrastes κ=50 (robustez; e7_contrasts.csv, B=2000, seed=150) ────────────
+% Source: results/e7/e7_contrasts.csv (reconciled with E7 Holm seed=150, B=2000)
 \newcommand{\NormGreedyContrastKfifty}{29.2}     % Norm greedy κ=50
 \newcommand{\NormGreedyContrastKfiftyLo}{25.7}
-\newcommand{\NormGreedyContrastKfiftyHi}{33.0}
-\newcommand{\NormInfoEffectKfifty}{33.2}          % Norm informative κ=50
+\newcommand{\NormGreedyContrastKfiftyHi}{32.8}
+\newcommand{\NormInfoEffectKfifty}{33.2}          % Norm informative κ=50 (bootstrap_k50_k200.csv seed=43)
 \newcommand{\NormInfoEffectKfiftyLo}{29.4}
 \newcommand{\NormInfoEffectKfiftyHi}{36.7}
-\newcommand{\AggContrastKfifty}{+20.4}            % Agg pooled κ=50 (SAW-TOPSIS, SIG, 3 informative cells†) [verified 2026-10-30 B=2000 seed=43]
+\newcommand{\AggContrastKfifty}{+20.4}            % Agg pooled κ=50 (SAW-TOPSIS, SIG, 3 informative cells†)
 \newcommand{\AggLoKfifty}{17.7}
-\newcommand{\AggHiKfifty}{23.2}  % E7 official run
+\newcommand{\AggHiKfifty}{23.2}
 \newcommand{\AsmMMtopsisKfifty}{2.4}              % Asm mm TOPSIS κ=50 (n.s.)
 \newcommand{\AsmMMtopsisKfiftyLo}{-0.4}
-\newcommand{\AsmMMtopsisKfiftyHi}{5.2}
-\newcommand{\AsmVecKfifty}{0.7}                   % Asm vec mean κ=50 (n.s.)
+\newcommand{\AsmMMtopsisKfiftyHi}{5.0}
+\newcommand{\AsmVecKfifty}{0.7}                   % Asm vec mean κ=50 (n.s., bootstrap_k50_k200.csv)
 \newcommand{\AsmVecKfiftyLo}{-1.5}
 \newcommand{\AsmVecKfiftyHi}{3.0}
-\newcommand{\InteractionTOPSISKfifty}{3.4}        % Interaction TOPSIS κ=50 (n.s.)
+\newcommand{\InteractionTOPSISKfifty}{3.4}        % Interaction TOPSIS κ=50 (n.s., bootstrap_k50_k200.csv)
 \newcommand{\InteractionTOPSISKfiftyLo}{-0.4}
 \newcommand{\InteractionTOPSISKfiftyHi}{7.4}
 \newcommand{\AggContrast}{-0.4}
-\newcommand{\AggLo}{-2.2}  % E7 official run
+\newcommand{\AggLo}{-2.1}  % mc_unified.py (seed=42, B=10000: [-2.13, +1.33])
 \newcommand{\AggHi}{+1.3}
 \newcommand{\TOSTp}{0.010}               % TOST p, delta=2.5pp, 3-cell
 
-% Assembly por sub-celula
+% Assembly por sub-celula (mc_unified.py, seed=42, B=10000)
+% Magnitudes positive here because main.tex writes $-\AsmVecSAW$~pp $[-\AsmVecSAWLo,\,-\AsmVecSAWHi]$
 \newcommand{\AsmMMtopsis}{2.2}
 \newcommand{\AsmMMtopsisLo}{0.2}
 \newcommand{\AsmMMtopsisHi}{4.2}
 \newcommand{\AsmVecSAW}{9.4}
-\newcommand{\AsmVecSAWLo}{12.4}          % magnitude; sinal negativo no texto
+\newcommand{\AsmVecSAWLo}{12.4}          % magnitude; minus applied in main.tex prose [-12.4, -6.4]
 \newcommand{\AsmVecSAWHi}{6.4}
 \newcommand{\AsmVecTOPSIS}{11.0}
-\newcommand{\AsmVecTOPSISLo}{14.2}
+\newcommand{\AsmVecTOPSISLo}{14.2}       % magnitude; minus applied in main.tex prose [-14.2, -7.8]
 \newcommand{\AsmVecTOPSISHi}{7.8}
 \newcommand{\AsmVec}{10.2}               % media SAW/vec e TOP/vec (magnitude)
 \newcommand{\AsmVecLo}{13.6}             % CI media (de all_contrasts.py C5)

@@ -1,8 +1,0 @@
-\\documentclass{article}
-\\input{macros_structural}
-\\input{macros_amplitudes}
-\\input{macros}
-\\begin{document}
-Test: \\Ncand, \\TVvec, \\EoneBGrdF1Percentile
-\\end{document}
-

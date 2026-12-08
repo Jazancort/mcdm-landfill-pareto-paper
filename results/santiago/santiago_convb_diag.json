@@ -1,0 +1,38 @@
+{
+  "ST": {
+    "N_adm": 601,
+    "n_trios": 16699705,
+    "TV_convA": 0.2318,
+    "TV_convB": 0.1972,
+    "q2_pct_convB": {
+      "saw_vec_grd": 85.4,
+      "saw_vec_opt": 85.4,
+      "top_vec_grd": 57.2,
+      "top_vec_opt": 57.4
+    },
+    "elapsed_s": 35.69
+  },
+  "ST_G1G2": {
+    "TV_g1g2": 0.2037,
+    "q2_pct_g1g2": {
+      "saw_vec_grd": 99.6,
+      "saw_vec_opt": 99.6,
+      "top_vec_grd": 89.6,
+      "top_vec_opt": 89.6
+    },
+    "elapsed_s": 31.83
+  },
+  "SN": {
+    "N_adm": 178,
+    "n_trios": 64489,
+    "TV_convA": 0.0862,
+    "TV_convB": 0.1336,
+    "q2_pct_convB": {
+      "saw_vec_grd": 71.0,
+      "saw_vec_opt": 99.2,
+      "top_vec_grd": 70.8,
+      "top_vec_opt": 99.2
+    },
+    "elapsed_s": 0.37
+  }
+}

@@ -24,6 +24,7 @@ CHECKS = [
     ("check_tab_amplitude",     ["scripts/check_tab_amplitude.py"]),
     ("generate_macros_r1",      ["scripts/generate_macros_r1.py"]),
     ("check_consistency",       ["scripts/check_consistency.py"]),
+    ("check_pdf_text",          ["scripts/check_pdf_text.py"]),
     ("verify_macros_permanent", ["scripts/verify_macros_permanent.py"]),
     ("verify_macros_santiago",  ["scripts/verify_macros_permanent.py", "--santiago"]),
     ("audit_numbers",           ["scripts/audit_numbers.py"]),

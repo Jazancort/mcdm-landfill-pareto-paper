@@ -1,0 +1,166 @@
+{
+  "by_kappa": {
+    "200": {
+      "cells": {
+        "vikor_grd": {
+          "Q2_pct": 80.2,
+          "Q2_se": 1.8,
+          "Q3_gap_pp": 0.36,
+          "R_pp": 6.14,
+          "R_p95_pp": 12.39
+        },
+        "vikor_opt": {
+          "Q2_pct": 78.6,
+          "Q2_se": 1.8,
+          "Q3_gap_pp": 0.41,
+          "R_pp": 5.61,
+          "R_p95_pp": 10.37
+        },
+        "prom5_grd": {
+          "Q2_pct": 74.0,
+          "Q2_se": 2.0,
+          "Q3_gap_pp": 0.45,
+          "R_pp": 3.72,
+          "R_p95_pp": 8.79
+        },
+        "prom5_opt": {
+          "Q2_pct": 96.6,
+          "Q2_se": 0.8,
+          "Q3_gap_pp": 0.03,
+          "R_pp": 1.0,
+          "R_p95_pp": 4.05
+        }
+      },
+      "contrasts": {
+        "vikor_opt_minus_grd": {
+          "mean": -1.6,
+          "ci_lo": -4.6,
+          "ci_hi": 1.4
+        },
+        "prom5_opt_minus_grd": {
+          "mean": 22.6,
+          "ci_lo": 19.0,
+          "ci_hi": 26.2
+        },
+        "saw_mm_grd_minus_vikor_grd": {
+          "mean": 5.8,
+          "ci_lo": 1.4,
+          "ci_hi": 10.4
+        },
+        "saw_mm_grd_minus_prom5_grd": {
+          "mean": 12.0,
+          "ci_lo": 8.4,
+          "ci_hi": 15.8
+        },
+        "top_mm_opt_minus_vikor_opt": {
+          "mean": 18.0,
+          "ci_lo": 14.0,
+          "ci_hi": 22.0
+        },
+        "top_mm_opt_minus_prom5_opt": {
+          "mean": 0.0,
+          "ci_lo": -1.8,
+          "ci_hi": 1.8
+        }
+      }
+    },
+    "50": {
+      "cells": {
+        "vikor_grd": {
+          "Q2_pct": 71.4,
+          "Q2_se": 2.0,
+          "Q3_gap_pp": 0.84,
+          "R_pp": 5.93,
+          "R_p95_pp": 16.46
+        },
+        "vikor_opt": {
+          "Q2_pct": 71.4,
+          "Q2_se": 2.0,
+          "Q3_gap_pp": 0.81,
+          "R_pp": 5.32,
+          "R_p95_pp": 15.24
+        },
+        "prom5_grd": {
+          "Q2_pct": 86.0,
+          "Q2_se": 1.6,
+          "Q3_gap_pp": 0.23,
+          "R_pp": 2.36,
+          "R_p95_pp": 8.31
+        },
+        "prom5_opt": {
+          "Q2_pct": 96.8,
+          "Q2_se": 0.8,
+          "Q3_gap_pp": 0.04,
+          "R_pp": 0.91,
+          "R_p95_pp": 3.93
+        }
+      },
+      "contrasts": {
+        "vikor_opt_minus_grd": {
+          "mean": 0.0,
+          "ci_lo": -3.2,
+          "ci_hi": 3.2
+        },
+        "prom5_opt_minus_grd": {
+          "mean": 10.8,
+          "ci_lo": 8.2,
+          "ci_hi": 13.8
+        },
+        "saw_mm_grd_minus_vikor_grd": {
+          "mean": 26.2,
+          "ci_lo": 22.2,
+          "ci_hi": 30.6
+        },
+        "saw_mm_grd_minus_prom5_grd": {
+          "mean": 11.6,
+          "ci_lo": 8.6,
+          "ci_hi": 14.6
+        },
+        "top_mm_opt_minus_vikor_opt": {
+          "mean": 20.8,
+          "ci_lo": 16.6,
+          "ci_hi": 25.0
+        },
+        "top_mm_opt_minus_prom5_opt": {
+          "mean": -4.6,
+          "ci_lo": -7.2,
+          "ci_hi": -2.0
+        }
+      }
+    }
+  },
+  "sensitivity_k200": {
+    "vikor_v": {
+      "0.25": {
+        "grd_Q2": 53.4,
+        "opt_Q2": 57.6
+      },
+      "0.50": {
+        "grd_Q2": 80.2,
+        "opt_Q2": 78.6
+      },
+      "0.75": {
+        "grd_Q2": 94.4,
+        "opt_Q2": 96.6
+      }
+    },
+    "promethee_qp": {
+      "q=0.00,p=0.00": {
+        "grd_Q2": 86.0,
+        "opt_Q2": 88.2
+      },
+      "q=0.05,p=0.25": {
+        "grd_Q2": 52.6,
+        "opt_Q2": 78.2
+      },
+      "q=0.05,p=0.50": {
+        "grd_Q2": 74.0,
+        "opt_Q2": 96.6
+      },
+      "q=0.00,p=1.00": {
+        "grd_Q2": 86.0,
+        "opt_Q2": 100.0
+      }
+    }
+  }
+}

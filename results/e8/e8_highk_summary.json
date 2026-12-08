@@ -1,0 +1,376 @@
+{
+  "gate_validation_k3": {
+    "n_validate_draws": 50,
+    "n_checked": 400,
+    "max_gap_diff": 4.994194641172456e-11,
+    "elapsed_s": 212.01
+  },
+  "fogo_d10_k5_greedy_infeasibility": {
+    "saw_minmax": {
+      "infeasible_draws": 80,
+      "total_draws": 500,
+      "infeasible_pct": 16.0
+    },
+    "saw_vector": {
+      "infeasible_draws": 167,
+      "total_draws": 500,
+      "infeasible_pct": 33.4
+    },
+    "topsis_minmax": {
+      "infeasible_draws": 71,
+      "total_draws": 500,
+      "infeasible_pct": 14.2
+    },
+    "topsis_vector": {
+      "infeasible_draws": 64,
+      "total_draws": 500,
+      "infeasible_pct": 12.8
+    }
+  },
+  "scenarios": {
+    "Fogo_d5_k5": {
+      "scenario": "Fogo_d5_k5",
+      "d_min_km": 5.0,
+      "k": 5,
+      "n_draws": 500,
+      "cells": {
+        "saw_minmax_greedy": {
+          "q2_pct": 99.6,
+          "q3_gap_pct": 0.0,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "saw_minmax_optimal": {
+          "q2_pct": 100.0,
+          "q3_gap_pct": 0.0,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "saw_vector_greedy": {
+          "q2_pct": 73.0,
+          "q3_gap_pct": 0.391,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "saw_vector_optimal": {
+          "q2_pct": 74.0,
+          "q3_gap_pct": 0.384,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_minmax_greedy": {
+          "q2_pct": 96.2,
+          "q3_gap_pct": 0.04,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_minmax_optimal": {
+          "q2_pct": 95.6,
+          "q3_gap_pct": 0.041,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_vector_greedy": {
+          "q2_pct": 2.4,
+          "q3_gap_pct": 5.557,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_vector_optimal": {
+          "q2_pct": 3.0,
+          "q3_gap_pct": 5.556,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        }
+      },
+      "contrasts": {
+        "H1_SAW_norm_grd": {
+          "mean": 26.6,
+          "ci_lo": 22.6,
+          "ci_hi": 30.4,
+          "p_two": 0.0005
+        },
+        "Norm_greedy_pooled": {
+          "mean": 60.2,
+          "ci_lo": 57.9,
+          "ci_hi": 62.3,
+          "p_two": 0.0005
+        },
+        "Norm_optimal_pooled": {
+          "mean": 59.3,
+          "ci_lo": 56.9,
+          "ci_hi": 61.6,
+          "p_two": 0.0005
+        },
+        "H3_TOPSIS_vec_asm": {
+          "mean": 0.6,
+          "ci_lo": 0.0,
+          "ci_hi": 1.4,
+          "p_two": 0.099
+        },
+        "SAW_vec_asm": {
+          "mean": 1.0,
+          "ci_lo": 0.2,
+          "ci_hi": 2.0,
+          "p_two": 0.009
+        },
+        "Agg_pooled3": {
+          "mean": 48.33,
+          "ci_lo": 45.7,
+          "ci_hi": 50.9,
+          "p_two": 0.0005
+        }
+      }
+    },
+    "Fogo_d5_k10": {
+      "scenario": "Fogo_d5_k10",
+      "d_min_km": 5.0,
+      "k": 10,
+      "n_draws": 500,
+      "cells": {
+        "saw_minmax_greedy": {
+          "q2_pct": 32.2,
+          "q3_gap_pct": 0.569,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "saw_minmax_optimal": {
+          "q2_pct": 100.0,
+          "q3_gap_pct": 0.0,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "saw_vector_greedy": {
+          "q2_pct": 17.0,
+          "q3_gap_pct": 0.872,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "saw_vector_optimal": {
+          "q2_pct": 41.6,
+          "q3_gap_pct": 0.284,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_minmax_greedy": {
+          "q2_pct": 55.6,
+          "q3_gap_pct": 0.316,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_minmax_optimal": {
+          "q2_pct": 89.4,
+          "q3_gap_pct": 0.022,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_vector_greedy": {
+          "q2_pct": 1.2,
+          "q3_gap_pct": 1.691,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_vector_optimal": {
+          "q2_pct": 2.6,
+          "q3_gap_pct": 1.693,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        }
+      },
+      "contrasts": {
+        "H1_SAW_norm_grd": {
+          "mean": 15.2,
+          "ci_lo": 10.2,
+          "ci_hi": 20.0,
+          "p_two": 0.0005
+        },
+        "Norm_greedy_pooled": {
+          "mean": 34.8,
+          "ci_lo": 31.5,
+          "ci_hi": 38.4,
+          "p_two": 0.0005
+        },
+        "Norm_optimal_pooled": {
+          "mean": 72.6,
+          "ci_lo": 69.9,
+          "ci_hi": 75.3,
+          "p_two": 0.0005
+        },
+        "H3_TOPSIS_vec_asm": {
+          "mean": 1.4,
+          "ci_lo": 0.4,
+          "ci_hi": 2.6,
+          "p_two": 0.022
+        },
+        "SAW_vec_asm": {
+          "mean": 24.6,
+          "ci_lo": 20.4,
+          "ci_hi": 29.0,
+          "p_two": 0.0005
+        },
+        "Agg_pooled3": {
+          "mean": 10.47,
+          "ci_lo": 7.7,
+          "ci_hi": 13.1,
+          "p_two": 0.0005
+        }
+      }
+    },
+    "Fogo_d10_k5_opt": {
+      "scenario": "Fogo_d10_k5_opt",
+      "d_min_km": 10.0,
+      "k": 5,
+      "n_draws": 500,
+      "cells": {
+        "saw_minmax_optimal": {
+          "q2_pct": 100.0,
+          "q3_gap_pct": 0.0,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "saw_vector_optimal": {
+          "q2_pct": 49.0,
+          "q3_gap_pct": 0.769,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_minmax_optimal": {
+          "q2_pct": 89.0,
+          "q3_gap_pct": 0.073,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_vector_optimal": {
+          "q2_pct": 8.8,
+          "q3_gap_pct": 3.616,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        }
+      },
+      "contrasts": {}
+    },
+    "Santiago_ST_d10_k5": {
+      "scenario": "Santiago_ST_d10_k5",
+      "d_min_km": 10.0,
+      "k": 5,
+      "n_draws": 500,
+      "cells": {
+        "saw_minmax_greedy": {
+          "q2_pct": 100.0,
+          "q3_gap_pct": 0.0,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "saw_minmax_optimal": {
+          "q2_pct": 100.0,
+          "q3_gap_pct": 0.0,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "saw_vector_greedy": {
+          "q2_pct": 62.2,
+          "q3_gap_pct": 0.301,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "saw_vector_optimal": {
+          "q2_pct": 63.8,
+          "q3_gap_pct": 0.269,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_minmax_greedy": {
+          "q2_pct": 91.8,
+          "q3_gap_pct": 0.036,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_minmax_optimal": {
+          "q2_pct": 93.0,
+          "q3_gap_pct": 0.027,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_vector_greedy": {
+          "q2_pct": 22.2,
+          "q3_gap_pct": 2.253,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        },
+        "topsis_vector_optimal": {
+          "q2_pct": 22.0,
+          "q3_gap_pct": 2.155,
+          "feasible_draws": 500,
+          "total_draws": 500,
+          "infeasible_pct": 0.0
+        }
+      },
+      "contrasts": {
+        "H1_SAW_norm_grd": {
+          "mean": 37.8,
+          "ci_lo": 33.6,
+          "ci_hi": 42.0,
+          "p_two": 0.0005
+        },
+        "Norm_greedy_pooled": {
+          "mean": 53.7,
+          "ci_lo": 50.5,
+          "ci_hi": 57.0,
+          "p_two": 0.0005
+        },
+        "Norm_optimal_pooled": {
+          "mean": 53.6,
+          "ci_lo": 50.4,
+          "ci_hi": 56.9,
+          "p_two": 0.0005
+        },
+        "H3_TOPSIS_vec_asm": {
+          "mean": -0.2,
+          "ci_lo": -1.2,
+          "ci_hi": 0.6,
+          "p_two": 0.82
+        },
+        "SAW_vec_asm": {
+          "mean": 1.6,
+          "ci_lo": -0.2,
+          "ci_hi": 3.4,
+          "p_two": 0.105
+        },
+        "Agg_pooled3": {
+          "mean": 30.0,
+          "ci_lo": 26.9,
+          "ci_hi": 33.1,
+          "p_two": 0.0005
+        }
+      }
+    }
+  },
+  "total_elapsed_s": 2248.73
+}

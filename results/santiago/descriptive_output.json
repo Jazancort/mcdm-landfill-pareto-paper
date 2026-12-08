@@ -23,29 +23,19 @@
     "fraction_pct": 0.0093
   },
   "frontier_sn": {
-    "n_adm": 190,
-    "n_trios": 77995,
-    "front_size": 1493,
-    "fraction_pct": 1.91,
-    "sha_csv": "c09b61f7bfb31b2aa118d972b9776ad1b055bc1f9d03abe04eb8b7fc2bbc484d"
+    "n_adm": 178,
+    "n_trios": 64489,
+    "front_size": 951,
+    "fraction_pct": 1.47,
+    "sha_csv": "c799cc24f3aebdb934d2b3561b4e193618d7da70746f4fc920d16b0168b6b6ce"
   },
   "k5_check": {
     "k5_in_stage3_descriptors": false,
     "ST_K5a_inf_pp": 0.0,
     "ST_K5b_inf_pp": 0.0,
-    "SN_K5a_inf_pp": 100.0,
-    "SN_K5b_inf_pp": -33.3,
+    "SN_K5a_inf_pp": 0.0,
+    "SN_K5b_inf_pp": 0.0,
     "deviation": "stage3b_descriptors.json does not contain K5 kappa=inf contrasts; they were first computed in Stage 4 MC. K5 is descriptive; no verdict is affected. Registered as DEV-SANT-K5B-001 if not present.",
-    "sha_desc": "710718247783f1eeccbebfe894e953e21f56c963076bbf99e912a5b57f6fcbcc"
-  },
-  "frontier_st": {
-    "n_adm": 601,
-    "n_trios": 16699705,
-    "front_size": 325,
-    "fraction_pct": 0.0019,
-    "sha_csv": "1851ea673752c94e46407a5bed963170ed0fb1fea36e9294f4af1ab1f9546822",
-    "input_shas": {
-      "df_santiago_st.csv": "1851ea673752c94e46407a5bed963170ed0fb1fea36e9294f4af1ab1f9546822"
-    }
+    "sha_desc": "863faf7b6635df5d62509f827d09f87216273b3d2d37f677355238682d1f5a0c"
   }
 }

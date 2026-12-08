@@ -1,0 +1,25 @@
+{
+  "xlabel": "kappa (Dirichlet concentration)",
+  "ylabel": "SAW-TOPSIS contrast (pp)",
+  "equiv_band_pp": [
+    -2.5,
+    2.5
+  ],
+  "series": {
+    "Fogo": {
+      "marker": "o (filled) + D (open at k=200)",
+      "inf_marker": "+",
+      "inf_val": 0.0
+    },
+    "S-T": {
+      "marker": "s (open)",
+      "inf_marker": "x",
+      "inf_val": 0.0
+    },
+    "S-N": {
+      "marker": "^ (open)",
+      "inf_marker": "x",
+      "inf_val": 0.0
+    }
+  }
+}

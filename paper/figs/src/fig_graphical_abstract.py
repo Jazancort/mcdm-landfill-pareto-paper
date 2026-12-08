@@ -1,178 +1,247 @@
 # -*- coding: utf-8 -*-
-"""fig_graphical_abstract.py — Graphical abstract for Omega submission.
+"""fig_graphical_abstract.py — Graphical abstract for Omega (Elsevier) submission.
 
-Three-panel summary figure:
-  Left  : 2×2×2 factorial design schematic
-  Centre: Q₂ bar chart for the 8 canonical cells (SAW/TOPSIS × min-max/vector × greedy/optimal)
-  Right : Key finding callout (normalisation effect)
+Three-panel summary figure sourced directly from authoritative E7/factorial data
+at kappa=200 (500 Dirichlet draws on Fogo Island, space A').
 
-Output: paper/figs/final/fig_graphical_abstract.png  (300 dpi, ≥531 px wide)
-        paper/figs/final/fig_graphical_abstract.pdf
+Output: paper/figs/final/fig_graphical_abstract.{png,pdf} (300 dpi, >= 1328x531 px)
+        figures/fig_graphical_abstract.{png,pdf}
 """
-import sys, os, csv
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "..", "scripts"))
-from fig_utils import set_rcparams, COL2, C_TREATMENT, C_BASELINE, C_GREEN
-import matplotlib.pyplot as plt
+import csv
+import os
+import sys
+
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch
+import matplotlib.pyplot as plt
 import numpy as np
+
+sys.path.insert(
+    0,
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts"),
+)
+from fig_utils import C_BASELINE, C_GREEN, C_TREATMENT, set_rcparams
 
 set_rcparams()
 
-# ── Load Q₂ data (8 canonical cells: SAW+TOPSIS × minmax+vector × greedy+optimal) ──
-here  = os.path.dirname(os.path.abspath(__file__))
-_data = os.path.join(here, "..", "..", "..", "scripts", "results")
+# ── Load authoritative kappa=200 factorial data from results/e7/e7_raw.csv ──
+here = os.path.dirname(os.path.abspath(__file__))
+root = os.path.abspath(os.path.join(here, "..", "..", ".."))
+e7_path = os.path.join(root, "results", "e7", "e7_raw.csv")
 
-cells = {}
-with open(os.path.join(_data, "mc_18cells_summary.csv"), newline="") as f:
-    for r in csv.DictReader(f):
-        if r["agg"] in ("saw", "topsis") and r["norm"] in ("minmax", "vector"):
-            key = (r["agg"], r["norm"], r["mont"])
-            cells[key] = float(r["pct_Q2Ap"])
+sums: dict[tuple[str, str, str], int] = {}
+counts: dict[tuple[str, str, str], int] = {}
+with open(e7_path, newline="", encoding="utf-8") as fh:
+    for row in csv.DictReader(fh):
+        if row["alpha"] != "200":
+            continue
+        key = (row["agg"], row["norm"], row["mont"])
+        sums[key] = sums.get(key, 0) + int(row["nd_Q2Ap"])
+        counts[key] = counts.get(key, 0) + 1
 
-# 8 cells in display order
 CELLS = [
-    ("saw",    "minmax", "greedy"),
-    ("saw",    "minmax", "optimal"),
-    ("saw",    "vector", "greedy"),
-    ("saw",    "vector", "optimal"),
+    ("saw", "minmax", "greedy"),
+    ("saw", "minmax", "optimal"),
+    ("saw", "vector", "greedy"),
+    ("saw", "vector", "optimal"),
     ("topsis", "minmax", "greedy"),
     ("topsis", "minmax", "optimal"),
     ("topsis", "vector", "greedy"),
     ("topsis", "vector", "optimal"),
 ]
 LABELS = [
-    "SAW\nmm·Grd", "SAW\nmm·Opt",
-    "SAW\nvec·Grd", "SAW\nvec·Opt",
-    "TOP\nmm·Grd", "TOP\nmm·Opt",
-    "TOP\nvec·Grd", "TOP\nvec·Opt",
+    "SAW\nmm\nGrd",
+    "SAW\nmm\nOpt",
+    "SAW\nvec\nGrd",
+    "SAW\nvec\nOpt",
+    "TOP\nmm\nGrd",
+    "TOP\nmm\nOpt",
+    "TOP\nvec\nGrd",
+    "TOP\nvec\nOpt",
 ]
-Q2 = [cells[c] for c in CELLS]
+Q2 = [100.0 * sums[c] / counts[c] for c in CELLS]
+n_draws = counts[CELLS[0]]
+greedy_norm_pp = 0.5 * ((Q2[0] + Q2[4]) - (Q2[2] + Q2[6]))
 
-# Colours: min-max = C_TREATMENT (blue), vector = C_BASELINE (red)
 BAR_COLORS = [
-    C_TREATMENT, C_TREATMENT, C_BASELINE, C_BASELINE,
-    C_TREATMENT, C_TREATMENT, C_BASELINE, C_BASELINE,
+    C_TREATMENT,
+    C_TREATMENT,
+    C_BASELINE,
+    C_BASELINE,
+    C_TREATMENT,
+    C_TREATMENT,
+    C_BASELINE,
+    C_BASELINE,
 ]
-# Hatch: greedy = no hatch, optimal = diagonal
 HATCHES = ["", "//", "", "//", "", "//", "", "//"]
 
-# ── Figure layout ────────────────────────────────────────────────────────────
-fig = plt.figure(figsize=(COL2, 3.5))
-gs  = fig.add_gridspec(1, 3, width_ratios=[1.1, 2.0, 0.9],
-                        left=0.04, right=0.97, bottom=0.18, top=0.88,
-                        wspace=0.35)
+# ── Figure layout (>= 1328x531 px at 300 dpi -> 7.6 x 3.6 in = 2280x1080 px) ─
+fig = plt.figure(figsize=(7.8, 3.7))
+gs = fig.add_gridspec(
+    1,
+    3,
+    width_ratios=[1.12, 2.25, 1.08],
+    left=0.02,
+    right=0.98,
+    bottom=0.27,
+    top=0.89,
+    wspace=0.42,
+)
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Panel A — Factorial design schematic
-# ─────────────────────────────────────────────────────────────────────────────
+# ── Panel A: 2x2x2 Factorial design schematic ────────────────────────────────
 ax_a = fig.add_subplot(gs[0])
-ax_a.set_xlim(0, 1); ax_a.set_ylim(0, 1)
+ax_a.set_xlim(0, 1)
+ax_a.set_ylim(0, 1)
 ax_a.axis("off")
 
-ax_a.text(0.5, 0.97, "Factorial Design", ha="center", va="top",
-          fontsize=10, fontweight="bold")
+ax_a.text(0.5, 0.99, "Factorial Design", ha="center", va="top", fontsize=9.5, fontweight="bold")
 
 factors = [
-    ("Aggregation",    ["SAW", "TOPSIS"],          0.80),
-    ("Normalisation",  ["Min–max", "Vector"],       0.55),
-    ("Assembly",       ["Greedy", "Optimal"],       0.30),
+    ("Aggregation", ["SAW", "TOPSIS"], 0.77),
+    ("Normalisation", ["Min\u2013max", "Vector"], 0.50),
+    ("Assembly", ["Greedy", "Optimal"], 0.23),
 ]
 for fname, levels, y in factors:
-    ax_a.text(0.5, y + 0.07, fname, ha="center", va="center",
-              fontsize=8.5, color="#444444", style="italic")
+    ax_a.text(0.5, y + 0.105, fname, ha="center", va="bottom", fontsize=8, color="#444444", style="italic")
     for i, lv in enumerate(levels):
-        xpos = 0.22 + i * 0.56
-        box = FancyBboxPatch((xpos - 0.20, y - 0.06), 0.40, 0.12,
-                             boxstyle="round,pad=0.02",
-                             facecolor="#EAF4FB", edgecolor="#2980B9", lw=0.8)
+        xpos = 0.24 + i * 0.52
+        box = FancyBboxPatch(
+            (xpos - 0.21, y - 0.065),
+            0.42,
+            0.13,
+            boxstyle="round,pad=0.015",
+            facecolor="#FFFFFF",
+            edgecolor=C_TREATMENT,
+            lw=1.2,
+        )
         ax_a.add_patch(box)
-        ax_a.text(xpos, y, lv, ha="center", va="center", fontsize=8)
+        ax_a.text(xpos, y, lv, ha="center", va="center", fontsize=8, color="#111827", fontweight="bold")
 
-ax_a.text(0.5, 0.10, "8 cells × B=10 000 draws", ha="center", va="center",
-          fontsize=7.5, color="#666666")
-ax_a.text(0.5, 0.03, "seed = 42", ha="center", va="center",
-          fontsize=7, color="#999999")
+ax_a.text(
+    0.5,
+    0.04,
+    f"Fogo: 8 cells \u00d7 {n_draws} draws (\u03ba = 200)",
+    ha="center",
+    va="center",
+    fontsize=7.3,
+    color="#555555",
+)
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Panel B — Q₂ bar chart
-# ─────────────────────────────────────────────────────────────────────────────
+# ── Panel B: Pareto Frontier Attainment (Q2) bar chart ───────────────────────
 ax_b = fig.add_subplot(gs[1])
-
 x = np.arange(8)
-bars = ax_b.bar(x, Q2, color=BAR_COLORS, width=0.65, zorder=3)
+bars = ax_b.bar(x, Q2, color=BAR_COLORS, width=0.64, zorder=3)
 for bar, hatch in zip(bars, HATCHES):
     bar.set_hatch(hatch)
     bar.set_edgecolor("white")
-    bar.set_linewidth(0.5)
+    bar.set_linewidth(0.6)
 
-# Value labels
 for xi, q in zip(x, Q2):
-    ax_b.text(xi, q + 1.5, f"{q:.0f}", ha="center", va="bottom",
-              fontsize=7.5, color="#333333")
+    ax_b.text(xi, q + 2.2, f"{q:.1f}", ha="center", va="bottom",
+              fontsize=7.3, fontweight="bold", color="#111827", zorder=6)
 
 ax_b.set_xticks(x)
-ax_b.set_xticklabels(LABELS, fontsize=7.5)
-ax_b.set_ylim(0, 115)
-ax_b.set_ylabel(r"$Q_2[\mathcal{A}']$ (%)", fontsize=9, fontweight="bold")
-ax_b.set_title("Pareto Efficiency by Cell", fontsize=9.5, fontweight="bold", pad=4)
-ax_b.axhline(100, color="#999999", lw=0.8, ls="--", zorder=2)
-ax_b.set_axisbelow(True)
+ax_b.set_xticklabels(LABELS, fontsize=7.0, linespacing=1.05)
+ax_b.set_ylim(0, 118)
+ax_b.set_ylabel(r"Pareto efficiency $Q_2[\mathcal{A}']$ (%)", fontsize=8.5, fontweight="bold")
+ax_b.set_title(r"Pareto Efficiency by Cell ($\kappa = 200$, Conv. A, $\mathcal{F}_{\mathrm{mm}}$)", fontsize=8.8, fontweight="bold", pad=6)
+ax_b.axhline(100, color="#888888", lw=0.8, ls="--", zorder=2)
 ax_b.yaxis.grid(True, lw=0.5, color="#dddddd", zorder=0)
+ax_b.spines["top"].set_visible(False)
+ax_b.spines["right"].set_visible(False)
 
-# Legend
 leg_handles = [
-    mpatches.Patch(facecolor=C_TREATMENT, label="Min–max"),
-    mpatches.Patch(facecolor=C_BASELINE,  label="Vector"),
+    mpatches.Patch(facecolor=C_TREATMENT, label="Min\u2013max"),
+    mpatches.Patch(facecolor=C_BASELINE, label="Vector"),
     mpatches.Patch(facecolor="#cccccc", hatch="//", edgecolor="white", label="Optimal"),
-    mpatches.Patch(facecolor="#cccccc", hatch="",   edgecolor="white", label="Greedy"),
+    mpatches.Patch(facecolor="#cccccc", hatch="", edgecolor="white", label="Greedy"),
 ]
-ax_b.legend(handles=leg_handles, loc="upper center",
-            bbox_to_anchor=(0.5, -0.22), ncol=4, fontsize=7.5, frameon=False)
+ax_b.legend(
+    handles=leg_handles,
+    loc="upper center",
+    bbox_to_anchor=(0.5, -0.25),
+    ncol=4,
+    fontsize=7.3,
+    frameon=False,
+    columnspacing=1.0,
+)
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Panel C — Key finding callout
-# ─────────────────────────────────────────────────────────────────────────────
+# ── Panel C: Mechanism & Key Finding callouts ────────────────────────────────
 ax_c = fig.add_subplot(gs[2])
-ax_c.set_xlim(0, 1); ax_c.set_ylim(0, 1)
+ax_c.set_xlim(0, 1)
+ax_c.set_ylim(0, 1)
 ax_c.axis("off")
 
-ax_c.text(0.5, 0.97, "Key Finding", ha="center", va="top",
-          fontsize=10, fontweight="bold")
+ax_c.text(0.5, 0.99, "Key Findings", ha="center", va="top", fontsize=9.5, fontweight="bold")
 
-# Main effect box
-box_main = FancyBboxPatch((0.05, 0.62), 0.90, 0.28,
-                          boxstyle="round,pad=0.03",
-                          facecolor="#EAF4FB", edgecolor=C_TREATMENT, lw=1.2)
+box_main = FancyBboxPatch(
+    (0.04, 0.61),
+    0.92,
+    0.27,
+    boxstyle="round,pad=0.025",
+    facecolor="#FFFFFF",
+    edgecolor=C_TREATMENT,
+    lw=1.4,
+)
 ax_c.add_patch(box_main)
-ax_c.text(0.50, 0.82, "+25.4 pp", ha="center", va="center",
-          fontsize=16, fontweight="bold", color=C_TREATMENT)
-ax_c.text(0.50, 0.70, "min-max vs vector\n(greedy assembly)",
-          ha="center", va="center", fontsize=7.5, color="#333333")
+ax_c.text(0.50, 0.80, f"+{greedy_norm_pp:.1f} pp", ha="center", va="center", fontsize=14.5, fontweight="bold", color=C_TREATMENT)
+ax_c.text(0.50, 0.68, "min\u2013max vs vector\n(greedy, Conv. A)", ha="center", va="center", fontsize=7.2, color="#111827")
 
-# Proposition 1 box
-box_p1 = FancyBboxPatch((0.05, 0.36), 0.90, 0.20,
-                         boxstyle="round,pad=0.03",
-                         facecolor="#E9F7EF", edgecolor=C_GREEN, lw=1.0)
+box_p1 = FancyBboxPatch(
+    (0.04, 0.34),
+    0.92,
+    0.20,
+    boxstyle="round,pad=0.025",
+    facecolor="#FFFFFF",
+    edgecolor=C_GREEN,
+    lw=1.4,
+)
 ax_c.add_patch(box_p1)
-ax_c.text(0.50, 0.46, "SAW/min-max/optimal\n" + r"$\rightarrow Q_2 = 100\%$ (Prop. 1)",
-          ha="center", va="center", fontsize=7.5, color="#1a5e35")
+ax_c.text(
+    0.50,
+    0.44,
+    "Fixed affine group-$A_j$\n" + r"$\Leftrightarrow Q_2^{\mathrm{opt}} = 100\%$ (Thm. 1)",
+    ha="center",
+    va="center",
+    fontsize=7.1,
+    color="#05241B",
+)
 
-# Mechanism note
-ax_c.text(0.50, 0.24, "Mechanism:", ha="center", va="center",
-          fontsize=8, fontweight="bold", color="#444444")
-ax_c.text(0.50, 0.15,
-          r"$w_j^{\rm eff} \propto w_j A_j$",
-          ha="center", va="center", fontsize=9, color="#333333")
-ax_c.text(0.50, 0.06, "amplitude distortion", ha="center", va="center",
-          fontsize=7.5, color="#666666")
+ax_c.text(0.50, 0.22, "Mechanism:", ha="center", va="center", fontsize=8, fontweight="bold", color="#333333")
+ax_c.text(0.50, 0.13, r"$w_j^{\rm eff} \propto w_j A_j$", ha="center", va="center", fontsize=9, color="#222222")
+ax_c.text(0.50, 0.04, r"indices $(\mathrm{TV}, m_{\mathrm{eff}})$ & $(\mathrm{TV}_B, \mathrm{TV}_W)$", ha="center", va="center", fontsize=6.8, color="#555555")
 
-# ── Save ─────────────────────────────────────────────────────────────────────
-fig_dir = os.path.join(here, "..", "final")
-os.makedirs(fig_dir, exist_ok=True)
-for ext in ("pdf", "png"):
-    out = os.path.join(fig_dir, f"fig_graphical_abstract.{ext}")
-    fig.savefig(out, bbox_inches="tight", dpi=300, facecolor="white")
-    print(f"  saved {out}")
+# Flow arrows across panels A -> B -> C
+fig.add_artist(mpatches.FancyArrowPatch(
+    (0.220, 0.58), (0.250, 0.58),
+    transform=fig.transFigure, arrowstyle="-|>", mutation_scale=11,
+    lw=1.3, color="#555555",
+))
+fig.add_artist(mpatches.FancyArrowPatch(
+    (0.742, 0.58), (0.772, 0.58),
+    transform=fig.transFigure, arrowstyle="-|>", mutation_scale=11,
+    lw=1.3, color="#555555",
+))
+
+# Abbreviation key footer
+fig.text(
+    0.50,
+    0.025,
+    "TOP: TOPSIS; mm: min\u2013max; vec: vector; Grd/Opt: Greedy/Optimal assembly; $Q_2$: Pareto-efficient draw rate.",
+    ha="center",
+    va="bottom",
+    fontsize=6.8,
+    color="#444444",
+)
+
+# ── Save canonical assets to figures/ ────────────────────────────────────────
+out_dirs = [
+    os.path.join(root, "figures"),
+]
+for d in out_dirs:
+    os.makedirs(d, exist_ok=True)
+    for ext in ("pdf", "png"):
+        out = os.path.join(d, f"fig_graphical_abstract.{ext}")
+        fig.savefig(out, bbox_inches="tight", dpi=300, facecolor="white")
+        print(f"  saved {out}")
 plt.close(fig)

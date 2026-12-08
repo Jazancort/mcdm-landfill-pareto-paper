@@ -84,17 +84,20 @@
 # Aspect n1 value (structural, from data)
 94; n1=94 SE-facing sites (structural, computed from dataset)
 
-# Number of landfill studies in review
-114; 114 landfill siting studies reviewed by Rezaeisabzevar2020
-
 # Number of normalisation techniques surveyed
 31; 31 normalisation techniques in Jahan2015
 
-# Number of normalisation techniques in Aytekin2021
-14; 14 techniques in Aytekin2021
+# Number of normalisation techniques and datasets in Aytekin2021
+23; 23 normalisation techniques compared in Aytekin2021
+14; 14 decision-problem datasets in Aytekin2021
 
 # Number of PDA contributions surveyed
 148; 148 PDA contributions in Liesio2021
+
+# Literature counts verified in full texts (Ronda 9-4)
+30; 30 MCDM method variants simulated in Jiang2024
+160; 160 weighting-method publications reviewed in Ayan2023
+288; 288 multi-objective facility location studies reviewed in Fugaro2026
 
 # Number of draws for E1
 500; N=500 draws for E1 (PRESPEC_E1.md)

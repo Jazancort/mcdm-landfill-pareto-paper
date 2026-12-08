@@ -71,10 +71,10 @@ print('=' * 60)
 print('verify_macros_permanent.py')
 print('=' * 60)
 
-# Step 0: Cross-check MACRO_STRINGS against paper/manuscript/macros.tex
+# ── Step 0: Cross-check macros/macros.tex vs MACRO_STRINGS ────────────
 # This catches the case where the .tex file was edited without updating the CSV.
-print('\n--- Cross-check macros.tex vs MACRO_STRINGS ---')
-_mac_tex_path = os.path.join(REPO, 'paper', 'manuscript', 'macros.tex')
+print('\n--- Cross-check macros/macros.tex vs MACRO_STRINGS ---')
+_mac_tex_path = os.path.join(REPO, 'macros', 'macros.tex')
 if os.path.exists(_mac_tex_path):
     import re as _re_mac
     _mac_tex = open(_mac_tex_path, encoding='utf-8').read()
@@ -88,9 +88,9 @@ if os.path.exists(_mac_tex_path):
             else:
                 print(f'  [OK  ] {_name}: macro={_tex_val} matches CSV={_expected_str}')
         else:
-            print(f'  [INFO] {_name}: not found in paper/manuscript/macros.tex (may be in sub-input)')
+            print(f'  [INFO] {_name}: not found in macros/macros.tex (may be in sub-input)')
 else:
-    print(f'  [INFO] paper/manuscript/macros.tex not found — skipping cross-check')
+    print(f'  [INFO] macros/macros.tex not found — skipping cross-check')
 
 with open(CUBE_PATH, 'rb') as f:
     actual_hash = hashlib.sha256(f.read()).hexdigest()[:16]
@@ -353,16 +353,17 @@ def verify_santiago():
         # Use subprocess to run with modified output path via monkey-patching
         _patch_code = (
             f"import sys; sys.argv=['compute_descriptive.py']; "
-            f"import importlib.util, pathlib; "
+            f"import importlib.util, pathlib, json; "
             f"spec=importlib.util.spec_from_file_location('cd',{repr(_desc_script)}); "
             f"mod=importlib.util.module_from_spec(spec); "
             f"spec.loader.exec_module(mod); "
-            f"import json; "
             f"r={{}}; "
             f"r['clipping_areas']=mod.compute_clipping_areas(); "
             f"r['regadios']=mod.compute_regadios_fraction(); "
             f"r['frontier_fogo']=mod.compute_fogo_frontier_fraction(); "
             f"r['frontier_sn']=mod.compute_sn_frontier(); "
+            f"desc_json=mod.RESULTS / 'descriptive_output.json'; "
+            f"r['frontier_st']=json.loads(desc_json.read_text(encoding='utf-8')).get('frontier_st') if desc_json.exists() else None; "
             f"mod.write_macros(r, pathlib.Path({repr(_tmp_desc)}))"
         )
         _res2 = subprocess.run(

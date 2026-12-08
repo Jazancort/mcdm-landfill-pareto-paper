@@ -85,7 +85,7 @@ def resolve_inputs(tex_path, visited=None):
 _USE_RE = re.compile(r'\\([A-Za-z][A-Za-z0-9]+)')
 
 _BUILTINS = {
-    "FloatBarrier", "LaTeX", "TeX", "BibTeX", "MakeUppercase",
+    "FloatBarrier", "LaTeX", "TeX", "BibTeX", "MakeUppercase", "MakeLowercase",
     "Pr", "Re", "Im", "S", "P", "L", "O", "C", "N", "Z", "Q", "R",
     "T", "E", "F", "G", "H", "I", "J", "K", "M", "U", "V", "W", "X", "Y",
     "Delta", "Lambda", "Sigma", "Omega", "Gamma", "Theta", "Pi", "Phi",

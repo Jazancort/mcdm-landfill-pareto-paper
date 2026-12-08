@@ -19,6 +19,7 @@ canonical = []
 with open(os.path.join(here, "results", "space_aprime_canonical.csv")) as f:
     for r in csv.DictReader(f):
         canonical.append({
+            "label": r["label"].strip(),
             "f1": float(r["f1_P"]), "f2": float(r["f2_P"]), "f3": float(r["f3_P"]),
             "in_front": r["in_Aprime"].strip().lower() in ("true","1"),
         })
@@ -33,7 +34,7 @@ projections = [
 ]
 panel_labels = ["(a)", "(b)", "(c)"]
 
-fig, axes = plt.subplots(1, 3, figsize=(COL2, COL2 * 0.40))
+fig, axes = plt.subplots(1, 3, figsize=(COL2, COL2 * 0.36))
 
 for ax, (xi, yi, xlabel, ylabel), plbl in zip(axes, projections, panel_labels):
     # Frontier
@@ -41,15 +42,60 @@ for ax, (xi, yi, xlabel, ylabel), plbl in zip(axes, projections, panel_labels):
                linewidths=0, zorder=1)
     # Canonical
     for c_dict, row in zip(canonical, C):
+        if c_dict["label"] == "BCS_IEEE":
+            continue  # identical coordinates to SAW optimal
         xv = row[xi]; yv = row[yi]
-        if c_dict["in_front"]:
+        if c_dict["label"] == "SAW greedy":
+            ax.scatter([xv - 0.004], [yv + 0.005], color=C_TREATMENT,
+                       marker="D", s=42, zorder=7, linewidths=0.7, edgecolors="white")
+        elif c_dict["in_front"]:
             ax.scatter([xv], [yv], color=C_TREATMENT,
                        marker="D", s=55, zorder=5, linewidths=0.6,
                        edgecolors="white")
         else:
             ax.scatter([xv], [yv], color=C_BASELINE,
-                       marker="X", s=55, zorder=5, linewidths=0.6,
+                       marker="X", s=60, zorder=6, linewidths=0.6,
                        edgecolors="white")
+
+    # Non-overlapping method labels in panel (c) (F2 vs F3)
+    if (xi, yi) == (1, 2):
+        offsets = {
+            "SAW greedy":        (-0.032,  0.034, "right"),
+            "SAW optimal":       ( 0.028, -0.002, "left"),
+            "TOPSIS-VN optimal": ( 0.026, -0.012, "left"),
+            "TOPSIS-VN greedy":  (-0.020, -0.018, "right"),
+            "VIKOR greedy":      (-0.024,  0.008, "right"),
+            "TOPSIS-MM greedy":  (-0.018,  0.006, "right"),
+            "PROMETHEE greedy":  ( 0.020, -0.004, "left"),
+        }
+        short = {
+            "SAW greedy": "SAW-g",
+            "SAW optimal": "SAW-o",
+            "TOPSIS-VN optimal": "TOP-vo",
+            "TOPSIS-VN greedy": "TOP-vg",
+            "VIKOR greedy": "VIK",
+            "TOPSIS-MM greedy": "TOP-m",
+            "PROMETHEE greedy": "PROM",
+        }
+        for c_dict, row in zip(canonical, C):
+            lbl = c_dict["label"]
+            if lbl not in offsets:
+                continue
+            dx, dy, ha = offsets[lbl]
+            xv, yv = row[xi], row[yi]
+            col = C_TREATMENT if c_dict["in_front"] else C_BASELINE
+            ax.annotate(
+                short[lbl],
+                xy=(xv, yv),
+                xytext=(xv + dx, yv + dy),
+                fontsize=6.8,
+                color=col,
+                fontweight="bold",
+                ha=ha,
+                va="center",
+                zorder=7,
+                arrowprops=dict(arrowstyle="-", color=col, lw=0.6, shrinkA=1, shrinkB=2),
+            )
 
     ax.set_xlabel(xlabel, fontweight="bold")
     ax.set_ylabel(ylabel, fontweight="bold")
@@ -57,17 +103,17 @@ for ax, (xi, yi, xlabel, ylabel), plbl in zip(axes, projections, panel_labels):
             fontsize=14, fontweight="bold", va="top")
 
 handles = [
-    mpatches.Patch(color=C_GRAY, alpha=0.5,
-                   label=f"Pareto frontier ($n={len(pareto)}$)"),
+    mlines.Line2D([], [], marker="o", color="w", markerfacecolor=C_GRAY,
+                  alpha=0.65, markersize=6, label=f"Pareto frontier ($n={len(pareto)}$)"),
     mlines.Line2D([],[],marker="D",color="w",markerfacecolor=C_TREATMENT,
-                  markersize=8, label="Canonical: efficient (gap=0)"),
+                  markersize=8, label="Canonical: efficient"),
     mlines.Line2D([],[],marker="X",color="w",markerfacecolor=C_BASELINE,
-                  markersize=8, label="Canonical: dominated (gap>0)"),
+                  markersize=8, label="Canonical: dominated"),
 ]
 fig.legend(handles=handles,
-           loc="upper center", bbox_to_anchor=(0.5, -0.04),
+           loc="upper center", bbox_to_anchor=(0.5, -0.06),
            ncol=3, frameon=False)
 
 plt.tight_layout(pad=0.5, w_pad=1.0)
-plt.subplots_adjust(bottom=0.18)
+plt.subplots_adjust(bottom=0.20)
 savefig(fig, "fig_F3_pareto")

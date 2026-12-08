@@ -16,7 +16,7 @@ ROOT = Path(__file__).parent.parent
 CSV  = ROOT / "results" / "santiago" / "sens_zdti_distrib.csv"
 OUT  = ROOT / "results" / "santiago" / "macros_sens_zdti.tex"
 
-SHA_CSV = "f26da1afa8cc7043"  # first 16 hex chars (from commit 614afae)
+SHA_CSV = "a54fc0deef6e1be8"  # first 16 hex chars (R13 recompute)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # §1  Load and verify

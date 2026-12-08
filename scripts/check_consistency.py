@@ -325,8 +325,10 @@ check("4th consistent coding: Ncand/A opt - Ncand/A' opt (~0 pp)", loss_hi, 0.0,
 
 # tab:fourthcell moved to Supplementary Material (Table S1, P1 item 1)
 # Values 84.6/97.8/58.8 are in supplementary.tex, not in main.tex
+_LABEL_ALT = {"97.8": ("97.8", r"\RVstarGreedy")}
 for label in ["84.6", "97.8", "58.8"]:
-    if label in suppl_tex:
+    alts = _LABEL_ALT.get(label, (label,))
+    if any(tok in suppl_tex for tok in alts):
         print(f"  [OK  ] tab:fourthcell value {label} in supplementary.tex (Table S1)")
     else:
         FAIL.append(f"tab:fourthcell value {label} missing from supplementary.tex")

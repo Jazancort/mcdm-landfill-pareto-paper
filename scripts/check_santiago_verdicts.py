@@ -78,6 +78,30 @@ def check_verdicts():
 DEVIATIONS_DIR = ROOT / "corpus" / "deviations"
 SUPPL_PATH     = ROOT / "paper" / "manuscript" / "supplementary.tex"
 
+DEV_TO_PUBLIC_ID = {
+    "DEV-SANT-ZDTI-001": "SD-1",
+    "DEV-SANT-A5-001": "SD-2",
+    "DEV-SANT-A4-001": "SD-3",
+    "DEV-SANT-SPACING-001": "SD-4",
+    "DEV-SANT-S5-001": "SD-5",
+    "DEV-SANT-ORDER-001": "SD-6",
+    "DEV-SANT-GPU-001": "SD-7",
+    "DEV-SANT-KINF-001": "SD-8",
+    "DEV-SANT-TAG-001": "SD-9",
+    "DEV-SANT-TIMING-001": "SD-10",
+    "DEV-SANT-W0-001": "SD-11",
+    "DEV-SANT-E1-001": "SD-12",
+    "DEV-SANT-K5-001": "SD-13",
+    "DEV-SANT-EVALR-001": "SD-14",
+    "DEV-SANT-K6-001": "SD-15",
+    "DEV-SANT-SN-A6-001": "SD-17",
+    "DEV-SANT-SN-B2-001": "SD-18",
+    "DEV-SANT-SN-C5-001": "SD-19",
+    "DEV-SANT-SN-A5-001": "SD-20",
+    "DEV-SANT-R13-001": "SD-21",
+}
+
+
 def check_dev_coverage():
     fails = []
     suppl = SUPPL_PATH.read_text(encoding="utf-8")
@@ -85,8 +109,9 @@ def check_dev_coverage():
     dev_files = sorted(DEVIATIONS_DIR.glob("DEV-SANT-*.md"))
     for f in dev_files:
         dev_id = f.stem  # e.g. DEV-SANT-ZDTI-001
-        if dev_id not in suppl:
-            fails.append(f"  DEV-SANT not in tab:sant-dev: {dev_id}")
+        pub_id = DEV_TO_PUBLIC_ID.get(dev_id, dev_id)
+        if dev_id not in suppl and pub_id not in suppl:
+            fails.append(f"  DEV-SANT not in tab:sant-dev: {dev_id} ({pub_id})")
 
     return fails
 

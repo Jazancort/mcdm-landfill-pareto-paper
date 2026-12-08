@@ -18,7 +18,7 @@ Two distinct issues were identified in post-seal A1 peer review of the Santiago 
    - Omitted `A6 < 3000 m` aerodrome buffer (`5` sites at `1,688–2,299 m` illegally retained).
    - Omitted `B2 < 400 m` water-point buffer check in both `extract_sn()` and `apply_exclusion_sn()`.
    - Omitted contingency `C-5` (`B2 < 20` OSM features; actual count in S-N + 1 km buffer = `2`, INGRH unavailable -> omit `B2` as evaluation criterion and renormalise remaining `12` Cabral leaf weights).
-   - Passed `regadios_gdf` instead of `agri_all_utm` into `dist_A5_criterion` (retaining `regadios_gdf` solely for exclusion per `DEV-SANT-A5-001`).
+   - **A5 retention note (false-positive audit cleanup):** `DEV-SANT-SN-A5-001` originally flagged passing `regadios_gdf` instead of `agri_all_utm` into `dist_A5_criterion`. Checking `carta_agricola_st_wfs.geojson` confirms that the 7 `tipo_agric` polygons form a wall-to-wall partition of Santiago (making `dist == 0.0` for all `178` sites under `agri_all_utm`). Retaining `regadios_gdf` for both distance and exclusion strictly matches `DEV-SANT-A5-001` (`L78`: *"dist_A5_agriculture = distance from candidate site to nearest Regadios polygon"*).
    Restoring `S-N` to match the pre-specified Cabral (2012) exclusion buffers and contingency `C-5` eliminates code-level defects rather than selecting outcomes post hoc.
 
 2. **Metric grid distortion in DEM aspect (fixed in both S-T and S-N):**

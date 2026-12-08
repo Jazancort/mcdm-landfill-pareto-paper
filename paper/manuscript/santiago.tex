@@ -1,121 +1,75 @@
 % ======================================================================
-% §8  Pre-registered replication on Santiago Island
+% §8  Pre-specified replication on Santiago Island
 % ======================================================================
-\FloatBarrier
-\section{Pre-registered replication on Santiago Island}
+\section{\Prereg{} replication on Santiago Island}
 \label{sec:santiago}
 
-The Fogo results come from a single instance.
-To separate properties of the method from properties of the instance,
-we \prereg{} \SantNumPred{} predictions and tested them on Santiago Island
-under two value models: the Fogo model transferred to a new geography
-(S-T) and a model elicited independently for southern Santiago by
-\citet{Cabral2012} (S-N).
-The regression checks (S0, K1, K2), the frontier cost of within-group
-distortion (S3a), the value cost of between-group distortion (S7a, S7b)
-and the normalisation effect at every~$\kappa$ (S1, K3, K4) replicate on
-both branches.
-The assembly reversal under vector normalisation (greedy better than
-exact on $Q_2$) replicates on neither branch (S2), and the sign reversal
-of the SAW--TOPSIS contrast with~$\kappa$ recurs on S-N but not on S-T
-(K6; Fig.~\ref{fig:kappa}).
+To test which Fogo findings depend on the instance rather than the method,
+\SantNumPred{} labelled items (fifteen distinct checks: deterministic checks
+S0/K1 and K2, plus thirteen empirical predictions/descriptors) were \prereg{}
+on Santiago Island under two models: S-T (Fogo model transferred) and S-N
+(independently elicited model from \citealp{Cabral2012}). Deterministic checks
+pass by construction; under Convention~A, min--max advantage (S1, K3, K4),
+within-group frontier loss (S3a), and value regret (S7a, S7b) replicate on
+S-T, whereas restoring S-N exclusion buffers lowers
+$\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$ (confirming S5 and S7a, leaving S1
+inconclusive, and rendering S2, S3a, S3b, S6, and S7b non-testable).
 
 % -----------------------------------------------------------------------
 \subsection{Study design and \preregdoc}
 \label{sec:santiago-design}
 % -----------------------------------------------------------------------
 
-% S-T / S-N descriptions sourced from PRESPEC_SANTIAGO.md §4 and §5
-\textbf{S-T (transfer)} applies the Fogo value model
-($\FogoMcrit$ criteria, Fogo AHP weights, Fogo group partition)
-to the whole island of Santiago
-(${\approx}\SantSTAreaGIS$\,km\textsuperscript{2}).
-The \textit{wells} layer was dropped under the \prereg{} contingency
-C-2 (fewer than \SantContCTwoThresh{} mapped features), leaving
-$\SantSTMcrit$ criteria whose weights were renormalised proportionally.
-\textbf{S-N (native)} applies the value model of \citet{Cabral2012}
-($\SantSNmOrig$ criteria in \citet{Cabral2012}; $\SantSNm$ after removing~A2;
-Cabral AHP weights, four group objectives)
-to the southern concelhos of Praia, S\~ao Domingos and Ribeira Grande
-de Santiago ($\SantSNAreaGIS$\,km\textsuperscript{2} by GIS measurement of the
-IDECV boundary polygon; \citet{Cabral2012} reports approximately
-$\SantSNAreaCabral$\,km\textsuperscript{2}, a difference of about 2\% attributable
-to projection and polygon resolution).
-Its four criterion groups define a four-objective frontier;
-Theorem~\ref{thm:groupconst}, which holds for any number of groups
-(Section~\ref{sec:groupconst}), applies here without modification.
-The ZDTI layer (criterion A2) was declared present in the IDECV
-GetCapabilities response, but its GetFeature request returned HTTP\,500
-after the pre-specification was locked; contingency C-4 was invoked
-after the freeze, before any Monte Carlo run,
-removing A2 and renormalising the remaining
-$\SantSNm$ weights proportionally.
-Agricultural exclusions in S-N use irrigated perimeters (Regadios) only
-($\SantSNRegadiosPct$\,\% of the S-N area);
-\citet{Cabral2012}'s agricultural areas came from municipal master
-plans and appear to cover more.
+The S-T transfer model applies Fogo's $\FogoMcrit$-criterion specification to
+all of Santiago (${\approx}\SantSTAreaGIS$\,km\textsuperscript{2}), dropping
+\textit{wells} under a pre-defined $<$\SantContCTwoThresh{}-feature rule
+and proportionally renormalising the remaining $\SantSTMcrit$ weights. The
+S-N native model applies \citet{Cabral2012}'s four-group specification
+($\SantSNmOrig$ criteria; $\SantSNm$ after omitting unavailable ZDTI layer~A2
+and sparse water-well layer~B2; four objectives under
+Theorem~\ref{thm:groupconst}) to southern Santiago ($\SantSNAreaGIS$\,km\textsuperscript{2}
+GIS vs.\ ${\approx}\SantSNAreaCabral$\,km\textsuperscript{2} published,
+${\sim}2\%$ projection difference), using irrigated perimeters (Regadios,
+$\SantSNRegadiosPct\%$ of S-N) because all-type agricultural exclusion leaves
+S-N degenerate.
 
-Supplementary Table~\ref{tab:sant-dev} lists every departure from the
-\preregdoc, with its date and whether the affected quantity had
-been seen.
-Before the Monte Carlo runs, criterion A2 was dropped under contingency
-C-4 because its WFS layer returned HTTP\,500 on download;
-criterion A4 fell back to a single heritage point when the UNESCO boundary
-shapefile was unavailable;
-S-N spacing was corrected from 1{,}250\,m to 1{,}000\,m;
-S5 criterion B1 was classified as categorical;
-and agricultural exclusions used irrigated perimeters only, because
-all-type exclusion made the S-N branch degenerate.
-After the outputs were sealed, four implementation corrections aligned
-the evaluation code with definitions already used on Fogo or stated in
-the pre-registration:
-the E1 cells, evaluated against the wrong frontier and with
-group amplitudes~$\bar A_g$ computed from the drawn rather than the
-nominal weights;
-the three-cell pooled contrast;
-the value-regret computation;
-and the K5 metric.
-None alters sealed data.
-Two were made after the affected quantities had been seen:
-the E1 cells, which returned $Q_2=100\%$ by construction,
-and the pooled contrast, whose four-cell values were in the sealed log.
-The $\kappa\!\to\!\infty$ side of K5, which the \preregdoc{} assigned
-to the Stage~3 descriptors, was first computed in the Monte Carlo run
-(Section~\ref{sec:santiago-instances}).
-The Holm adjustment was recomputed after the evaluation; it changes one
-reported $p$-value and no verdict.
-The Fogo reference fraction of zero-regret E1-B draws cited in the
-\preregdoc{} was corrected from 28\% to $\RegretEoneBfracZero$\%.
+Supplementary Table~\ref{tab:sant-dev} logs all departures from the
+\preregdoc{} (unavailable~A2, single-point heritage~A4 fallback, $1{,}000$\,m
+S-N spacing, categorical~B1, Regadios exclusion, and audits comparing the
+baseline and restored extractions). Under the exclusion-restoration
+amendment (rules and seeds unchanged), \texttt{extract\_sn()} was reconnected
+to \texttt{apply\_exclusion\_sn()} (B3 $\ge 20\,\mathrm{m}$, B2
+$\ge 400\,\mathrm{m}$, A6 $\ge 3{,}000\,\mathrm{m}$, dropping sparse~B2 to
+$\SantSNm$ criteria and $\SantSNNadm$ sites), DEM slope and Sobel-gradient
+aspect were recomputed in \texttt{EPSG:32627} ($46/601$ S-T class flips;
+\texttt{flat\_cells\_aspect} $=0$), and \texttt{classify\_b1\_pc()} replaced
+silent fallback with an explicit error. S-T retains Fogo's single
+protected-area rule as a controlled methodological transfer benchmark rather
+than an engineering viability screen. In an exploratory planning-exclusion
+sensitivity removing $\SantSTExclRemoved$ infeasible sites ($N=\SantSTExclN$;
+Supplementary Section~\ref{sec:sens-st-exclusions}), S1, S2, S3a, S6
+(\MakeLowercase{\SantSTExclSsixResult}; diff $\SantSTExclSsixDiff$\,pp), S7a,
+and S7b retain their main verdicts while S3b becomes
+\MakeLowercase{\SantSTExclSthreebResult} ($\SantSTExclSthreeaV\%$ vs.\
+$\SantSTExclSthreeaW\%$). Deterministic checks S0, K1, and K2 pass across all
+draws ($500/500$ at $\kappa=200$, $3{,}001/3{,}001$ across $\kappa$, $1/1$ at
+$\kappa\to\infty$).
 
-The \preregdoc{} documents were committed to a local git repository and published
-on GitHub (\url{https://github.com/Jazancort/mcdm-landfill-pareto-paper}; public since
-2026-10-26, two days before the Stage~4 Monte Carlo runs on 2026-10-28). We call them
-\emph{\prereg} rather than \emph{pre-registered}: they were not lodged with an
-independent registry, and git commit timestamps are set by the author's machine, so
-the history documents the order of work but cannot by itself prove it. In that
-history, all documents except \texttt{PRESPEC\_E6.md} pre-date the first result they
-govern; \texttt{PRESPEC\_E6.md} was committed on 2026-10-20, seventeen days after the
-first E6 results (2026-10-03), and E6 is treated as post hoc throughout
-(Section~\ref{sec:e6}). The Zenodo archive (DOI~\texttt{10.5281/zenodo.23688817}) was
-published on 2026-11-01, after the runs; it provides a citable snapshot but does not
-establish priority.
-
-The replication is internal: the same author and software pipeline
-produced all three instances.
-The S-N region lies inside the S-T region, so the two branches differ
-in value model, extent and grid spacing: S-T tests a change of geography
-with the Fogo model fixed, while S-N tests a different model on a
-subset of the same land.
-Each prediction is judged independently in each branch, without
-multiplicity correction across the \SantNumPred{} predictions.
+All \prereg{} plans were committed publicly on
+GitHub\footnote{\url{https://github.com/Jazancort/mcdm-landfill-pareto-paper}}
+(Concept DOI~\texttt{10.5281/zenodo.23676428}) prior to Stage~4 runs (with local git
+timestamps documenting workflow order rather than independent third-party
+priority, and E6 treated as post hoc; Supplementary Section~\ref{sec:e6}).
+S-N lies inside S-T using the same pipeline; the thirteen empirical
+predictions are evaluated independently per branch without cross-item
+multiplicity adjustment.
 
 % -----------------------------------------------------------------------
 \subsection{Instance descriptors}
 \label{sec:santiago-instances}
 % -----------------------------------------------------------------------
 
-% Fogo reference from AzancortNeto2026 (df_real_data_cached.csv SHA 8c88b365)
-Table~\ref{tab:santiago-descriptors} describes the three instances.
+Table~\ref{tab:santiago-descriptors} summarises all three instances.
 
 \begin{table*}[!t]
 \centering
@@ -129,12 +83,12 @@ Table~\ref{tab:santiago-descriptors} describes the three instances.
   $m$: criteria in the value model.
   $m_\text{eff}$: effective number of distorting criteria,
   $\lVert\delta\rVert_1^2/\lVert\delta\rVert_2^2$,
-  $\delta_j=w_j^\mathrm{eff}-w_j$ (Eq.~\eqref{eq:meff}; range $[2,m]$).
+  $\delta_j=w_j^\mathrm{eff}-w_j$ (Eq.~\eqref{eq:meff}; upper bound $m$ for even $m$ and $m-1/m$ for odd $m\ge 3$).
   $p_\text{max}^c$: largest point-mass share among continuous criteria
   (binary and categorical excluded); determines S5 testability
-  (threshold $\SantSfiveThresh$; A5~§2).
+  (threshold $\SantSfiveThresh$).
   $d_\text{grid}$: grid spacing; $d_\text{min}$: portfolio separation
-  (A5~§1).
+  (\S\ref{sec:design}).
   Area: area of the polygon used to clip the candidate grid (GIS, UTM zone
   of each grid); published figures differ by at most \AreaMaxDevPct\%.}
 \label{tab:santiago-descriptors}
@@ -158,54 +112,43 @@ Area (km\textsuperscript{2})      & ${\approx}\FogoAreaGIS$ & ${\approx}\SantSTA
 \end{tabular*}
 \end{table*}
 
-Under vector normalisation, both Santiago branches distort effective
-weights less than Fogo
-($\mathrm{TV}=\SantSTTV$ and $\SantSNTV$, against $\FogoRefTV$);
-the distortion is spread over $\SantSTMeff$ of $\SantSTMcrit$ criteria
-on S-T and $\SantSNMeff$ of $\SantSNMcrit$ on S-N.
-S-T inherits a heavy point mass in \textit{perm}
-($p_\text{max}^c=\SantSTSfivePerm$), as on Fogo ($\FogoRefPermPM$);
-S-N has no comparable point mass ($\SantSNSfivePerm$).
-S-N's $\mathrm{TV}_B$ ($\SantSNTVB$) exceeds the testability threshold
-($\SantTVBThresh$) for S3b and S7b by a narrow margin
-(Section~\ref{sec:santiago-outcomes}).
-All descriptors were computed before the Monte Carlo runs, and testability
-was decided from them (Stage~3; A5~§4).
-The $\kappa\!=\!\infty$ contrasts for K5 (Section~\ref{sec:santiago-k})
-were not included in the Stage~3 descriptor file; they were first computed
-in Stage~4 as the one deterministic draw at $\kappa\!\to\!\infty$
-(Supplementary Table~\ref{tab:sant-dev}, row KINF-K5).
-K5 is purely descriptive; no verdict is affected.
+Both Santiago branches distort weights less than Fogo
+($\mathrm{TV}=\SantSTTV$ on S-T across $\SantSTMeff/\SantSTMcrit$ criteria;
+$\SantSNTV$ on S-N across $\SantSNMeff/\SantSNm$ criteria); S-T retains a
+heavy \textit{perm} point mass ($p_\text{max}^c=\SantSTSfivePerm$ vs.\
+$\FogoRefPermPM$ on Fogo), whereas S-N has none ($\SantSNSfivePerm$).
+Because exclusion restoration reduces S-N to $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$,
+S2, S3a, S3b, S6, and S7b become not testable on S-N while S7a remains
+testable ($\mathrm{TV}_B=\SantSNTVB>\SantTVBThresh$; baseline vs.\ restored
+verdicts in Supplementary Table~\ref{tab:sant-excl-rest}).
 
 % -----------------------------------------------------------------------
 \subsection{Prediction outcomes: S0--S7b}
 \label{sec:santiago-outcomes}
 % -----------------------------------------------------------------------
 
-% Vocabulary defined per pre-specification §6 and amendment A5
-Each prediction is judged by its own \prereg{} rule
-(\preregdoc{} \S6 and amendment A5, replication archive):
-a 95\% CI excluding zero in the predicted direction (S1, S2, S6, S7a, K4);
-the sign of the point estimate (S3b, S7b);
-a threshold (S3a, S5);
-no interval entirely below zero (K3);
-or an exact count (S0, K1, K2).
-Outcomes are \textit{confirmed} or \textit{not confirmed} under those
-rules; \textit{opposite sign} when the CI excludes zero in the opposite
-direction; \textit{effect absent} when both cells always select the same
-portfolio; \textit{not testable} when a \prereg{} condition fails;
-and \textit{descriptive} when no rule was \prereg{} (S4, K5, K6).
-For S3b and S7b the rule is the sign of the estimate; $p$-values are
-descriptive.
+Each prediction follows its \prereg{} decision rule (\preregdoc{} \S6,
+amendment A5): 95\% CI excluding zero (S1, S2, S6, S7a, K4), estimate sign
+(S3b, S7b), threshold (S3a, S5), upper bound $\ge 0$ across all $\kappa$ (K3),
+or exact attainment (S0, K1, K2), using \textit{not testable} when pre-specified
+$\mathrm{TV}_W$ or $p_{\max}^c$ gates fail and \textit{descriptive} for
+S4, K5, and K6. Table~\ref{tab:santiago-predictions-sv} reports S1--S7b at
+$\kappa=200$ under those rules.
 
 \begin{table*}[!t]
 \centering
-\caption{Prediction outcomes for S-T and S-N at $\kappa=200$ unless noted.
+\caption{Empirical prediction and descriptor outcomes (S1--S7b) for S-T and
+  S-N at $\kappa=200$ unless noted (deterministic sanity check S0 passes
+  $500/500$ by construction on both branches and is reported in
+  Section~\ref{sec:santiago-design}).
   CIs are 95\% bootstrap ($B=\nboot$, percentile).
   Fogo column: Fogo reference value or section.
   Assembly contrasts (S2, S6, K5(a)): optimal $-$ greedy.
   $\dagger$: not testable on S-T because $p_\text{max}^c=\SantSTSfivePerm
-  >\SantSfiveThresh$ (Table~\ref{tab:santiago-descriptors}).}
+  >\SantSfiveThresh$ (Table~\ref{tab:santiago-descriptors}).
+  $\S$: not testable on S-N under the frozen pre-specification because
+  restoring Cabral~(2012) exclusions gives $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$;
+  parenthetical figures show exploratory point estimates.}
 \label{tab:santiago-predictions-sv}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}
     l
@@ -219,59 +162,48 @@ descriptive.
               & \textbf{S-T}
               & \textbf{S-N} \\
 \midrule
-% S0: PRESPEC_SANTIAGO.md §6 "SAW/mm/opt Q2=100% and R=0 every draw; E1-B opt Q2=100%"
-S0  & $Q_2(\text{SAW,mm,opt})=100\%$; $R=0$; E1-B opt $Q_2=100\%$
-    & \S\ref{sec:base}
-    & confirmed: $Q_2=100\%$ in \SantKoneTotalRows/\SantKoneTotalRows{} (all $\kappa$);
-      $R=0$ in \SantSTSzeroRzero/\SantNdraws{} ($\kappa=200$);
-      E1-B \SantSTSzeroEoneB/\SantEoneRows{} ($\kappa=200$, $\kappa\to\infty$)
-    & confirmed: $Q_2=100\%$ in \SantKoneTotalRows/\SantKoneTotalRows{} (all $\kappa$);
-      $R=0$ in \SantSNSzeroRzero/\SantNdraws{} ($\kappa=200$);
-      E1-B \SantSNSzeroEoneB/\SantEoneRows{} ($\kappa=200$, $\kappa\to\infty$) \\[2pt]
 %
 % S1: PRESPEC_SANTIAGO.md §6 "Q2(SAW,mm,grd) > Q2(SAW,vec,grd), 95% CI"
-S1  & $Q_2(\text{SAW,mm,grd}) > Q_2(\text{SAW,vec,grd})$; CI~$\not\ni 0$
+S1  & $Q_2[\text{SAW,mm,grd}] > Q_2[\text{SAW,vec,grd}]$; CI~$\not\ni 0$
     % Fogo: QtwommGreedy=86.0%, QtwovecGreedy=66.2% at kappa=200 (macros.tex:108,110)
     & \QtwommGreedy\% vs \QtwovecGreedy\% (\S\ref{sec:factorial})
     & confirmed: $+\SantSTSoneDiff$\,pp [$\SantSTSoneCIlo$, $\SantSTSoneCIhi$]
-    & confirmed: $+\SantSNSoneDiff$\,pp [$\SantSNSoneCIlo$, $\SantSNSoneCIhi$] \\[2pt]
+    & inconclusive: $\SantSNSoneDiff$\,pp [$\SantSNSoneCIlo$, $\SantSNSoneCIhi$] at $\kappa=200$ ($p_\text{Holm}=\SantSNKfourHolmP$ at $\kappa=25$) \\[2pt]
 %
 % S2: PRESPEC_SANTIAGO.md §6 "Q2(SAW,vec,grd) > Q2(SAW,vec,opt), 95% CI"
-S2  & $Q_2(\text{SAW,vec,grd}) > Q_2(\text{SAW,vec,opt})$; CI~$\not\ni 0$
+S2  & $Q_2[\text{SAW,vec,grd}] > Q_2[\text{SAW,vec,opt}]$; CI~$\not\ni 0$
     % Fogo: QtwovecGreedy vs QtwovecOptimal from macros.tex
     & \QtwovecGreedy{} vs \QtwovecOptimal\% (\S\ref{sec:assembly})
     & effect absent: diff $= \SantSTStwoDiff$\,pp;
       \SantSTStwoSoloGrd{} vs \SantSTStwoSoloOpt{} discordant draws
-    & opposite sign: $+\SantSNStwoDiff$\,pp [$+\SantSNStwoCIlo$, $+\SantSNStwoCIhi$];
-      \SantSNStwoSoloGrd{} vs \SantSNStwoSoloOpt{} discordant draws \\[2pt]
+    & not testable$^\S$ (expl.\ opt$-$grd: $+\SantSNStwoDiff$\,pp [$+\SantSNStwoCIlo$, $+\SantSNStwoCIhi$];
+      \SantSNStwoSoloGrd{} vs \SantSNStwoSoloOpt{} discordant) \\[2pt]
 %
 % S3a: PRESPEC_SANTIAGO.md §6 "E1-W optimal < 100% and E1-V optimal < 100%"
-S3a & $Q_2(\text{E1-W,opt}) < 100\%$ and $Q_2(\text{E1-V,opt}) < 100\%$
+S3a & $Q_2[\text{E1-W,opt}] < 100\%$ and $Q_2[\text{E1-V,opt}] < 100\%$
     % Fogo: QtwoEoneWOpt=64.2%, QtwoEoneVOpt=56.8%
     & \QtwoEoneWOpt\%, \QtwoEoneVOpt\% (\S\ref{sec:e1})
     & confirmed: W~$\SantSTSthreeaEoneW$\%, V~$\SantSTSthreeaEoneV$\%
-    & confirmed: W~$\SantSNSthreeaEoneW$\%, V~$\SantSNSthreeaEoneV$\% \\[2pt]
+    & not testable$^\S$ (expl.\ W~$\SantSNSthreeaEoneW$\%, V~$\SantSNSthreeaEoneV$\%) \\[2pt]
 %
 % S3b: PRESPEC_SANTIAGO.md §6 "E1-V optimal < E1-W optimal (sign of estimate)"
-S3b & $Q_2(\text{E1-V,opt}) < Q_2(\text{E1-W,opt})$; sign of estimate
+S3b & $Q_2[\text{E1-V,opt}] < Q_2[\text{E1-W,opt}]$; sign of estimate
     % Fogo: diff = 56.8 - 64.2 = -7.4 pp (V < W confirmed)
     & \QtwoEoneVOpt\% vs \QtwoEoneWOpt\%
     & not confirmed: $+\SantSTSthreebDiff$\,pp;
       \SantSTSthreebSoloV{} vs \SantSTSthreebSoloW{} discordant;
       $p=\SantSTSthreebPval$ (McNemar; $p$ descriptive)
-    & confirmed: $\SantSNSthreebDiff$\,pp;
-      \SantSNSthreebSoloV{} vs \SantSNSthreebSoloW{} discordant;
-      $p=\SantSNSthreebPval$ (binomial; $p$ descriptive) \\[2pt]
+    & not testable$^\S$ (expl.\ $\SantSNSthreebDiff$\,pp; \SantSNSthreebSoloV{} vs \SantSNSthreebSoloW{} discordant) \\[2pt]
 %
 % S4: PRESPEC_SANTIAGO.md §6 "SAW minus TOPSIS per cell: no sign predicted; Descriptive"
 S4  & SAW$-$TOPSIS per informative cell; no sign predicted
     & \S\ref{sec:factorial}
-    & descriptive; per-cell values in Table~\ref{tab:sant-s4}
-    & descriptive; per-cell values in Table~\ref{tab:sant-s4} \\[2pt]
+    & descriptive; per-cell values in Supplementary Table~\ref{tab:sant-s4}
+    & descriptive; per-cell values in Supplementary Table~\ref{tab:sant-s4} \\[2pt]
 %
 % S5: PRESPEC_SANTIAGO.md §6 "Q2(SAW,vec,opt) > 56.8% (Fogo result)"
 % condition: max continuous point-mass < 0.5 (A5 §2)
-S5  & $Q_2(\text{SAW,vec,opt}) > \QtwovecOptimal$\%;
+S5  & $Q_2[\text{SAW,vec,opt}] > \QtwovecOptimal$\%;
       $p_\text{max}^c < \SantSfiveThresh$
     & \QtwovecOptimal\%
     & not testable$^\dagger$
@@ -283,7 +215,7 @@ S6  & $R(\text{SAW,vec,grd}) > R(\text{SAW,vec,opt})$; CI~$\not\ni 0$
     & \RegrSAWvecGrd{} vs \RegrSAWvecOpt\,pp (\S\ref{sec:factorial})
     & effect absent: identical portfolios in
       \SantSTSameVecKTwoHundred/\SantNdraws{} draws ($\kappa=200$)
-    & confirmed: $-\SantSNSsixDiff$\,pp [$-\SantSNSsixCIhi$, $-\SantSNSsixCIlo$] \\[2pt]
+    & not testable$^\S$ (expl.\ $-\SantSNSsixDiff$\,pp [$-\SantSNSsixCIhi$, $-\SantSNSsixCIlo$]) \\[2pt]
 %
 % S7a: PRESPEC_SANTIAGO.md §6 "R(E1-B,optimal) > 0, CI"
 % Fogo: RegretEoneB=4.53 pp, RegretEoneBfracZero=35.4%
@@ -300,19 +232,28 @@ S7a & $R(\text{E1-B,opt}) > 0$; CI~$\not\ni 0$
 S7b & $R(\text{E1-B,opt}) < R(\text{E1-W,opt})$; sign of estimate
     & \RegretEoneB{} vs \RegretEoneW\,pp
     & confirmed: \SantSTSsvnbREoneB{} $<$ \SantSTSsvnbREoneW\,pp
-    & confirmed: \SantSNSsvnbREoneB{} $<$ \SantSNSsvnbREoneW\,pp \\
+    & not testable$^\S$ (expl.\ \SantSNSsvnbREoneB{} $<$ \SantSNSsvnbREoneW\,pp) \\
 \bottomrule
 \end{tabular*}
 \end{table*}
 
+Across the S-series items in Table~\ref{tab:santiago-predictions-sv}, S-T replicates the min--max advantage (S1), within-group frontier cost (S3a), and between-group value regret (S7a, S7b), while S-N (with $\mathrm{TV}_W<\SantTVBThresh$ after restoring exclusions) confirms S5 and S7a and leaves S1 inconclusive at $\kappa=200$; assembly outcomes diverge from Fogo on both branches.
+
 % -----------------------------------------------------------------------
-\subsection{Prediction outcomes: K1--K6}
+\subsection{Prediction outcomes: K3--K6}
 \label{sec:santiago-k}
 % -----------------------------------------------------------------------
 
+Table~\ref{tab:santiago-predictions-k} summarises the empirical
+$\kappa$-sensitivity predictions and descriptors (K3--K6) across both
+Santiago branches; deterministic checks K1 and K2 pass $100\%$ by
+construction across all draws (Section~\ref{sec:santiago-design}).
+
 \begin{table*}[!t]
 \centering
-\caption{Sanity checks and $\kappa$-sensitivity predictions.
+\caption{Empirical $\kappa$-sensitivity predictions and descriptors (K3--K6).
+  Deterministic checks K1 and K2 hold identically across all draws and are
+  reported in Section~\ref{sec:santiago-design}.
   CIs as in Table~\ref{tab:santiago-predictions-sv}.
   K5(a) assembly contrast: optimal $-$ greedy.
   K3 and K6 summarise across all $\SantNkappa$ stochastic $\kappa$ values.}
@@ -329,33 +270,18 @@ S7b & $R(\text{E1-B,opt}) < R(\text{E1-W,opt})$; sign of estimate
               & \textbf{S-T}
               & \textbf{S-N} \\
 \midrule
-% K1: A5 §2 l.63-66 "SAW/mm/opt Q2=100% at every kappa incl. inf"
-K1  & SAW/mm/opt $Q_2=100\%$ every $\kappa$ incl.\ $\kappa\to\infty$
-    & \S\ref{sec:base}
-    & confirmed: $Q_2=100\%$ in \SantKoneTotalRows{} of
-      \SantKoneTotalRows{} draws (all $\kappa$)
-    & confirmed: $Q_2=100\%$ in \SantKoneTotalRows{} of
-      \SantKoneTotalRows{} draws (all $\kappa$) \\[2pt]
-%
-% K2: A5 §2 l.69-71 "E1-B/opt Q2=100% at kappa=200 and kappa=inf"
-K2  & E1-B/opt $Q_2=100\%$ at $\kappa=200$ and $\kappa\to\infty$
-    & \S\ref{sec:e1}
-    & confirmed: $\kappa=200$: \SantSTKtwoN/\SantNdraws;
-      $\kappa\to\infty$: \SantKtwoInfN/\SantKtwoInfN{} (deterministic)
-    & confirmed: $\kappa=200$: \SantSNKtwoN/\SantNdraws;
-      $\kappa\to\infty$: \SantKtwoInfN/\SantKtwoInfN{} (deterministic) \\[2pt]
 %
 % K3: A5 §2 l.75-78 "No kappa with S1 CI entirely below 0"
 K3  & No $\kappa\in\{25,\ldots,1000\}$ with S1 CI entirely below~0
     & \S\ref{sec:kappa}
-    & confirmed: min CI lo $=\SantSTKthreeMinCIlo$\,pp
-    & confirmed: min CI lo $=\SantSNKthreeMinCIlo$\,pp \\[2pt]
+    & \MakeLowercase{\SantSTKthreeResult}: min CI lo $=\SantSTKthreeMinCIlo$\,pp (min hi $\SantSTKthreeMinCIhi$)
+    & \MakeLowercase{\SantSNKthreeResult}: min CI lo $=\SantSNKthreeMinCIlo$\,pp (min hi $\SantSNKthreeMinCIhi$) \\[2pt]
 %
 % K4: A5 §2 l.82-84 "S1 significantly positive after Holm at >=1 kappa"
 K4  & S1 significantly positive after Holm at $\ge1$ $\kappa$
     & \S\ref{sec:kappa}
     & confirmed: $p_\text{Holm}=\SantSTKfourHolmP$ (min.\ attainable, $B=\nboot$, 6 tests)
-    & confirmed: $p_\text{Holm}=\SantSNKfourHolmP$ (min.\ attainable, $B=\nboot$, 6 tests) \\[2pt]
+    & not confirmed: min $p_\text{Holm}=\SantSNKfourHolmP$ (at $\kappa=25$, $6$ tests) \\[2pt]
 %
 % K5: A5 §2 l.93-100; sign resolved from Stage-3 descriptors (A5 §4)
 % K5a = sign of assembly contrast at kappa=1000 vs kappa=inf
@@ -367,10 +293,10 @@ K5  & Sign of (a) assembly and (b) aggregation contrast at
       $\SantSTKfiveaInf$\,pp (zero at both);
       (b) sign undefined: $\SantSTKsixKThousand$\,pp,
       $\SantSTKsixInf$\,pp (zero at $\kappa\to\infty$)
-    & (a) same sign: $\SantSNKfiveaKThousand$\,pp,
-      $\SantSNKfiveaInf$\,pp;
-      (b) same sign: $\SantSNKsixKThousand$\,pp,
-      $\SantSNKsixInf$\,pp \\[2pt]
+    & (a) sign undefined: $\SantSNKfiveaKThousand$\,pp,
+      $\SantSNKfiveaInf$\,pp (zero at $\kappa\to\infty$);
+      (b) sign undefined: $\SantSNKsixKThousand$\,pp,
+      $\SantSNKsixInf$\,pp (zero at both) \\[2pt]
 %
 % K6: A5 §2 l.108-112 "No directional prediction; exploratory"
 K6  & SAW$-$TOPSIS aggregation contrast at each $\kappa$;
@@ -381,137 +307,102 @@ K6  & SAW$-$TOPSIS aggregation contrast at each $\kappa$;
       (\S\ref{sec:kappa})
     & all positive: $\SantSTKsixMin$--$\SantSTKsixMax$\,pp (stochastic);
       $\SantSTKsixInf$\,pp at $\kappa\to\infty$
-    & sign reversal: $+\SantSNKsixKFifty$\,pp at $\kappa=50$,
-      $\SantSNKsixKHundred$\,pp at $\kappa=100$;
+    & sign reversal: $+\SantSNKsixKTwentyFive$\,pp at $\kappa=25$,
+      $\SantSNKsixKFifty$\,pp at $\kappa=50$;
       $\SantSNKsixInf$\,pp at $\kappa\to\infty$ \\
 \bottomrule
 \end{tabular*}
 \end{table*}
 
-\subsubsection*{Normalisation (S1, K3, K4)}
-S1 is confirmed on both branches, and its interval excludes zero
-at every~$\kappa$ (K3: smallest CI lower bound
-$\SantSTKthreeMinCIlo$\,pp on S-T and $\SantSNKthreeMinCIlo$\,pp on
-S-N; K4: $p_\text{Holm}=\SantSTKfourHolmP$ on both branches, the
-smallest attainable with $B=\nboot$ and six tests).
-Regression checks S0 and K1, and K2 (guaranteed by
-Theorem~\ref{thm:groupconst}), hold on both branches.
-S3a, that within-group distortion alone costs frontier attainment, is
-confirmed on both, though the S-N values ($\SantSNSthreeaEoneW$\%,
-$\SantSNSthreeaEoneV$\%) are well below the Fogo levels and the
-confirmation is weak (S-N values are within 1\,pp of 100\%).
+Across Table~\ref{tab:santiago-predictions-k}, S-T confirms both normalisation
+multiplicity checks (K3, K4) with uniformly positive SAW$-$TOPSIS contrasts,
+whereas S-N leaves K4 unconfirmed under Holm control while reproducing the
+concentration sign reversal in K6; the paragraphs below interpret each group in turn.
 
-\subsubsection*{Within-group distortion and frontier density (S3a, S5)}
-S-N differs from Fogo in two ways that raise $Q_2$ in every cell: its
-frontier is defined on four objectives rather than three, and its feasible
-set is much smaller ($\SantSNNtrios$ against $\FogoRefNtrios$ portfolios).
-At the nominal weights, $\FrontFracSN$\% of S-N portfolios are
-non-dominated, against $\FrontFracFogo$\% on Fogo.
-$Q_2$ levels are therefore not comparable across instances, and the tested
-quantities are within-branch contrasts.
-$Q_2(\text{SAW,vec,opt})=\SantSNSfiveQvec$\% on S-N exceeds the
-\prereg{} threshold of \QtwovecOptimal\% (S-T: not testable,
-$p_\text{max}^c=\SantSTSfivePerm>\SantSfiveThresh$).
-S5 is confirmed under its \prereg{} rule, but because it compares
-an S-N level with a Fogo level, it is the weakest of the confirmed
-predictions.
-The within-branch contrasts (S1, S6, S7a, S7b) compare cells
-evaluated against the same frontier, so the inflation applies to both
-sides; S3a, a level below $100\%$, becomes harder rather than easier to
-confirm.
+\subsubsection*{Normalisation and frontier density (S1, S3a, S5, K3, K4)}
+On S-T, S1 holds at $\kappa=200$, K3 holds (min CI upper bound $\SantSTKthreeMinCIhi$\,pp,
+min CI lower bound $\SantSTKthreeMinCIlo$\,pp), K4 achieves
+$p_\text{Holm}=\SantSTKfourHolmP$ ($B=\nboot$, minimum resolution floor $1/B$),
+and S3a is confirmed ($\SantSTSthreeaWloss$\,pp and $\SantSTSthreeaVloss$\,pp
+losses). On S-N ($\mathrm{TV}=\SantSNTV$, $\mathrm{TV}_W=\SantSNTVW$), K3 holds
+(min CI upper bound $0.0$\,pp, min CI lower bound $\SantSNKthreeMinCIlo$\,pp),
+greedy SAW ties at $\kappa=200$ ($\SantSNSoneDiff$\,pp; Supplementary
+Table~\ref{tab:sant-s4}), and the $\kappa=25$ contrast (Supplementary
+Table~\ref{tab:sant-kappa}) gives $p_\text{Holm}=\SantSNKfourHolmP$, leaving
+S1 inconclusive and K4 not confirmed (globally across all $\SantGlobalHolmTests$
+testable empirical contrasts with formal $p$-values, excluding threshold/sign
+checks S-T~S3a, S-T~S7b, and S-N~S5, $\SantGlobalHolmSig$ survive step-down Holm
+adjustment: S-T~S1 across all six $\kappa$ values plus S-T~S7a and S-N~S7a,
+each $p_\text{Holm}=0.011$ at the $1/B$ two-sided resolution floor); S3a is
+not testable (exploratory E1-W/V optimal cells both hit
+$\SantSNSthreeaEoneW\%$/$\SantSNSthreeaEoneV\%$).
+Meanwhile, S-N's four-objective frontier and smaller feasible space
+($\SantSNNtrios$ vs.\ $\FogoRefNtrios$ trios; $\FrontFracSN\%$ vs.\
+$\FrontFracFogo\%$ nominal frontier share) raise $Q_2$ overall, confirming S5
+($Q_2[\text{SAW,vec,opt}]=\SantSNSfiveQvec\%>\QtwovecOptimal\%$; S-T not
+testable, $p_\text{max}^c=\SantSTSfivePerm>\SantSfiveThresh$). Continuous
+four-objective additive $\varepsilon$-indicator (minimax) gaps over all
+$\SantNdraws$ draws at $\kappa=200$ avoid binary saturation on S-N, confirming
+greedy-vs.-optimal gap improvements (SAW/vec $\SantSNGapSawVecGrd\%$ vs.\
+$\SantSNGapSawVecOpt\%$, diff $\SantSNGapAsmDiff$~pp; TOPSIS/vec
+$\SantSNGapTopVecGrd\%$ vs.\ $\SantSNGapTopVecOpt\%$; TOPSIS/mm
+$\SantSNGapTopMmGrd\%$ vs.\ $\SantSNGapTopMmOpt\%$), the min--max greedy gap
+reduction ($\SantSNGapNormDiff$~pp), and the TOPSIS$-$SAW gap sign flip across
+$\kappa\in\{25,50,200,1000\}$ ($\SantSNGapAggDiffTwentyfive$~pp at $\kappa=25$
+[95\% CI $-0.03$, $+0.06$, spanning zero], $\SantSNGapAggDiffFifty$~pp at
+$\kappa=50$ vs.\ $\SantSNGapAggDiffTwo$~pp at $\kappa=200$,
+$\SantSNGapAggDiffThou$~pp at $\kappa=1000$).
 
-\subsubsection*{Assembly under vector normalisation (S2, S6)}
-On Fogo, the two measures pointed in opposite directions under vector
-normalisation: greedy assembly reached the frontier more often than exact
-assembly, while exact assembly had a lower value regret by
-$\RegrDiffSAWvec$\,pp, below the equivalence margin
-(Section~\ref{sec:factorial}).
-S2 and S6 predicted that both patterns would recur.
-On S-N, the two measures agree that exact assembly is better:
-S2 shows the opposite sign ($+\SantSNStwoDiff$\,pp,
-CI $[+\SantSNStwoCIlo, +\SantSNStwoCIhi]$;
-$\SantSNStwoSoloGrd$ vs $\SantSNStwoSoloOpt$ discordant draws) and
-S6 is confirmed ($-\SantSNSsixDiff$\,pp,
-CI $[-\SantSNSsixCIhi, -\SantSNSsixCIlo]$).
-On S-T, neither effect exists at $\kappa=200$: greedy and exact assembly
-select the same portfolio in $\SantSTSameVecKTwoHundred$ of $\SantNdraws$
-draws; at $\kappa=25$, $\SantSTSameVecKTwentyFive$ of $\SantNdraws$
-yields identical portfolios.
-This is an observation on this instance; its cause has not been tested.
-The Fogo assembly reversal under vector normalisation does not replicate
-on either branch.
-
-\subsubsection*{Between-group distortion (S7a, S7b)}
-S7a is confirmed on both branches: $\SantSTSsvnaREoneB$\,pp
-($\SantSTSsvnaFracZero$\%\ zeros vs $\RegretEoneBfracZero$\%\ on Fogo;
-Section~\ref{sec:e1}) and $\SantSNSsvnaREoneB$\,pp
-($\SantSNSsvnaFracZero$\%\ zeros).
-Both Santiago means are below the $\eqmargin$\,pp equivalence
-margin used for practical relevance elsewhere in the paper
-(Fogo: \RegretEoneB\,pp); on S-N the cost is an order of magnitude
-smaller still (\SantSNSsvnaREoneB\,pp; the confirmation is statistically
-significant but practically negligible).
-S7b (sign of estimate: $R(\text{E1-B}) < R(\text{E1-W})$) is confirmed
-on both branches.
-
-\subsubsection*{Direction of E1 contrast (S3b)}
-On Fogo $Q_2(\text{E1-V,opt})=\QtwoEoneVOpt$\% was below
-$Q_2(\text{E1-W,opt})=\QtwoEoneWOpt$\%.
-The rule is the sign of the estimate; reported $p$-values are descriptive.
-S3b is confirmed on S-N
-($Q_2(\text{E1-V})-Q_2(\text{E1-W})=\SantSNSthreebDiff$\,pp;
-$\SantSNSthreebSoloV$ vs $\SantSNSthreebSoloW$ discordant draws;
-exact binomial $p=\SantSNSthreebPval$)
-and not confirmed on S-T
-($+\SantSTSthreebDiff$\,pp; $\SantSTSthreebSoloV$ vs
-$\SantSTSthreebSoloW$; McNemar c.c.\ $p=\SantSTSthreebPval$).
-The direction is not stable: S-N's $\mathrm{TV}_B$ ($\SantSNTVB$) is
-only just above the threshold $\SantTVBThresh$, and the result rests on
-three discordant draws; the summary does not rely on this confirmation.
+\subsubsection*{Assembly, between-group regret, and E1 direction (S2, S3b, S6, S7a, S7b)}
+Neither branch replicates Fogo's assembly reversal under vector
+normalisation: on S-T greedy and optimal match in
+$\SantSTSameVecKTwoHundred/\SantNdraws$ draws at $\kappa=200$
+($\SantSTSameVecKTwentyFive/\SantNdraws$ at $\kappa=25$), whereas on S-N
+(not testable under $\mathrm{TV}_W<\SantTVBThresh$) exploratory contrasts
+favour exact assembly ($+\SantSNStwoDiff$\,pp on $Q_2$,
+$[+\SantSNStwoCIlo,+\SantSNStwoCIhi]$; $-\SantSNSsixDiff$\,pp on $R$,
+$[-\SantSNSsixCIhi,-\SantSNSsixCIlo]$). S7a is confirmed on both branches
+($\SantSTSsvnaREoneB$\,pp on S-T with $\SantSTSsvnaFracZero\%$ zeros vs.\
+$\RegretEoneBfracZero\%$ on Fogo; $\SantSNSsvnaREoneB$\,pp on S-N with
+$\SantSNSsvnaFracZero\%$ zeros), and S7b is confirmed on S-T (not testable
+on S-N, exploratory $\SantSNSsvnbREoneB<\SantSNSsvnbREoneW$\,pp). S3b is not
+confirmed on S-T ($+\SantSTSthreebDiff$\,pp, $\SantSTSthreebSoloV$ vs.\
+$\SantSTSthreebSoloW$, $p=\SantSTSthreebPval$) and not testable on S-N
+($100.0\%$ each), establishing no universal E1-V vs.\ E1-W ordering.
 
 \subsubsection*{Weight-concentration sensitivity (K5, K6)}
-For S-T, K5(a) and K5(b) both have undefined signs: the assembly
-contrast is zero at $\kappa=1000$ ($\SantSTKfiveaKThousand$\,pp) and
-$\kappa\to\infty$ ($\SantSTKfiveaInf$\,pp), and the aggregation contrast
-is zero at $\kappa\to\infty$ ($\SantSTKsixInf$\,pp).
-K6 on S-T is positive at all $\SantNkappa$ stochastic $\kappa$ values
-(range $\SantSTKsixMin$--$\SantSTKsixMax$\,pp; Fig.~\ref{fig:kappa}).
-For S-N, K5(a) and K5(b) both show the same sign.
-K6 on S-N changes sign between $\kappa=50$
-($\SantSNKsixKFifty$\,pp, CI $[\SantSNKsixKFiftyLo,\SantSNKsixKFiftyHi]$)
-and $\kappa=100$
-($\SantSNKsixKHundred$\,pp, CI $[\SantSNKsixKHundredLo,\SantSNKsixKHundredHi]$;
+K5(a) and K5(b) have undefined signs on both branches due to zero endpoints
+(S-T: K5(a) $\SantSTKfiveaKThousand$ and $\SantSTKfiveaInf$\,pp, K5(b)
+$\SantSTKsixInf$\,pp; S-N: $\SantSNKfiveaInf$\,pp, $\SantSNKsixKThousand$\,pp).
+K6 stays positive across all stochastic $\kappa$ on S-T
+($\SantSTKsixMin$--$\SantSTKsixMax$\,pp) but reverses sign on S-N between
+$\kappa=25$ ($+\SantSNKsixKTwentyFive$\,pp, $[\SantSNKsixKTwentyFiveLo,+\SantSNKsixKTwentyFiveHi]$)
+and $\kappa=50$ ($\SantSNKsixKFifty$\,pp, $[\SantSNKsixKFiftyLo,\SantSNKsixKFiftyHi]$;
 Fig.~\ref{fig:kappa}).
-The Fogo reversal of the aggregation contrast with~$\kappa$ recurs on
-S-N, with a lower starting level and a larger negative excursion,
-crossing zero between $\kappa=50$ and $\kappa=100$
-($+\SantSNKsixKFifty$\,pp at $\kappa=50$,
-$\SantSNKsixKHundred$\,pp at $\kappa=100$)
-rather than between $\kappa=100$ and $\kappa=400$ as on Fogo.
-The reversal is absent on S-T, where SAW leads at every tested~$\kappa$.
 
-\begin{figure}[tp]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=0.85\columnwidth]{figures/fig_kappa_santiago.pdf}
+\includegraphics[width=\textwidth]{figures/fig_kappa_santiago.pdf}
 \caption{%
   Pooled SAW$-$TOPSIS aggregation contrast across three informative cells
   (SAW/mm/grd, SAW/vec/grd, SAW/vec/opt;
-  Section~\ref{sec:factorial}) vs weight concentration~$\kappa$
-  for Fogo (filled circles), S-T (open squares), and S-N (open triangles).
-  Crosses at the right margin: deterministic draws at $\kappa\to\infty$;
-  no CI; not connected to the curves.
-  % Fogo CIs: run_e7_kappa_sweep.py, B=\nboot, seed=\EsevenBootSeed (paired by draw)
-  % Santiago CIs: santiago_k6_ci.py, B=\nboot, SeedSequence(\SantBootSeedCI)
-  % Computed after evaluation sealed; not part of \prereg{} predictions
-  Shaded bands: 95\% bootstrap CI ($B=\nboot$, percentile; Fogo seed
-  $\EsevenBootSeed$, Section~\ref{sec:kappa}).
-  Santiago intervals were computed after the evaluation was sealed and
-  are descriptive; the K6 contrasts were \prereg{} without a
-  directional prediction.
-  Fogo intervals are exploratory (Section~\ref{sec:kappa}).
-  Grey band: the $\pm\eqmargin$\,pp equivalence margin used for the
+  Section~\ref{sec:factorial}) vs.\ Dirichlet weight concentration~$\kappa$
+  for Fogo (filled blue circles; open diamond at $\kappa=200$ where the
+  95\% CI includes zero), S-T (open vermilion squares), and S-N (open green
+  triangles).
+  Right margin ($\kappa\to\infty$): deterministic draws at nominal weights
+  (Fogo `$+$', S-T and S-N `$\times$'; Fogo, S-T, and S-N all lie at
+  $0.0$\,pp and are horizontally separated for visibility; no CI, unconnected
+  to curves).
+  Shaded bands: 95\% bootstrap CI ($B=\nboot$, percentile; Section~\ref{sec:kappa});
+  Santiago intervals and the directional trajectory of K6 are descriptive.
+  Grey band: $\pm 2.5$\,pp ($\pm\eqmargin$) equivalence margin used for the
   Fogo TOST at $\kappa=200$ (Section~\ref{sec:factorial}).
-  Open diamond: the only Fogo interval that includes zero ($\kappa=200$).
   Lower~$\kappa$ means more dispersed weights.}
 \label{fig:kappa}
-\end{figure}
+\end{figure*}
+
+Figure~\ref{fig:kappa} compares the $\kappa$-trajectories across all three
+instances: S-N reproduces the sign reversal seen on Fogo (crossing earlier,
+between $\kappa=25$ and $\kappa=50$), whereas S-T stays strictly positive
+across all stochastic concentration levels.

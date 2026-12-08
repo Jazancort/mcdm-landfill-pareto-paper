@@ -135,15 +135,15 @@ def compute_value_regret(
     T = len(trios)
     B = len(W_draws)
 
-    # Pre-compute trio sums (float64)
-    X_trio     = X_mm[trios[:, 0]] + X_mm[trios[:, 1]] + X_mm[trios[:, 2]]  # (T, M)
-    X_trio_rho = X_trio * rho_j                                                 # (T, M)
-
     # GPU setup — X_mm is float64, preserved on GPU
     use_gpu = False
     _gd: dict = {}
+    X_trio = None
+    X_trio_rho = None
     try:
         import cupy as cp
+        X_trio     = X_mm[trios[:, 0]] + X_mm[trios[:, 1]] + X_mm[trios[:, 2]]
+        X_trio_rho = X_trio * rho_j
         _gd["X_trio"]     = cp.asarray(X_trio)
         _gd["X_trio_rho"] = cp.asarray(X_trio_rho)
         _gd["X_mm"]       = cp.asarray(X_mm)
@@ -152,41 +152,34 @@ def compute_value_regret(
     except (ImportError, Exception):
         pass
 
-    if not use_gpu and T > 200_000:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from santiago_numba import NUMBA_OK, opt_trios_multi, v_stats_from_site
+
+    if not use_gpu and not NUMBA_OK and T > 200_000:
         raise RuntimeError(
-            f"[EVAL-R {label}] CPU path: n_trios={T} > 200000. "
-            "GPU (Athena) required."
+            f"[EVAL-R {label}] CPU path without Numba: n_trios={T} > 200000."
         )
 
     if verbose:
-        print(
-            f"=== EVAL-R {label} B={B} T={T} "
-            f"({'GPU' if use_gpu else 'CPU'}) ===",
-            flush=True,
-        )
+        mode = "GPU" if use_gpu else ("CPU-Numba" if NUMBA_OK else "CPU")
+        print(f"=== EVAL-R {label} B={B} T={T} ({mode}) ===", flush=True)
 
     # E1 amplitudes — constant across draws (computed from fixed w0)
-    # Mandatory: e1_fn is not None (checked above). e1 code always runs.
-    e1_amps  = e1_fn()  # {"M": A_M, "B": A_B, "W": A_W, "V": A_V} — no per-draw arg
+    e1_amps  = e1_fn()  # {"M": A_M, "B": A_B, "W": A_W, "V": A_V}
     A_B = np.asarray(e1_amps["B"], dtype=np.float64)
     A_W = np.asarray(e1_amps["W"], dtype=np.float64)
-    A_V = np.asarray(e1_amps["V"], dtype=np.float64)  # = rho_j by definition
-    A_M = np.asarray(e1_amps["M"], dtype=np.float64)  # = ones by definition
-    # Gate 4d pre-check: E1-V amplitude must equal rho_j (definition)
+    A_V = np.asarray(e1_amps["V"], dtype=np.float64)
+    A_M = np.asarray(e1_amps["M"], dtype=np.float64)
     assert np.allclose(A_V, rho_j, rtol=1e-12, atol=1e-15), (
-        f"[EVAL-R {label}] Gate 4d PRE: E1-V amplitude A_V != rho_j. "
-        "Check get_e1_amplitudes return."
+        f"[EVAL-R {label}] Gate 4d PRE: E1-V amplitude A_V != rho_j."
     )
-    # Gate 4e pre-check: E1-M amplitude must be ones (definition)
     assert np.allclose(A_M, np.ones_like(A_M), rtol=1e-12, atol=1e-15), (
         f"[EVAL-R {label}] Gate 4e PRE: E1-M amplitude A_M != ones."
     )
-    # Precompute trio-level E1 amplitude matrices (float64)
-    X_trio_e1b = X_trio * A_B   # (T, M) — E1-B
-    X_trio_e1w = X_trio * A_W   # (T, M) — E1-W
-    # Gate 4d: E1-V uses A_V from e1_fn(), NOT X_trio_rho directly.
-    # X_trio_e1v = X_trio * A_V; must agree with X_trio_rho since A_V == rho_j.
-    X_trio_e1v = X_trio * A_V   # (T, M) — E1-V: uses e1_fn()["V"] explicitly
+    if use_gpu:
+        X_trio_e1b = X_trio * A_B
+        X_trio_e1w = X_trio * A_W
+        X_trio_e1v = X_trio * A_V
 
     R_mm_opt  = np.zeros(B, dtype=np.float64)
     R_vec_grd = np.zeros(B, dtype=np.float64)
@@ -196,137 +189,113 @@ def compute_value_regret(
 
     trio_idx_mm_opt  = np.zeros(B, dtype=np.int32)
     trio_idx_vec_opt = np.zeros(B, dtype=np.int32)
-    # Gate 4a: E1 optimal trio indices and SAW_vec greedy site indices
     trio_idx_e1b_opt = np.full(B, -1, dtype=np.int32)
     trio_idx_e1w_opt = np.full(B, -1, dtype=np.int32)
     trio_idx_e1v_opt = np.full(B, -1, dtype=np.int32)
     trio_idx_e1m_opt = np.full(B, -1, dtype=np.int32)
-    trio_grd_vec_sites: list = []  # [[i0,i1,i2], ...] per draw (if greedy_fn given)
+    trio_grd_vec_sites: list = []
     min_v_margin_mm  = np.inf
     n_same_trio      = 0
-    n_nonzero_e1b_trio = 0  # draws where opt_e1b_idx != opt_mm_idx (trio != t*)
+    n_nonzero_e1b_trio = 0
 
     for di in range(B):
         w = np.asarray(W_draws[di], dtype=np.float64)
         w = w / w.sum()
 
-        # ── V_mm (float64): used for opt_mm_idx and R_mm_opt ────────────
         if use_gpu:
             import cupy as cp
             w_gpu = cp.asarray(w)
-            V_all_gpu = (_gd["X_trio"] * w_gpu).sum(1)   # float64 on GPU
-            V_all     = cp.asnumpy(V_all_gpu)             # float64 ndarray
+            V_all = cp.asnumpy((_gd["X_trio"] * w_gpu).sum(1))
+            v_max = float(V_all.max())
+            v_min = float(V_all.min())
+            v_rng = max(v_max - v_min, 1e-12)
+            opt_mm_idx = int(V_all.argmax())
+            opt_mm_f32 = int(V_all.astype(cp.float32).argmax()) if False else int(V_all.astype(np.float32).argmax())
+            if opt_mm_f32 != opt_mm_idx:
+                raise RuntimeError(f"[EVAL-R {label}] Gate 4a ULP FAIL draw {di}")
+            if T >= 2:
+                v_second = float(np.partition(V_all, -2)[-2])
+                margin = v_max - v_second
+                if margin < min_v_margin_mm:
+                    min_v_margin_mm = margin
+            R_mm_opt[di] = max(0.0, (v_max - float(V_all[opt_mm_idx])) / v_rng)
+            V_vec_sites = cp.asnumpy((_gd["X_mm"] * _gd["rho_j"] * w_gpu).sum(1))
+            opt_vec_idx = int(cp.argmax((_gd["X_trio_rho"] * w_gpu).sum(1)))
+            v_opt_vec = float(V_all[opt_vec_idx])
+            opt_e1b_idx = int(np.argmax((X_trio_e1b * w).sum(1)))
+            opt_e1w_idx = int(np.argmax((X_trio_e1w * w).sum(1)))
+            opt_e1v_idx = int(np.argmax((X_trio_e1v * w).sum(1)))
+            opt_e1m_idx = opt_mm_idx
+            v_e1b = float(V_all[opt_e1b_idx])
+            v_e1w = float(V_all[opt_e1w_idx])
         else:
-            V_all = (X_trio * w).sum(1)                   # float64 ndarray
+            # Low-memory site-level Numba/CPU path: zero (T, M) allocation
+            sc_mm  = np.ascontiguousarray((X_mm * w).sum(1), dtype=np.float64)
+            V_vec_sites = np.ascontiguousarray((X_mm * rho_j * w).sum(1), dtype=np.float64)
+            sc_e1b = np.ascontiguousarray((X_mm * (A_B * w)).sum(1), dtype=np.float64)
+            sc_e1w = np.ascontiguousarray((X_mm * (A_W * w)).sum(1), dtype=np.float64)
+            sc_e1v = np.ascontiguousarray((X_mm * (A_V * w)).sum(1), dtype=np.float64)
 
-        v_max      = float(V_all.max())
-        v_min      = float(V_all.min())
-        v_rng      = max(v_max - v_min, 1e-12)
-        opt_mm_idx = int(V_all.argmax())
+            v_max, v_min, opt_mm_idx, v_second, opt_mm_f32 = v_stats_from_site(sc_mm, trios)
+            v_rng = max(v_max - v_min, 1e-12)
+            if opt_mm_f32 != opt_mm_idx:
+                raise RuntimeError(
+                    f"[EVAL-R {label}] Gate 4a ULP FAIL draw {di}: "
+                    f"float64 argmax={opt_mm_idx} != float32 argmax={opt_mm_f32}."
+                )
+            if T >= 2:
+                margin = v_max - v_second
+                if margin < min_v_margin_mm:
+                    min_v_margin_mm = margin
+            R_mm_opt[di] = max(0.0, (v_max - float(sum(sc_mm[s] for s in trios[opt_mm_idx]))) / v_rng)
 
-        # ULP check: argmax must be stable under float32 precision.
-        # If float32 and float64 disagree, the winning margin is < ULP(float32),
-        # meaning the result is not robust. This is Gate 4a ULP FAIL.
-        opt_mm_f32 = int(V_all.astype(np.float32).argmax())
-        if opt_mm_f32 != opt_mm_idx:
-            raise RuntimeError(
-                f"[EVAL-R {label}] Gate 4a ULP FAIL draw {di}: "
-                f"float64 argmax={opt_mm_idx} != float32 argmax={opt_mm_f32}. "
-                "SAW/mm margin too small for robust argmax."
-            )
+            opts = opt_trios_multi(np.ascontiguousarray(np.vstack([V_vec_sites, sc_e1b, sc_e1w, sc_e1v])), trios)
+            opt_vec_idx = int(opts[0])
+            opt_e1b_idx = int(opts[1])
+            opt_e1w_idx = int(opts[2])
+            opt_e1v_idx = int(opts[3])
+            opt_e1m_idx = opt_mm_idx
+            v_opt_vec = float(sum(sc_mm[s] for s in trios[opt_vec_idx]))
+            v_e1b     = float(sum(sc_mm[s] for s in trios[opt_e1b_idx]))
+            v_e1w     = float(sum(sc_mm[s] for s in trios[opt_e1w_idx]))
 
-        # Gate 4a uniqueness: record smallest gap to second-best
-        if T >= 2:
-            v_second = float(np.partition(V_all, -2)[-2])
-            margin   = v_max - v_second
-            if margin < min_v_margin_mm:
-                min_v_margin_mm = margin
-
-        trio_idx_mm_opt[di] = opt_mm_idx
-
-        # R_mm_opt: argmax -> V_all[opt_mm_idx] == v_max -> R == 0.0 exactly
-        R_mm_opt[di] = max(0.0, (v_max - float(V_all[opt_mm_idx])) / v_rng)
+        trio_idx_mm_opt[di]  = opt_mm_idx
+        trio_idx_vec_opt[di] = opt_vec_idx
         assert R_mm_opt[di] == 0.0, (
             f"[EVAL-R {label}] draw {di}: R_mm_opt={R_mm_opt[di]:.3e} != 0.0"
         )
-
-        # ── V_vec (float64): used for opt_vec_idx and R_vec ─────────────
-        if use_gpu:
-            import cupy as cp
-            V_vec_sites_gpu  = (_gd["X_mm"] * _gd["rho_j"] * w_gpu).sum(1)
-            V_vec_sites      = cp.asnumpy(V_vec_sites_gpu)
-            V_vec_trios      = (_gd["X_trio_rho"] * w_gpu).sum(1)
-            opt_vec_idx      = int(cp.argmax(V_vec_trios))
-        else:
-            V_vec_sites = (X_mm * rho_j * w).sum(1)        # (N,)
-            V_vec_trios = (X_trio_rho * w).sum(1)           # (T,) float64
-            opt_vec_idx = int(V_vec_trios.argmax())
-
-        trio_idx_vec_opt[di] = opt_vec_idx
-
-        v_opt_vec     = float(V_all[opt_vec_idx])
         R_vec_opt[di] = max(0.0, (v_max - v_opt_vec) / v_rng)
 
-        # ── Greedy R ─────────────────────────────────────────────────────
         if greedy_fn is not None:
             grd_trio      = greedy_fn(V_vec_sites, D)
             v_grd         = float(sum(X_mm[s] for s in grd_trio) @ w)
             R_vec_grd[di] = max(0.0, (v_max - v_grd) / v_rng)
-            trio_grd_vec_sites.append(list(map(int, grd_trio)))  # store [i0,i1,i2] for Gate 4a
-            # Gate 4c: same trio => R_grd == R_opt
+            trio_grd_vec_sites.append(list(map(int, grd_trio)))
             if frozenset(grd_trio) == frozenset(trios[opt_vec_idx]):
                 n_same_trio += 1
                 assert abs(R_vec_grd[di] - R_vec_opt[di]) < 1e-12, (
-                    f"[EVAL-R {label}] draw {di}: same trio but "
-                    f"R_grd={R_vec_grd[di]:.3e} != R_opt={R_vec_opt[di]:.3e}"
+                    f"[EVAL-R {label}] draw {di}: same trio but R_grd != R_opt"
                 )
 
-        # ── E1 (constant amplitudes, per-draw w) — always runs (e1_fn is mandatory)
-        V_e1b = (X_trio_e1b * w).sum(1)     # (T,) float64 — E1-B
-        V_e1w = (X_trio_e1w * w).sum(1)     # (T,) float64 — E1-W
-        # Gate 4d: E1-V uses X_trio_e1v (= X_trio * A_V from e1_fn()["V"])
-        # Must agree with V_vec_trios since A_V == rho_j (checked pre-loop).
-        V_e1v = (X_trio_e1v * w).sum(1)     # (T,) float64 — E1-V (via e1_fn["V"])
-        V_e1m = V_all                        # (T,) float64 — E1-M = SAW_mm
-
-        opt_e1b_idx = int(np.argmax(V_e1b))
-        opt_e1w_idx = int(np.argmax(V_e1w))
-        opt_e1v_idx = int(np.argmax(V_e1v))
-        opt_e1m_idx = int(np.argmax(V_e1m))
-
-        R_e1b_opt[di] = max(0.0, (v_max - float(V_all[opt_e1b_idx])) / v_rng)
-        R_e1w_opt[di] = max(0.0, (v_max - float(V_all[opt_e1w_idx])) / v_rng)
-
-        # Store E1 trio indices for Gate 4a identity verification
+        R_e1b_opt[di] = max(0.0, (v_max - v_e1b) / v_rng)
+        R_e1w_opt[di] = max(0.0, (v_max - v_e1w) / v_rng)
         trio_idx_e1b_opt[di] = opt_e1b_idx
         trio_idx_e1w_opt[di] = opt_e1w_idx
         trio_idx_e1v_opt[di] = opt_e1v_idx
         trio_idx_e1m_opt[di] = opt_e1m_idx
 
-        # Assert: (trio_sel != t*) <==> (R > 0)
-        # In production code R == 0.0 exactly iff opt_e1b_idx == opt_mm_idx.
-        # If this assert fires, there is a floating-point mismatch or a bug.
         trio_neq_tstar = (opt_e1b_idx != opt_mm_idx)
         r_e1b_pos      = (R_e1b_opt[di] > 0.0)
         assert trio_neq_tstar == r_e1b_pos, (
-            f"[EVAL-R {label}] draw {di}: "
-            f"trio_neq_tstar={trio_neq_tstar} but R_e1b>0={r_e1b_pos} "
-            f"(R_e1b={R_e1b_opt[di]:.3e}); min non-zero R must be >> 1e-12"
+            f"[EVAL-R {label}] draw {di}: trio_neq_tstar={trio_neq_tstar} but R_e1b>0={r_e1b_pos}"
         )
         n_nonzero_e1b_trio += int(trio_neq_tstar)
 
-        # Gate 4d: E1-V ≡ SAW_vec (A_V = rho_j, so V_e1v = V_vec_trios)
-        # Both use identical float64 computation; must agree exactly.
         assert opt_e1v_idx == opt_vec_idx, (
-            f"[EVAL-R {label}] Gate 4d draw {di}: "
-            f"E1-V opt={opt_e1v_idx} != SAW_vec opt={opt_vec_idx}. "
-            "A_V != rho_j or floating-point disagrees."
+            f"[EVAL-R {label}] Gate 4d draw {di}: E1-V opt={opt_e1v_idx} != SAW_vec opt={opt_vec_idx}."
         )
-        # Gate 4e: E1-M ≡ SAW_mm (A_M = ones, so V_e1m = V_all)
         assert opt_e1m_idx == opt_mm_idx, (
-            f"[EVAL-R {label}] Gate 4e draw {di}: "
-            f"E1-M opt={opt_e1m_idx} != SAW_mm opt={opt_mm_idx}. "
-            "A_M != ones or floating-point disagrees."
+            f"[EVAL-R {label}] Gate 4e draw {di}: E1-M opt={opt_e1m_idx} != SAW_mm opt={opt_mm_idx}."
         )
 
         if verbose and di % 100 == 0:

@@ -129,6 +129,9 @@ if ci_excludes_zero:
 else:
     print("  → VARIANT A: N_eff does not explain reversal beyond kappa level")
 
+# detect whether CI for Neff within includes zero
+ci_includes_zero_neff = (lo_pp <= 0 <= hi_pp)
+
 # ── Write macros ─────────────────────────────────────────────────────────────
 existing = OUT_MACROS.read_text(encoding="utf-8")
 
@@ -148,8 +151,6 @@ new_macros = f"""
 \\newcommand{{\\NeffWithinHi}}{{{hi_pp:.2f}}}       % 95%% CI upper
 """
 
-# detect whether CI for Neff within includes zero
-ci_includes_zero_neff = (lo_pp <= 0 <= hi_pp)
 # redo string with correct value
 new_macros = f"""
 % ── New macros for kappa-framing rewrite (generate_macros_new.py) ───────────
@@ -166,9 +167,27 @@ new_macros = f"""
 \\newcommand{{\\NeffWithinHi}}{{{hi_pp:.2f}}}
 """
 
+df_k1k = df_r[df_r["alpha"] == 1000]
+p_saw1k = df_k1k[(df_k1k["agg"] == "saw") & (df_k1k["mont"] == "greedy")].pivot(index="draw", columns="norm", values="nd_Q2Ap")
+d_saw1k = (p_saw1k["minmax"] - p_saw1k["vector"]) * 100.0
+saw1k_diff = float(d_saw1k.mean())
+saw1k_se = float(d_saw1k.std(ddof=1) / np.sqrt(len(d_saw1k)))
+p_top1k = df_k1k[(df_k1k["agg"] == "topsis") & (df_k1k["mont"] == "greedy")].pivot(index="draw", columns="norm", values="nd_Q2Ap")
+d_top1k = (p_top1k["minmax"] - p_top1k["vector"]) * 100.0
+top1k_diff = float(d_top1k.mean())
+
 if "NormSigMin" not in existing:
     OUT_MACROS.write_text(existing + new_macros, encoding="utf-8")
     print(f"\nAppended new macros to {OUT_MACROS.name}")
+elif "NormSAWKthousand" not in existing:
+    k1k_block = f"""
+% ── Per-operator greedy normalisation contrasts at kappa=1000 (from e7_raw.csv) ──
+\\newcommand{{\\NormSAWKthousand}}{{{saw1k_diff:+.1f}}}
+\\newcommand{{\\NormSAWKthousandSE}}{{{saw1k_se:.2f}}}
+\\newcommand{{\\NormTOPKthousand}}{{{top1k_diff:+.1f}}}
+"""
+    OUT_MACROS.write_text(existing + k1k_block, encoding="utf-8")
+    print(f"\nAppended kappa=1000 per-operator macros to {OUT_MACROS.name}")
 else:
     print(f"\nMacros already present in {OUT_MACROS.name}")
 

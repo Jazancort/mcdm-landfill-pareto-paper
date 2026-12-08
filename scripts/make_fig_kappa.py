@@ -29,13 +29,14 @@ from fig_utils import set_rcparams, savefig, COL2, WONG, legend_below
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import matplotlib.ticker as mticker
 import numpy as np
 
 JSON_PATH  = ROOT / "results" / "santiago" / "santiago_predictions_v2.json"
 K6CI_PATH  = ROOT / "results" / "santiago" / "santiago_k6_ci.json"
-SHA_JSON   = "1fbc412b8ace6bdbd07d74f890f1460a2acdc268ce45ed59fc2a7900e520cf80"
-SHA_K6CI   = "88fc473c994794aa83e6a7a45304a3ee65071af9dd9e81799aeb169e5a56395d"
+SHA_JSON   = "ef3e3b9bac7ba7bfda9e5f4c9154b71442878e63771533f9b5a2167b36a414f3"
+SHA_K6CI   = "ad45949110797cffe1ab2bb3e239c5494e1bfafd80f570bdaef7257c29a32229"
 
 # ── SHA-verify ─────────────────────────────────────────────────────────────────
 got = hashlib.sha256(JSON_PATH.read_bytes()).hexdigest()
@@ -63,7 +64,7 @@ KAPPAS = [25, 50, 100, 200, 400, 1000]
 # Fogo K6 (SAW-TOPSIS Agg_pooled3) — authoritative E7 run
 # Sources: macros_e7.tex (k=25,100,400,1000) + macros.tex (k=50: AggContrastKfifty, k=200: AggContrast)
 FOGO_K6 = {25: +21.1, 50: +20.4, 100: +9.3, 200: -0.4, 400: -5.7, 1000: -9.0}
-FOGO_LO = {25:  18.5, 50:  17.7, 100:  7.1, 200: -2.2, 400: -7.3, 1000: -10.5}
+FOGO_LO = {25:  18.5, 50:  17.7, 100:  7.1, 200: -2.1, 400: -7.3, 1000: -10.5}
 FOGO_HI = {25:  23.9, 50:  23.2, 100: 11.6, 200:  1.3, 400: -4.1, 1000:  -7.5}
 FOGO_INF = 0.0   # macros_kappa_inf.tex
 
@@ -97,57 +98,83 @@ xk = np.array(KAPPAS)
 x_inf = 1500   # visual position for kappa=inf (right of separator)
 
 # ── Figure ─────────────────────────────────────────────────────────────────────
-fig, ax = plt.subplots(figsize=(COL2, 3.6))
+fig, ax = plt.subplots(figsize=(COL2, 3.15))
 
-# Fogo: line + CI band
+# Equivalence band (+-2.5 pp TOST margin)
+ax.axhspan(-2.5, 2.5, color=WONG["gray"], alpha=0.14, zorder=0,
+           label=r"Equivalence band ($\pm 2.5$ pp)")
+
+# Fogo: line + CI band (exclude k=200 marker from solid circles; plot open diamond at k=200)
 fg_y  = np.array([FOGO_K6[k] for k in KAPPAS])
 fg_lo = np.array([FOGO_LO[k] for k in KAPPAS])
 fg_hi = np.array([FOGO_HI[k] for k in KAPPAS])
 ax.fill_between(xk, fg_lo, fg_hi, color=C_FOGO, alpha=ALPHA_BAND)
-ax.plot(xk, fg_y, color=C_FOGO, lw=2.0, marker="o", ms=6,
-        label="Fogo (95% CI)")
+ax.plot(xk, fg_y, color=C_FOGO, lw=2.0, zorder=5)
+xk_fg_non200 = [k for k in KAPPAS if k != 200]
+fg_y_non200  = [FOGO_K6[k] for k in xk_fg_non200]
+ax.plot(xk_fg_non200, fg_y_non200, color=C_FOGO, marker="o", mec="white", mew=0.8,
+        ms=7.0, ls="", zorder=6, label="Fogo (95% CI; open diamond: CI $\\ni 0$)")
+ax.plot([200], [FOGO_K6[200]], color=C_FOGO, marker="D", mfc="white",
+        mec=C_FOGO, mew=1.6, ms=7.0, ls="", zorder=6)
 
-# Santiago S-T: line + descriptive CI band
+# Santiago S-T: line + descriptive CI band (open squares)
 st_y = np.array([st_k6[k] for k in KAPPAS])
 ax.fill_between(xk, ST_LO, ST_HI, color=C_ST, alpha=ALPHA_BAND)
-ax.plot(xk, st_y, color=C_ST, lw=1.4, marker="s", ms=6,
-        label="Santiago S-T (descriptive CI)")
+ax.plot(xk, st_y, color=C_ST, lw=1.5, marker="s", mfc="white", mec=C_ST,
+        mew=1.5, ms=6.5, zorder=4, label="Santiago S-T (descriptive CI)")
 
-# Santiago S-N: line + descriptive CI band
+# Santiago S-N: line + descriptive CI band (open triangles)
 sn_y = np.array([sn_k6[k] for k in KAPPAS])
 ax.fill_between(xk, SN_LO, SN_HI, color=C_SN, alpha=ALPHA_BAND)
-ax.plot(xk, sn_y, color=C_SN, lw=1.4, marker="^", ms=6,
-        label="Santiago S-N (descriptive CI)")
+ax.plot(xk, sn_y, color=C_SN, lw=1.5, marker="^", mfc="white", mec=C_SN,
+        mew=1.5, ms=6.5, zorder=4, label="Santiago S-N (descriptive CI)")
 
 # y=0 reference
 ax.axhline(0, color="black", lw=0.8, ls="--", alpha=0.4, zorder=0)
 
-# ── kappa=inf separate markers ─────────────────────────────────────────────────
+# ── kappa=inf separate crosses (offset horizontally so Fogo=0 and ST=0 stay visible) ──
 ax.axvline(1250, color=WONG["gray"], lw=0.7, ls=":", alpha=0.7)
-ax.plot(x_inf, FOGO_INF, color=C_FOGO, marker="o", ms=6, ls="", clip_on=False)
-ax.plot(x_inf, st_inf,   color=C_ST,   marker="s", ms=7, ls="", clip_on=False)
-ax.plot(x_inf, sn_inf,   color=C_SN,   marker="^", ms=7, ls="", clip_on=False)
+ax.plot(x_inf * 0.94, FOGO_INF, color=C_FOGO, marker="+", ms=8.5, mew=2.0,
+        ls="", clip_on=False, zorder=5)
+ax.plot(x_inf * 1.06, st_inf,   color=C_ST,   marker="x", ms=7.5, mew=1.8,
+        ls="", clip_on=False, zorder=5)
+ax.plot(x_inf,        sn_inf,   color=C_SN,   marker="x", ms=7.5, mew=1.8,
+        ls="", clip_on=False, zorder=5)
 
-# inf label
-ylo = ax.get_ylim()[0]
-ax.text(x_inf, ylo - 2, u"\u03ba\u202f=\u202f\u221e",
-        ha="center", va="top", fontsize=10, color=WONG["gray"])
+# Dummy legend handle for kappa -> inf crosses
+ax.plot([], [], color="#333333", marker="+", ms=7.5, mew=1.8, ls="",
+        label=r"$\kappa \to \infty$ (Fogo: $+$; Santiago: $\times$)")
 
 # ── Axes ───────────────────────────────────────────────────────────────────────
 ax.set_xscale("log")
-ax.set_xticks(KAPPAS)
-ax.get_xaxis().set_major_formatter(mticker.ScalarFormatter())
-ax.set_xlabel(r"$\kappa$ (penalty weight)")
-ax.set_ylabel("SAW\u2212TOPSIS contrast (pp)")
-ax.set_xlim(20, 1700)
+ax.set_xticks([*KAPPAS, x_inf])
+ax.set_xticklabels([str(k) for k in KAPPAS] + [r"$\infty$"])
+ax.tick_params(axis="both", labelsize=10)
+ax.set_xlabel(r"$\kappa$ (Dirichlet concentration)", fontsize=11, fontweight="bold")
+ax.set_ylabel("SAW\u2212TOPSIS contrast (pp)", fontsize=11, fontweight="bold")
+ax.set_xlim(20, 1750)
 ax.set_ylim(min(sn_y.min(), sn_inf) - 8, max(fg_hi.max(), st_y.max()) + 5)
 
 # ── Legend below ──────────────────────────────────────────────────────────────
-legend_below(ax, ncol=3, y_offset=-0.14)
+legend_below(ax, ncol=2, y_offset=-0.20)
 
 # ── Save ──────────────────────────────────────────────────────────────────────
 plt.tight_layout()
 savefig(fig, "fig_kappa_santiago")
+
+meta = {
+    "xlabel": "kappa (Dirichlet concentration)",
+    "ylabel": "SAW-TOPSIS contrast (pp)",
+    "equiv_band_pp": [-2.5, 2.5],
+    "series": {
+        "Fogo": {"marker": "o (filled) + D (open at k=200)", "inf_marker": "+", "inf_val": FOGO_INF},
+        "S-T": {"marker": "s (open)", "inf_marker": "x", "inf_val": st_inf},
+        "S-N": {"marker": "^ (open)", "inf_marker": "x", "inf_val": sn_inf},
+    },
+}
+(ROOT / "results" / "e7" / "fig_kappa_meta.json").write_text(
+    json.dumps(meta, indent=2), encoding="utf-8"
+)
 
 # Data summary
 print("\n  Data check:")

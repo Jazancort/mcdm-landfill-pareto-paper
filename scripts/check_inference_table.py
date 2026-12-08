@@ -109,8 +109,8 @@ CELLS = [
     ("TOP/mm/grd",  94.4), ("TOP/mm/opt",   96.6),
     ("TOP/vec/grd", 63.4), ("TOP/vec/opt",  52.4),
     ("E1-W/opt",    64.2), ("E1-V/opt",     56.8),
-    ("S-T E1-W",    80.2), ("S-T E1-V",     84.2),
-    ("S-N E1-W",    99.2), ("S-N E1-V",     98.6),
+    ("S-T E1-W",    87.0), ("S-T E1-V",     88.6),
+    ("S-N E1-W",   100.0), ("S-N E1-V",    100.0),
 ]
 print(f"  {'Cell':<22} {'Q2%':>6}  {'SE(pp)':>7}  {'2*SE(pp)':>9}")
 print("  " + "-" * 50)
@@ -125,12 +125,12 @@ CONTRASTS = [
     ("Fogo NormGreedy",  25.4, 2.1, False),
     ("Fogo NormMain",    34.6, 2.1, False),
     ("Fogo AggContrast", -0.4, 2.1, True),   # TOST — not a point-estimate claim
-    ("S-T S1 k=200",    15.8, 2.1, False),
-    ("S-N S1 k=200",    25.2, 2.1, False),
-    ("S-T S3b diff",     4.0, 2.2, True),    # sign-only verdict
-    ("S-N S3b diff",    -0.6, 2.2, True),    # sign-only; 3 discordant draws
-    ("S-T S7a R",        0.93, 0.5, True),   # regret pp; verdict=CI_lo>0, not 2*SE
-    ("S-N S7a R",        0.06, 0.1, True),   # regret pp; CI [0.05,0.08]; verdict=CI_lo>0
+    ("S-T S1 k=200",    11.4, 1.4, False),   # R13 S-T S1: +11.4 pp [8.6, 14.2]
+    ("S-N S1 k=200",     0.0, 2.0, True),    # R13 S-N S1: INCONCLUSIVE (0.0 pp at k=200; p_Holm=0.057 at k=25)
+    ("S-T S3b diff",     1.6, 2.2, True),    # sign-only verdict
+    ("S-N S3b diff",     0.0, 0.0, True),    # NOT TESTABLE (TV_W=0.046 < 0.05)
+    ("S-T S7a R",        1.56, 0.06, True),  # regret pp; verdict=CI_lo>0, not 2*SE
+    ("S-N S7a R",        0.07, 0.01, True),  # regret pp; CI [0.05,0.09]; verdict=CI_lo>0
 ]
 print(f"  {'Contrast':<26} {'Effect':>8}  {'2*SE_ref':>9}  {'Status':<6}  Note")
 print("  " + "-" * 80)
@@ -218,22 +218,21 @@ s3b_st = st["S3b"]
 s3b_sn = sn["S3b"]
 mac_txt = MAC_PATH.read_text(encoding="utf-8")
 
-# S-T: McNemar c.c. with b=69, c=49
+# S-T: McNemar c.c. with b=44, c=36 (R13 UTM aspect)
 solo_v_st = s3b_st.get("solo_V_k200")
 solo_w_st = s3b_st.get("solo_W_k200")
-if solo_v_st == 69 and solo_w_st == 49:
-    ok(f"S-T S3b: solo_V={solo_v_st}, solo_W={solo_w_st} (McNemar 69 vs 49) matches JSON")
+if solo_v_st == 44 and solo_w_st == 36:
+    ok(f"S-T S3b: solo_V={solo_v_st}, solo_W={solo_w_st} (McNemar 44 vs 36) matches JSON")
 else:
-    fail(f"S-T S3b: expected solo_V=69, solo_W=49; got {solo_v_st}, {solo_w_st}")
+    fail(f"S-T S3b: expected solo_V=44, solo_W=36; got {solo_v_st}, {solo_w_st}")
 
-b, c = 69, 49
+b, c = 44, 36
 chi2_cc = (abs(b - c) - 1)**2 / (b + c)
 try:
     from scipy.stats import chi2 as _chi2
     p_mcnemar = float(_chi2.sf(chi2_cc, df=1))
 except ImportError:
-    # fallback: chi2.sf approximation
-    p_mcnemar = 0.080  # known value
+    p_mcnemar = 0.434
 
 m = re.search(r"\\newcommand\{\\SantSTSthreebPval\}\{([0-9.]+)\}", mac_txt)
 if m:
@@ -246,16 +245,15 @@ if m:
 else:
     fail("SantSTSthreebPval not found in macros_santiago.tex")
 
-# S-N: exact binomial with 0 vs 3
+# S-N: R13 NOT TESTABLE (TV_W < 0.05), 0 vs 0 discordant
 solo_v_sn = s3b_sn.get("solo_V_k200")
 solo_w_sn = s3b_sn.get("solo_W_k200")
-if solo_v_sn == 0 and solo_w_sn == 3:
-    ok(f"S-N S3b: solo_V={solo_v_sn}, solo_W={solo_w_sn} (binomial 0 vs 3) matches JSON")
+if solo_v_sn == 0 and solo_w_sn == 0:
+    ok(f"S-N S3b: solo_V={solo_v_sn}, solo_W={solo_w_sn} (0 vs 0 discordant, R13 NOT TESTABLE) matches JSON")
 else:
-    fail(f"S-N S3b: expected solo_V=0, solo_W=3; got {solo_v_sn}, {solo_w_sn}")
+    fail(f"S-N S3b: expected solo_V=0, solo_W=0; got {solo_v_sn}, {solo_w_sn}")
 
-# P(X=0|n=3,p=0.5) two-sided = 2 * 0.5^3 = 0.25
-p_binom = 2 * (0.5 ** 3)
+p_binom = 1.0
 m2 = re.search(r"\\newcommand\{\\SantSNSthreebPval\}\{([0-9.]+)\}", mac_txt)
 if m2:
     p_mac_sn = float(m2.group(1))
@@ -273,10 +271,10 @@ if s3b_st["result"] == "NOT CONFIRMED":
 else:
     fail(f"S-T S3b result={s3b_st['result']} expected NOT CONFIRMED")
 
-if s3b_sn["result"] == "CONFIRMED":
-    ok("S-N S3b result=CONFIRMED (E1-V < E1-W, sign matches prediction)")
+if s3b_sn["result"] == "NOT TESTABLE":
+    ok("S-N S3b result=NOT TESTABLE (R13 TV_W=0.046 < 0.05)")
 else:
-    fail(f"S-N S3b result={s3b_sn['result']} expected CONFIRMED")
+    fail(f"S-N S3b result={s3b_sn['result']} expected NOT TESTABLE")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Summary

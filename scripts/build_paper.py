@@ -128,8 +128,14 @@ def main():
     _run(pdflatex + ["suppl_wrapper.tex"], cwd=BUILD)
     _run(pdflatex + ["suppl_wrapper.tex"], cwd=BUILD)  # extra pass for outlines
 
-    print("[4/4] latexmk main.tex (full run, reads suppl_wrapper.aux) ...")
-    _run(latexmk + ["main.tex"], cwd=BUILD)
+    if shutil.which("perl"):
+        print("[4/4] latexmk main.tex (full run, reads suppl_wrapper.aux) ...")
+        _run(latexmk + ["main.tex"], cwd=BUILD)
+    else:
+        print("[4/4] perl not found; running pdflatex x2 + suppl_wrapper ...")
+        _run(pdflatex + ["main.tex"], cwd=BUILD)
+        _run(pdflatex + ["main.tex"], cwd=BUILD)
+        _run(pdflatex + ["suppl_wrapper.tex"], cwd=BUILD)
 
     # -- 3. Copy outputs back into source tree -----------------------------------
     for f in ["main.pdf", "main.bbl", "main.log",

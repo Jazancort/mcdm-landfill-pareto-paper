@@ -2,6 +2,24 @@
 
 All notable changes to the replication package are documented here.
 
+## [v2.0] - 2026-12-08
+
+### Added
+- Full *Omega* (Elsevier) manuscript (`main.tex` + `santiago.tex`) and companion Supplementary Material (`suppl_wrapper.tex` + `supplementary.tex`) compiled cleanly with `pdflatex` + `bibtex`.
+- High-cardinality MILP extensions ($k \in \{5, 10\}$, Experiment E8: `run_milp_benchmark.py`) validating Benson efficiency and minimax-gap bounds.
+- Stochastic extensions for VIKOR ($v \in \{0.25, 0.50, 0.75\}$) and continuous PROMETHEE II (Type V indifference/preference thresholds).
+- Symmetric Convention B sensitivity diagnostics across Fogo and Santiago (`G_1 \cup G_2` complementation vs. uniform pre-norm benefit orientation; `scripts/run_santiago_convb_diag.py`).
+- Santiago Island replication across S-T ($N = 601$, Fogo transfer) and S-N ($N = 178$, 12 active criteria, Cabral 2012 model), exploratory S-T exclusion sensitivity (`N = 362`), UTM aspect projection check, continuous additive $\varepsilon$-dominance shortfall, and ideal/nadir Pareto range sensitivity.
+- Complete verification harness (`scripts/run_checks.py`, 17 automated audit scripts) covering data SHA-256 integrity, macro provenance (`results/macros_provenance.csv`), British terminology, numeric literal auditing, Crossref reference validation, and PDF text/float checks.
+- Publication-grade figures: minimal vector workflow diagram (`fig_workflow`), slope-weights chart (`fig_F1_slope_weights`), Pareto frontier projection (`fig_F3_pareto`), topographic Fogo DEM relief map with Cabo Verde inset (`fig_F4_map`), binary amplitude analysis (`fig_F5_binary_amplitude`), $\kappa$-sensitivity plot (`fig_kappa_santiago`), and graphical abstract (`fig_graphical_abstract`).
+
+### Changed
+- Aligned Zenodo, CITATION, README, Makefile, Cover Letter, Declaration of generative AI, Funding, and Acknowledgements metadata to release `v2.0` (`2026-12-08`).
+- Configured `.gitattributes` `export-ignore` patterns so release archives exclude internal planning, draft, and diagnostic directories.
+- Removed duplicate legacy `paper/manuscript/Makefile` and `paper/figs/final/` artifacts, leaving `figures/` as the single canonical output directory.
+
+---
+
 ## [v1.1] - 2026-10-28
 
 ### Added
@@ -45,9 +63,9 @@ Initial public release. Contains:
 - Input data for Fogo Island (473 candidate sites).
 - Ten pre-registration documents.
 
-## Milestone: Santiago Phase 1 unblocked
+## Milestone: Santiago Phase 1 verification
 
-PRESPEC_SANTIAGO.md is included in the Zenodo archive (v1.1, 28 Oct 2026). The archive date constitutes an external pre-registration timestamp, predating any Santiago experimental run. Phase 1 may proceed.
+Pre-specification documents (`corpus/PRESPEC*.md`) are included with local git commit timestamps predating execution runs (described in the manuscript Section 8.1 as pre-specified rather than externally pre-registered).
 
 ## AHP eigendecomposition audit (point 1.2, 2026-10-29)
 
@@ -66,7 +84,7 @@ as the stated method, which matches the actual values.
 
 ## Errata (2026-11-10)
 
-**DEV-FOGO-E1B-001**: `RegretEoneBfracZero` corrected from 28% to 35.4%.
+**E1-B zero-regret draw fraction**: `RegretEoneBfracZero` corrected from 28% to 35.4%.
 The fraction of draws in which the E1-B/optimal portfolio equals the
 value-optimal portfolio t* was recomputed from the oracle CSV
 (`e1_oracle_per_draw.csv`, SHA=913396ce): 177/500 draws have trio==t*,
