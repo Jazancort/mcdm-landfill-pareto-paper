@@ -80,6 +80,13 @@ def check_pdf_must_fail() -> None:
         (r"18 distinct combinations", "NOVO-11: phantom 18-cell combination claim"),
         (r"well below the Fogo", "NOVO-07: inverted S-N vs Fogo S3a attainment wording"),
         (r"per-cell values in Table 7", "PDF-02 / 2c-2: S4 pointing to main Table 7"),
+        (r"100%\s+of\s+lossy\s+instances\s*\(\s*85/", "R15-P0-4: conflates 100% r_s<0 with 85/88 (96.6%) monotone ordering"),
+        (r"leaving\s+affine\s+proportionality\s+intact", "R15-P0-5: false claim that 473-site normalisation leaves affine proportionality intact"),
+        (r"favours\s+vector\s+by\s+[-\u2212]", "R15-P1-2: double-negative 'favours vector by -X pp'"),
+        (r"Andrade\s*\(2015\)", "R15-P1-8: manual 'Andrade (2015)' instead of BibTeX citation"),
+        (r"Grant\s+001", "R15-P1-17: 'Grant 001' instead of CAPES 'Finance Code 001'"),
+        (r"regardless\s+of\s+weight\s+dispersion", "R15-P0-2: circular unconditional min--max SAW recommendation"),
+        (r"Type\s+V\s+\(0,\s*1\.0\)", "R15-P1-19: PROMETHEE (0, 1.0) mislabelled Type V instead of Type III"),
     ]
     for pat, msg in banned_main:
         if re.search(pat, norm_main):
@@ -87,6 +94,20 @@ def check_pdf_must_fail() -> None:
             print(f"  [FAIL] {msg}")
         else:
             print(f"  [OK  ] absent in main.pdf: {pat}")
+
+    m_abs = re.search(r"Pre-specified predictions\s+(.*?)\s+1\.\s+Introduction", norm_main)
+    if not m_abs:
+        msg = "R15-P1-3: Could not locate Abstract text in main.pdf for word count"
+        FAILS.append(msg)
+        print(f"  [FAIL] {msg}")
+    else:
+        abs_words = len(m_abs.group(1).strip().split())
+        if abs_words < 50 or abs_words > 250:
+            msg = f"R15-P1-3: Abstract word count in main.pdf is {abs_words} (expected 50..250)"
+            FAILS.append(msg)
+            print(f"  [FAIL] {msg}")
+        else:
+            print(f"  [OK  ] main.pdf Abstract word count: {abs_words} (<= 250)")
 
     # Check figures PDFs directly
     for fig_pdf in sorted(FIG_DIR.glob("*.pdf")):
@@ -118,6 +139,7 @@ def check_pdf_must_fail() -> None:
             (r"\bDEV-", "R15-CHK-01: internal DEV- code leaked in suppl_wrapper.pdf"),
             (r"contingency C-|\bC-[1-9]\b", "R15-CHK-01: internal contingency code C-n in suppl_wrapper.pdf"),
             (r"\u00a1", "R15-CHK-01: OT1 '<' rendered as inverted exclamation in suppl_wrapper.pdf"),
+            (r"Type\s+V\s+\(0,\s*1\.0\)", "R15-P1-19: PROMETHEE (0, 1.0) mislabelled Type V instead of Type III in suppl_wrapper.pdf"),
         ]
         for pat, msg in banned_suppl:
             if re.search(pat, stxt, re.IGNORECASE if "pre-regist" in pat else 0):

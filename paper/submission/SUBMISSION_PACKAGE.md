@@ -39,7 +39,7 @@ Texto exato para o campo de *Highlights* no portal (máximo medido `78` caracter
 * **ORCID:** `0000-0003-2866-5445` (validado em `check_consistency.py`).
 * **Conflito de interesses:** nenhum interesse financeiro ou pessoal concorrente declarado.
 * **IA generativa (texto idêntico ao padrão V!RUS / Elsevier adotado em `main.tex`):** "The author used the Claude assistant (Anthropic), Gemini (Google), and Kiro CLI (Amazon Web Services) as support tools for structural organization, grammatical review, and language editing. The formulation of arguments, the construction of the framework, the selection and interpretation of sources, and the final writing are entirely the responsibility of the author. The use of AI did not include direct text generation for publication nor image generation."
-* **Financiamento:** CAPES Grant `001`; CNPq Grant `409001/2024-4` (INCT IAmazônia, `inctiamazonia.org.br`); sem declaração de cobertura de APC.
+* **Financiamento:** CAPES (`Finance Code 001`); CNPq Grant `409001/2024-4` (INCT IAmazônia, `inctiamazonia.org.br`); sem declaração de cobertura de APC.
 * **Agradecimentos:** CCAD/UFPA (`www.ccad.ufpa.br`) pelo suporte institucional e Grupo de Pesquisa GM²SC (Gradiente de Modelagem Matemática e Simulação Computacional, `sites.google.com/ifpa.edu.br/gm2sc1`, IFPA Campus Ananindeua, Prof. Dr. Denis Carlos Lima Costa, Grupo CNPq `244943`) pelo apoio colaborativo.
 
 ## 6. Revisores Sugeridos (`11-6`)

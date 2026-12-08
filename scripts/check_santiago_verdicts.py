@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """check_santiago_verdicts.py — Verify macro verdicts match JSON and DEV-SANT coverage.
 
-Two checks:
+Two checks -> Three checks:
   §1  Macro verdicts in macros_santiago.tex match santiago_predictions_v2.json
   §2  Every DEV-SANT-*.md in corpus/deviations/ appears in supplementary.tex tab:sant-dev
+  §3  Prediction testability flags match PRESPEC_SANTIAGO.md §6 gates
 
 Exit 0 = all pass.  Exit 1 = failures found.
 
@@ -116,6 +117,86 @@ def check_dev_coverage():
     return fails
 
 # ─────────────────────────────────────────────────────────────────────────────
+# §3  PRESPEC_SANTIAGO.md §6 testability-gate verification
+# ─────────────────────────────────────────────────────────────────────────────
+
+PRESPEC_SANT_PATH = ROOT / "paper" / "docs" / "prespec" / "PRESPEC_SANTIAGO.md"
+
+
+def _load_macro_floats():
+    text = MACROS_PATH.read_text(encoding="utf-8")
+    pat = re.compile(r"\\newcommand\{\\([A-Za-z0-9]+)\}\{([+-]?[0-9]+(?:\.[0-9]+)?)\}")
+    return {m.group(1): float(m.group(2)) for m in pat.finditer(text)}
+
+
+def check_prespec_testability_gates():
+    fails = []
+    if not PRESPEC_SANT_PATH.exists():
+        return [f"  MISSING {PRESPEC_SANT_PATH}"]
+
+    prespec = PRESPEC_SANT_PATH.read_text(encoding="utf-8")
+    # Verify exact §6 table rows in PRESPEC_SANTIAGO.md match expected rules
+    expected_rules = {
+        "S1":  "TV(vec)",
+        "S2":  "TV_W(vec)",
+        "S3a": "TV_W(vec)",
+        "S3b": "TV_W(vec)",
+        "S5":  "point-mass share",
+        "S6":  "TV_W(vec)",
+        "S7a": "TV_B(vec)",
+        "S7b": "TV_B(vec)",
+    }
+    for pid, required_tok in expected_rules.items():
+        m = re.search(rf"^\|\s*{re.escape(pid)}\s*\|([^|\n]+)\|([^|\n]+)\|", prespec, re.M)
+        if not m:
+            fails.append(f"  PRESPEC §6 row missing for {pid}")
+            continue
+        gate_col = m.group(2)
+        if required_tok not in gate_col:
+            fails.append(f"  PRESPEC §6 {pid} expected gate containing {required_tok!r}, got {gate_col!r}")
+        if pid in ("S3b", "S7b") and ("TV_W(vec)" not in gate_col or "TV_B(vec)" not in gate_col):
+            fails.append(f"  PRESPEC §6 {pid} must require BOTH TV_W(vec) and TV_B(vec), got {gate_col!r}")
+
+    data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+    mf = _load_macro_floats()
+    tv_thresh = mf.get("SantTVBThresh", 0.05)
+    pm_thresh = mf.get("SantSfiveThresh", 0.5)
+
+    for branch_key, prefix in [("S-T", "SantST"), ("S-N", "SantSN")]:
+        tv = mf[f"{prefix}TV"]
+        tv_b = mf[f"{prefix}TVB"]
+        tv_w = mf[f"{prefix}TVW"]
+        pm = mf[f"{prefix}SfivePerm"]
+        gate_pass = {
+            "S1":  tv >= tv_thresh,
+            "S2":  tv_w >= tv_thresh,
+            "S3a": tv_w >= tv_thresh,
+            "S3b": (tv_w >= tv_thresh) and (tv_b >= tv_thresh),
+            "S5":  pm < pm_thresh,
+            "S6":  tv_w >= tv_thresh,
+            "S7a": tv_b >= tv_thresh,
+            "S7b": (tv_b >= tv_thresh) and (tv_w >= tv_thresh),
+        }
+        for pred in data[branch_key]["predictions"]:
+            pid = pred["prediction"]
+            if pid not in gate_pass:
+                continue
+            exp_testable = gate_pass[pid]
+            got_testable = bool(pred.get("testable", pred["result"] != "NOT TESTABLE"))
+            if got_testable != exp_testable:
+                fails.append(
+                    f"  PRESPEC gate mismatch ({branch_key} {pid}): "
+                    f"expected testable={exp_testable}, got {got_testable} (result={pred['result']!r})"
+                )
+            if (pred["result"] == "NOT TESTABLE") != (not exp_testable):
+                fails.append(
+                    f"  PRESPEC result mismatch ({branch_key} {pid}): "
+                    f"expected NOT TESTABLE iff testable=False, got result={pred['result']!r}"
+                )
+
+    return fails
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Main
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -146,6 +227,18 @@ def main():
         all_fails.extend(f2)
     else:
         print("  OK — all DEV-SANT-*.md covered in tab:sant-dev")
+
+    print()
+    print(SEP)
+    print("S3  PRESPEC_SANTIAGO.md §6 testability-gate verification")
+    print(SEP)
+    f3 = check_prespec_testability_gates()
+    if f3:
+        for msg in f3:
+            print(msg)
+        all_fails.extend(f3)
+    else:
+        print("  OK — all S1..S7b testability verdicts match PRESPEC_SANTIAGO.md §6 gates")
 
     print()
     print(SEP)

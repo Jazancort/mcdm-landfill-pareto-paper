@@ -95,7 +95,7 @@ C_SN   = WONG["green"]   # #009E73
 ALPHA_BAND = 0.15
 
 xk = np.array(KAPPAS)
-x_inf = 1500   # visual position for kappa=inf (right of separator)
+x_inf = 1850   # visual position for kappa=inf (right of separator)
 
 # ── Figure ─────────────────────────────────────────────────────────────────────
 fig, ax = plt.subplots(figsize=(COL2, 3.15))
@@ -133,7 +133,7 @@ ax.plot(xk, sn_y, color=C_SN, lw=1.5, marker="^", mfc="white", mec=C_SN,
 ax.axhline(0, color="black", lw=0.8, ls="--", alpha=0.4, zorder=0)
 
 # ── kappa=inf separate crosses (offset horizontally so Fogo=0 and ST=0 stay visible) ──
-ax.axvline(1250, color=WONG["gray"], lw=0.7, ls=":", alpha=0.7)
+ax.axvline(1350, color=WONG["gray"], lw=0.7, ls=":", alpha=0.7)
 ax.plot(x_inf * 0.94, FOGO_INF, color=C_FOGO, marker="+", ms=8.5, mew=2.0,
         ls="", clip_on=False, zorder=5)
 ax.plot(x_inf * 1.06, st_inf,   color=C_ST,   marker="x", ms=7.5, mew=1.8,
@@ -149,11 +149,12 @@ ax.plot([], [], color="#333333", marker="+", ms=7.5, mew=1.8, ls="",
 ax.set_xscale("log")
 ax.set_xticks([*KAPPAS, x_inf])
 ax.set_xticklabels([str(k) for k in KAPPAS] + [r"$\infty$"])
+ax.set_yticks([-10, 0, 10, 20, 30])
 ax.tick_params(axis="both", labelsize=10)
 ax.set_xlabel(r"$\kappa$ (Dirichlet concentration)", fontsize=11, fontweight="bold")
 ax.set_ylabel("SAW\u2212TOPSIS contrast (pp)", fontsize=11, fontweight="bold")
-ax.set_xlim(20, 1750)
-ax.set_ylim(min(sn_y.min(), sn_inf) - 8, max(fg_hi.max(), st_y.max()) + 5)
+ax.set_xlim(18, 2350)
+ax.set_ylim(min(fg_lo.min(), SN_LO.min(), sn_inf) - 3.5, max(fg_hi.max(), st_y.max()) + 4.5)
 
 # ── Legend below ──────────────────────────────────────────────────────────────
 legend_below(ax, ncol=2, y_offset=-0.20)

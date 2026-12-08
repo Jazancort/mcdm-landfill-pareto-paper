@@ -7,14 +7,15 @@ All notable changes to the replication package are documented here.
 ### Added
 - Full *Omega* (Elsevier) manuscript (`main.tex` + `santiago.tex`) and companion Supplementary Material (`suppl_wrapper.tex` + `supplementary.tex`) compiled cleanly with `pdflatex` + `bibtex`.
 - High-cardinality MILP extensions ($k \in \{5, 10\}$, Experiment E8: `run_milp_benchmark.py`) validating Benson efficiency and minimax-gap bounds.
-- Stochastic extensions for VIKOR ($v \in \{0.25, 0.50, 0.75\}$) and continuous PROMETHEE II (Type V indifference/preference thresholds).
+- Stochastic extensions for VIKOR ($v \in \{0.25, 0.50, 0.75\}$) and continuous linear PROMETHEE II (Types III and V indifference/preference thresholds).
 - Symmetric Convention B sensitivity diagnostics across Fogo and Santiago (`G_1 \cup G_2` complementation vs. uniform pre-norm benefit orientation; `scripts/run_santiago_convb_diag.py`).
 - Santiago Island replication across S-T ($N = 601$, Fogo transfer) and S-N ($N = 178$, 12 active criteria, Cabral 2012 model), exploratory S-T exclusion sensitivity (`N = 362`), UTM aspect projection check, continuous additive $\varepsilon$-dominance shortfall, and ideal/nadir Pareto range sensitivity.
 - Complete verification harness (`scripts/run_checks.py`, 17 automated audit scripts) covering data SHA-256 integrity, macro provenance (`results/macros_provenance.csv`), British terminology, numeric literal auditing, Crossref reference validation, and PDF text/float checks.
-- Publication-grade figures: minimal vector workflow diagram (`fig_workflow`), slope-weights chart (`fig_F1_slope_weights`), Pareto frontier projection (`fig_F3_pareto`), topographic Fogo DEM relief map with Cabo Verde inset (`fig_F4_map`), binary amplitude analysis (`fig_F5_binary_amplitude`), $\kappa$-sensitivity plot (`fig_kappa_santiago`), and graphical abstract (`fig_graphical_abstract`).
+- Publication-grade figures: minimal vector workflow diagram (`fig_workflow`), slope-weights chart (`fig_F1_slope_weights`), Pareto frontier projection (`fig_F3_pareto`), topographic Fogo DEM relief map with Cabo Verde inset (`fig_F4_map`), binary amplitude analysis (`fig_F5_binary_amplitude`), $\kappa$-sensitivity plot (`fig_kappa_santiago`), and graphical abstract (`fig_graphical_abstract`), with overlap-free label placement and negative y-ticks on the $\kappa$ sweep.
+- Expanded `scripts/check_pdf_text.py` regression guards and added `PRESPEC_SANTIAGO.md` §6 testability-gate verification in `scripts/check_santiago_verdicts.py`.
 
 ### Changed
-- Aligned Zenodo, CITATION, README, Makefile, Cover Letter, Declaration of generative AI, Funding, and Acknowledgements metadata to release `v2.0` (`2026-12-08`).
+- Aligned Zenodo, CITATION, README, Makefile, Cover Letter, Declaration of generative AI, CAPES Finance Code 001 Funding, and Acknowledgements metadata to release `v2.0` (`2026-12-08`).
 - Configured `.gitattributes` `export-ignore` patterns so release archives exclude internal planning, draft, and diagnostic directories.
 - Removed duplicate legacy `paper/manuscript/Makefile` and `paper/figs/final/` artifacts, leaving `figures/` as the single canonical output directory.
 

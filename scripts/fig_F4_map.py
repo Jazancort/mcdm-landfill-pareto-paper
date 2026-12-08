@@ -258,28 +258,43 @@ for s in bcs:
 
 # 6. Main settlements
 settlements = {
-    "São Filipe": (14.897, -24.496, "right", "center", -0.010, 0.000),
-    "Mosteiros": (15.039, -24.335, "left", "bottom", 0.008, 0.006),
-    "Sta. Catarina": (14.881, -24.284, "right", "bottom", -0.008, 0.005),
+    "São Filipe": (14.897, -24.496, "right", "center", -0.010, 0.000, False),
+    "Mosteiros": (15.039, -24.335, "left", "bottom", 0.008, 0.006, False),
+    "Sta. Catarina": (14.881, -24.284, "left", "center", 0.078, -0.004, True),
 }
-for name, (lat_s, lon_s, ha_s, va_s, dx_t, dy_t) in settlements.items():
+for name, (lat_s, lon_s, ha_s, va_s, dx_t, dy_t, use_leader) in settlements.items():
     ax.plot(lon_s, lat_s, "s", color="#111827", ms=5.0, zorder=7, markeredgewidth=0.6, markeredgecolor="white")
-    ax.text(
-        lon_s + dx_t,
-        lat_s + dy_t,
-        name,
-        fontsize=8.8,
-        color="#111827",
-        ha=ha_s,
-        va=va_s,
-        style="italic",
-        zorder=8,
-        path_effects=halo,
-    )
+    if use_leader:
+        ax.annotate(
+            name,
+            xy=(lon_s, lat_s),
+            xytext=(lon_s + dx_t, lat_s + dy_t),
+            fontsize=8.8,
+            color="#111827",
+            ha=ha_s,
+            va=va_s,
+            style="italic",
+            zorder=8,
+            path_effects=halo,
+            arrowprops=dict(arrowstyle="-", color="#475569", lw=0.75, shrinkA=1, shrinkB=3),
+        )
+    else:
+        ax.text(
+            lon_s + dx_t,
+            lat_s + dy_t,
+            name,
+            fontsize=8.8,
+            color="#111827",
+            ha=ha_s,
+            va=va_s,
+            style="italic",
+            zorder=8,
+            path_effects=halo,
+        )
 
-# 7. Extent, aspect & graticule (generous margin so 10 km circles never clip)
+# 7. Extent, aspect & graticule (generous margin so 10 km circles and labels never clip)
 x_min = -24.64
-x_max = -24.14
+x_max = -24.10
 y_min = 14.70
 y_max = 15.13
 ax.set_aspect(1.0 / lon_scale)
@@ -329,7 +344,7 @@ for sp in ax_ins.spines.values():
 
 ax_ins.text(-25.52, 17.42, "Cabo Verde", fontsize=7.5, fontweight="bold", color="#1E293B", va="top")
 ax_ins.text(-24.42, 15.16, "Fogo", fontsize=7.0, fontweight="bold", color=C_PORT, ha="center")
-ax_ins.text(-23.45, 15.28, "Santiago", fontsize=6.5, color="#475569", ha="center")
+ax_ins.text(-23.58, 14.70, "Santiago", fontsize=6.5, color="#475569", ha="center", va="center")
 
 # 9. North arrow (top-right inside frame)
 ax.annotate(

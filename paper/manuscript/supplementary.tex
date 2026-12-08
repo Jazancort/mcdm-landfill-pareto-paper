@@ -250,9 +250,9 @@ threshold ($\EsixPtwoPreregPctZinf\%$), whereas continuous families did not
 $\EsixPtwoPreregPctUnif\%$ uniform) because $27$--$40\%$ of continuous instances
 suffered zero loss at every $\mathrm{TV}_W$ level. Conditionally among
 informative instances (excluding uninformative zero-loss instances), $r_s<0$ held
-in $100\%$ per family; under the post hoc monotone ordering criterion
-($L\ge F\ge H$ with $H<L$, one-sided Poisson-binomial amendment),
-\EsixPtwoMonoAll{} of \EsixPtwoLossyNAll{} informative instances satisfied the
+in $100\%$ of lossy instances per family; under the stricter monotone ordering
+criterion ($L\ge F\ge H$ with $H<L$, one-sided Poisson-binomial amendment),
+\EsixPtwoMonoAll{} of \EsixPtwoLossyNAll{} lossy instances ($96.6\%$) satisfied the
 ordering (two three-way ties and one reversal counted as failures;
 $\EsixPtwoPAll$).
 
@@ -1728,10 +1728,10 @@ $R_{\mathrm{PF}}$ can exceed $100\%$ if a dominated portfolio scores below
 $\min_{\mathcal{F}(w)}V_{\mathrm{mm}}$ (unused in any tested cell, which stay below $17\%$).
 
 Table~\ref{tab:ideal-nadir-supp} shows that re-scaling preserves all $R$
-rankings across all three instances, while reversing the $Q_3$ ordering
-of TOPSIS/vec optimal vs.\ greedy on both Fogo ($\IdNadFogoTOPvecOptQthreeT\to\IdNadFogoTOPvecOptQthreePF$\,pp
+rankings across all three instances, reverses the $Q_3$ ordering
+of TOPSIS/vec optimal vs.\ greedy on Fogo ($\IdNadFogoTOPvecOptQthreeT\to\IdNadFogoTOPvecOptQthreePF$\,pp
 optimal vs.\ $\IdNadFogoTOPvecGrdQthreeT\to\IdNadFogoTOPvecGrdQthreePF$\,pp
-greedy) and Santiago~S-T ($1.17\to 1.84$\,pp vs.\ $1.17\to 1.83$\,pp), because
+greedy), and keeps Santiago~S-T nearly tied ($\IdNadSTTOPvecOptQthreeT\to\IdNadSTTOPvecOptQthreePF$\,pp vs.\ $\IdNadSTTOPvecGrdQthreeT\to\IdNadSTTOPvecGrdQthreePF$\,pp), because
 the three objective ranges compress unevenly ($F_1$ compresses
 $\FogoStretchFone\times$ on Fogo and $2.73\times$ on S-T vs.\ $1.28\times$--$1.31\times$ on $F_2$).
 
@@ -1757,8 +1757,8 @@ SAW    & vec, grd & \IdNadFogoSAWvecGrdQthreeT & \IdNadFogoSAWvecGrdQthreePF & \
 SAW    & vec, opt & \IdNadFogoSAWvecOptQthreeT & \IdNadFogoSAWvecOptQthreePF & \IdNadFogoSAWvecOptRT & \IdNadFogoSAWvecOptRPF & 0.05 & 0.07 & 2.65 & 5.76 & 0.00 & 0.00 & 0.25 & 0.29 \\
 TOPSIS & mm, grd  & \IdNadFogoTOPmmGrdQthreeT & \IdNadFogoTOPmmGrdQthreePF & \IdNadFogoTOPmmGrdRT & \IdNadFogoTOPmmGrdRPF & 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\
 TOPSIS & mm, opt  & \IdNadFogoTOPmmOptQthreeT & \IdNadFogoTOPmmOptQthreePF & \IdNadFogoTOPmmOptRT & \IdNadFogoTOPmmOptRPF & 0.03 & 0.05 & 2.42 & 5.36 & 0.00 & 0.00 & 0.06 & 0.07 \\
-TOPSIS & vec, grd & \textbf{\IdNadFogoTOPvecGrdQthreeT} & \textbf{\IdNadFogoTOPvecGrdQthreePF} & \IdNadFogoTOPvecGrdRT & \IdNadFogoTOPvecGrdRPF & \textbf{1.17} & \textbf{1.83} & 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\
-TOPSIS & vec, opt & \textbf{\IdNadFogoTOPvecOptQthreeT} & \textbf{\IdNadFogoTOPvecOptQthreePF} & \IdNadFogoTOPvecOptRT & \IdNadFogoTOPvecOptRPF & \textbf{1.17} & \textbf{1.84} & 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\
+TOPSIS & vec, grd & \textbf{\IdNadFogoTOPvecGrdQthreeT} & \textbf{\IdNadFogoTOPvecGrdQthreePF} & \IdNadFogoTOPvecGrdRT & \IdNadFogoTOPvecGrdRPF & \IdNadSTTOPvecGrdQthreeT & \IdNadSTTOPvecGrdQthreePF & 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\
+TOPSIS & vec, opt & \textbf{\IdNadFogoTOPvecOptQthreeT} & \textbf{\IdNadFogoTOPvecOptQthreePF} & \IdNadFogoTOPvecOptRT & \IdNadFogoTOPvecOptRPF & \IdNadSTTOPvecOptQthreeT & \IdNadSTTOPvecOptQthreePF & 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -1774,7 +1774,7 @@ $\VikGrdKtwoQtwo\%$ vs.\ $\VikOptKtwoQtwo\%$ optimal (a statistically
 non-significant difference of $\VikAsmDiffKtwo$~pp, 95\% CI
 $[\VikAsmCILoKtwo,\,\VikAsmCIHiKtwo]$), consistent with exact 0--1 ILP
 minimising the compromise scalar $Q_i$ (equivalently maximising $1-Q_i$) more
-tightly toward individual regret $R_i$ than greedy scanning. Continuous PROMETHEE~II (Type~V linear preference) dips at
+tightly toward individual regret $R_i$ than greedy scanning. Continuous linear PROMETHEE~II (Type~V at $q>0$, Type~III at $q=0$) dips at
 narrow thresholds $(q,p)=(0.05,0.25)$ ($\PromMidGrd\%$ greedy / $\PromMidOpt\%$
 optimal) below Type~I usual ($\PromTypeOneGrd\%$ / $\PromTypeOneOpt\%$) because
 intermediate clipping flattens near-indifferent pairs before rising at
@@ -1802,13 +1802,13 @@ VIKOR ($\kappa=50$)  & $v=0.50$ & \VikGrdKfiftyQtwo & \VikOptKfiftyQtwo & $0.0$ 
 PROMETHEE II ($\kappa=200$) & Type~I $(0,0)$ & \PromTypeOneGrd & \PromTypeOneOpt & --- & --- & --- \\
 PROMETHEE II ($\kappa=200$) & Type~V $(0.05,0.25)$ & \PromMidGrd & \PromMidOpt & --- & --- & --- \\
 PROMETHEE II ($\kappa=200$) & Type~V $(0.05,0.50)$ & \PromGrdKtwoQtwo & \PromOptKtwoQtwo & $+\PromAsmDiffKtwo$ [$\PromAsmCILoKtwo,\,\PromAsmCIHiKtwo$] & \PromGrdKtwoR & \PromOptKtwoR \\
-PROMETHEE II ($\kappa=200$) & Type~V $(0,1.0)$ & \PromAffineGrd & \PromAffineOpt & --- & --- & --- \\
+PROMETHEE II ($\kappa=200$) & Type~III $(0,1.0)$ & \PromAffineGrd & \PromAffineOpt & --- & --- & --- \\
 PROMETHEE II ($\kappa=50$)  & Type~V $(0.05,0.50)$ & \PromGrdKfiftyQtwo & \PromOptKfiftyQtwo & $+10.8$ [$8.2,\,13.8$] & $2.36$ & $0.91$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:vikor-prom-supp} confirms that stochastic Type~V PROMETHEE~II
+Table~\ref{tab:vikor-prom-supp} confirms that stochastic linear PROMETHEE~II (Type~V for $q>0$, Type~III for $q=0$)
 approaches exact SAW/min--max equivalence as $p$ expands toward unity, whereas
 VIKOR trails SAW/min--max across all tested compromise weights. Under uniform
 pre-norm benefit orientation (Convention~B, $\kappa=200$; all criteria oriented

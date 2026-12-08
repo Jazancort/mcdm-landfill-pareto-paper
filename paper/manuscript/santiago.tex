@@ -5,15 +5,16 @@
 \label{sec:santiago}
 
 To test which Fogo findings depend on the instance rather than the method,
-\SantNumPred{} labelled items (fifteen distinct checks: deterministic checks
-S0/K1 and K2, plus thirteen empirical predictions/descriptors) were \prereg{}
-on Santiago Island under two models: S-T (Fogo model transferred) and S-N
-(independently elicited model from \citealp{Cabral2012}). Deterministic checks
-pass by construction; under Convention~A, min--max advantage (S1, K3, K4),
-within-group frontier loss (S3a), and value regret (S7a, S7b) replicate on
-S-T, whereas restoring S-N exclusion buffers lowers
-$\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$ (confirming S5 and S7a, leaving S1
-inconclusive, and rendering S2, S3a, S3b, S6, and S7b non-testable).
+\SantNumPred{} labelled items (16 labels: 3 deterministic labels representing
+2 distinct implementation checks, S0/K1 and K2; 10 directional empirical
+predictions; and 3 exploratory descriptors, S4, K5, and K6) were \prereg{}
+on two Santiago Island models: S-T (transferred from Fogo) and S-N
+(independently elicited from \citealp{Cabral2012}). Deterministic checks pass
+by construction. Under Convention~A, S-T replicates min--max leadership
+(S1, K3, K4), within-group frontier loss (S3a), and value regret (S7a, S7b).
+On S-N, restoring exclusion buffers yields $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$:
+this confirms S5 and S7a, leaves S1 inconclusive, and places S2, S3a, S3b, S6,
+and S7b outside the pre-specified testability window.
 
 % -----------------------------------------------------------------------
 \subsection{Study design and \preregdoc}
@@ -275,7 +276,7 @@ construction across all draws (Section~\ref{sec:santiago-design}).
 K3  & No $\kappa\in\{25,\ldots,1000\}$ with S1 CI entirely below~0
     & \S\ref{sec:kappa}
     & \MakeLowercase{\SantSTKthreeResult}: min CI lo $=\SantSTKthreeMinCIlo$\,pp (min hi $\SantSTKthreeMinCIhi$)
-    & \MakeLowercase{\SantSNKthreeResult}: min CI lo $=\SantSNKthreeMinCIlo$\,pp (min hi $\SantSNKthreeMinCIhi$) \\[2pt]
+    & \MakeLowercase{\SantSNKthreeResult}: min CI lo $=\SantSNKthreeMinCIlo$\,pp (min hi $\SantSNKthreeMinCIhi$, exact boundary tie) \\[2pt]
 %
 % K4: A5 §2 l.82-84 "S1 significantly positive after Holm at >=1 kappa"
 K4  & S1 significantly positive after Holm at $\ge1$ $\kappa$
@@ -325,7 +326,8 @@ min CI lower bound $\SantSTKthreeMinCIlo$\,pp), K4 achieves
 $p_\text{Holm}=\SantSTKfourHolmP$ ($B=\nboot$, minimum resolution floor $1/B$),
 and S3a is confirmed ($\SantSTSthreeaWloss$\,pp and $\SantSTSthreeaVloss$\,pp
 losses). On S-N ($\mathrm{TV}=\SantSNTV$, $\mathrm{TV}_W=\SantSNTVW$), K3 holds
-(min CI upper bound $0.0$\,pp, min CI lower bound $\SantSNKthreeMinCIlo$\,pp),
+(exact zero-tie boundary case: min CI upper bound $0.0$\,pp with $0$ draws entirely negative,
+min CI lower bound $\SantSNKthreeMinCIlo$\,pp),
 greedy SAW ties at $\kappa=200$ ($\SantSNSoneDiff$\,pp; Supplementary
 Table~\ref{tab:sant-s4}), and the $\kappa=25$ contrast (Supplementary
 Table~\ref{tab:sant-kappa}) gives $p_\text{Holm}=\SantSNKfourHolmP$, leaving
@@ -394,7 +396,9 @@ Fig.~\ref{fig:kappa}).
   (Fogo `$+$', S-T and S-N `$\times$'; Fogo, S-T, and S-N all lie at
   $0.0$\,pp and are horizontally separated for visibility; no CI, unconnected
   to curves).
-  Shaded bands: 95\% bootstrap CI ($B=\nboot$, percentile; Section~\ref{sec:kappa});
+  Shaded bands: 95\% bootstrap CI ($B=\nboot$, percentile; Section~\ref{sec:kappa};
+  whereas Table~\ref{tab:contrasts} at $\kappa=200$ uses $B=10{,}000$ resamples,
+  producing a $0.1$\,pp Monte Carlo difference);
   Santiago intervals and the directional trajectory of K6 are descriptive.
   Grey band: $\pm 2.5$\,pp ($\pm\eqmargin$) equivalence margin used for the
   Fogo TOST at $\kappa=200$ (Section~\ref{sec:factorial}).

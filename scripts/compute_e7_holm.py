@@ -184,6 +184,7 @@ def main() -> None:
         f"\\newcommand{{\\ESevenAggHolmSig}}{{{agg_holm_sig}}}",
         f"\\newcommand{{\\ESevenNormGrdHolmSig}}{{{norm_grd_holm_sig}}}",
         f"\\newcommand{{\\ESevenAsmMmTopHolmSig}}{{{asm_mm_top_holm_sig}}}",
+        f"\\newcommand{{\\ESevenAsmMmTopKtwoPraw}}{{{asm_mm_top_k200_p['p_raw']:.3f}}}",
         f"\\newcommand{{\\ESevenAsmMmTopKtwoPholm}}{{{asm_mm_top_k200_p['p_holm']:.3f}}}",
         f"\\newcommand{{\\ESevenAsmMmTopKtwoPglobal}}{{{asm_mm_top_k200_p['p_holm_global36']:.3f}}}",
         f"\\newcommand{{\\SantGlobalHolmTests}}{{{len(sant_family)}}}",

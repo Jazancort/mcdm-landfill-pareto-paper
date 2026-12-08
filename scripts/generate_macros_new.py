@@ -183,6 +183,7 @@ elif "NormSAWKthousand" not in existing:
     k1k_block = f"""
 % ── Per-operator greedy normalisation contrasts at kappa=1000 (from e7_raw.csv) ──
 \\newcommand{{\\NormSAWKthousand}}{{{saw1k_diff:+.1f}}}
+\\newcommand{{\\NormSAWKthousandAbs}}{{{abs(saw1k_diff):.1f}}}
 \\newcommand{{\\NormSAWKthousandSE}}{{{saw1k_se:.2f}}}
 \\newcommand{{\\NormTOPKthousand}}{{{top1k_diff:+.1f}}}
 """

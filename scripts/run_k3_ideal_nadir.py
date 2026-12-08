@@ -385,6 +385,16 @@ def main() -> None:
             f"\\newcommand{{\\IdNadFogo{label}RT}}{{{c['r_T_pp']:.2f}}}",
             f"\\newcommand{{\\IdNadFogo{label}RPF}}{{{c['r_PF_pp']:.2f}}}",
         ]
+    st = out["ST"]["cells"]
+    for cname, label in [
+        ("topsis_vector_greedy", "TOPvecGrd"),
+        ("topsis_vector_optimal", "TOPvecOpt"),
+    ]:
+        c = st[cname]
+        lines += [
+            f"\\newcommand{{\\IdNadST{label}QthreeT}}{{{c['q3_T_pp']:.2f}}}",
+            f"\\newcommand{{\\IdNadST{label}QthreePF}}{{{c['q3_PF_pp']:.2f}}}",
+        ]
     OUT_TEX.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2), flush=True)
 

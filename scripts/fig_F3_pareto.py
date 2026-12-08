@@ -60,9 +60,9 @@ for ax, (xi, yi, xlabel, ylabel), plbl in zip(axes, projections, panel_labels):
     # Non-overlapping method labels in panel (c) (F2 vs F3)
     if (xi, yi) == (1, 2):
         offsets = {
-            "SAW greedy":        (-0.032,  0.034, "right"),
+            "SAW greedy":        ( 0.022,  0.032, "left"),
             "SAW optimal":       ( 0.028, -0.002, "left"),
-            "TOPSIS-VN optimal": ( 0.026, -0.012, "left"),
+            "TOPSIS-VN optimal": (-0.026, -0.006, "right"),
             "TOPSIS-VN greedy":  (-0.020, -0.018, "right"),
             "VIKOR greedy":      (-0.024,  0.008, "right"),
             "TOPSIS-MM greedy":  (-0.018,  0.006, "right"),

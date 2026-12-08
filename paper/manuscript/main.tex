@@ -142,19 +142,16 @@ amplitudes are constant within each objective group. Empirically, under
 Convention~A against $\mathcal{F}_{\mathrm{mm}}$ on Fogo, pooled greedy
 normalisation favours min--max by $\NormSigMin$--$\NormSigMax$~pp whenever
 detectable ($\kappa\le400$; at $\kappa=1000$, SAW favours vector by
-$\NormSAWKthousand$~pp whereas TOPSIS favours min--max by
+$\NormSAWKthousandAbs$~pp whereas TOPSIS favours min--max by
 $\NormTOPKthousand$~pp), while the SAW--TOPSIS contrast reverses sign across
-exploratory dispersion ($\kappa=25$--$1000$) through TOST equivalence at
-$\kappa=200$ ($p=\TOSTp$). Under uniform pre-norm benefit orientation
-(Convention~B), vector SAW still loses efficiency on Fogo ($\ConvBCostSawVecOpt\%$
-optimal) and Santiago~S-T ($\SantSTConvBSawVecOpt\%$), whereas complementing all
-$G_1\cup G_2$ inputs before $L_2$ normalisation shifts both topologies to
-$\ConvBSawVecOpt\%$ and $\SantSTConvBGoneGtwoSawVecOpt\%$ by dampening
-\textit{perm} and \textit{rivers}. An intervention shows between-group distortion stays on the frontier at
-$\RegretEoneB$~pp value regret, whereas within-group distortion cuts
-attainment by $\EoneWloss$~pp. Santiago replications (S-T, S-N) reproduce
+$\kappa=25$--$1000$ through TOST equivalence at $\kappa=200$ ($p=\TOSTp$).
+Uniform pre-norm benefit orientation (Convention~B) does not eliminate
+vector loss on Fogo ($\ConvBCostSawVecOpt\%$ optimal) or Santiago~S-T
+($\SantSTConvBSawVecOpt\%$). An intervention isolates within-group distortion as
+the source of frontier loss ($\EoneWloss$~pp vs.\ $\RegretEoneB$~pp value regret
+from between-group distortion). Santiago replications (S-T, S-N) reproduce
 min--max leadership on S-T while showing assembly and aggregation reversals
-are instance-dependent; Benson-MILP extensions ($k\in\{5,10\}$) confirm that
+are instance-dependent; Benson-MILP extensions ($k\in\{5,10\}$) indicate that
 vector loss persists in larger portfolios.
 \end{abstract}
 
@@ -230,9 +227,9 @@ Four contributions follow:
     separating frontier loss from value regret, tested in a pre-specified
     intervention (Section~\ref{sec:e1}).
   \item Internal replication on two Santiago Island instances (S-T and S-N;
-    fifteen distinct pre-specified checks across sixteen labelled items: two
-    distinct deterministic sanity checks, with S0/K1 sharing one assertion,
-    plus thirteen empirical predictions/descriptors; Section~\ref{sec:santiago})
+    16 labels: 3 deterministic labels representing 2 distinct implementation checks
+    [S0/K1 and K2], 10 directional predictions, and 3 exploratory descriptors
+    [S4, K5, K6]; Section~\ref{sec:santiago})
     and high-cardinality Benson-efficiency and minimax-gap MILP extensions
     ($k\in\{5,10\}$; Section~\ref{sec:kappa}).
 \end{enumerate}
@@ -277,8 +274,8 @@ multi-objective MCDM method comparisons.
 
 Spatial separation originates in the $r$-separation and $p$-dispersion
 problems \citep{MoonChaudhry1984,Kuby1987,Current1990}, with clique-tightened
-MIP formulations in \citet{Erkut1989,Erkut1996} and network/undesirable
-reviews by \citet{Colebrook2007,Church2022,Marti2022}. Across 288
+MIP formulations in \citet{Erkut1996} and undesirable-facility and network
+reviews by \citet{Erkut1989,Colebrook2007,Church2022,Marti2022}. Across 288
 multi-objective location studies reviewed by \citet{Fugaro2026} and recent
 exact/metaheuristic dispersion models \citep{EiseltMarianov2014,Paul2017,Kinay2019,Oh2023,Gomez2022,Lu2023,Gomez2023},
 pairwise distance constraints are studied independently of MCDM
@@ -326,7 +323,7 @@ formalises next.
 \caption{Positioning of the present study relative to the closest lines of work.}
 \label{tab:closest}
 \centering\small
-\begin{tabular}{@{}p{3.2cm}p{3.3cm}ccccc@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.3cm}ccccc@{}}
 \toprule
 Line of work & Representative studies & Multi-site & Spatial & Exact Pareto & Norm./agg. & Closed-form \\
              &                        & portfolio  & $r$-sep. & benchmark    & factorial  & mechanism \\
@@ -598,9 +595,9 @@ on oriented weighted normalised matrices (TOPSIS closeness
 $C_i=d_i^-/(d_i^++d_i^-)$). VIKOR scores combine group utility $S_i$ and
 individual regret $R_i$ via compromise weight $v\in[0,1]$ ($v=0.50$ primary,
 parametric sweep $v\in\{0.25,0.75\}$), oriented as $1-Q_i$ so larger values
-are better; PROMETHEE~II compares Type~I (usual) criteria against Type~V
-linear preference thresholds $(q,p)$ across $(0.05,0.25)$, $(0.05,0.50)$,
-and $(0,1.0)$.
+are better; PROMETHEE~II compares Type~I (usual) criteria against
+Type~V ($q=0.05$, $p\in\{0.25,0.50\}$) and Type~III ($q=0$, $p=1.0$) linear
+preference thresholds.
 
 \subsection{Portfolio assembly}
 
@@ -621,7 +618,8 @@ where $\mathcal{C}$ is an edge-covering family of maximal cliques generated
 by a greedy edge-cover heuristic over conflict pairs
 $\{(i,j)\in\Sites\times\Sites : i<j,\; d(i,j)<d_{\min}\}$ \citep{Erkut1996}.
 Empirically, clique inequalities tighten LP relaxation gaps from
-$0.28\%$--$9.44\%$ ($k=3$; $0.00\%$ on sparser Santiago~S-T) and $11.90\%$ ($k=7$)
+$0.28\%$--$9.44\%$ ($k=3$; $0.00\%$ on sparser Santiago~S-T) and
+$\MilpSwFogoTenKSevenPwGap\%$ ($k=7$; Supplementary Table~\ref{tab:milp-cliques})
 down to $0.00\%$ across every tested instance (not guaranteed in general because
 unit-disk graphs need not be perfect; Supplementary
 Section~\ref{sec:e8-milp-supp}). For TOPSIS, VIKOR, and PROMETHEE~II,
@@ -720,11 +718,11 @@ F8 & Cross-model alignment between $\mathcal{F}(\mathrm{mm})$/$\mathcal{F}(\math
 R-$*$ & Reference-set ($\Aspace$ vs $\Aspace'$) and aspect-encoding cells (R-M, R-V, R-V$^*$, R-asp) & Post hoc diagnostic & \S\ref{sec:coding} \\
 E6 & Synthetic test of $\mathrm{TV}_W$ monotonicity and P4 across $\EsixNinst$ instances ($\EsixNfam$ families) & Post hoc (committed after first results; Suppl.) & Suppl.\ \S\ref{sec:e6} \\
 E7 & Sensitivity sweep of factorial contrasts over weight concentration~$\kappa$ & Post hoc exploratory & \S\ref{sec:kappa} \\
-E8 & High-cardinality extension ($k\in\{5,10\}$) via clique 0--1 ILP, Benson efficiency, and minimax-gap MILPs ($\kappa=200$) & Post hoc (pre-specified prior to run; replication archive) & \S\ref{sec:kappa} / Suppl. \\
+E8 & High-cardinality extension ($k\in\{5,10\}$) via clique 0--1 ILP, Benson efficiency, and minimax-gap MILPs ($\kappa=200$) & Exploratory extension; plan committed prior to run & \S\ref{sec:kappa} / Suppl. \\
 Conv.~B & Pre-norm cost orientation diagnostic on Fogo, S-T, and S-N ($\kappa=200$) & Post hoc exploratory & \S\ref{sec:alignment} \\
 Ideal/Nadir & Sensitivity of $Q_3$ and $R$ to Pareto-frontier range $\mathcal{F}(w)$ at $k=3$ ($\kappa=200$) & Post hoc sensitivity & \S\ref{sec:e1q3} / Suppl. \\
 E5 & Synthetic regression of greedy shortfall across $405$ instances & Post hoc (declared deviations; Suppl.) & \S\ref{sec:greedy} \\
-Santiago & Internal replication ($13$ empirical predictions + $2$ unique deterministic checks across $16$ labels) on S-T and S-N \citep{Cabral2012} & \Prereg{} (S1--S7b, K3--K4; exclusion restoration); K5/K6 descriptive & \S\ref{sec:santiago} \\
+Santiago & Internal replication (16 labels: 3 deterministic labels for 2 unique checks, 10 directional predictions, 3 descriptors) on S-T and S-N \citep{Cabral2012} & \Prereg{} (S1--S7b, K3--K4; exclusion restoration); K5/K6 descriptive & \S\ref{sec:santiago} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -1042,8 +1040,8 @@ For data-dependent normalisations ($A_j=\rho_j$ or midranks), amplitudes depend
 on the site matrix itself; Theorem~\ref{thm:groupconst} therefore motivates an
 empirical analogy tested in Section~\ref{sec:e1} and Santiago prediction~S3a
 rather than a strict deduction. Meanwhile, any $A_j>0$ always yields
-efficiency in the full $m$-criterion space $\mathbb{R}^m$
-\citep{Weber1988,Poyhonen2001}, whereas Theorem~\ref{thm:groupconst} governs
+proper Pareto efficiency in the full $m$-criterion space $\mathbb{R}^m$
+\citep{Geoffrion1968}, whereas Theorem~\ref{thm:groupconst} governs
 preservation under the declared objective groups $(F_1,\dots,F_g)$.
 \end{remark}
 
@@ -1325,16 +1323,21 @@ $\VikGrdKfiftyQtwo\%$ vs.\ $\VikOptKfiftyQtwo\%$ at $\kappa=50$). Optimal
 attainment increases monotonically across $v\in\{0.25,0.50,0.75\}$
 ($\VikSensVLowOpt\%\to\VikOptKtwoQtwo\%\to\VikSensVHighOpt\%$), whereas at
 $v=0.50$ exact assembly trails greedy slightly inside noise, consistent with a
-trade-off between regret-$R_i$ compromise alignment and pure MAVT utility. Continuous Type~V PROMETHEE~II ($q=\PromFiveQ$, $p=\PromFiveP$)
+trade-off between regret-$R_i$ compromise alignment and pure MAVT utility. Continuous linear PROMETHEE~II (Type~V at $q=\PromFiveQ$, $p=\PromFiveP$)
 attains $\PromGrdKtwoQtwo\%$ greedy ($R=\PromGrdKtwoR$~pp) vs.\
 $\PromOptKtwoQtwo\%$ optimal ($R=\PromOptKtwoR$~pp; gain $+\PromAsmDiffKtwo$~pp,
 CI $[\PromAsmCILoKtwo,\,\PromAsmCIHiKtwo]$; $\PromGrdKfiftyQtwo\%$ vs.\
-$\PromOptKfiftyQtwo\%$ at $\kappa=50$); narrow thresholds $(0.05,0.25)$
+$\PromOptKfiftyQtwo\%$ at $\kappa=50$); narrow Type~V thresholds $(0.05,0.25)$
 drop attainment ($\PromMidGrd\%$/$\PromMidOpt\%$) below Type~I $(0,0)$
 ($\PromTypeOneGrd\%$/$\PromTypeOneOpt\%$) by saturating small site differences
-before recovering toward exact affine SAW/min--max equivalence
-($\PromAffineGrd\%$/$\PromAffineOpt\%$) at $(0,1.0)$ (Supplementary
-Table~\ref{tab:vikor-prom-supp}).
+before Type~III $(0,1.0)$ recovers exact affine SAW/min--max equivalence
+($\PromAffineGrd\%$/$\PromAffineOpt\%$; Supplementary
+Table~\ref{tab:vikor-prom-supp}). Notably, Type~I PROMETHEE~II reproduces the
+midrank SAW attainment identically ($\PromTypeOneGrd\%$/$\PromTypeOneOpt\%$
+vs.\ $\QtwoRanksGreedy\%$/$\QtwoRanksOptimal\%$, confirming the PROMETHEE--Borda
+identity), while the Type~III $(0,1.0)$ linear preference rule reproduces
+affine min--max SAW ($\PromAffineGrd\%$/$\PromAffineOpt\%$ vs.\
+$\QtwommGreedy\%$/$\QtwommOptimal\%$).
 
 % ----------------------------------------------------------
 \subsection{Exact assembly: an effect conditional on normalisation}
@@ -1346,7 +1349,8 @@ average because the effect reverses sign across normalisations
 informative cells vs.\ $\AsmMain$~pp if deterministic SAW/mm/opt is included).
 Under min--max, exact assembly guarantees $100\%$ for SAW ($+\AsmMMSAWContrast$~pp
 over greedy) and shifts TOPSIS by $+\AsmMMtopsis$~pp (CI
-$[+\AsmMMtopsisLo,\,+\AsmMMtopsisHi]$, $p=0.037$, below $\eqmargin=2.5$~pp
+$[+\AsmMMtopsisLo,\,+\AsmMMtopsisHi]$ at $B=10{,}000$; $p=\ESevenAsmMmTopKtwoPraw$
+at $B=2{,}000$, below $\eqmargin=2.5$~pp
 and non-significant under Holm control: $p_{\mathrm{Holm}}=\ESevenAsmMmTopKtwoPholm$
 per contrast at $m=6$, $\ESevenAsmMmTopKtwoPglobal$ globally across $m=36$
 tests). Under vector normalisation at $\kappa=200$, exact assembly trails
@@ -1427,19 +1431,22 @@ forming the $L_2$ norm) fails to eliminate vector loss on Fogo
 TOPSIS/vec $\ConvBCostTopVecGrd\%$/$\ConvBCostTopVecOpt\%$) and leaves
 Santiago~S-T similarly impaired ($\mathrm{TV}=\SantSTConvBTV$: SAW/vec
 $\SantSTConvBSawVecGrd\%$/$\SantSTConvBSawVecOpt\%$, TOPSIS/vec
-$\SantSTConvBTopVecGrd\%$/$\SantSTConvBTopVecOpt\%$), while S-N remains near-ceiling at
-$\SantSNConvBSawVecGrd\%$/$\SantSNConvBSawVecOpt\%$ ($\mathrm{TV}=\SantSNConvBTV$).
-Conversely, complementing all $G_1\cup G_2$ raw columns via $1-\tilde{x}_j$
-before $L_2$ normalisation (inverting $G_1$ into benefit and $G_2$ into cost;
-Supplementary Table~\ref{tab:orient_conv}) dampens both zero-inflated
-\textit{perm} ($\rho_j$ $0.583\to0.052$) and \textit{rivers} ($0.265\to0.057$),
-lifting SAW/vec to $\ConvBSawVecGrd\%$/$\ConvBSawVecOpt\%$ on Fogo
+$\SantSTConvBTopVecGrd\%$/$\SantSTConvBTopVecOpt\%$), while S-N remains
+near ceiling only under optimal assembly ($\SantSNConvBSawVecOpt\%$ optimal
+vs.\ $\SantSNConvBSawVecGrd\%$ greedy; $\mathrm{TV}=\SantSNConvBTV$).
+In a separate post hoc amplitude-flattening diagnostic
+(Supplementary Table~\ref{tab:orient_conv}), complementing all $G_1\cup G_2$
+raw inputs via $1-\tilde{x}_j$ before $L_2$ normalisation (reversing $G_1$ into
+benefit and $G_2$ into cost) happens to dampen zero-inflated \textit{perm}
+($\rho_j$ $0.583\to0.052$) and \textit{rivers} ($0.265\to0.057$), lifting
+SAW/vec to $\ConvBSawVecGrd\%$/$\ConvBSawVecOpt\%$ on Fogo
 ($\mathrm{TV}=\ConvBTV$; TOPSIS/vec $\ConvBTopVecGrd\%$/$\ConvBTopVecOpt\%$)
 and $\SantSTConvBGoneGtwoSawVecGrd\%$/$\SantSTConvBGoneGtwoSawVecOpt\%$ on S-T
 ($\mathrm{TV}=\SantSTConvBGoneGtwoTV$; TOPSIS/vec
-$\SantSTConvBGoneGtwoTopVecGrd\%$/$\SantSTConvBGoneGtwoTopVecOpt\%$). Thus,
-within-group alignment gains stem from jointly flattening $G_1\cup G_2$
-extremes rather than benefit orientation itself.
+$\SantSTConvBGoneGtwoTopVecGrd\%$/$\SantSTConvBGoneGtwoTopVecOpt\%$). This
+diagnostic confirms that vector gains come from jointly compressing extreme
+column amplitudes rather than from uniform benefit orientation, and is not
+proposed as a coding convention.
 
 \subsection{Coding inconsistency: a failure mode outside the theorem}
 \label{sec:coding}
@@ -1454,11 +1461,13 @@ alone drops optimal SAW/min--max $Q_2[\cdot]$ from $100\%$ to $\RaspOptimal\%$
 ($\RaspLoss$~pp), whereas consistent coding over $\Ncand$ sites (cell~R-V$^*$)
 costs $\RoneOneOptDelta$~pp optimal and gains $\RefSetGreedyGain$~pp greedy
 ($\QtwommGreedy\%\to\RVstarGreedy\%$, $95\%$~CI
-$[\RoneTwoGrdCIlo,\,\RoneTwoGrdCIhi]$; Supplementary Material). Mechanistically,
-adding the $\Nexcl$ excluded reserve sites expands the min--max bounds on
-terrain criteria correlated with the central massif while leaving affine
-proportionality intact ($100.0\%$ optimal), altering only the close scalar
-tie-breaks that steer early greedy picks away from myopic traps.
+$[\RoneTwoGrdCIlo,\,\RoneTwoGrdCIhi]$; Supplementary Material). Although
+including the $\Nexcl$ excluded reserve sites shifts within-group amplitude
+ratios ($\mathrm{TV}_W\approx0.0815$), on Fogo it deflates the zero-inflated
+criterion \textit{perm} rather than inflating it, so optimal attainment holds
+at $\RVstarOptimal\%$ on this topology (Remark~\ref{rem:TVW}); an untested,
+plausible explanation for the greedy gain is that rescaled bounds alter close
+scalar tie-breaks that steer early greedy picks away from myopic traps.
 
 \begin{table}[!t]
 \caption{Coding $\times$ reference set, $Q_2[\mathcal{A}']$, SAW min--max,
@@ -1561,10 +1570,14 @@ E1-W inflates it ($\IntraGperm\times$). In a post hoc synthetic test across
 $\EsixNinst$ instances in $\EsixNfam$ families (Experiment~E6; Supplementary
 Section~\ref{sec:e6}, Table~\ref{tab:e6-sens}), $r_s<0$ failed unconditionally
 in three continuous families ($\EsixPtwoPreregPctBeta$--$\EsixPtwoPreregPctUnif\%$
-vs.\ $\EsixPtwoPreregPctZinf\%$ zero-inflated) due to zero-loss draws, held
-in $100\%$ of lossy instances ($\EsixPtwoMonoAll/\EsixPtwoLossyNAll$, $\EsixPtwoPAll$),
-P4 failed, and losses at $\mathrm{TV}_W=\EsixTargetTVW$ spanned
-$\EsixLossLognRatio\times$--$\EsixLossBetaRatio\times$ ($\EsixLossBetaWinfF$--$\EsixLossZinfWinfF$~pp).
+vs.\ $\EsixPtwoPreregPctZinf\%$ zero-inflated) due to zero-loss draws. Across
+the $\EsixPtwoLossyNAll$ lossy instances, $r_s<0$ held in $100\%$ of instances
+within every family, whereas the stricter monotone ordering $L\ge F\ge H$
+($H<L$) held in $\EsixPtwoMonoAll/\EsixPtwoLossyNAll$ ($96.6\%$; two ties and
+one reversal, $\EsixPtwoPAll$). Meanwhile, P4 failed, and at
+$\mathrm{TV}_W=\EsixTargetTVW$ zero-inflated losses ($\EsixLossZinfWinfF$~pp)
+were $\EsixLossLognRatio\times$--$\EsixLossBetaRatio\times$ those of continuous
+families ($\EsixLossBetaWinfF$--$\EsixLossLognWinfF$~pp).
 \end{remark}
 
 \subsection{Sensitivity of the factorial contrasts to weight dispersion}
@@ -1591,9 +1604,9 @@ does not drive the crossing.
 Second, greedy normalisation (mm$-$vec) stays positive whenever
 distinguishable from zero: $\NormKtwentyfive$~pp ($\kappa=25$),
 $+\NormGreedyContrastKfifty$~pp ($\kappa=50$), $\NormKfourhundred$~pp ($\kappa=400$),
-and non-significant $\NormKthousand$~pp at $\kappa=1000$ (where SAW turns
-in favour of vector at $\NormSAWKthousand$~pp, $\mathrm{SE}=\NormSAWKthousandSE$~pp,
-while TOPSIS still favours min--max by $\NormTOPKthousand$~pp; nominal
+and non-significant $\NormKthousand$~pp at $\kappa=1000$. At $\kappa=1000$,
+SAW favours vector by $\NormSAWKthousandAbs$~pp ($\mathrm{SE}=\NormSAWKthousandSE$~pp),
+whereas TOPSIS still favours min--max by $\NormTOPKthousand$~pp; nominal
 $\kappa\to\infty$ ties at $0$).
 Third, vector assembly (opt$-$grd) shifts from $+\AsmVecSAWKtwentyfiveMag$~pp
 (SAW at $\kappa=25$, CI $[\AsmVecSAWKtwentyfiveLo,\,\AsmVecSAWKtwentyfiveHi]$)
@@ -1609,27 +1622,43 @@ dropping only $\kappa=200$).
 
 In high-cardinality Experiment~E8 ($k\in\{5,10\}$), binary \citet{Benson1978}
 Pareto-efficiency and minimax-gap MILPs over clique constraints~\eqref{eq:milp}
-($\kappa=200$, $N_{\mathrm{draws}}=\EeightDraws$ draws; verified against
-enumeration on $\EeightValDraws$ $k=3$ draws covering $\EeightValChecked$
-cell evaluations to $<5\times 10^{-11}$; MILP formulations in Supplementary
-Section~\ref{sec:e8-milp-supp}) show that vector loss persists at $k>3$
-(Supplementary Table~\ref{tab:e8-highk}). On Fogo at $d_{\min}=5\,\mathrm{km}$,
-greedy SAW favours min--max by $+\EeightFogoDfiveKfiveSawNormGrdMean$~pp
-($k=5$, CI $[\EeightFogoDfiveKfiveSawNormGrdLo,\,\EeightFogoDfiveKfiveSawNormGrdHi]$)
-and $+\EeightFogoDfiveKtenSawNormGrdMean$~pp ($k=10$, CI
-$[\EeightFogoDfiveKtenSawNormGrdLo,\,\EeightFogoDfiveKtenSawNormGrdHi]$),
-whereas exact assembly under SAW/vec reverses from losing at $k=3$ to
-recovering $+\EeightFogoDfiveKtenSawVecAsmMean$~pp over greedy at $k=10$
+($\kappa=200$, $N_{\mathrm{draws}}=\EeightDraws$ draws; Supplementary
+Section~\ref{sec:e8-milp-supp}) confirm that vector loss persists above $k=3$
+(Supplementary Table~\ref{tab:e8-highk}). The MILPs match exhaustive $k=3$
+enumeration across $\EeightValDraws$ draws ($\EeightValChecked$ evaluations) to
+within $5\times 10^{-11}$. Under these larger portfolios, any draw where
+greedy scanning fails feasibility is counted as $0\%$ attainment in
+unconditional $Q_2$ (and omitted from conditional regret), and $d_{\min}$ is
+relaxed from $\dmin\;\mathrm{km}$ to $5\;\mathrm{km}$ on Fogo for $k=10$ because
+no ten-site portfolio is feasible at $10\;\mathrm{km}$
+(Supplementary Table~\ref{tab:milp-cliques}).
+
+On Fogo at $d_{\min}=5\;\mathrm{km}$, greedy SAW favours min--max by
+$+\EeightFogoDfiveKfiveSawNormGrdMean$~pp at $k=5$
+(CI $[\EeightFogoDfiveKfiveSawNormGrdLo,\,\EeightFogoDfiveKfiveSawNormGrdHi]$)
+and $+\EeightFogoDfiveKtenSawNormGrdMean$~pp at $k=10$
+(CI $[\EeightFogoDfiveKtenSawNormGrdLo,\,\EeightFogoDfiveKtenSawNormGrdHi]$).
+Notably, exact assembly under SAW/vec reverses from losing at $k=3$ to
+gaining $+\EeightFogoDfiveKtenSawVecAsmMean$~pp over greedy at $k=10$
 ($\EeightFogoDfiveKtenSawVectorOptimalQtwo\%$ vs.\
-$\EeightFogoDfiveKtenSawVectorGreedyQtwo\%$, CI
-$[\EeightFogoDfiveKtenSawVecAsmLo,\,\EeightFogoDfiveKtenSawVecAsmHi]$) as
-tighter packing induces greedy spatial traps. Vector TOPSIS collapses
-($\EeightFogoDfiveKfiveTopsisVectorGreedyQtwo\%$--$\EeightFogoDfiveKfiveTopsisVectorOptimalQtwo\%$
-at $k=5$, $\EeightFogoDfiveKtenTopsisVectorGreedyQtwo\%$--$\EeightFogoDfiveKtenTopsisVectorOptimalQtwo\%$
-at $k=10$ vs.\ $\EeightFogoDfiveKfiveTopsisMinmaxOptimalQtwo\%$ and
-$\EeightFogoDfiveKtenTopsisMinmaxOptimalQtwo\%$ min--max). At $d_{\min}=10\,\mathrm{km}$
-($k=5$), greedy fails feasibility in $\EeightFogoDtenKfiveTopsisVectorGrdInfeas\%$--$\EeightFogoDtenKfiveSawVectorGrdInfeas\%$
-of Fogo draws whereas exact assembly stays $100\%$ feasible ($\EeightFogoDtenKfiveSawMinmaxOptimalQtwo\%$ vs.\ $\EeightFogoDtenKfiveSawVectorOptimalQtwo\%$ SAW; $\EeightFogoDtenKfiveTopsisMinmaxOptimalQtwo\%$ vs.\ $\EeightFogoDtenKfiveTopsisVectorOptimalQtwo\%$ TOPSIS), and Santiago~S-T replicates the loss ($+\EeightSTfiveSawNormGrdMean$~pp SAW greedy, CI $[\EeightSTfiveSawNormGrdLo,\,\EeightSTfiveSawNormGrdHi]$; TOPSIS/vec/opt $\EeightSTfiveTopsisVectorOptimalQtwo\%$ vs.\ min--max $\EeightSTfiveTopsisMinmaxOptimalQtwo\%$).
+$\EeightFogoDfiveKtenSawVectorGreedyQtwo\%$;
+CI $[\EeightFogoDfiveKtenSawVecAsmLo,\,\EeightFogoDfiveKtenSawVecAsmHi]$) as
+tighter packing induces greedy spatial traps. By contrast, vector TOPSIS
+collapses to $\EeightFogoDfiveKfiveTopsisVectorGreedyQtwo\%$--$\EeightFogoDfiveKfiveTopsisVectorOptimalQtwo\%$
+at $k=5$ and $\EeightFogoDfiveKtenTopsisVectorGreedyQtwo\%$--$\EeightFogoDfiveKtenTopsisVectorOptimalQtwo\%$
+at $k=10$, compared with $\EeightFogoDfiveKfiveTopsisMinmaxOptimalQtwo\%$ and
+$\EeightFogoDfiveKtenTopsisMinmaxOptimalQtwo\%$ under min--max.
+At $d_{\min}=\dmin\;\mathrm{km}$ ($k=5$), greedy assembly becomes infeasible in
+$\EeightFogoDtenKfiveTopsisVectorGrdInfeas\%$--$\EeightFogoDtenKfiveSawVectorGrdInfeas\%$
+of Fogo draws, whereas exact assembly remains $100\%$ feasible
+($\EeightFogoDtenKfiveSawMinmaxOptimalQtwo\%$ vs.\
+$\EeightFogoDtenKfiveSawVectorOptimalQtwo\%$ for SAW;
+$\EeightFogoDtenKfiveTopsisMinmaxOptimalQtwo\%$ vs.\
+$\EeightFogoDtenKfiveTopsisVectorOptimalQtwo\%$ for TOPSIS). Santiago~S-T
+replicates this efficiency drop ($+\EeightSTfiveSawNormGrdMean$~pp SAW greedy,
+CI $[\EeightSTfiveSawNormGrdLo,\,\EeightSTfiveSawNormGrdHi]$; TOPSIS/vec/opt
+$\EeightSTfiveTopsisVectorOptimalQtwo\%$ vs.\ min--max
+$\EeightSTfiveTopsisMinmaxOptimalQtwo\%$).
 
 
 % =======================================================================
@@ -1692,7 +1721,7 @@ SAW ($\topsisexp=1$) and TOPSIS ($\topsisexp=2$, Remarks~\ref{rem:exponent}
 and~\ref{rem:mm_not_neutral}) propagate amplitude distortion linearly and
 quadratically. Unlike ranking-agreement benchmarks
 \citep{Milani2005,Jahan2015,Aytekin2021,Vafaei2018,Vafaei2022,Salabun2020Sym},
-Pareto attainment measures value-model loss ($\EoneVloss$~pp): vector
+Pareto attainment measures value-model loss under Convention~A ($\EoneVloss$~pp): vector
 normalisation achieves unit-scale insensitivity only by letting column
 distribution dictate weights, whereas min--max on the admissible set preserves
 elicited stakeholder preferences \citep{Choo1999}.
@@ -1705,18 +1734,20 @@ Four operational safeguards follow:
 admissible reference set before solving exact programmes;
 (ii)~confirm constant within-group amplitudes ($\mathrm{TV}_W=0$) before
 applying exact assembly, because integer programming amplifies within-group
-distortions (losing $\AsmVecSAW$~pp SAW and $\AsmVecTOPSIS$~pp TOPSIS on Fogo,
-whereas on Santiago~S-N with $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$ outside
-the S2 threshold, optimal assembly gains $+\SantSNStwoDiff$\,pp over greedy
-under both min--max and vector by avoiding greedy spatial traps);
+distortions when point-mass inflation is strong (losing $\AsmVecSAW$~pp SAW and
+$\AsmVecTOPSIS$~pp TOPSIS on Fogo, whereas on Santiago~S-T vector greedy and
+optimal coincide and on S-N $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$ places S2
+outside the pre-specified testability window);
 (iii)~report effective weights alongside $(\mathrm{TV},\,m_{\mathrm{eff}})$
 and $(\mathrm{TV}_B,\,\mathrm{TV}_W)$ (e.g.\ $\mathrm{TV}=0.31$,
 $m_{\mathrm{eff}}=4.0$ on $[2,m-1/m]$) and declare orientation-before- vs.\
 after-norm order (a factor $\sqrt{n_0/n_1}=\AspectAmplitudeRatio$ on Fogo
 \textit{aspect}; Remark~\ref{rem:order}); and
-(iv)~retain additive min--max MAVT with exact 0--1 ILP assembly
-(attaining $100\%$ across every tested $\kappa$ and dominating TOPSIS) and
-estimate stakeholder dispersion
+(iv)~when elicited weights are interpreted as MAVT scale constants over the
+admissible ranges, min--max normalisation on the admissible set with exact
+0--1 ILP assembly is Pareto-efficient by construction (Remark~\ref{rem:definitional}),
+so the factorial quantifies the cost of departing from this choice rather
+than demonstrating independent superiority; estimate stakeholder dispersion
 $\hat\kappa=(1-\sum_j\bar w_j^2)/\sum_j\widehat{\mathrm{Var}}(w_j)-1$
 only as a diagnostic when comparing scalar rankings or vector-normalised
 greedy heuristics.
@@ -1772,30 +1803,33 @@ showed wide cross-family spread at equal $\mathrm{TV}_W$
 Third, whereas Theorem~\ref{thm:groupconst}, Lemma~\ref{lem:amplitude}, and
 the $\EsixNinst$ synthetic instances in Experiment~E6 hold independently of
 Fogo weights, empirical confirmation of $\mathrm{TV}_W$-driven frontier loss
-comes from two island topologies sharing the Andrade~(2015) AHP weights (Fogo and
-Santiago~S-T), whereas the independently weighted Santiago~S-N model falls
-below the $\mathrm{TV}_W\ge\SantTVBThresh$ testability threshold ($\mathrm{TV}_W=\SantSNTVW$)
-once exclusions are restored. S-N also lies inside S-T using the same software
-pipeline, lacks unavailable ZDTI layer A2 (fallback rule), and uses Regadios
-agricultural exclusions ($\SantSNRegadiosPct\%$ area), while S-T's $p_{\max}^c$
-missed S5's threshold; under $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$, S2, S3a,
-S3b, S6, and S7b moved outside the testability window (S1 $p_{\mathrm{Holm}}=\SantSNKfourHolmP$
-at $\kappa=25$; S7a confirmed at $\SantSNSsvnaREoneB$~pp). Meanwhile, S-T
-($N=\SantSTNadm$) serves as a methodological transfer benchmark preserving
-Fogo admissibility rules; under an exploratory realistic-exclusion filter
-($N=\SantSTExclN$; Supplementary Section~\ref{sec:sens-st-exclusions}), S1, S2,
-S3a, S6 (\MakeLowercase{\SantSTExclSsixResult}), S7a, and S7b keep their verdicts
-whereas S3b shifts to \MakeLowercase{\SantSTExclSthreebResult}.
+comes from two island topologies sharing the \citet{Andrade2015} AHP weights
+(Fogo and Santiago~S-T). By contrast, the independently weighted Santiago~S-N
+model falls below the $\mathrm{TV}_W\ge\SantTVBThresh$ testability threshold
+($\mathrm{TV}_W=\SantSNTVW$) once exclusions are restored. S-N shares the same
+software pipeline as S-T, substitutes the unavailable ZDTI layer~A2 via its
+fallback rule, and enforces Regadios agricultural exclusions
+($\SantSNRegadiosPct\%$ area), while S-T's $p_{\max}^c$ fell outside S5's
+testability criterion. Under $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$, S2,
+S3a, S3b, S6, and S7b lay outside S-N's testability window; S1 remained
+inconclusive at $\kappa=25$ ($p_{\mathrm{Holm}}=\SantSNKfourHolmP$) and S7a was
+confirmed ($\SantSNSsvnaREoneB$~pp).
+
+Meanwhile, S-T ($N=\SantSTNadm$) serves as a methodological transfer benchmark
+preserving Fogo admissibility rules; under an exploratory realistic-exclusion
+filter ($N=\SantSTExclN$; Supplementary Section~\ref{sec:sens-st-exclusions}),
+S1, S2, S3a, S6 (\MakeLowercase{\SantSTExclSsixResult}), S7a, and S7b keep
+their verdicts, whereas S3b shifts to \MakeLowercase{\SantSTExclSthreebResult}.
 On S-N heritage criterion~A4, the fallback proxy uses a $100$~m polygon
-around point $(-23.605,\,14.922)$ (yielding an effective $600$~m exclusion
-radius once Cabral's $500$~m buffer is applied) rather than the full
-$209.1$~ha UNESCO core and $1{,}795.6$~ha buffer zone, and wind-aspect
-conventions differ by authorial choice ($[90^\circ,180^\circ]$ SE in
-\citealp{Andrade2015} on Fogo/S-T vs.\ cosine preference peaking at SSW $202.5^\circ$,
-minimum at NNE $22.5^\circ$, in \citealp{Cabral2012} on S-N).
-All objectives $(F_1,F_2,F_3)$ remain dimensionless GIS screening proxies
-excluding haulage, landfill capacity, CAPEX, and hydrogeological testing;
-AHP anchoring \citep{vonNitzsch1993,Fischer1995}, symmetric Dirichlet noise
+around point $(-23.605,\,14.922)$, giving an effective $600$~m exclusion
+radius with Cabral's $500$~m buffer instead of the full $209.1$~ha UNESCO core
+and $1{,}795.6$~ha buffer zone. Wind-aspect coding also reflects prior authorial
+choices: $[90^\circ,180^\circ]$ SE in \citet{Andrade2015} on Fogo and S-T vs.\
+a cosine preference peaking at SSW $202.5^\circ$ and bottoming at NNE $22.5^\circ$
+in \citet{Cabral2012} on S-N. All objectives $(F_1,F_2,F_3)$ remain
+dimensionless GIS screening proxies excluding haulage, landfill capacity,
+CAPEX, and hydrogeological testing. Finally, AHP anchoring
+\citep{vonNitzsch1993,Fischer1995}, symmetric Dirichlet noise
 (cf.\ \citealp{Lahdelma2002,Engau2020}), and working spacing $d_{\min}=\dmin$~km
 define structural bounds alongside Section~\ref{sec:coding}'s $\Nvia$ vs.\
 $\Ncand$ separation.
@@ -1810,10 +1844,11 @@ severity. Replacing feasible spans $\Lambda_\ell$ with exact $k=3$
 Pareto ideal--nadir spans (mean $|\mathcal{F}(w)|=\FogoMeanPfSize$,
 $F_1$/$V_{\mathrm{mm}}$ spans shrinking $\FogoStretchFone\times$/$\FogoStretchV\times$;
 Supplementary Table~\ref{tab:ideal-nadir-supp}) preserves all $R$ orderings
-while inverting the $Q_3$ TOPSIS/vec optimal--greedy pair on both Fogo
+across instances, reverses the Fogo TOPSIS/vec optimal--greedy $Q_3$ pair
 ($\IdNadFogoTOPvecOptQthreeT\to\IdNadFogoTOPvecOptQthreePF$\,pp optimal vs.\
-$\IdNadFogoTOPvecGrdQthreeT\to\IdNadFogoTOPvecGrdQthreePF$\,pp greedy) and
-Santiago~S-T ($1.17\to1.84$\,pp vs.\ $1.17\to1.83$\,pp), scaling $Q_3$
+$\IdNadFogoTOPvecGrdQthreeT\to\IdNadFogoTOPvecGrdQthreePF$\,pp greedy) while
+leaving Santiago~S-T near-tied ($\IdNadSTTOPvecOptQthreeT\to\IdNadSTTOPvecOptQthreePF$\,pp
+vs.\ $\IdNadSTTOPvecGrdQthreeT\to\IdNadSTTOPvecGrdQthreePF$\,pp), and scales $Q_3$
 ($1.29\times$--$1.49\times$; SAW/vec/opt
 $\IdNadFogoSAWvecOptQthreeT\to\IdNadFogoSAWvecOptQthreePF$~pp) and $R$
 ($1.73\times$--$1.77\times$; $\IdNadFogoSAWvecOptRT\to\IdNadFogoSAWvecOptRPF$~pp)
@@ -1843,14 +1878,15 @@ $\NormSAWKthousand$~pp while TOPSIS remained at $\NormTOPKthousand$~pp),
 whereas SAW--TOPSIS rankings reversed with $\kappa$, optimal vs.\ greedy
 reversals depended on instance geometry, and non-monotone criterion
 coding caused a $\RaspLoss$~pp drop independently of Theorem~\ref{thm:groupconst}
-(while consistent $\Ncand$ normalisation reached $\RVstarOptimal\%$ optimal /
-$\RVstarGreedy\%$ greedy vs.\ $\QtwommGreedy\%$ baseline, $+\RefSetGreedyGain$~pp).
-Practitioners should align score and objective encodings, verify $\mathrm{TV}_W=0$
-before integer programming, report $(\mathrm{TV},m_{\mathrm{eff}})$ and
-$(\mathrm{TV}_B,\mathrm{TV}_W)$ alongside orientation order, and retain
-additive min--max SAW with exact 0--1 ILP assembly regardless of weight
-dispersion (calibrating $\hat{\kappa}$ only when interpreting rankings or
-vector-normalised heuristics).
+(consistent $\Ncand$ normalisation attains $\RVstarOptimal\%$ optimal /
+$\RVstarGreedy\%$ greedy vs.\ $\QtwommGreedy\%$ baseline, $+\RefSetGreedyGain$~pp,
+an instance-specific tie-breaking artefact on Fogo rather than a transferable
+rule). Practitioners should align score and objective encodings, verify
+$\mathrm{TV}_W=0$ before integer programming, report $(\mathrm{TV},m_{\mathrm{eff}})$
+and $(\mathrm{TV}_B,\mathrm{TV}_W)$ alongside orientation order, and, under
+additive MAVT weights over the admissible set, retain min--max normalisation
+with exact 0--1 ILP assembly (using $\hat{\kappa}$ only as a diagnostic when
+interpreting rankings or vector-normalised heuristics).
 
 % -----------------------------------------------------------------------
 \section*{CRediT authorship contribution statement}
@@ -1876,9 +1912,9 @@ direct text generation for publication nor image generation.
 
 \section*{Funding}
 
-This work was supported in part by the Coordena\c{c}\~{a}o de
-Aperfei\c{c}oamento de Pessoal de N\'{\i}vel Superior (CAPES), Brazil, under
-Grant~001; and in part by the National Institute of Science and Technology in
+This study was financed in part by the Coordena\c{c}\~{a}o de
+Aperfei\c{c}oamento de Pessoal de N\'{\i}vel Superior, Brazil (CAPES),
+Finance Code~001; and in part by the National Institute of Science and Technology in
 Artificial Intelligence Applied to Smart and Sustainable Cities in the Brazilian
 Amazon (INCT IAmaz\^{o}nia, \url{inctiamazonia.org.br}), funded by the Brazilian
 National Council for Scientific and Technological Development (CNPq) under
