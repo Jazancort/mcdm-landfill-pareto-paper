@@ -966,11 +966,11 @@ TOPSIS. Complementing the raw Fogo matrix over $G_1\cup G_2$ via $1-\tilde{x}_j$
 prior to dividing by the $L_2$ norm yields $\rho_j^{G_1\cup G_2}=1/\lVert 1-\tilde{\mathbf{x}}_j\rVert_2$
 (converting $G_1$ into benefit orientation and $G_2$ into cost orientation
 before dividing by the $L_2$ norm, leaving $G_3$ unchanged; Table~\ref{tab:orient_conv}),
-whereas uniform pre-norm benefit orientation (Convention~B) divides already
+whereas uniform pre-normalisation benefit orientation (Convention~B) divides already
 benefit-oriented columns $\tilde{c}_j$ by $\lVert\tilde{\mathbf{c}}_j\rVert_2$
 for all $m$ criteria.
 
-Table~\ref{tab:orient_conv} lists $\rho_j$ under Convention~A against raw $G_1\cup G_2$ pre-norm complementation.
+Table~\ref{tab:orient_conv} lists $\rho_j$ under Convention~A against raw $G_1\cup G_2$ pre-normalisation complementation.
 Complementing $G_1\cup G_2$ before $L_2$ normalisation reduces amplitudes substantially for most $G_1\cup G_2$
 criteria because the complemented column concentrates mass near $1$
 (large $\lVert 1-\tilde{x}_j\rVert_2$ $\Rightarrow$ small $\rho_j^{G_1\cup G_2}$);
@@ -980,12 +980,12 @@ of its 350 tied zeros.
 
 \begin{table}[!ht]
 \centering
-\caption{Vector normalisation amplitudes $\rho_j$ under Convention~A vs.\ raw $G_1\cup G_2$ pre-norm complementation.
+\caption{Vector normalisation amplitudes $\rho_j$ under Convention~A vs.\ raw $G_1\cup G_2$ pre-normalisation complementation.
   Convention~A (paper): orientation applied after normalisation via the
   sign of the SAW contribution;
   $\rho_j^A = 1/\lVert\tilde{\mathbf{x}}_j\rVert_2$.
   $G_1\cup G_2$ complementation: $1-\tilde{x}_j$ applied before forming
-  the norm; $\rho_j^{G_1\cup G_2} = 1/\lVert 1-\tilde{\mathbf{x}}_j\rVert_2$ (distinct from uniform pre-norm benefit orientation, Convention~B, where $G_2$ columns retain benefit sense).
+  the norm; $\rho_j^{G_1\cup G_2} = 1/\lVert 1-\tilde{\mathbf{x}}_j\rVert_2$ (distinct from uniform pre-normalisation benefit orientation, Convention~B, where $G_2$ columns retain benefit sense).
   $G_3$ criteria are identical under both mappings.
   Differences $|\rho_j^A - \rho_j^{G_1\cup G_2}| > 0.01$ are shown in \textbf{bold}.}
 \label{tab:orient_conv}
@@ -1809,13 +1809,13 @@ PROMETHEE II ($\kappa=50$)  & Type~V $(0.05,0.50)$ & \PromGrdKfiftyQtwo & \PromO
 Table~\ref{tab:vikor-prom-supp} confirms that stochastic linear PROMETHEE~II (Type~V for $q>0$, Type~III for $q=0$)
 approaches exact SAW/min--max equivalence as $p$ expands toward unity, whereas
 VIKOR trails SAW/min--max across all tested compromise weights. Under uniform
-pre-norm benefit orientation (Convention~B, $\kappa=200$; all criteria oriented
+pre-normalisation benefit orientation (Convention~B, $\kappa=200$; all criteria oriented
 to $1=\text{best}$ before dividing by the $L_2$ norm), vector distortion shifts
 to $\mathrm{TV}=\SantSTConvBTV$ ($\mathrm{TV}_B=\SantSTConvBTVB$, $\mathrm{TV}_W=\SantSTConvBTVW$) on S-T (SAW/vec $\SantSTConvBSawVecGrd\%$/$\SantSTConvBSawVecOpt\%$,
 TOPSIS/vec $\SantSTConvBTopVecGrd\%$/$\SantSTConvBTopVecOpt\%$) and
 $\mathrm{TV}=\SantSNConvBTV$ on S-N (SAW/vec $\SantSNConvBSawVecGrd\%$/$\SantSNConvBSawVecOpt\%$,
 TOPSIS/vec $\SantSNConvBTopVecGrd\%$/$\SantSNConvBTopVecOpt\%$). Under
-symmetric $G_1\cup G_2$ pre-norm complementation on S-T (mirroring Fogo's
+symmetric $G_1\cup G_2$ pre-normalisation complementation on S-T (mirroring Fogo's
 Table~\ref{tab:orient_conv}), SAW/vec attains $\SantSTConvBGoneGtwoSawVecGrd\%$/$\SantSTConvBGoneGtwoSawVecOpt\%$
 ($\mathrm{TV}=\SantSTConvBGoneGtwoTV$, $\mathrm{TV}_B=\SantSTConvBGoneGtwoTVB$, $\mathrm{TV}_W=\SantSTConvBGoneGtwoTVW$; TOPSIS/vec
 $\SantSTConvBGoneGtwoTopVecGrd\%$/$\SantSTConvBGoneGtwoTopVecOpt\%$).

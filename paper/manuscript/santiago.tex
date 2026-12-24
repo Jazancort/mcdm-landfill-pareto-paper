@@ -26,8 +26,8 @@ all of Santiago (${\approx}\SantSTAreaGIS$\,km\textsuperscript{2}), dropping
 \textit{wells} under a pre-defined $<$\SantContCTwoThresh{}-feature rule
 and proportionally renormalising the remaining $\SantSTMcrit$ weights. The
 S-N native model applies \citet{Cabral2012}'s four-group specification
-($\SantSNmOrig$ criteria; $\SantSNm$ after omitting unavailable ZDTI layer~A2
-and sparse water-well layer~B2; four objectives under
+($\SantSNmOrig$ criteria; $\SantSNm$ after omitting the unavailable integrated tourism development zone (ZDTI) layer~A2
+and the sparse water-point layer~B2; four objectives under
 Theorem~\ref{thm:groupconst}) to southern Santiago ($\SantSNAreaGIS$\,km\textsuperscript{2}
 GIS vs.\ ${\approx}\SantSNAreaCabral$\,km\textsuperscript{2} published,
 ${\sim}2\%$ projection difference), using irrigated perimeters (Regadios,
@@ -36,11 +36,11 @@ S-N degenerate.
 
 Supplementary Table~\ref{tab:sant-dev} logs all departures from the
 \preregdoc{} (unavailable~A2, single-point heritage~A4 fallback, $1{,}000$\,m
-S-N spacing, categorical~B1, Regadios exclusion, and audits comparing the
+S-N spacing, categorical hydrogeological unit~B1, Regadios exclusion, and audits comparing the
 baseline and restored extractions). Under the exclusion-restoration
 amendment (rules and seeds unchanged), \texttt{extract\_sn()} was reconnected
-to \texttt{apply\_exclusion\_sn()} (B3 $\ge 20\,\mathrm{m}$, B2
-$\ge 400\,\mathrm{m}$, A6 $\ge 3{,}000\,\mathrm{m}$, dropping sparse~B2 to
+to \texttt{apply\_exclusion\_sn()} (stream distance~B3 $\ge 20\,\mathrm{m}$, water-point distance~B2
+$\ge 400\,\mathrm{m}$, airport distance~A6 $\ge 3{,}000\,\mathrm{m}$, dropping sparse~B2 to
 $\SantSNm$ criteria and $\SantSNNadm$ sites), DEM slope and Sobel-gradient
 aspect were recomputed in \texttt{EPSG:32627} ($46/601$ S-T class flips;
 \texttt{flat\_cells\_aspect} $=0$), and \texttt{classify\_b1\_pc()} replaced

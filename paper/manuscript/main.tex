@@ -589,7 +589,7 @@ Under Convention~A, \eqref{eq:vec} divides $\tilde{\mathbf{x}}_j$ by its $L_2$ n
 any orientation step (matching classical TOPSIS normalisation on raw columns;
 \citealp{Hwang1981}), complementing only raw $G_1$ columns afterwards via
 $1-u_j(i)$ in SAW while leaving $G_2$ and $G_3$ uncomplemented, so $A_j=\rho_j=1/\lVert\tilde{\mathbf{x}}_j\rVert_2$;
-Section~\ref{sec:alignment} contrasts this with uniform pre-norm benefit
+Section~\ref{sec:alignment} contrasts this with uniform pre-normalisation benefit
 orientation (Convention~B), while Supplementary Table~\ref{tab:orient_conv}
 reports raw $G_1\cup G_2$ complementation amplitudes. Compared with raw
 $x_{ij}/\lVert\mathbf{x}_j\rVert_2$, \eqref{eq:vec} coincides on four
@@ -692,6 +692,14 @@ Remark~\ref{rem:p1:stmt}. Random feasible trios attain $\Fset(\wahp)$
 at rate $\Fmmsize/\Ntrios\approx\RandomAttainPct\%$ (cells span
 $\QtwoTOPSISvecOpt\%$--$100\%$). SAW/mm/opt satisfies $Q_2=1$, $Q_3=0$, and $R=0$ identically as a regression check.
 
+Cells are labelled aggregation/normalisation/assembly: SAW or TOP (TOPSIS);
+mm (min--max), vec (vector), or mid (midranks); and grd (greedy) or opt
+(optimal), so SAW/mm/opt is SAW with min--max normalisation and exact assembly.
+The orientation conventions A and B and the reference frontiers $\mathcal{F}(\mathrm{mm})$
+and $\mathcal{F}(\mathrm{vec})$ (the exact Pareto frontiers built from min--max and vector
+normalised objectives, respectively) are defined in Sections~\ref{sec:methods} and
+\ref{sec:alignment}.
+
 Pre-specified analysis fixes $Q_2$ as primary outcome ($Q_3$ secondary), paired bootstrap confidence intervals (CIs; $B=10{,}000$
 replicates for Table~\ref{tab:contrasts} at $\kappa=200$ and the E1~P2 $Q_2$ test; $\nboot$ replicates for all remaining bootstrap intervals and Holm $p$-values across $\kappa=50$, the $\kappa$ sweep, F8, VIKOR/PROMETHEE~II, E1 regret, and Santiago, with a $1/B$ one-sided resolution floor for zero-crossing comparisons), and two one-sided tests (TOST) of equivalence for SAW$-$TOPSIS
 against $\eqmargin=2.5$~pp ($\approx12$ of $\ndraws$ draws for $Q_2$;
@@ -731,7 +739,7 @@ R-$*$ & Reference-set ($\Aspace$ vs $\Aspace'$) and aspect-encoding cells (R-M, 
 E6 & Synthetic test of $\mathrm{TV}_W$ monotonicity and P4 across $\EsixNinst$ instances ($\EsixNfam$ families) & Post hoc (committed after first results; Suppl.) & Suppl.\ \S\ref{sec:e6} \\
 E7 & Sensitivity sweep of factorial contrasts over weight concentration~$\kappa$ & Post hoc exploratory & \S\ref{sec:kappa} \\
 E8 & High-cardinality extension ($k\in\{5,10\}$) via clique 0--1 ILP, Benson efficiency, and minimax-gap MILPs ($\kappa=200$) & Exploratory extension; plan committed prior to run & \S\ref{sec:kappa} / Suppl. \\
-Conv.~B & Pre-norm cost orientation diagnostic on Fogo, S-T, and S-N ($\kappa=200$) & Post hoc exploratory & \S\ref{sec:alignment} \\
+Conv.~B & Pre-normalisation cost orientation diagnostic on Fogo, S-T, and S-N ($\kappa=200$) & Post hoc exploratory & \S\ref{sec:alignment} \\
 Ideal/Nadir & Sensitivity of $Q_3$ and $R$ to Pareto-frontier range $\mathcal{F}(w)$ at $k=3$ ($\kappa=200$) & Post hoc sensitivity & \S\ref{sec:e1q3} / Suppl. \\
 E5 & Synthetic regression of greedy shortfall across $405$ instances & Post hoc (declared deviations; Suppl.) & \S\ref{sec:greedy} \\
 Santiago & Internal replication (16 labels: 3 deterministic labels for 2 unique checks, 10 directional predictions, 3 descriptors) on S-T and S-N \citep{Cabral2012} & \Prereg{} (S1--S7b, K3--K4; exclusion restoration); K5/K6 descriptive & \S\ref{sec:santiago} \\
@@ -783,7 +791,7 @@ $w^{\mathrm{eff}} = w$ holds if and only if $A_j$ is constant across~$j$.
 If $\tilde{n}_j(x)=b_j+A_j\tilde{c}_j(x)$, where $\tilde{c}_j$ denotes the
 benefit-oriented min--max column (for shifted vector normalisation~\eqref{eq:vec}:
 under post-norm cost orientation, $A_j=1/\lVert\tilde{\mathbf{x}}_j\rVert_2$
-with $b_j=1-A_j$ for costs and $b_j=0$ for benefits; under pre-norm benefit
+with $b_j=1-A_j$ for costs and $b_j=0$ for benefits; under pre-normalisation benefit
 orientation on a cost criterion, $A_j=1/\lVert\mathbf{1}-\tilde{\mathbf{x}}_j\rVert_2$
 with $b_j=0$), then both the site ranking and the exact-assembly optimum are
 identical to SAW on min--max columns with weights $w^{\mathrm{eff}}$.
@@ -1443,7 +1451,7 @@ coinciding with exact SAW optimum), reversing the penalty relative to
 optimal assembly, where \textit{perm} inflation ($\PermInflation\times$) shifts
 optimal vector portfolios off $\mathcal{F}(\mathrm{mm})$.
 
-In a post hoc orientation check ($\kappa=200$), uniform pre-norm benefit orientation
+In a post hoc orientation check ($\kappa=200$), uniform pre-normalisation benefit orientation
 (Convention~B, orienting all cost columns into benefit $\tilde{c}_j$ before
 forming the $L_2$ norm) fails to eliminate vector loss on Fogo
 ($\mathrm{TV}=\ConvBCostTV$: SAW/vec $\ConvBCostSawVecGrd\%$/$\ConvBCostSawVecOpt\%$,
@@ -1581,15 +1589,15 @@ $\RegretEoneBGrdOptDiff$~pp, CI $[\RegretEoneBGrdOptDiffLo,\,\RegretEoneBGrdOptD
 \begin{remark}[TV$_W > 0$ is not sufficient for efficiency loss]
 \label{rem:TVW}
 Theorem~\ref{thm:groupconst} is universal over all instances: on a fixed
-instance, R-V$^*$ has $\mathrm{TV}_W\approx0.0815$ ($40\%$ of E1-W's $\TVWvec$)
+instance, R-V$^*$ has $\mathrm{TV}_W\approx0.0815$ ($40\%$ of the $\TVWvec$ of cell~W in Experiment~E1)
 with zero optimal loss because R-V$^*$ deflates \textit{perm} ($0.482$) whereas
-E1-W inflates it ($\IntraGperm\times$). In a post hoc synthetic test across
+cell~W inflates it ($\IntraGperm\times$). In a post hoc synthetic test across
 $\EsixNinst$ instances in $\EsixNfam$ families (Experiment~E6; Supplementary
 Section~\ref{sec:e6}, Table~\ref{tab:e6-sens}), $r_s<0$ failed unconditionally
 in three continuous families ($\EsixPtwoPreregPctBeta$--$\EsixPtwoPreregPctUnif\%$
 vs.\ $\EsixPtwoPreregPctZinf\%$ zero-inflated) due to zero-loss draws. Across
 the $\EsixPtwoLossyNAll$ lossy instances, Spearman $r_s<0$ over the four-level
-series $\{0,L,F,H\}$ held in $100\%$ of cases within every family because the
+series $\{0,L,F,H\}$ (no distortion, then low, Fogo-baseline, and high $\mathrm{TV}_W$) held in $100\%$ of cases within every family because the
 P1-pinned baseline level ($Q_2=100\%$ at $\mathrm{TV}_W=0$) forces a negative
 correlation whenever positive loss occurs; over the three distorted levels
 $\{L,F,H\}$ alone, the monotone ordering $L\ge F\ge H$ ($H<L$) held in
@@ -1835,7 +1843,7 @@ comes from two island topologies sharing the \citet{Andrade2015} AHP weights
 (Fogo and Santiago~S-T). By contrast, the independently weighted Santiago~S-N
 model falls below the $\mathrm{TV}_W\ge\SantTVBThresh$ testability threshold
 ($\mathrm{TV}_W=\SantSNTVW$) once exclusions are restored. S-N shares the same
-software pipeline as S-T, substitutes the unavailable ZDTI layer~A2 via its
+software pipeline as S-T, substitutes the unavailable layer~A2 (integrated tourism development zones, ZDTI) via its
 fallback rule, and enforces Regadios agricultural exclusions
 ($\SantSNRegadiosPct\%$ area), while S-T's $p_{\max}^c$ fell outside S5's
 testability criterion. Under $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$, S2,
