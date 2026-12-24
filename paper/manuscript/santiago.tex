@@ -10,7 +10,7 @@ To test which Fogo findings depend on the instance rather than the method,
 predictions; and 3 exploratory descriptors, S4, K5, and K6) were \prereg{}
 on two Santiago Island models: S-T (transferred from Fogo) and S-N
 (independently elicited from \citealp{Cabral2012}). Deterministic checks pass
-by construction. Under Convention~A, S-T replicates min--max leadership
+by construction. Under Convention~A, S-T replicates min--max advantage
 (S1, K3, K4), within-group frontier loss (S3a), and value regret (S7a, S7b).
 On S-N, restoring exclusion buffers yields $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$:
 this confirms S5 and S7a, leaves S1 inconclusive, and places S2, S3a, S3b, S6,
@@ -53,8 +53,8 @@ Supplementary Section~\ref{sec:sens-st-exclusions}), S1, S2, S3a, S6
 and S7b retain their main verdicts while S3b becomes
 \MakeLowercase{\SantSTExclSthreebResult} ($\SantSTExclSthreeaV\%$ vs.\
 $\SantSTExclSthreeaW\%$). Deterministic checks S0, K1, and K2 pass across all
-draws ($500/500$ at $\kappa=200$, $3{,}001/3{,}001$ across $\kappa$, $1/1$ at
-$\kappa\to\infty$).
+draws ($500/500$ at $\kappa=200$, $3{,}001/3{,}001$ across all $\kappa$ levels, including the single
+deterministic draw at $\kappa\to\infty$).
 
 All \prereg{} plans were committed publicly on
 GitHub\footnote{\url{https://github.com/Jazancort/mcdm-landfill-pareto-paper}}
@@ -89,7 +89,7 @@ Table~\ref{tab:santiago-descriptors} summarises all three instances.
   (binary and categorical excluded); determines S5 testability
   (threshold $\SantSfiveThresh$).
   $d_\text{grid}$: grid spacing; $d_\text{min}$: portfolio separation
-  (\S\ref{sec:design}).
+  (\S\ref{sec:problem}).
   Area: area of the polygon used to clip the candidate grid (GIS, UTM zone
   of each grid); published figures differ by at most \AreaMaxDevPct\%.}
 \label{tab:santiago-descriptors}
@@ -176,7 +176,7 @@ S1  & $Q_2[\text{SAW,mm,grd}] > Q_2[\text{SAW,vec,grd}]$; CI~$\not\ni 0$
 % S2: PRESPEC_SANTIAGO.md §6 "Q2(SAW,vec,grd) > Q2(SAW,vec,opt), 95% CI"
 S2  & $Q_2[\text{SAW,vec,grd}] > Q_2[\text{SAW,vec,opt}]$; CI~$\not\ni 0$
     % Fogo: QtwovecGreedy vs QtwovecOptimal from macros.tex
-    & \QtwovecGreedy{} vs \QtwovecOptimal\% (\S\ref{sec:assembly})
+    & \QtwovecGreedy\%{} vs \QtwovecOptimal\% (\S\ref{sec:assembly})
     & effect absent: diff $= \SantSTStwoDiff$\,pp;
       \SantSTStwoSoloGrd{} vs \SantSTStwoSoloOpt{} discordant draws
     & not testable$^\S$ (expl.\ opt$-$grd: $+\SantSNStwoDiff$\,pp [$+\SantSNStwoCIlo$, $+\SantSNStwoCIhi$];
@@ -345,11 +345,11 @@ not testable (exploratory E1-W/V optimal cells both hit
 $\SantSNSthreeaEoneW\%$/$\SantSNSthreeaEoneV\%$).
 Meanwhile, S-N's four-objective frontier and smaller feasible space
 ($\SantSNNtrios$ vs.\ $\FogoRefNtrios$ trios; $\FrontFracSN\%$ vs.\
-$\FrontFracFogo\%$ nominal frontier share) raise $Q_2$ overall, confirming S5
+$\FrontFracFogo\%$ nominal frontier share) raise $Q_2$ overall, which supports S5
 ($Q_2[\text{SAW,vec,opt}]=\SantSNSfiveQvec\%>\QtwovecOptimal\%$; S-T not
 testable, $p_\text{max}^c=\SantSTSfivePerm>\SantSfiveThresh$). Continuous
 four-objective additive $\varepsilon$-indicator (minimax) gaps \citep{Zitzler2003} over all
-$\SantNdraws$ draws at $\kappa=200$ avoid binary saturation on S-N, confirming
+$\SantNdraws$ draws at $\kappa=200$ avoid binary saturation on S-N, indicating
 greedy-vs.-optimal gap improvements (SAW/vec $\SantSNGapSawVecGrd\%$ vs.\
 $\SantSNGapSawVecOpt\%$, diff $\SantSNGapAsmDiff$~pp; TOPSIS/vec
 $\SantSNGapTopVecGrd\%$ vs.\ $\SantSNGapTopVecOpt\%$; TOPSIS/mm
@@ -375,7 +375,7 @@ $\SantSNSsvnaFracZero\%$ zeros), and S7b is confirmed on S-T (not testable
 on S-N, exploratory $\SantSNSsvnbREoneB<\SantSNSsvnbREoneW$\,pp). S3b is not
 confirmed on S-T ($+\SantSTSthreebDiff$\,pp, $\SantSTSthreebSoloV$ vs.\
 $\SantSTSthreebSoloW$, $p=\SantSTSthreebPval$) and not testable on S-N
-($100.0\%$ each), establishing no universal E1-V vs.\ E1-W ordering.
+($100.0\%$ each), showing no universal E1-V vs.\ E1-W ordering.
 
 \subsubsection*{Weight-concentration sensitivity (K5, K6)}
 K5(a) and K5(b) have undefined signs on both branches due to zero endpoints

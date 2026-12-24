@@ -108,11 +108,11 @@
 
 % -----------------------------------------------------------------------
 \title[mode=title]{Normalisation as implicit re-weighting in
-  multi-criteria portfolio selection: closed form and cost against an
+  multi-criteria portfolio selection: closed form and efficiency cost against an
   exact Pareto frontier}
 
 \tnotemark[1]
-\tnotetext[1]{This article has a replication package; see Data availability.}
+\tnotetext[1]{This article has a replication package; see the Data availability and Code availability sections.}
 
 % -----------------------------------------------------------------------
 \author[1]{Julio L.~Azancort Neto}[orcid=0000-0003-2866-5445]
@@ -129,30 +129,28 @@
 
 % -----------------------------------------------------------------------
 \begin{abstract}
-Multi-site facility siting is a portfolio problem under minimum separation,
-yet applied studies rank sites top-down and methodological comparisons
-measure rank agreement rather than Pareto efficiency. Enumerating all
-$\Ntrios$ feasible three-site portfolios ($\dmin$~km separation) from
-$\Nvia$ admissible sites on Fogo Island, Cape Verde, yields the exact Pareto
-frontier over siting cost, environmental impact, and social safety.
-Analytically, under additive aggregation and fixed-amplitude affine
-normalisation, effective weights scale as nominal weight times column
-amplitude; exact assembly is Pareto-efficient on all instances if and only if
-amplitudes are constant within each objective group. Empirically, under
-Convention~A against $\mathcal{F}(\mathrm{mm})$ on Fogo, pooled greedy
-normalisation favours min--max by $\NormSigMin$--$\NormSigMax$~pp whenever
-detectable ($\kappa\le400$; at $\kappa=1000$, SAW favours vector by
-$\NormSAWKthousandAbs$~pp whereas TOPSIS favours min--max by
-$\NormTOPKthousand$~pp), while the SAW--TOPSIS contrast reverses sign across
-$\kappa=25$--$1000$ through TOST equivalence at $\kappa=200$ ($p=\TOSTp$).
-Uniform pre-norm benefit orientation (Convention~B) does not eliminate
-vector loss on Fogo ($\ConvBCostSawVecOpt\%$ optimal) or Santiago~S-T
-($\SantSTConvBSawVecOpt\%$). An intervention isolates within-group distortion as
-the source of frontier loss ($\EoneWloss$~pp vs.\ $\RegretEoneB$~pp value regret
-from between-group distortion). Santiago replications (S-T, S-N) reproduce
-min--max leadership on S-T while showing assembly and aggregation reversals
-are instance-dependent; Benson-MILP extensions ($k\in\{5,10\}$) indicate that
-vector loss persists in larger portfolios.
+Multi-site facility siting is a portfolio problem under a minimum separation
+rule, yet applied studies rank sites top-down and methodological comparisons
+measure rank agreement rather than Pareto efficiency. This study asks how data
+normalisation changes the portfolio that a multi-criteria method selects.
+Analytically, under additive aggregation and fixed affine normalisation, the
+effective weight of a criterion equals its nominal weight times the amplitude of
+its normalised values, and exact portfolio assembly is Pareto-efficient on all
+instances if and only if amplitudes are constant within each objective group.
+Empirically, enumerating all $\Ntrios$ feasible three-site portfolios on Fogo
+Island, Cape Verde, gives the exact Pareto frontier over siting cost,
+environmental impact, and social safety. Pooled across aggregation rules,
+greedy assembly under min--max normalisation attains $\NormSigMin$ to $\NormSigMax$
+percentage points (pp) more of the min--max Pareto frontier than under vector
+normalisation wherever the difference is detectable, at weight-concentration
+levels $\kappa\le400$ of a Dirichlet distribution. A pre-specified intervention shows that within-group distortion
+causes frontier loss ($\EoneWloss$~pp), whereas between-group distortion keeps
+$100\%$ frontier attainment at $\RegretEoneB$~pp value regret. Replication on
+two Santiago Island models, one transferred from Fogo and one native, under
+pre-specified predictions reproduces the min--max advantage on the transferred
+model, while assembly and aggregation reversals depend on the instance. Exact
+high-cardinality extensions ($k\in\{5,10\}$) indicate that the loss from vector
+normalisation persists in larger portfolios.
 \end{abstract}
 
 \begin{keywords}
@@ -163,88 +161,86 @@ vector loss persists in larger portfolios.
 \end{keywords}
 
 \maketitle
-\hypersetup{pdfauthor={Julio L. Azancort Neto},pdftitle={Normalisation as implicit re-weighting in multi-criteria portfolio selection: closed form and cost against an exact Pareto frontier}}
+\hypersetup{pdfauthor={Julio L. Azancort Neto},pdftitle={Normalisation as implicit re-weighting in multi-criteria portfolio selection: closed form and efficiency cost against an exact Pareto frontier}}
 
 % =======================================================================
 \section{Introduction}
 \label{sec:intro}
 % =======================================================================
 
-Multi-site facility siting requires selecting $\kk$ spatially dispersed
-locations out of $N$ candidates under a minimum pairwise separation rule,
-yet applied GIS-MCDM workflows routinely rank individual sites top-down
+Multi-site facility siting requires selecting $k$ spatially dispersed locations (here $k = 3$ in the core benchmark) out of $N$ candidates under a minimum pairwise separation rule,
+yet applied geographic information system (GIS) workflows for multi-criteria
+decision making (MCDM) routinely rank individual sites top-down
 \citep{Rezaeisabzevar2020,EiseltMarianov2015} and compare methods by
 inter-ranking agreement \citep{Chakraborty2009,Vafaei2018,Aytekin2021,Salabun2020Sym}.
 Agreement metrics show that methods disagree, not which design choice loses
 value relative to an explicit multi-objective Pareto benchmark within an
-elicited min--max MAVT preference model.
+elicited min--max multi-attribute value theory (MAVT) preference model.
 
-This study supplies that Pareto benchmark on Fogo Island, Cape Verde, by
-enumerating all $\Ntrios$ feasible three-site portfolios ($\dmin$~km separation)
-across $\Nvia$ admissible candidates (from $\Ncand$ initial centroids) over
-siting cost ($F_1$), environmental impact ($F_2$), and social safety ($F_3$).
-Crossing aggregation (SAW, TOPSIS), normalisation (min--max, vector, plus
-midranks for SAW at $\kappa=200$), and assembly (greedy vs.\ exact binary ILP)
-across six exploratory Dirichlet weight-dispersion levels
-($\kappa\in\{25,50,100,200,400,1000\}$), alongside VIKOR and PROMETHEE~II
-(Section~\ref{sec:factorial} and Supplementary Table~\ref{tab:vikor-prom-supp}),
-reveals that normalisation acts upstream of
-aggregation. Extending \citet{Choo1999}, additive effective weights obey
-$w_j^{\mathrm{eff}}\propto w_j A_j$, where $A_j$ is the normalised column
-amplitude: min--max preserves weights ($A_j\equiv 1$), vector normalisation
-rescales weights by distributional shape ($\PermInflation\times$ on
-\textit{perm}, $\UrbanRatioVec\times$ on \textit{urban}), and midranks
-halve binary criteria regardless of class balance.
+This study supplies that Pareto benchmark for a real siting problem, landfill
+siting on Fogo Island, Cape Verde, where all feasible three-site portfolios
+can be enumerated and the exact Pareto frontier over siting cost,
+environmental impact, and social safety is therefore known. Against this
+frontier, we ask how normalisation, the step that places criteria on a common
+scale, interacts with aggregation (simple additive weighting, SAW, and the
+Technique for Order of Preference by Similarity to Ideal Solution, TOPSIS) and
+with portfolio assembly (greedy selection versus exact integer programming), at
+several levels of weight dispersion. VIKOR and the Preference Ranking
+Organisation Method for Enrichment Evaluation~II (PROMETHEE~II) serve as
+supplementary checks. The central observation is that normalisation acts
+upstream of aggregation: it silently re-weights criteria. Extending
+\citet{Choo1999}, the effective weight of a criterion is its nominal weight
+scaled by the amplitude of its normalised values. Min--max normalisation leaves
+the weights intact, vector normalisation rescales them according to the shape
+of each criterion's distribution, and rank-based normalisation shrinks binary
+criteria whatever their class balance.
 
 Exact integer programming on a ranking \citep{BransMareschal1992,Mavrotas2006,VetscheraDeAlmeida2012}
 is Pareto-efficient across all instances under fixed affine maps if and only
 if amplitudes are constant within each objective group
-(Theorem~\ref{thm:groupconst}). Consequently, under Convention~A on Fogo,
-vector normalisation degrades optimal SAW below greedy at moderate to high
-$\kappa$, and a pre-specified intervention confirms P1 (guaranteed by
-Theorem~\ref{thm:groupconst}), does not confirm P2, and falsifies P3
-(Section~\ref{sec:e1}): within-group distortion drives frontier loss
-($\EoneWloss$~pp), whereas between-group distortion induces value regret
-($\RegretEoneB$~pp). Independently, a score--objective coding mismatch on
-one criterion ($w_j=0.075$) drops optimal attainment to $\RaspOptimal\%$
-even when normalisation constants vary cleanly across $\Nvia$ vs.\ $\Ncand$
-sites (Section~\ref{sec:coding}).
+(Theorem~\ref{thm:groupconst}). Vector normalisation can therefore drive exact
+assembly off the frontier, and on Fogo it falls even below greedy assembly at
+moderate to high weight dispersion. A pre-specified intervention confirms that
+within-group distortion, not between-group distortion, is the source of
+frontier loss; the latter produces value regret instead
+(Section~\ref{sec:e1}). A separate source of loss is a mismatch between how one
+criterion is scored and how it is defined in the objectives, which sharply
+reduces the frontier attainment of exact assembly regardless of whether the
+normalisation bounds are computed on the admissible sites or on the full
+candidate grid (Section~\ref{sec:coding}).
 
-Four contributions follow:
+The contributions are four:
 \begin{enumerate}[label=(\roman*)]
-  \item A closed-form amplitude identity~\eqref{eq:weff} unifying vector
+  \item A closed-form identity for the effective weights that unifies vector
     distortion, rank-tie contraction, and reference-set shifts under one
-    parametrisation (Section~\ref{sec:three_norms}), alongside
-    Remark~\ref{rem:order} on cost orientation before vs.\ after $L_2$
-    normalisation.
-  \item Exact Pareto-efficiency evaluation across $\Ntrios$ Fogo portfolios,
-    showing pooled greedy normalisation under Convention~A against
-    $\mathcal{F}(\mathrm{mm})$ favours min--max by
-    $\NormSigMin$--$\NormSigMax$~pp across $\kappa\le400$ while
-    SAW--TOPSIS reverses sign with $\kappa$ and exact assembly reverses sign
-    with normalisation (Section~\ref{sec:results}).
-  \item Theorem~\ref{thm:groupconst} and indices $(\mathrm{TV}_B,\mathrm{TV}_W)$
-    separating frontier loss from value regret, tested in a pre-specified
-    intervention (Section~\ref{sec:e1}).
-  \item Internal replication on two Santiago Island instances (S-T and S-N;
-    16 labels: 3 deterministic labels representing 2 distinct implementation checks
-    [S0/K1 and K2], 10 directional predictions, and 3 exploratory descriptors
-    [S4, K5, K6]; Section~\ref{sec:santiago})
-    and high-cardinality Benson-efficiency and minimax-gap MILP extensions
-    ($k\in\{5,10\}$; Section~\ref{sec:kappa}).
+    parametrisation (Sections~\ref{sec:amplitude}, \ref{sec:three_norms},
+    and~\ref{sec:coding}), together with a result on the order in which cost
+    orientation and normalisation are applied (Section~\ref{sec:exponent}).
+  \item An exact Pareto-efficiency evaluation on Fogo showing that greedy
+    vector normalisation loses frontier attainment relative to min--max, that
+    the SAW--TOPSIS contrast changes sign with weight dispersion, and that
+    exact assembly reverses with the normalisation rule
+    (Section~\ref{sec:results}).
+  \item A theorem and two indices that separate frontier loss from value
+    regret, tested in a pre-specified intervention
+    (Section~\ref{sec:e1}).
+  \item An internal replication on two Santiago Island instances, one
+    transferred from Fogo and one native, under pre-specified predictions
+    (Section~\ref{sec:santiago}), and exact extensions to larger portfolios
+    (Section~\ref{sec:kappa}).
 \end{enumerate}
 
-The Fogo spatial matrix ($\Ncand$ candidates, $\Nvia$ admissible sites, AHP
-weights, $\dmin$~km separation threshold, SE-facing aspect interval
-$[90^\circ,180^\circ]$, and the three-objective screening formulation
-$(F_1,F_2,F_3)$) is reused from \citet{AzancortNeto2026}, which
-approximated the frontier via NSGA-II. The present study asks a distinct
-methodological question: closed-form implicit re-weighting under normalisation,
-the $2^3\times\kappa$ factorial benchmark, exact high-cardinality MILP
-extensions, and the Santiago replication are new, with the published portfolio
+The Fogo dataset and its three-objective formulation are reused from
+\citet{AzancortNeto2026}, which approximated the frontier with the
+non-dominated sorting genetic algorithm II (NSGA-II); Section~\ref{sec:methods}
+describes the data. The present study addresses a distinct methodological
+question: how normalisation acts as implicit re-weighting against an exact
+Pareto benchmark. Accordingly, the closed-form analysis, the factorial
+benchmark across weight dispersion, the exact high-cardinality extensions, and
+the Santiago replication are new, with the published portfolio
 $\{184,430,460\}$ reproduced solely as a cross-check.
-Supplementary Section~\ref{sec:p2} records an exact PROMETHEE~II--Borda
-identity \citep{Bouyssou1992,Marchant1996}. Section~\ref{sec:litreview}
+
+The remainder of the paper is organised as follows. Section~\ref{sec:litreview}
 positions the literature; Sections~\ref{sec:problem}--\ref{sec:design}
 formalise the model, data, and design; Section~\ref{sec:propositions}
 derives the theory; Sections~\ref{sec:results}--\ref{sec:santiago} report
@@ -261,11 +257,12 @@ discuss implications, limitations, and conclusions.
 Two traditions address multi-site selection. Combinatorial MCDM appends an
 integer programme to scalar rankings, as in PROMETHEE~V
 \citep{BransMareschal1992,Mavrotas2006,Mavrotas2008,VetscheraDeAlmeida2012};
-\citet{DeAlmeidaVetschera2012} showed that non-affine transformations of
-flow scores alter optimal portfolios. Conversely, Portfolio Decision Analysis
+\citet{DeAlmeidaVetschera2012} showed that positive affine shifts
+of flow scores alter optimal portfolios unless portfolio cardinality is fixed. Conversely, Portfolio Decision Analysis
 (PDA) computes non-dominated portfolios directly in value or polyhedral
 spaces, including Robust Portfolio Modelling \citep{Liesio2007,Liesio2008,Mild2015},
-SMAA-PO \citep{Yang2015SMAAPO}, multi-objective integer programming
+stochastic multicriteria acceptability analysis for portfolio optimisation
+(SMAA-PO; \citealp{Yang2015SMAAPO}), multi-objective integer programming
 \citep{Carazo2010,Barbati2018,Barra2026}, and recent Choquet or fuzzy
 portfolio frameworks \citep{Brunelli2024,Banerjee2024,Souza2022}. Reviews by
 \citet{Liesio2021} and \citet{Salo2024} document the dominance of scalar
@@ -274,13 +271,14 @@ multi-objective MCDM method comparisons.
 
 Spatial separation originates in the $r$-separation and $p$-dispersion
 problems \citep{MoonChaudhry1984,Kuby1987,Current1990}, with clique-tightened
-MIP formulations in \citet{Erkut1996} and undesirable-facility and network
+mixed-integer programming (MIP) formulations in \citet{Erkut1996} and undesirable-facility and network
 reviews by \citet{Erkut1989,Colebrook2007,Church2022,Marti2022}. Across 288
 multi-objective location studies reviewed by \citet{Fugaro2026} and recent
-exact/metaheuristic dispersion models \citep{EiseltMarianov2014,Paul2017,Kinay2019,Oh2023,Gomez2022,Lu2023,Gomez2023},
+exact/metaheuristic dispersion models \citep{EiseltMarianov2014,Paul2017,Kinay2019,Oh2023,Gomez2022,Lu2023,Gomez2023} and exact bi-objective $\varepsilon$-constraint methods \citep{Berube2009},
 pairwise distance constraints are studied independently of MCDM
 normalisation distortion. Similarly, GIS-based landfill siting relies
-heavily on AHP, Fuzzy-AHP, WLC, OWA, or single-site suitability overlays
+heavily on the analytic hierarchy process (AHP), fuzzy AHP, weighted linear
+combination, ordered weighted averaging, or single-site suitability overlays
 \citep{Rezaeisabzevar2020,Korucu2012,Demesouka2019,Spigolon2018,Bechroune2024,Simsek2022,Mousavi2022},
 without an exhaustive multi-objective portfolio benchmark under $r$-separation.
 
@@ -304,22 +302,32 @@ Complementary work showed set-dependent rank reversals
 under TOPSIS, VIKOR, and PROMETHEE~II
 \citep{OpricovicTzeng2004,GarciaCascales2012,Kuo2017,Mareschal2008,Dejaegere2022,Coquelet2024}
 and double-normalisation schemes \citep{Liao2020}. Broader MCDM benchmarks
-similarly rely on Spearman/ranking agreement or external scalar proxies
-\citep{Wolters1995,Cinelli2020,Watrobski2019,Salabun2020Sym,Mulliner2016,Mohammadi2020,Ayan2023,Sahoo2023,Baydas2024b,Giannelos2024},
-while \citet{Korotkov2021} and \citet{Guerreiro2023} approximate or compute
-Pareto sets without factorial evaluation of normalisation and assembly.
+similarly rely on Spearman or ranking agreement
+\citep{Salabun2020Sym,Mulliner2016,Mohammadi2020} or on an external scalar
+proxy such as stock return \citep{Baydas2024b}. Method-selection frameworks
+and reviews catalogue methods and weighting schemes
+\citep{Cinelli2020,Watrobski2019,Ayan2023,Sahoo2023}, and sensitivity
+analyses of additive methods perturb weights or scores \citep{Wolters1995},
+none against an exact portfolio frontier. Pareto-front sensitivity has been
+studied for power systems \citep{Giannelos2024}, and \citet{Korotkov2021} and
+\citet{Guerreiro2023} approximate or compute Pareto sets, all without
+factorial evaluation of normalisation and assembly.
 The four underlying operators are standard: SAW and TOPSIS \citep{Hwang1981},
-VIKOR \citep{OpricovicTzeng2004}, and PROMETHEE~II \citep{Brans1986,Bouyssou1992,Marchant1996}.
+VIKOR \citep{OpricovicTzeng2004}, and PROMETHEE~II \citep{Brans1986,Bouyssou1992,Marchant1996}; Supplementary
+Section~\ref{sec:p2} records an exact PROMETHEE~II--Borda identity
+\citep{Bouyssou1992,Marchant1996}.
 
 \subsection{Research gap}
 \label{sec:lit_gap}
 
-Prior literature therefore leaves an unbridged gap (Table~\ref{tab:closest}):
-effective-weight theory lacks combinatorial portfolio evaluation; PDA and
+Prior literature therefore leaves an unbridged gap: effective-weight theory
+lacks combinatorial portfolio evaluation; portfolio decision analysis and
 $r$-separation MIPs bypass normalisation distortion; and ranking benchmarks
-lack an exact Pareto efficiency standard. Table~\ref{tab:closest} positions
-the present study across all five dimensions, which Section~\ref{sec:problem}
-formalises next.
+lack an exact Pareto efficiency standard. In the closest lines of work
+summarised in Table~\ref{tab:closest}, none combines multi-site selection under
+explicit spatial $r$-separation, an exact Pareto benchmark, and a
+closed-form amplitude analysis across normalisation and aggregation rules.
+Section~\ref{sec:problem} formalises the problem that fills this gap.
 
 \begin{table*}[!t]
 \caption{Positioning of the present study relative to the closest lines of work.}
@@ -332,21 +340,16 @@ Line of work & Representative studies & Multi-site & Spatial & Exact Pareto & No
 \midrule
 Effective-weight theory & \citet{Choo1999} & No & No & No & No & Yes \\
 Scale sensitivity in PROMETHEE portfolios & \citet{VetscheraDeAlmeida2012,DeAlmeidaVetschera2012} & Yes & No & No & Partial & No \\
-Portfolio decision analysis (RPM, SMAA-PO) & \citet{Liesio2007,Liesio2021,Barra2026} & Yes & No & Scalar & No & No \\
+Portfolio decision analysis (RPM, SMAA-PO) & \citet{Liesio2007,Liesio2021,Barra2026} & Yes & No & Weight-set & No & No \\
 MCDM normalisation \& ranking benchmarks & \citet{Chakraborty2009,Salabun2020Sym,Ciardiello2023,ShyurShih2024} & No & No & No & Rank-only & No \\
 Bi-objective MIP siting \& dispersion & \citet{EiseltMarianov2014,Oh2023} & Yes & Partial & Bi-obj. & No & No \\
 GIS-MCDM \& NSGA-II landfill siting & \citet{Demesouka2019,Bechroune2024,AzancortNeto2026} & Partial & Partial & Heuristic & No & No \\
 \midrule
 Present paper & This study & Yes & Yes & Yes & Yes & Yes \\
 \bottomrule
-\multicolumn{7}{@{}p{\textwidth}@{}}{\footnotesize \textit{Scalar}: exact programme in aggregated scalar value space; \textit{Bi-obj.}: exact two-objective frontier; \textit{Heuristic}: metaheuristic frontier approximation.} \\
+\multicolumn{7}{@{}p{\textwidth}@{}}{\footnotesize Exact Pareto benchmark. \textit{Weight-set}: non-dominated portfolios under a set of admissible weight vectors, not over the multi-objective partial-value space; \textit{Bi-obj.}: exact two-objective frontier; \textit{Heuristic}: metaheuristic frontier approximation. \textit{Partial}: addressed only for part of the cited studies or only indirectly (spatial criteria as overlays rather than a pairwise separation rule; normalisation varied without a factorial design). \textit{Rank-only}: normalisations compared only through rank agreement, not Pareto efficiency. RPM: Robust Portfolio Modelling; SMAA-PO: Stochastic Multicriteria Acceptability Analysis for Portfolio Optimisation; MIP: mixed-integer programming; NSGA-II: non-dominated sorting genetic algorithm II.} \\
 \end{tabular*}
 \end{table*}
-
-Table~\ref{tab:closest} confirms that no prior study combines combinatorial
-multi-site selection under explicit spatial $r$-separation against an exact
-Pareto frontier with closed-form amplitude distortion analysis across
-normalisation and aggregation rules.
 
 % =======================================================================
 % S3 Problem formulation
@@ -359,7 +362,7 @@ normalisation and aggregation rules.
 Of $\Ncand$ initial centroids, $\Nexcl$ overlap protected areas and are
 excluded (Section~\ref{sec:methods}), leaving $\Sites$ ($|\Sites|=N=\Nvia$)
 described by $m=11$ criteria. A \emph{portfolio} $t\subseteq\Sites$ with
-$|t|=\kk$ must satisfy the hard $r$-separation constraint
+$|t|=k$ must satisfy the hard $r$-separation constraint
 \citep{MoonChaudhry1984,Erkut1996}
 \begin{equation}
   \label{eq:rsep}
@@ -371,17 +374,18 @@ where $d(\cdot,\cdot)$ is great-circle distance.
 Here $d_{\min}=\dmin$~km
 acts as a working spatial dispersion hypothesis inherited from the prior
 Fogo formulation \citep{AzancortNeto2026} rather than a statutory Cape
-Verdean buffer, and is relaxed to $5$~km in Experiment~E8 to test dense
+Verdean buffer, and is relaxed to $5$~km in Experiment~E8 (Section~\ref{sec:kappa}) to test dense
 portfolios. Unlike $p$-dispersion \citep{Kuby1987,Marti2022}, \eqref{eq:rsep}
 is a hard feasibility cutoff rather than an objective. The feasible set is
 \begin{equation}
   \label{eq:T}
-  \Tset = \bigl\{\,t\subseteq\Sites \;:\; |t|=\kk,\
+  \Tset = \bigl\{\,t\subseteq\Sites \;:\; |t|=k,\
     t \text{ satisfies }\eqref{eq:rsep}\,\bigr\},
   \;|\Tset|=\Ntrios.
 \end{equation}
 Excluded candidates never enter a portfolio and affect only normalisation
-constants in space~$\mathcal{A}$.
+constants in the full-candidate space~$\mathcal{A}$ (defined in
+Section~\ref{sec:design}).
 
 \subsection{Three partial value functions}
 
@@ -389,7 +393,8 @@ The $m$ criteria partition into siting cost ($G_1$), environmental impact
 ($G_2$), and social safety ($G_3$) (Table~\ref{tab:criteria}). Let
 $c_j(i)\in[0,1]$ be site~$i$'s partial value on criterion~$j$, oriented as
 a cost for $G_1,G_2$ (larger is worse; distance criteria in $G_2$ enter as
-$1-\hat{x}_j$) and as a benefit for $G_3$ (larger is better), with nominal
+$1-\tilde{x}_{ij}$, where $\tilde{x}_{ij}\in[0,1]$ is the min--max scaled raw value of
+criterion~$j$ at site~$i$) and as a benefit for $G_3$ (larger is better), with nominal
 weight $w_j$. The three group objectives are
 \begin{align}
   F_1(t) &= \sum_{i\in t}\sum_{j\in G_1} w_j\,c_j(i),
@@ -401,48 +406,48 @@ weight $w_j$. The three group objectives are
 \end{align}
 written $\mathbf{F}(t;w)=(F_1,F_2,F_3)$ when marking weight dependence.
 
-\begin{table}[!t]
+\begin{table*}[!t]
 \centering
-\caption{Criterion groups, partial-value sense, and SAW score term.
-  Criteria in $G_1$ and $G_2$ are costs ($c_j(i)=0$ is most favourable);
-  the SAW score uses $1-c_j(a)$ to orient them as benefits.
-  \textit{Aspect} ($G_2$, non-monotone) uses the binary SE-facing indicator
-  $b_\mathrm{asp}=\mathbf{1}[\mathrm{aspect}\in[90^\circ,180^\circ]]$
-  ($n_1=94$) directly in the score; $F_2$ uses $1-b_\mathrm{asp}$.
+\caption{Criterion groups, descriptions, partial-value sense, and SAW score
+  term for site~$i$. Criteria in $G_1$ and $G_2$ are costs ($c_j(i)=0$ is most
+  favourable); the SAW score uses $1-c_j(i)$ to orient them as benefits.
+  \textit{Aspect} ($G_2$, non-monotone) uses the binary southeast-facing indicator
+  $b_\mathrm{asp}(i)=\mathbf{1}[\mathrm{aspect}(i)\in[90^\circ,180^\circ]]$
+  directly in the score; $F_2$ uses $1-b_\mathrm{asp}(i)$.
   Criteria in $G_3$ are benefits ($c_j(i)=1$ most favourable); score and
-  objective both use $c_j(a)$.}
+  objective both use $c_j(i)$.}
 \label{tab:criteria}
-\begin{tabular}{@{}llll@{}}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{1.8cm}c>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{6.5cm}c@{}}
 \toprule
-Criterion & Group & Sense & SAW term \\
+Criterion & Group & Sense & Description & SAW term \\
 \midrule
-\textit{perm}      & $G_1$ & min & $1-c_j(a)$ \\
-\textit{slope}     & $G_1$ & min & $1-c_j(a)$ \\
-\textit{roads}     & $G_1$ & min & $1-c_j(a)$ \\
-\textit{rivers}    & $G_2$ & min & $1-c_j(a)$ \\
-\textit{aspect}    & $G_2$ & binary & $b_\mathrm{asp}(a)$ \\
-\textit{coast}     & $G_2$ & min & $1-c_j(a)$ \\
-\textit{protected} & $G_2$ & min & $1-c_j(a)$ \\
-\textit{wells}     & $G_2$ & min & $1-c_j(a)$ \\
-\textit{urban}     & $G_3$ & max & $c_j(a)$ \\
-\textit{aero}      & $G_3$ & max & $c_j(a)$ \\
-\textit{cult}      & $G_3$ & max & $c_j(a)$ \\
+\textit{perm}      & $G_1$ & min    & Soil permeability class score & $1-c_j(i)$ \\
+\textit{slope}     & $G_1$ & min    & Terrain slope (degrees) & $1-c_j(i)$ \\
+\textit{roads}     & $G_1$ & min    & Distance to the nearest road (m) & $1-c_j(i)$ \\
+\textit{rivers}    & $G_2$ & min    & Distance to the nearest watercourse (m) & $1-c_j(i)$ \\
+\textit{aspect}    & $G_2$ & binary & Slope aspect, as an indicator of southeast-facing sites & $b_\mathrm{asp}(i)$ \\
+\textit{coast}     & $G_2$ & min    & Distance to the coastline (m) & $1-c_j(i)$ \\
+\textit{protected} & $G_2$ & min    & Distance to protected areas (m) & $1-c_j(i)$ \\
+\textit{wells}     & $G_2$ & min    & Distance to water wells (m) & $1-c_j(i)$ \\
+\textit{urban}     & $G_3$ & max    & Distance to urban areas (m) & $c_j(i)$ \\
+\textit{aero}      & $G_3$ & max    & Distance to airfields (m) & $c_j(i)$ \\
+\textit{cult}      & $G_3$ & max    & Distance to cultural-heritage sites (m) & $c_j(i)$ \\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabular*}
+\end{table*}
 
 For \textit{aspect}, decision-matrix coding ($b_\mathrm{asp}=1$ for
-SE-facing, $n_1=94$) and objective coding ($c_\mathrm{asp}=1-b_\mathrm{asp}$)
-coincide under min--max (top-100 rank agreement $=1.000$) but differ under
-vector normalisation by $\sqrt{n_0/n_1}=\AspectAmplitudeRatio$
+southeast-facing sites) and objective coding ($c_\mathrm{asp}=1-b_\mathrm{asp}$)
+coincide under min--max but differ under vector normalisation
 (Remark~\ref{rem:order}); both score and objective follow
 Table~\ref{tab:criteria}, yielding the oriented SAW score
-$s(a)=\sum_{j\in G_1\cup G_2} w_j(1-c_j(a))+\sum_{j\in G_3} w_j c_j(a)$.
+$s(i)=\sum_{j\in G_1\cup G_2} w_j(1-c_j(i))+\sum_{j\in G_3} w_j c_j(i)$.
 
 Vector $\mathbf{F}$ defines a three-dimensional dimensionless GIS screening
-partial-value space rather than physical engineering quantities (haulage,
-capacity, or CAPEX) or a collapsed single scalar
-\citep{Liesio2007,Liesio2008,Yang2015SMAAPO,Berube2009,EiseltMarianov2014},
+partial-value space rather than physical engineering quantities \citep{EiseltMarianov2014} (haulage,
+capacity, or capital cost) or a collapsed single scalar
+\citep{Liesio2007,Liesio2008,Yang2015SMAAPO},
 measuring how much trade-off efficiency is lost when scalar rankings collapse
 $(F_1,F_2,F_3)$ before assembly.
 
@@ -460,14 +465,14 @@ is enumerated exhaustively ($\varepsilon=10^{-9}$ tolerance).
 
 Dominated portfolios are measured by the range-normalised minimax shortfall
 $\Lambda_\ell = \max_{t\in\Tset}F_\ell - \min_{t\in\Tset}F_\ell$:
-\begin{equation}
+\begin{multline}
   \label{eq:gap}
   \mathrm{gap}(t) = \max_{t'\in\Tset}\;\min\!\left(
     \tfrac{F_1(t){-}F_1(t')}{\Lambda_1},\,
-    \tfrac{F_2(t){-}F_2(t')}{\Lambda_2},\,
-    \tfrac{F_3(t'){-}F_3(t)}{\Lambda_3}
+    \tfrac{F_2(t){-}F_2(t')}{\Lambda_2},\right.\\
+  \left.\qquad\tfrac{F_3(t'){-}F_3(t)}{\Lambda_3}
   \right)^{\!+},
-\end{equation}
+\end{multline}
 where $(x)^{+}=\max(0,x)$, so $\mathrm{gap}(t)=0$ whenever $t\in\Fset$
 (ties handled directly by dominance; Section~\ref{sec:e1q3}).
 
@@ -494,14 +499,14 @@ that follow correspond to Stages~1--6 in order.
 \caption{Six-stage MCDM and replication workflow. Stage~1 constructs admissible
   candidate grids and objective groups across Fogo ($\Nvia$ sites, $G_1$--$G_3$)
   and Santiago (S-T $\SantSTNadm$ sites, $G_1$--$G_3$; S-N $\SantSNNadm$ sites, $G_A$--$G_D$).
-  Stage~2 applies AHP nominal weights ($\mathrm{CR}=\CR$) and $500$ Dirichlet
+  Stage~2 applies AHP nominal weights (consistency ratio $\mathrm{CR}=\CR$) and $500$ Dirichlet
   draws per $\kappa$. Stage~3 (focus) maps column amplitudes $A_j$ onto
   effective weights $w_j^{\mathrm{eff}}\propto w_jA_j$ (Definition~\ref{def:weff}).
   Stage~4 evaluates the balanced $2^3$ core (SAW, TOPSIS) plus VIKOR and
   PROMETHEE~II. Stage~5 contrasts greedy top-down assembly ($d_{\min}=\dmin$~km)
-  against exact $0$--$1$ ILP over maximal cliques. Stage~6 audits efficiency $Q_2$,
-  gap $Q_3$, and $(\mathrm{TV}_B,\mathrm{TV}_W)$ against exact Pareto benchmarks
-  (enumeration for $k=3$; Benson MILPs for $k>3$).}
+  against exact $0$--$1$ integer linear programming (ILP) over maximal cliques. Stage~6 audits efficiency $Q_2$,
+  gap $Q_3$, and the total-variation (TV) indices $(\mathrm{TV}_B,\mathrm{TV}_W)$ against exact Pareto benchmarks
+  (enumeration for $k=3$; Benson mixed-integer linear programs, MILPs, for $k>3$).}
 \label{fig:workflow}
 \end{figure*}
 
@@ -510,17 +515,17 @@ The six stages construct the admissible candidate grid, specify weights, normali
 \subsection{Data and preprocessing}
 
 Stage~1 provides $\Ncand$ centroids of 1~km $\times$ 1~km cells ($\ge50\%$
-land coverage, WGS~84 / UTM Zone~26N) on Fogo Island with $m=11$ continuous
-criteria (metres, except slope in degrees and binary SE-facing aspect)
+land coverage, World Geodetic System 1984, WGS~84, with Universal Transverse Mercator, UTM, Zone~26N) on Fogo Island with $m=11$ continuous
+criteria (metres, except slope in degrees and binary southeast-facing aspect)
 reused from \citet{AzancortNeto2026}; the dataset serves as a methodological
 testbed rather than an operational permitting study. The released
 \texttt{slope\_aspect} column stores a reflected azimuth
 $\theta_{\text{pub}}=(270^\circ-\theta)\bmod 360^\circ$, verified against
-ASTER~GDEM~v3 summit-to-site bearings (mean cosine $0.805$ for true descent
+bearings from the Advanced Spaceborne Thermal Emission and Reflection Radiometer Global Digital Elevation Model (ASTER GDEM~v3) summit to each site (mean cosine $0.805$ for true descent
 azimuth~$\theta$ vs.\ $-0.102$ for $\theta_{\text{pub}}$; Supplementary
 Material). Because $135^\circ$ is the midpoint of $[90^\circ,180^\circ]$
-\citep[wind-driven SE-facing suitability from][]{Andrade2015}, the $n_1=94$
-SE-facing indicators and all factorial outputs are invariant; Section~\ref{sec:coding}
+\citep[wind-driven southeast-facing suitability from][]{Andrade2015}, the $n_1=94$
+southeast-facing indicators and all factorial outputs are invariant; Section~\ref{sec:coding}
 uses geographic~$\theta$. Three missing entries (sites~41 on
 \textit{roads}, 385 on \textit{urban}, and 429 on \textit{aero}) are
 imputed by $\Ncand$-site midpoints, leaving min--max bounds unchanged and
@@ -551,9 +556,9 @@ outside the volcanic caldera buffer.
 % Criterion weights combined cleanly with §4.1; Stage 2 below.
 Stage~2 uses the column-normalised AHP priority vector from
 \citet{Andrade2015} (Table~5; differing from the published principal
-eigenvector by $\le0.004$, well below the $\kappa=200$ Dirichlet SD
-$\approx0.025$), with $\lambda_{\max}=\lmax$, $\mathrm{CI}=0.08525$,
-$\mathrm{RI}=1.51$, and $\mathrm{CR}=\CR<0.10$ \citep{Saaty1990,Saaty2008}.
+eigenvector by $\le0.004$, well below the $\kappa=200$ Dirichlet standard deviation
+$\approx0.025$), with $\lambda_{\max}=\lmax$, consistency index $0.08525$,
+random index $1.51$, and $\mathrm{CR}=\CR<0.10$ \citep{Saaty1990,Saaty2008}.
 
 \subsection{Normalisation}
 
@@ -580,7 +585,7 @@ structure contracts its amplitude to $N/[2(N+1)]$ (Eq.~\eqref{eq:Arank_binary})
 rather than the tie-free continuous limit
 (Supplementary Figure~\ref{fig:binary_amplitude}).
 
-Under Convention~A, \eqref{eq:vec} divides $\tilde{x}_j$ by its $L_2$ norm before
+Under Convention~A, \eqref{eq:vec} divides $\tilde{\mathbf{x}}_j$ by its $L_2$ norm before
 any orientation step (matching classical TOPSIS normalisation on raw columns;
 \citealp{Hwang1981}), complementing only raw $G_1$ columns afterwards via
 $1-u_j(i)$ in SAW while leaving $G_2$ and $G_3$ uncomplemented, so $A_j=\rho_j=1/\lVert\tilde{\mathbf{x}}_j\rVert_2$;
@@ -627,7 +632,7 @@ site score $s$) selection over~\eqref{eq:T} via the binary 0--1 ILP
 where $\mathcal{C}$ is an edge-covering family of maximal cliques generated
 by a greedy edge-cover heuristic over conflict pairs
 $\{(i,j)\in\Sites\times\Sites : i<j,\; d(i,j)<d_{\min}\}$ \citep{Erkut1996}.
-Empirically, clique inequalities tighten LP relaxation gaps from
+Empirically, clique inequalities tighten linear-programming (LP) relaxation gaps from
 $0.28\%$--$9.44\%$ ($k=3$; $0.00\%$ on sparser Santiago~S-T) and
 $\MilpSwFogoTenKSevenPwGap\%$ ($k=7$; Supplementary Table~\ref{tab:milp-cliques})
 down to $0.00\%$ across every tested instance (not guaranteed in general because
@@ -665,7 +670,7 @@ Dominance testing requires $\wob=\wfr$ so that portfolio and reference frontier
 inhabit the same objective space.
 
 Nominal weights are perturbed via $w\sim\mathrm{Dir}(\kappa\,\wahp)$ ($\ndraws$ replicates per cell).
-$\kappa=200$ (SD $\approx0.025$ for $w_j=0.15$) is the primary pre-specified
+$\kappa=200$ (standard deviation $\approx0.025$ for $w_j=0.15$) is the primary pre-specified
 reference ($\kappa=50$ in Table~\ref{tab:contrasts}; $R$ and F8 evaluated at
 $\kappa=200$), while the $\kappa\in[25,1000]$ sweep (Section~\ref{sec:kappa})
 establishes concentration dependence.
@@ -679,7 +684,7 @@ and value regret $R$ under $\wsc=\wob=\wfr=w$:
   Q_3 &= \mathbb{E}_{w}\bigl[\,\mathrm{gap}(M(w),w)\,\bigr], \label{eq:Q3} \\
   R &= \mathbb{E}_w\!\left[
     \frac{V_{\mathrm{mm}}(t^*;w) - V_{\mathrm{mm}}(M(w);w)}
-         {V_{\mathrm{mm}}(t^*;w) - \min_{t'\in\mathcal{T}} V_{\mathrm{mm}}(t';w)}
+         {V_{\mathrm{mm}}(t^*;w) - \min_{t'\in\Tset} V_{\mathrm{mm}}(t';w)}
   \right], \label{eq:R}
 \end{align}
 where $t^*\in\argmax_{t\in\Tset}V_{\mathrm{mm}}(t;w)\subseteq\Fset(w)$ by
@@ -687,8 +692,8 @@ Remark~\ref{rem:p1:stmt}. Random feasible trios attain $\Fset(\wahp)$
 at rate $\Fmmsize/\Ntrios\approx\RandomAttainPct\%$ (cells span
 $\QtwoTOPSISvecOpt\%$--$100\%$). SAW/mm/opt satisfies $Q_2=1$, $Q_3=0$, and $R=0$ identically as a regression check.
 
-Pre-specified analysis fixes $Q_2$ as primary outcome ($Q_3$ secondary), paired bootstrap CIs ($B=10{,}000$
-replicates for Table~\ref{tab:contrasts} at $\kappa=200$ and the E1~P2 $Q_2$ test; $\nboot$ replicates for all remaining bootstrap intervals and Holm $p$-values across $\kappa=50$, the $\kappa$ sweep, F8, VIKOR/PROMETHEE~II, E1 regret, and Santiago, with a $1/B$ one-sided resolution floor for zero-crossing comparisons), and TOST equivalence for SAW$-$TOPSIS
+Pre-specified analysis fixes $Q_2$ as primary outcome ($Q_3$ secondary), paired bootstrap confidence intervals (CIs; $B=10{,}000$
+replicates for Table~\ref{tab:contrasts} at $\kappa=200$ and the E1~P2 $Q_2$ test; $\nboot$ replicates for all remaining bootstrap intervals and Holm $p$-values across $\kappa=50$, the $\kappa$ sweep, F8, VIKOR/PROMETHEE~II, E1 regret, and Santiago, with a $1/B$ one-sided resolution floor for zero-crossing comparisons), and two one-sided tests (TOST) of equivalence for SAW$-$TOPSIS
 against $\eqmargin=2.5$~pp ($\approx12$ of $\ndraws$ draws for $Q_2$;
 descriptive negligibility benchmark only for continuous $R$ and $Q_3$).
 
@@ -795,7 +800,7 @@ $s(i) = \mathrm{const} + \sum_j w_j A_j \tilde{c}_j(x_{ij})$, identical to SAW
 with weights $w^{\mathrm{eff}}$ on the column $\tilde{c}_j$.
 The ranking under any affine normalisation is therefore equivalent to SAW
 under min--max with weights $w^{\mathrm{eff}}$.
-For fixed portfolio size $|T|=\kk$, $\sum_{i\in T}s(i)=\kk\,\mathrm{const}+U\sum_{i\in T}\tilde{s}(i)$
+For fixed portfolio size $|t|=k$, $\sum_{i\in t}s(i)=k\,\mathrm{const}+U\sum_{i\in t}\tilde{s}(i)$
 with $U=\sum_k w_kA_k>0$, so the argmax over $\Tset$ is unchanged.
 \end{proof}
 
@@ -820,7 +825,7 @@ Across the three families:
 \emph{Min--max} has $A_j\equiv 1$, uniquely preserving elicited weights
 ($\mathrm{TV}=0$).
 \emph{Vector} gives $A_j=\rho_j=1/\lVert\tilde{\mathbf{x}}_j\rVert_2$,
-where $\tilde{x}_j(a)=(x_j(a)-\min_j x_j)/(\max_j x_j-\min_j x_j)$ has
+where $\tilde{x}_{ij}=(x_{ij}-\min_k x_{kj})/(\max_k x_{kj}-\min_k x_{kj})$ has
 unit range ($1/\sqrt{n_1}$ for binary criteria); columns concentrated near zero
 (\textit{perm}: 350 zeros) obtain high $\rho_j$.
 \emph{Midranks scaled by $N+1$} give $A_j=(r_j^{\max}-r_j^{\min})/(N+1)$,
@@ -903,21 +908,21 @@ Figure~\ref{fig:slope_weights} illustrates this mechanism directly: min--max pre
 
 \begin{remark}[Pareto consistency of optimal linear aggregation]
 \label{rem:p1:stmt}
-When the oriented SAW score $s(a)=\sum_{j\in G_1\cup G_2} w_j(1-c_j(a)) + \sum_{j\in G_3} w_j c_j(a)$
+When the oriented SAW score $s(i)=\sum_{j\in G_1\cup G_2} w_j(1-c_j(i)) + \sum_{j\in G_3} w_j c_j(i)$
 shares the same weights ($w_j>0$) and normalisation as~\eqref{eq:F1}--\eqref{eq:F3}
-on a non-empty $\Tset$, summing $s$ over fixed size $|T|=\kk$ yields
+on a non-empty $\Tset$, summing $s$ over fixed size $|t|=k$ yields
 \begin{equation}
   \label{eq:scalarisation}
   \begin{aligned}
-    \sum_{a\in T}s(a) &= \kk\,W_{G_1\cup G_2} - F_1(T) - F_2(T) + F_3(T), \\
+    \sum_{i\in t}s(i) &= k\,W_{G_1\cup G_2} - F_1(t) - F_2(t) + F_3(t), \\
     &\qquad W_{G_1\cup G_2} = \sum_{j\in G_1\cup G_2} w_j,
   \end{aligned}
 \end{equation}
-so maximising $\sum_{a\in T}s(a)$ is equivalent to minimising
-$F_1(T)+F_2(T)-F_3(T)$. Because this is a strictly positive linear
+so maximising $\sum_{i\in t}s(i)$ is equivalent to minimising
+$F_1(t)+F_2(t)-F_3(t)$. Because this is a strictly positive linear
 scalarisation of the three objectives in their respective senses, every
-global maximiser $T^{*}\in\argmax_{T\in\Tset}\sum_{a\in T}s(a)$ is
-properly Pareto-efficient ($T^{*}\in\Fset$) by \citet{Geoffrion1968}.
+global maximiser $t^{*}\in\argmax_{t\in\Tset}\sum_{i\in t}s(i)$ is
+properly Pareto-efficient ($t^{*}\in\Fset$) by \citet{Geoffrion1968}.
 \end{remark}
 
 \begin{remark}[The $Q_2=1$ cell is a regression test]
@@ -984,14 +989,14 @@ min--max partial values ($\tilde c_j=1-c_j$ for cost criteria and
 $\tilde c_j=c_j$ for benefit criteria) admitting continuous values in $[0,1]$.
 Let the $g$ group objectives $F_1,\dots,F_g$ be built on $c_j$ in cost/benefit
 sense as in~\eqref{eq:F1}--\eqref{eq:F3} (with oriented counterpart
-$\tilde{F}_\ell(T) = \sum_{a\in T}\sum_{j\in G_\ell} w_j \tilde{c}_j(a)$)
+$\tilde{F}_\ell(t) = \sum_{i\in t}\sum_{j\in G_\ell} w_j \tilde{c}_j(i)$)
 using the same weights $w>0$.
 The following are equivalent.
 \begin{enumerate}[label=(\roman*),nosep]
   \item For every set of sites $\Sites$ in $\mathbb{R}^2$ admitting at least
     $k+1$ mutually $d_{\min}$-separated locations and all valid oriented
     criterion values $\tilde c\in[0,1]^{|\Sites|\times m}$, every optimal portfolio
-    $T^{*}\in\argmax_{T\in\Tset}\sum_{a\in T}s(a)$ over the full feasible family
+    $t^{*}\in\argmax_{t\in\Tset}\sum_{i\in t}s(i)$ over the full feasible family
     $\Tset$ of $d_{\min}$-separated portfolios of size $k$ belongs to $\Fset(w)$.
   \item The amplitudes are constant within each objective group:
     $A_j=\bar A_\ell$ for all $j\in G_\ell$, $\ell=1,\dots,g$.
@@ -1000,11 +1005,11 @@ The following are equivalent.
 
 \begin{proof}
 \textbf{(ii)$\Rightarrow$(i).}
-Summing $s(a)=\sum_j w_j n_j(a)$ over a portfolio of fixed size $k$
-gives $\sum_{a\in T}s(a)=C+\sum_{\ell=1}^g \bar A_\ell \tilde{F}_\ell(T)$,
-where $\tilde{F}_\ell(T)$ is the group objective oriented for maximisation
+Summing $s(i)=\sum_j w_j n_j(i)$ over a portfolio of fixed size $k$
+gives $\sum_{i\in t}s(i)=C+\sum_{\ell=1}^g \bar A_\ell \tilde{F}_\ell(t)$,
+where $\tilde{F}_\ell(t)$ is the group objective oriented for maximisation
 (e.g., $\tilde{F}_1=-F_1+\mathrm{const}$, $\tilde{F}_2=-F_2+\mathrm{const}$,
-$\tilde{F}_3=+F_3$ for $g=3$) and $C$ does not depend on $T$.
+$\tilde{F}_3=+F_3$ for $g=3$) and $C$ does not depend on $t$.
 Maximising the score is therefore a strictly positive linear scalarisation of
 the $g$ objectives in their own senses; sufficiency is classical
 \citep{Geoffrion1968} and matches Remark~\ref{rem:p1:stmt}, whereas the
@@ -1013,32 +1018,32 @@ converse direction~(i)$\Rightarrow$(ii) is the analytical contribution here.
 \textbf{(i)$\Rightarrow$(ii).}
 Suppose $j,r\in G_\ell$ satisfy $A_j<A_r$.
 Let $U=\{u_1,\dots,u_{k-1}\}$ ($|U|=k-1\ge 1$) together with three additional sites
-$a,a',z_0$ form $\Sites=U\cup\{a,a',z_0\}$ in $\mathbb{R}^2$ ($k+2$ sites).
-Place the $k+1$ sites $U\cup\{a,z_0\}$ at pairwise Euclidean distances at least $2d_{\min}$
+$i,i',z_0$ form $\Sites=U\cup\{i,i',z_0\}$ in $\mathbb{R}^2$ ($k+2$ sites).
+Place the $k+1$ sites $U\cup\{i,z_0\}$ at pairwise Euclidean distances at least $2d_{\min}$
 (satisfying the hypothesis that $\Sites$ admits at least $k+1$ mutually $d_{\min}$-separated locations),
-and place $a'$ at distance $d(a,a')=d_{\min}/2<d_{\min}$ from~$a$.
-By the triangle inequality, $d(a',v)\ge \tfrac{3}{2}d_{\min}\ge d_{\min}$ for every
+and place $i'$ at distance $d(i,i')=d_{\min}/2<d_{\min}$ from~$i$.
+By the triangle inequality, $d(i',v)\ge \tfrac{3}{2}d_{\min}\ge d_{\min}$ for every
 $v\in U\cup\{z_0\}$, so every feasible portfolio in the full family $\Tset$ of Eq.~\eqref{eq:T}
-contains at most one element of $\{a,a'\}$.
+contains at most one element of $\{i,i'\}$.
 Assign oriented values $\tilde c_q\in[0,1]$ across all criteria $q=1,\dots,m$ as follows:
 $\tilde c_q(u)=1$ for all $u\in U$ (ensuring $\max_{\Sites}\tilde c_q=1$);
 $\tilde c_q(z_0)=0$ for all $q$ (ensuring $\min_{\Sites}\tilde c_q=0$);
-$\tilde c_q(a)=\tfrac12$ for all $q$; and $\tilde c_q(a')=\tfrac12$ for all $q\notin\{j,r\}$, while
-$w_j[\tilde c_j(a')-\tfrac12]=x=\tfrac{\eta}{2}(1+A_r/A_j)$ and
-$w_r[\tilde c_r(a')-\tfrac12]=y=-\eta$, choosing
-$0<\eta<\min\bigl(w_r/2,\,w_j/(1+A_r/A_j)\bigr)$ so that $\tilde c_j(a'),\tilde c_r(a')\in(0,1)$
+$\tilde c_q(i)=\tfrac12$ for all $q$; and $\tilde c_q(i')=\tfrac12$ for all $q\notin\{j,r\}$, while
+$w_j[\tilde c_j(i')-\tfrac12]=x=\tfrac{\eta}{2}(1+A_r/A_j)$ and
+$w_r[\tilde c_r(i')-\tfrac12]=y=-\eta$, choosing
+$0<\eta<\min\bigl(w_r/2,\,w_j/(1+A_r/A_j)\bigr)$ so that $\tilde c_j(i'),\tilde c_r(i')\in(0,1)$
 (which uses continuous interior perturbation and therefore excludes purely
 binary criteria from the necessity construction; in Fogo, $G_2$ contains four
 continuous criteria alongside binary \textit{aspect}, so the construction still
 applies within every multi-criterion group).
 Because $w_q>0$, $A_q>0$, and
-$s(a)-s(a')=-(A_j x+A_r y)=\tfrac{\eta}{2}(A_r-A_j)>0$, the site scores strictly satisfy
-$s(z_0)<s(a')<s(a)<s(u)$ for every $u\in U$.
-Since every $T''\in\Tset$ has $|T''|=k$ and takes at most one site from $\{a,a'\}$,
-$T=U\cup\{a\}$ is the unique global maximiser of $\sum_{i\in T''}s(i)$ over all of $\Tset$.
-Yet $T'=U\cup\{a'\}\in\Tset$ matches $T$ on every group $h\neq\ell$ and satisfies
-$\tilde F_\ell(T')-\tilde F_\ell(T)=x+y=\tfrac{\eta}{2}(A_r/A_j-1)>0$.
-Hence $T'$ strictly dominates $T$, contradicting~(i).
+$s(i)-s(i')=-(A_j x+A_r y)=\tfrac{\eta}{2}(A_r-A_j)>0$, the site scores strictly satisfy
+$s(z_0)<s(i')<s(i)<s(u)$ for every $u\in U$.
+Since every $t''\in\Tset$ has $|t''|=k$ and takes at most one site from $\{i,i'\}$,
+$t=U\cup\{i\}$ is the unique global maximiser of $\sum_{v\in t''}s(v)$ over all of $\Tset$.
+Yet $t'=U\cup\{i'\}\in\Tset$ matches $t$ on every group $h\neq\ell$ and satisfies
+$\tilde F_\ell(t')-\tilde F_\ell(t)=x+y=\tfrac{\eta}{2}(A_r/A_j-1)>0$.
+Hence $t'$ strictly dominates $t$, contradicting~(i).
 \end{proof}
 
 Theorem~\ref{thm:groupconst} treats the affine parameters $(b_j, A_j)$ as
@@ -1142,7 +1147,7 @@ Pareto membership across every evaluated portfolio.
 \centering
 \caption{Portfolios under nominal weights $\wahp$, space~$\Aspace$
   (normalisation over all $\Ncand$ candidates; aspect encoded as
-  binary SE-facing indicator).
+  binary southeast-facing indicator).
   The $\in\mathcal{F}$ and $\in\mathcal{F}'$ columns indicate Pareto membership in spaces~$\Aspace$ and~$\Aspace'$, respectively
   (determined by separate dominance tests);
   Figure~\ref{fig:pareto} plots these portfolios in space~$\Aspace'$.
@@ -1337,7 +1342,7 @@ attainment increases monotonically across $v\in\{0.25,0.50,0.75\}$
 $v=0.50$ exact assembly trails greedy slightly inside noise, consistent with a
 trade-off between regret-$R_i$ compromise alignment and pure MAVT utility. Continuous linear PROMETHEE~II (Type~V at $q=\PromFiveQ$, $p=\PromFiveP$)
 attains $\PromGrdKtwoQtwo\%$ greedy ($R=\PromGrdKtwoR$~pp) vs.\
-$\PromOptKtwoQtwo\%$ optimal ($R=\PromOptKtwoR$~pp; gain $+\PromAsmDiffKtwo$~pp,
+$\PromOptKtwoQtwo\%$ optimal ($R=\PromOptKtwoR$~pp; gain $\PromAsmDiffKtwo$~pp,
 CI $[\PromAsmCILoKtwo,\,\PromAsmCIHiKtwo]$; $\PromGrdKfiftyQtwo\%$ vs.\
 $\PromOptKfiftyQtwo\%$ at $\kappa=50$); narrow Type~V thresholds $(0.05,0.25)$
 drop attainment ($\PromMidGrd\%$/$\PromMidOpt\%$) below Type~I $(0,0)$
@@ -1359,8 +1364,8 @@ Tables~\ref{tab:factorial} and~\ref{tab:contrasts} omit a pooled assembly
 average because the effect reverses sign across normalisations
 ($\AsmThreecell$~pp, CI $[\AsmThreecellLo,\,\AsmThreecellHi]$ over the three
 informative cells vs.\ $\AsmMain$~pp if deterministic SAW/mm/opt is included).
-Under min--max, exact assembly guarantees $100\%$ for SAW ($+\AsmMMSAWContrast$~pp
-over greedy) and shifts TOPSIS by $+\AsmMMtopsis$~pp (CI
+Under min--max, exact assembly guarantees $100\%$ for SAW ($\AsmMMSAWContrast$~pp
+over greedy) and shifts TOPSIS by $\AsmMMtopsis$~pp (CI
 $[+\AsmMMtopsisLo,\,+\AsmMMtopsisHi]$ at $B=10{,}000$; $p=\ESevenAsmMmTopKtwoPraw$
 at $B=2{,}000$, below $\eqmargin=2.5$~pp
 and non-significant under Holm control: $p_{\mathrm{Holm}}=\ESevenAsmMmTopKtwoPholm$
@@ -1379,14 +1384,14 @@ $\eqmargin=2.5$~pp, and Section~\ref{sec:santiago} shows this assembly reversal
 does not hold on Santiago~S-N.
 
 % ----------------------------------------------------------
-\subsection{Cross-model alignment and scoring cost}
+\subsection{Cross-model alignment and scoring loss}
 \label{sec:alignment}
 
 Experiment~F8 tests benchmark circularity by crossing scoring normalisation
 (mm vs.\ vec) against frontier normalisation ($\mathcal{F}(\mathrm{mm})$ vs.\
 $\mathcal{F}(\mathrm{vec})$) symmetrically at $\kappa=200$ (Table~\ref{tab:alignment}).
 Optimal diagonals satisfy $100\%$ by Remark~\ref{rem:p1:stmt}, whereas
-off-diagonal cells isolate misalignment cost.
+off-diagonal cells isolate misalignment loss.
 
 \begin{table*}[!t]
 \centering\small
@@ -1397,7 +1402,7 @@ off-diagonal cells isolate misalignment cost.
   Standard errors in parentheses.
   Diagonal entries are structural guarantees of Remark~\ref{rem:p1:stmt}
   under optimal assembly; greedy diagonal entries are empirical observations on this instance.
-  Off-diagonal entries measure the cost of misalignment.}
+  Off-diagonal entries measure the loss from misalignment.}
 \label{tab:alignment}
 \begin{tabular}{@{}llcccc@{}}
 \toprule
@@ -1450,7 +1455,7 @@ near ceiling only under optimal assembly ($\SantSNConvBSawVecOpt\%$ optimal
 vs.\ $\SantSNConvBSawVecGrd\%$ greedy; $\mathrm{TV}=\SantSNConvBTV$).
 In a separate post hoc amplitude-flattening diagnostic
 (Supplementary Table~\ref{tab:orient_conv}), complementing all $G_1\cup G_2$
-raw inputs via $1-\tilde{x}_j$ before $L_2$ normalisation (reversing $G_1$ into
+raw inputs via $1-\tilde{\mathbf{x}}_j$ before $L_2$ normalisation (reversing $G_1$ into
 benefit and $G_2$ into cost) happens to dampen zero-inflated \textit{perm}
 ($\rho_j$ $0.583\to0.052$) and \textit{rivers} ($0.265\to0.057$), lifting
 SAW/vec to $\ConvBSawVecGrd\%$/$\ConvBSawVecOpt\%$ on Fogo
@@ -1458,7 +1463,7 @@ SAW/vec to $\ConvBSawVecGrd\%$/$\ConvBSawVecOpt\%$ on Fogo
 and $\SantSTConvBGoneGtwoSawVecGrd\%$/$\SantSTConvBGoneGtwoSawVecOpt\%$ on S-T
 (TOPSIS/vec $\SantSTConvBGoneGtwoTopVecGrd\%$/$\SantSTConvBGoneGtwoTopVecOpt\%$):
 on S-T, overall $\mathrm{TV}$ edges up slightly ($\SantSTConvBTV\to\SantSTConvBGoneGtwoTV$) only because between-group shift $\mathrm{TV}_B$ increases ($\SantSTConvBTVB\to\SantSTConvBGoneGtwoTVB$), whereas within-group distortion $\mathrm{TV}_W$ drops by $40\%$ ($\SantSTConvBTVW\to\SantSTConvBGoneGtwoTVW$), eliminating vector loss under Theorem~\ref{thm:groupconst}. This
-diagnostic confirms that vector gains come from jointly compressing within-group
+diagnostic indicates that vector gains come from jointly compressing within-group
 column amplitude spread rather than from uniform benefit orientation, and is not
 proposed as a coding convention.
 
@@ -1466,10 +1471,10 @@ proposed as a coding convention.
 \label{sec:coding}
 
 Evaluating \textit{aspect} via continuous geographic azimuth $\theta\in[0^\circ,360^\circ)$
-while objectives use the binary SE-facing indicator ($90^\circ$--$180^\circ$)
+while objectives use the binary southeast-facing indicator ($90^\circ$--$180^\circ$)
 creates a non-monotone discontinuity at due north ($359^\circ$ vs.\ $1^\circ$),
 placing WNW minimum-suitability slopes \citep{Andrade2015} in the top
-quartile ($r_s=\AspSpearman$ against SE-facing). Table~\ref{tab:coding2x2}
+quartile ($r_s=\AspSpearman$ against southeast-facing). Table~\ref{tab:coding2x2}
 crosses aspect coding with normalisation reference set: the coding mismatch
 alone drops optimal SAW/min--max $Q_2[\cdot]$ from $100\%$ to $\RaspOptimal\%$
 ($\RaspLoss$~pp), whereas consistent coding over $\Ncand$ sites (cell~R-V$^*$)
@@ -1487,7 +1492,7 @@ scalar tie-breaks that steer early greedy picks away from myopic traps.
 \caption{Coding $\times$ reference set, $Q_2[\mathcal{A}']$, SAW min--max,
 $\kappa=200$, $N_{\mathrm{draws}}=\ndraws$ draws. Post hoc exploratory cells.
 Rows differ only in \textit{aspect} coding; columns only in reference set;
-objectives use binary SE-facing throughout. R-V uses continuous aspect, not vector normalisation.}
+objectives use binary southeast-facing throughout. R-V uses continuous aspect, not vector normalisation.}
 \label{tab:coding2x2}
 \centering\small
 \begin{tabular}{@{}l@{\hspace{4pt}}l@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
@@ -1502,8 +1507,8 @@ Continuous azimuth  & optimal & $\RaspOptimal\%$ (R-asp) & $\RVoptimal\%$ (R-V) 
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:coding2x2} confirms that score--objective coding errors operate
-orthogonally to reference-set shifts and dominate the latter under optimal
+In Table~\ref{tab:coding2x2}, score--objective coding errors operate largely
+independently of reference-set shifts and dominate the latter under optimal
 assembly.
 
 \begin{remark}[Non-monotone recoding]
@@ -1603,7 +1608,7 @@ families ($\EsixLossBetaWinfF$--$\EsixLossLognWinfF$~pp).
 
 An exploratory sweep over $w\sim\mathrm{Dir}(\kappa\,\mathbf{w}_0)$
 ($\kappa\in\{25,50,100,200,400,1000\}$ and nominal $\kappa\to\infty$;
-$\mathrm{SD}(w_i)$ drops from $0.03$--$0.07$ at $\kappa=25$ to $0.005$--$0.012$
+$\mathrm{SD}(w_j)$ drops from $0.03$--$0.07$ at $\kappa=25$ to $0.005$--$0.012$
 at $\kappa=1000$; full grid in Supplementary Table~\ref{tab:e7grid}) reveals
 strong concentration dependence (Figure~\ref{fig:kappa}) under Convention~A
 and $\mathcal{F}(\mathrm{mm})$.
@@ -1642,7 +1647,7 @@ dropping only $\kappa=200$).
 In high-cardinality Experiment~E8 ($k\in\{5,10\}$), binary \citet{Benson1978}
 Pareto-efficiency and minimax-gap MILPs over clique constraints~\eqref{eq:milp}
 ($\kappa=200$, $N_{\mathrm{draws}}=\EeightDraws$ draws; Supplementary
-Section~\ref{sec:e8-milp-supp}) confirm that vector loss persists above $k=3$
+Section~\ref{sec:e8-milp-supp}) indicate that vector loss persists above $k=3$
 (Supplementary Table~\ref{tab:e8-highk}). The MILPs match exhaustive $k=3$
 enumeration across $\EeightValDraws$ draws ($\EeightValChecked$ evaluations) to
 within $5\times 10^{-11}$. Where greedy scanning exhibits $0\%$ infeasibility
@@ -1661,7 +1666,7 @@ $+\EeightFogoDfiveKfiveSawNormGrdMean$~pp at $k=5$
 and $+\EeightFogoDfiveKtenSawNormGrdMean$~pp at $k=10$
 (CI $[\EeightFogoDfiveKtenSawNormGrdLo,\,\EeightFogoDfiveKtenSawNormGrdHi]$).
 Notably, exact assembly under SAW/vec reverses from losing at $k=3$ to
-gaining $+\EeightFogoDfiveKtenSawVecAsmMean$~pp over greedy at $k=10$
+gaining $\EeightFogoDfiveKtenSawVecAsmMean$~pp over greedy at $k=10$
 ($\EeightFogoDfiveKtenSawVectorOptimalQtwo\%$ vs.\
 $\EeightFogoDfiveKtenSawVectorGreedyQtwo\%$;
 CI $[\EeightFogoDfiveKtenSawVecAsmLo,\,\EeightFogoDfiveKtenSawVecAsmHi]$) as
@@ -1714,14 +1719,14 @@ cuts $Q_2$ by a further $\ResidualRefOptDelta$~pp optimal,
 $[\ResidualRefOptCIlo,\,\ResidualRefOptCIhi]$, and $\ResidualRefGrdDelta$~pp
 greedy, $[\ResidualRefGrdCIlo,\,\ResidualRefGrdCIhi]$; Table~\ref{tab:coding2x2}).
 Whereas distributional re-weighting requires selecting an appropriate scale,
-coding mismatches are eliminated cleanly by auditing score vs.\ objective definitions.
+coding mismatches are eliminated by auditing score definitions against objective definitions.
 
 \subsection{Relation to prior literature}
 \label{sec:normliterature}
 
 Combinatorial MCDM methods pair scalar scores with integer programming
 \citep{BransMareschal1992,Mavrotas2006,VetscheraDeAlmeida2012} and detect
-sensitivity to non-affine score rescalings \citep{DeAlmeidaVetschera2012},
+sensitivity to affine shifts of flow scores \citep{DeAlmeidaVetschera2012},
 while RPM \citep{Liesio2007,Liesio2008} and SMAA-PO \citep{Yang2015SMAAPO}
 solve exact programmes in a scalar value space. The proposed framework complements
 both by retaining unaggregated group objectives $(F_1,F_2,F_3)$ under
@@ -1767,7 +1772,7 @@ after-norm order (a factor $\sqrt{n_0/n_1}=\AspectAmplitudeRatio$ on Fogo
 (iv)~when elicited weights are interpreted as MAVT scale constants over the
 admissible ranges, min--max normalisation on the admissible set with exact
 0--1 ILP assembly is Pareto-efficient by construction (Remark~\ref{rem:definitional}),
-so the factorial quantifies the cost of departing from this choice rather
+so the factorial quantifies the loss from departing from this choice rather
 than demonstrating independent superiority; estimate stakeholder dispersion
 $\hat\kappa=(1-\sum_j\bar w_j^2)/\sum_j\widehat{\mathrm{Var}}(w_j)-1$
 only as a diagnostic when comparing scalar rankings or vector-normalised
@@ -1797,7 +1802,7 @@ comparable point mass.
 \subsection{Limitations}
 
 First, $Q_2[\cdot]$ evaluates efficiency relative to additive min--max MAVT
-weights rather than external physical costs; Experiment~F8 confirms asymmetric
+weights rather than external physical costs; Experiment~F8 shows asymmetric
 misalignment against $\mathcal{F}(\mathrm{vec})$ ($\FEightVecMMOptLoss$~pp vs.\
 $\FEightMmVecOptLoss$~pp optimal; $\FEightGrdVecLossMmScore$~pp vs.\
 $\FEightGrdMmLossVecScore$~pp over aligned baselines $\FEightVecVecGrdQ\%$
@@ -1807,7 +1812,7 @@ is exact only for affine normalisations under additive aggregation
 distances via Remark~\ref{rem:exponent}, excluding non-linear outranking).
 Furthermore, Weitendorf's linear map reduces identically to min--max
 ($\mathrm{TV}=0$), leaving $\mathrm{TV}\in(0.10,0.30)$ unpopulated by standard
-rules unless amplitudes are interpolated continuously as $A_j(t)=\rho_j^t$
+rules unless amplitudes are interpolated continuously as $A_j(\lambda)=\rho_j^{\lambda}$
 (not evaluated empirically here; Supplementary Table~\ref{tab:external} tests
 synthetic lognormal and bimodal marginals instead).
 
@@ -1850,7 +1855,7 @@ choices: $[90^\circ,180^\circ]$ SE in \citet{Andrade2015} on Fogo and S-T vs.\
 a cosine preference peaking at SSW $202.5^\circ$ and bottoming at NNE $22.5^\circ$
 in \citet{Cabral2012} on S-N. All objectives $(F_1,F_2,F_3)$ remain
 dimensionless GIS screening proxies excluding haulage, landfill capacity,
-CAPEX, and hydrogeological testing. Finally, AHP anchoring
+capital-cost estimation, and hydrogeological testing. Finally, AHP anchoring
 \citep{vonNitzsch1993,Fischer1995}, symmetric Dirichlet noise
 (cf.\ \citealp{Lahdelma2002,Engau2020}), and working spacing $d_{\min}=\dmin$~km
 define structural bounds alongside Section~\ref{sec:coding}'s $\Nvia$ vs.\
@@ -1886,7 +1891,7 @@ reveals why normalisation governs downstream efficiency: under additive
 aggregation and fixed affine maps, effective weights satisfy
 $w_j^{\mathrm{eff}}\propto w_j A_j$, min--max uniquely preserves elicited
 weights ($A_j\equiv 1$), and exact assembly is Pareto-efficient on all
-instances iff amplitudes are constant within each objective group
+instances if and only if amplitudes are constant within each objective group
 (Theorem~\ref{thm:groupconst}). In Fogo's E1 intervention, within-group
 distortion drove a $\EoneWloss$~pp frontier loss whereas between-group
 distortion kept $Q_2[\cdot]=100\%$ at $\RegretEoneB$~pp value regret (P2 not
@@ -1973,7 +1978,7 @@ administrative boundaries, protected areas, geology (\texttt{geologia\_santiago}
 contingency stream layer (\texttt{ribeiras\_e\_eixos\_principais\_agua0}), urban-locality layers
 (\texttt{divisao\_admin}: \texttt{bairro\_cidade}, \texttt{bairro\_vila},
 \texttt{cidade}), and irrigated agricultural perimeters
-(\texttt{carta\_agricola\_st}, class \texttt{Regadios}) from the IDECV WFS
+(\texttt{carta\_agricola\_st}, class \texttt{Regadios}) from the Infraestrutura de Dados Espaciais de Cabo Verde (IDECV) web feature service (WFS)
 service (\url{https://idecv.cv}, accessed 2026-10-27);
 and the Cidade Velha cultural-heritage reference point (UNESCO World Heritage
 Property~1310, inscribed 2009; \url{https://whc.unesco.org/en/list/1310},
