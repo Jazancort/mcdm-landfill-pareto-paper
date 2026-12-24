@@ -227,7 +227,7 @@ The contributions are four:
   \item An internal replication on two Santiago Island instances, one
     transferred from Fogo and one native, under pre-specified predictions
     (Section~\ref{sec:santiago}), and exact extensions to larger portfolios
-    (Section~\ref{sec:kappa}).
+    (Section~\ref{sec:e8}).
 \end{enumerate}
 
 The Fogo dataset and its three-objective formulation are reused from
@@ -374,7 +374,7 @@ where $d(\cdot,\cdot)$ is great-circle distance.
 Here $d_{\min}=\dmin$~km
 acts as a working spatial dispersion hypothesis inherited from the prior
 Fogo formulation \citep{AzancortNeto2026} rather than a statutory Cape
-Verdean buffer, and is relaxed to $5$~km in Experiment~E8 (Section~\ref{sec:kappa}) to test dense
+Verdean buffer, and is relaxed to $5$~km in Experiment~E8 (Section~\ref{sec:e8}) to test dense
 portfolios. Unlike $p$-dispersion \citep{Kuby1987,Marti2022}, \eqref{eq:rsep}
 is a hard feasibility cutoff rather than an objective. The feasible set is
 \begin{equation}
@@ -474,7 +474,7 @@ $\Lambda_\ell = \max_{t\in\Tset}F_\ell - \min_{t\in\Tset}F_\ell$:
   \right)^{\!+},
 \end{multline}
 where $(x)^{+}=\max(0,x)$, so $\mathrm{gap}(t)=0$ whenever $t\in\Fset$
-(ties handled directly by dominance; Section~\ref{sec:e1q3}).
+(ties handled directly by dominance; Section~\ref{sec:limitations}).
 
 
 % =======================================================================
@@ -736,11 +736,11 @@ Main factorial & Aggregation $\times$ normalisation $\times$ assembly on Fogo ($
 E1 & Isolate within-group ($\mathrm{TV}_W$) vs between-group ($\mathrm{TV}_B$) distortion relative to min--max and vector & \Prereg{} & \S\ref{sec:e1} \\
 F8 & Cross-model alignment between $\mathcal{F}(\mathrm{mm})$/$\mathcal{F}(\mathrm{vec})$ and scoring normalisation ($\kappa=200$) & Post hoc exploratory & \S\ref{sec:alignment} \\
 R-$*$ & Reference-set ($\Aspace$ vs $\Aspace'$) and aspect-encoding cells (R-M, R-V, R-V$^*$, R-asp) & Post hoc diagnostic & \S\ref{sec:coding} \\
-E6 & Synthetic test of $\mathrm{TV}_W$ monotonicity and P4 across $\EsixNinst$ instances ($\EsixNfam$ families) & Post hoc (committed after first results; Suppl.) & Suppl.\ \S\ref{sec:e6} \\
+E6 & Synthetic test of $\mathrm{TV}_W$ monotonicity and P4 across $\EsixNinst$ instances ($\EsixNfam$ families) & Post hoc (committed after first results; Suppl.) & \S\ref{sec:e6main} \\
 E7 & Sensitivity sweep of factorial contrasts over weight concentration~$\kappa$ & Post hoc exploratory & \S\ref{sec:kappa} \\
-E8 & High-cardinality extension ($k\in\{5,10\}$) via clique 0--1 ILP, Benson efficiency, and minimax-gap MILPs ($\kappa=200$) & Exploratory extension; plan committed prior to run & \S\ref{sec:kappa} / Suppl. \\
+E8 & High-cardinality extension ($k\in\{5,10\}$) via clique 0--1 ILP, Benson efficiency, and minimax-gap MILPs ($\kappa=200$) & Exploratory extension; plan committed prior to run & \S\ref{sec:e8} / Suppl. \\
 Conv.~B & Pre-normalisation cost orientation diagnostic on Fogo, S-T, and S-N ($\kappa=200$) & Post hoc exploratory & \S\ref{sec:alignment} \\
-Ideal/Nadir & Sensitivity of $Q_3$ and $R$ to Pareto-frontier range $\mathcal{F}(w)$ at $k=3$ ($\kappa=200$) & Post hoc sensitivity & \S\ref{sec:e1q3} / Suppl. \\
+Ideal/Nadir & Sensitivity of $Q_3$ and $R$ to Pareto-frontier range $\mathcal{F}(w)$ at $k=3$ ($\kappa=200$) & Post hoc sensitivity & Suppl.\ \S\ref{sec:ideal-nadir} \\
 E5 & Synthetic regression of greedy shortfall across $405$ instances & Post hoc (declared deviations; Suppl.) & \S\ref{sec:greedy} \\
 Santiago & Internal replication (16 labels: 3 deterministic labels for 2 unique checks, 10 directional predictions, 3 descriptors) on S-T and S-N \citep{Cabral2012} & \Prereg{} (S1--S7b, K3--K4; exclusion restoration); K5/K6 descriptive & \S\ref{sec:santiago} \\
 \bottomrule
@@ -1591,8 +1591,15 @@ $\RegretEoneBGrdOptDiff$~pp, CI $[\RegretEoneBGrdOptDiffLo,\,\RegretEoneBGrdOptD
 Theorem~\ref{thm:groupconst} is universal over all instances: on a fixed
 instance, R-V$^*$ has $\mathrm{TV}_W\approx0.0815$ ($40\%$ of the $\TVWvec$ of cell~W in Experiment~E1)
 with zero optimal loss because R-V$^*$ deflates \textit{perm} ($0.482$) whereas
-cell~W inflates it ($\IntraGperm\times$). In a post hoc synthetic test across
-$\EsixNinst$ instances in $\EsixNfam$ families (Experiment~E6; Supplementary
+cell~W inflates it ($\IntraGperm\times$).
+Section~\ref{sec:e6main} tests this across synthetic instances.
+\end{remark}
+
+\subsection{Synthetic test of within-group distortion (E6)}
+\label{sec:e6main}
+
+Experiment~E6 is a post hoc synthetic test across
+$\EsixNinst$ instances in $\EsixNfam$ families (Supplementary
 Section~\ref{sec:e6}, Table~\ref{tab:e6-sens}), $r_s<0$ failed unconditionally
 in three continuous families ($\EsixPtwoPreregPctBeta$--$\EsixPtwoPreregPctUnif\%$
 vs.\ $\EsixPtwoPreregPctZinf\%$ zero-inflated) due to zero-loss draws. Across
@@ -1601,7 +1608,7 @@ series $\{0,L,F,H\}$ (no distortion, then low, Fogo-baseline, and high $\mathrm{
 P1-pinned baseline level ($Q_2=100\%$ at $\mathrm{TV}_W=0$) forces a negative
 correlation whenever positive loss occurs; over the three distorted levels
 $\{L,F,H\}$ alone, the monotone ordering $L\ge F\ge H$ ($H<L$) held in
-$\EsixPtwoMonoAll/\EsixPtwoLossyNAll$ instances ($96.6\%$; two three-way ties
+$\EsixPtwoMonoAll/\EsixPtwoLossyNAll$ instances (two three-way ties
 and one Beta reversal, $\EsixPtwoPAll$). Five post hoc E6 protocol amendments
 (lossy-instance conditioning, non-tied P3 filtering, pooled two-sided P4
 testing, $200$ draws per instance, and shifted-vector target sensitivity) are
@@ -1609,7 +1616,7 @@ detailed in Supplementary Section~\ref{sec:e6}. Meanwhile, P4 failed, and at
 $\mathrm{TV}_W=\EsixTargetTVW$ zero-inflated losses ($\EsixLossZinfWinfF$~pp)
 were $\EsixLossLognRatio\times$--$\EsixLossBetaRatio\times$ those of continuous
 families ($\EsixLossBetaWinfF$--$\EsixLossLognWinfF$~pp).
-\end{remark}
+
 
 \subsection{Weight-dispersion sensitivity of contrasts}
 \label{sec:kappa}
@@ -1651,6 +1658,9 @@ control ($M_{\mathrm{Holm}}=6$: $\ESevenAggHolmSig/6$ aggregation, $\ESevenNormG
 greedy normalisation, $6/6$ optimal normalisation, $4/6$ SAW/vec assembly,
 $3/6$ TOPSIS/vec assembly, and $\ESevenAsmMmTopHolmSig/6$ TOPSIS/mm assembly,
 dropping only $\kappa=200$).
+
+\subsection{High-cardinality extensions (E8)}
+\label{sec:e8}
 
 In high-cardinality Experiment~E8 ($k\in\{5,10\}$), binary MILP adaptations of Benson's efficiency test \citep{Benson1978}
 and minimax-gap MILPs over clique constraints~\eqref{eq:milp}
@@ -1808,6 +1818,7 @@ $\kappa$ recurs on S-N but not S-T (K6). Fogo's magnitude is driven by
 comparable point mass.
 
 \subsection{Limitations}
+\label{sec:limitations}
 
 First, $Q_2[\cdot]$ evaluates efficiency relative to additive min--max MAVT
 weights rather than external physical costs; Experiment~F8 shows asymmetric
@@ -1869,25 +1880,14 @@ capital-cost estimation, and hydrogeological testing. Finally, AHP anchoring
 define structural bounds alongside Section~\ref{sec:coding}'s $\Nvia$ vs.\
 $\Ncand$ separation.
 
-\subsection{Gap measure and ideal--nadir sensitivity}
-\label{sec:e1q3}
-Because $\mathrm{gap}(t)$~\eqref{eq:gap} takes the minimum over signed objective
-differences, weak dominance with ties (e.g.\ $(3,5,4)$ dominated by $(3,5,5)$)
-gives $\mathrm{gap}=0$; $Q_2[\cdot]$ therefore uses full Pareto dominance (verified
-equivalent to $\mathrm{gap}=0$ on every Fogo draw) with $Q_3$ measuring miss
-severity. Replacing feasible spans $\Lambda_\ell$ with exact $k=3$
-Pareto ideal--nadir spans (mean $|\mathcal{F}(w)|=\FogoMeanPfSize$,
-$F_1$/$V_{\mathrm{mm}}$ spans shrinking $\FogoStretchFone\times$/$\FogoStretchV\times$;
-Supplementary Table~\ref{tab:ideal-nadir-supp}) preserves all $R$ orderings
-across instances, reverses the Fogo TOPSIS/vec optimal--greedy $Q_3$ pair
-($\IdNadFogoTOPvecOptQthreeT\to\IdNadFogoTOPvecOptQthreePF$\,pp optimal vs.\
-$\IdNadFogoTOPvecGrdQthreeT\to\IdNadFogoTOPvecGrdQthreePF$\,pp greedy) while
-leaving Santiago~S-T near-tied ($\IdNadSTTOPvecOptQthreeT\to\IdNadSTTOPvecOptQthreePF$\,pp
-vs.\ $\IdNadSTTOPvecGrdQthreeT\to\IdNadSTTOPvecGrdQthreePF$\,pp), and scales $Q_3$
-($1.29\times$--$1.49\times$; SAW/vec/opt
-$\IdNadFogoSAWvecOptQthreeT\to\IdNadFogoSAWvecOptQthreePF$~pp) and $R$
-($1.73\times$--$1.77\times$; $\IdNadFogoSAWvecOptRT\to\IdNadFogoSAWvecOptRPF$~pp)
-with proportional rescaling on S-T and S-N.
+Finally, because $\mathrm{gap}(t)$~\eqref{eq:gap} takes the minimum over signed
+objective differences, weak dominance with ties (for example, $(3,5,4)$ dominated
+by $(3,5,5)$) gives $\mathrm{gap}=0$. $Q_2[\cdot]$ therefore uses full Pareto
+dominance, verified equivalent to $\mathrm{gap}=0$ on every Fogo draw, and $Q_3$
+measures miss severity. Replacing the feasible spans $\Lambda_\ell$ with exact
+$k=3$ Pareto ideal--nadir spans preserves all $R$ orderings across instances and
+changes only the magnitude of $Q_3$ and $R$ and the Fogo TOPSIS/vector
+optimal--greedy $Q_3$ pair (Supplementary Section~\ref{sec:ideal-nadir}).
 
 % =======================================================================
 \section{Conclusion}

@@ -1707,6 +1707,20 @@ $+\EeightFogoDfiveKtenTopVecAsmMean$~pp, $[\EeightFogoDfiveKtenTopVecAsmLo,\,\Ee
 $\EeightSTfiveTopVecAsmMean$~pp, $[\EeightSTfiveTopVecAsmLo,\,\EeightSTfiveTopVecAsmHi]$ on S-T).
 
 \subsection{Ideal/nadir Pareto range sensitivity}
+\label{sec:ideal-nadir}
+Replacing the feasible spans $\Lambda_\ell$ with exact $k=3$ Pareto ideal--nadir
+spans (mean $|\mathcal{F}(w)|=\FogoMeanPfSize$; $F_1$ and $V_{\mathrm{mm}}$ spans
+shrinking $\FogoStretchFone\times$ and $\FogoStretchV\times$) preserves all $R$
+orderings across instances. It reverses the Fogo TOPSIS/vec optimal--greedy $Q_3$
+pair ($\IdNadFogoTOPvecOptQthreeT\to\IdNadFogoTOPvecOptQthreePF$\,pp optimal vs.\
+$\IdNadFogoTOPvecGrdQthreeT\to\IdNadFogoTOPvecGrdQthreePF$\,pp greedy) and leaves
+Santiago~S-T near-tied ($\IdNadSTTOPvecOptQthreeT\to\IdNadSTTOPvecOptQthreePF$\,pp vs.\
+$\IdNadSTTOPvecGrdQthreeT\to\IdNadSTTOPvecGrdQthreePF$\,pp). It scales $Q_3$
+($1.29\times$--$1.49\times$; SAW/vec/opt
+$\IdNadFogoSAWvecOptQthreeT\to\IdNadFogoSAWvecOptQthreePF$~pp) and $R$
+($1.73\times$--$1.77\times$; $\IdNadFogoSAWvecOptRT\to\IdNadFogoSAWvecOptRPF$~pp)
+with proportional rescaling on S-T and S-N.
+
 In \texttt{scripts/run\_k3\_ideal\_nadir.py} ($N_{\mathrm{draws}}=\ndraws$ at
 $\kappa=200$), each feasible-set range $\Lambda_\ell(\mathcal{T})$ and
 feasible utility span $\max_{\mathcal{T}}V_{\mathrm{mm}}-\min_{\mathcal{T}}V_{\mathrm{mm}}$
