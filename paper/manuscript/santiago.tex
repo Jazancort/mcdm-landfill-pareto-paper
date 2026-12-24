@@ -76,19 +76,19 @@ Table~\ref{tab:santiago-descriptors} summarises all three instances.
 \centering
 \caption{Instance descriptors for Fogo (reference), S-T (Santiago
   whole island; Fogo model), and S-N (southern Santiago; Cabral model).
-  $N_\text{cand}$: grid points at spacing $d_\text{grid}$, centroid on land.
+  $N_\text{cand}$: grid points at spacing $d_{\mathrm{grid}}$, centroid on land.
   $N_\text{adm}$: sites after exclusion-zone removal.
-  $N_\text{trios}$: feasible three-site portfolios satisfying $d_\text{min}$.
+  $N_\text{trios}$: feasible three-site portfolios satisfying $d_{\min}$.
   $\mathrm{TV}_B$, $\mathrm{TV}_W$: between-group and within-group
   distortion components (Section~\ref{sec:groupconst}).
   $m$: criteria in the value model.
   $m_\text{eff}$: effective number of distorting criteria,
   $\lVert\delta\rVert_1^2/\lVert\delta\rVert_2^2$,
   $\delta_j=w_j^\mathrm{eff}-w_j$ (Eq.~\eqref{eq:meff}; upper bound $m$ for even $m$ and $m-1/m$ for odd $m\ge 3$).
-  $p_\text{max}^c$: largest point-mass share among continuous criteria
+  $p_{\max}^c$: largest point-mass share among continuous criteria
   (binary and categorical excluded); determines S5 testability
   (threshold $\SantSfiveThresh$).
-  $d_\text{grid}$: grid spacing; $d_\text{min}$: portfolio separation
+  $d_{\mathrm{grid}}$: grid spacing; $d_{\min}$: portfolio separation
   (\S\ref{sec:problem}).
   Area: area of the polygon used to clip the candidate grid (GIS, UTM zone
   of each grid); published figures differ by at most \AreaMaxDevPct\%.}
@@ -105,9 +105,9 @@ $\mathrm{TV}_B$                   & \FogoRefTVB         & \SantSTTVB            
 $\mathrm{TV}_W$                   & \FogoRefTVW         & \SantSTTVW                 & \SantSNTVW \\[3pt]
 $m$                               & \FogoMcrit          & \SantSTMcrit               & \SantSNMcrit \\
 $m_\text{eff}$                    & \FogoRefMeff        & \SantSTMeff                & \SantSNMeff \\[3pt]
-$p_\text{max}^c$ (crit.)          & \FogoRefPermPM~(perm) & \SantSTSfivePerm~(perm)  & \SantSNSfivePerm~(C2) \\
-$d_\text{grid}$ (km)              & \FogoGridSpacingKm  & \SantSTSpacingKm           & \SantSNSpacingKm \\
-$d_\text{min}$ (km)               & \dmin               & \SantMCDmin                & \SantMCDmin \\
+$p_{\max}^c$ (crit.)          & \FogoRefPermPM~(perm) & \SantSTSfivePerm~(perm)  & \SantSNSfivePerm~(C2) \\
+$d_{\mathrm{grid}}$ (km)              & \FogoGridSpacingKm  & \SantSTSpacingKm           & \SantSNSpacingKm \\
+$d_{\min}$ (km)               & \dmin               & \SantMCDmin                & \SantMCDmin \\
 Area (km\textsuperscript{2})      & ${\approx}\FogoAreaGIS$ & ${\approx}\SantSTAreaGIS$ & $\SantSNAreaGIS$ \\
 \bottomrule
 \end{tabular*}
@@ -116,7 +116,7 @@ Area (km\textsuperscript{2})      & ${\approx}\FogoAreaGIS$ & ${\approx}\SantSTA
 Both Santiago branches distort weights less than Fogo
 ($\mathrm{TV}=\SantSTTV$ on S-T across $\SantSTMeff/\SantSTMcrit$ criteria;
 $\SantSNTV$ on S-N across $\SantSNMeff/\SantSNm$ criteria); S-T retains a
-heavy \textit{perm} point mass ($p_\text{max}^c=\SantSTSfivePerm$ vs.\
+heavy \textit{perm} point mass ($p_{\max}^c=\SantSTSfivePerm$ vs.\
 $\FogoRefPermPM$ on Fogo), whereas S-N has none ($\SantSNSfivePerm$).
 Because exclusion restoration reduces S-N to $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$,
 S2, S3a, S3b, S6, and S7b become not testable on S-N while S7a remains
@@ -144,7 +144,7 @@ $\kappa=200$ under those rules.
   CIs are 95\% bootstrap ($B=\nboot$, percentile).
   Fogo column: Fogo reference value or section.
   Assembly contrasts (S2, S6, K5(a)): optimal $-$ greedy.
-  $\dagger$: not testable on S-T because $p_\text{max}^c=\SantSTSfivePerm
+  $\dagger$: not testable on S-T because $p_{\max}^c=\SantSTSfivePerm
   >\SantSfiveThresh$ (Table~\ref{tab:santiago-descriptors}).
   $\S$: not testable on S-N under the frozen pre-specification because
   restoring Cabral~(2012) exclusions gives $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$;
@@ -171,7 +171,7 @@ S1  & $Q_2[\text{SAW,mm,grd}] > Q_2[\text{SAW,vec,grd}]$; CI~$\not\ni 0$
     % Fogo: QtwommGreedy=86.0%, QtwovecGreedy=66.2% at kappa=200 (macros.tex:108,110)
     & \QtwommGreedy\% vs \QtwovecGreedy\% (\S\ref{sec:factorial})
     & confirmed: $+\SantSTSoneDiff$\,pp [$\SantSTSoneCIlo$, $\SantSTSoneCIhi$]
-    & inconclusive across $\kappa$ ($0.0$\,pp at $\kappa=200$; $p_\text{Holm}=\SantSNKfourHolmP$ at $\kappa=25$)$^\ddagger$ \\[2pt]
+    & inconclusive across $\kappa$ ($0.0$\,pp at $\kappa=200$; $p_{\mathrm{Holm}}=\SantSNKfourHolmP$ at $\kappa=25$)$^\ddagger$ \\[2pt]
 %
 % S2: PRESPEC_SANTIAGO.md §6 "Q2(SAW,vec,grd) > Q2(SAW,vec,opt), 95% CI"
 S2  & $Q_2[\text{SAW,vec,grd}] > Q_2[\text{SAW,vec,opt}]$; CI~$\not\ni 0$
@@ -207,7 +207,7 @@ S4  & SAW$-$TOPSIS per informative cell; no sign predicted
 % S5: PRESPEC_SANTIAGO.md §6 "Q2(SAW,vec,opt) > 56.8% (Fogo result)"
 % condition: max continuous point-mass < 0.5 (A5 §2)
 S5  & $Q_2[\text{SAW,vec,opt}] > \QtwovecOptimal$\%;
-      $p_\text{max}^c < \SantSfiveThresh$
+      $p_{\max}^c < \SantSfiveThresh$
     & \QtwovecOptimal\%
     & not testable$^\dagger$
     & confirmed: $\SantSNSfiveQvec$\% \\[2pt]
@@ -283,8 +283,8 @@ K3  & No $\kappa\in\{25,\ldots,1000\}$ with S1 CI entirely below~0
 % K4: A5 §2 l.82-84 "S1 significantly positive after Holm at >=1 kappa"
 K4  & S1 significantly positive after Holm at $\ge1$ $\kappa$
     & \S\ref{sec:kappa}
-    & confirmed: $p_\text{Holm}=\SantSTKfourHolmP$ (min.\ attainable, $B=\nboot$, 6 tests)
-    & not confirmed: min $p_\text{Holm}=\SantSNKfourHolmP$ (at $\kappa=25$, $6$ tests) \\[2pt]
+    & confirmed: $p_{\mathrm{Holm}}=\SantSTKfourHolmP$ (min.\ attainable, $B=\nboot$, 6 tests)
+    & not confirmed: min $p_{\mathrm{Holm}}=\SantSNKfourHolmP$ (at $\kappa=25$, $6$ tests) \\[2pt]
 %
 % K5: A5 §2 l.93-100; sign resolved from Stage-3 descriptors (A5 §4)
 % K5a = sign of assembly contrast at kappa=1000 vs kappa=inf
@@ -325,7 +325,7 @@ concentration sign reversal in K6; the paragraphs below interpret each group in 
 \subsubsection*{Normalisation and frontier density}
 On S-T, S1 holds at $\kappa=200$, K3 holds (min CI upper bound $\SantSTKthreeMinCIhi$\,pp,
 min CI lower bound $\SantSTKthreeMinCIlo$\,pp), K4 achieves
-$p_\text{Holm}=\SantSTKfourHolmP$ ($B=\nboot$, minimum resolution floor $1/B$),
+$p_{\mathrm{Holm}}=\SantSTKfourHolmP$ ($B=\nboot$, minimum resolution floor $1/B$),
 and S3a is confirmed ($\SantSTSthreeaWloss$\,pp and $\SantSTSthreeaVloss$\,pp
 losses). On S-N ($\mathrm{TV}=\SantSNTV$, $\mathrm{TV}_W=\SantSNTVW$), K3 holds
 (exact zero-tie boundary case: min CI upper bound $0.0$\,pp with $0$ $\kappa$
@@ -333,13 +333,13 @@ levels showing CIs entirely below zero, min CI lower bound
 $\SantSNKthreeMinCIlo$\,pp), greedy SAW ties at $\kappa=200$ ($\SantSNSoneDiff$\,pp;
 Supplementary Table~\ref{tab:sant-s4}), and the $\kappa=25$ contrast
 (Supplementary Table~\ref{tab:sant-kappa}) gives
-$p_\text{Holm}=\SantSNKfourHolmP$. Under a strict fixed-$\kappa=200$ S1 rule
+$p_{\mathrm{Holm}}=\SantSNKfourHolmP$. Under a strict fixed-$\kappa=200$ S1 rule
 the S-N effect is absent ($0.0$\,pp), whereas the joint $\kappa$-grid criterion
 labels S1 inconclusive and leaves K4 not confirmed; globally across all
 $\SantGlobalHolmTests$ testable empirical contrasts with formal $p$-values
 (excluding threshold/sign checks S-T~S3a, S-T~S7b, and S-N~S5),
 $\SantGlobalHolmSig$ survive step-down Holm adjustment (S-T~S1 across all six
-$\kappa$ values plus S-T~S7a and S-N~S7a, each reaching $p_\text{Holm}=0.011$
+$\kappa$ values plus S-T~S7a and S-N~S7a, each reaching $p_{\mathrm{Holm}}=0.011$
 from the $1/B=0.0005$ one-sided bootstrap resolution floor); S3a is
 not testable (exploratory E1-W/V optimal cells both hit
 $\SantSNSthreeaEoneW\%$/$\SantSNSthreeaEoneV\%$).
@@ -347,7 +347,7 @@ Meanwhile, S-N's four-objective frontier and smaller feasible space
 ($\SantSNNtrios$ vs.\ $\FogoRefNtrios$ trios; $\FrontFracSN\%$ vs.\
 $\FrontFracFogo\%$ nominal frontier share) raise $Q_2$ overall, which supports S5
 ($Q_2[\text{SAW,vec,opt}]=\SantSNSfiveQvec\%>\QtwovecOptimal\%$; S-T not
-testable, $p_\text{max}^c=\SantSTSfivePerm>\SantSfiveThresh$). Continuous
+testable, $p_{\max}^c=\SantSTSfivePerm>\SantSfiveThresh$). Continuous
 four-objective additive $\varepsilon$-indicator (minimax) gaps \citep{Zitzler2003} over all
 $\SantNdraws$ draws at $\kappa=200$ avoid binary saturation on S-N, indicating
 greedy-vs.-optimal gap improvements (SAW/vec $\SantSNGapSawVecGrd\%$ vs.\

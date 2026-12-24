@@ -607,9 +607,9 @@ Stage~4 evaluates SAW and TOPSIS \citep{Hwang1981}, VIKOR
 on oriented weighted normalised matrices (TOPSIS closeness
 $C_i=d_i^-/(d_i^++d_i^-)$).
 
-VIKOR scores combine group utility $S_i$ and
-individual regret $R_i$ via compromise weight $v\in[0,1]$ ($v=0.50$ primary,
-parametric sweep $v\in\{0.25,0.75\}$), oriented as $1-Q_i$ so larger values
+VIKOR scores combine group utility $S_i^{\mathrm{VIK}}$ and
+individual regret $R_i^{\mathrm{VIK}}$ via compromise weight $v\in[0,1]$ ($v=0.50$ primary,
+parametric sweep $v\in\{0.25,0.75\}$), oriented as $1-Q_i^{\mathrm{VIK}}$ so larger values
 are better; PROMETHEE~II compares Type~I (usual) criteria against
 Type~V ($q=0.05$, $p\in\{0.25,0.50\}$) and Type~III ($q=0$, $p=1.0$) linear
 preference thresholds.
@@ -1340,7 +1340,7 @@ $\VikGrdKfiftyQtwo\%$ vs.\ $\VikOptKfiftyQtwo\%$ at $\kappa=50$). Optimal
 attainment increases monotonically across $v\in\{0.25,0.50,0.75\}$
 ($\VikSensVLowOpt\%\to\VikOptKtwoQtwo\%\to\VikSensVHighOpt\%$), whereas at
 $v=0.50$ exact assembly trails greedy slightly inside noise, consistent with a
-trade-off between regret-$R_i$ compromise alignment and pure MAVT utility. Continuous linear PROMETHEE~II (Type~V at $q=\PromFiveQ$, $p=\PromFiveP$)
+trade-off between regret-$R_i^{\mathrm{VIK}}$ compromise alignment and pure MAVT utility. Continuous linear PROMETHEE~II (Type~V at $q=\PromFiveQ$, $p=\PromFiveP$)
 attains $\PromGrdKtwoQtwo\%$ greedy ($R=\PromGrdKtwoR$~pp) vs.\
 $\PromOptKtwoQtwo\%$ optimal ($R=\PromOptKtwoR$~pp; gain $\PromAsmDiffKtwo$~pp,
 CI $[\PromAsmCILoKtwo,\,\PromAsmCIHiKtwo]$; $\PromGrdKfiftyQtwo\%$ vs.\
@@ -1369,7 +1369,7 @@ over greedy) and shifts TOPSIS by $\AsmMMtopsis$~pp (CI
 $[+\AsmMMtopsisLo,\,+\AsmMMtopsisHi]$ at $B=10{,}000$; $p=\ESevenAsmMmTopKtwoPraw$
 at $B=2{,}000$, below $\eqmargin=2.5$~pp
 and non-significant under Holm control: $p_{\mathrm{Holm}}=\ESevenAsmMmTopKtwoPholm$
-per contrast at $m=6$, $\ESevenAsmMmTopKtwoPglobal$ globally across $m=36$
+per contrast at $M_{\mathrm{Holm}}=6$, $\ESevenAsmMmTopKtwoPglobal$ globally across $M_{\mathrm{Holm}}=36$
 tests).
 
 Under vector normalisation at $\kappa=200$, exact assembly trails
@@ -1638,8 +1638,8 @@ $-\AsmVecSAWKthousandMag$~pp / $-\AsmVecTOPKthousandMag$~pp ($\kappa=1000$),
 persisting at nominal $\kappa\to\infty$ ($\QtwoInfSVeOpt\%$ and $\QtwoInfTVeOpt\%$).
 Across all $36$ exploratory intervals ($6\times 6$), $\ESevenUnadjSigCount/36$
 exclude zero, $\ESevenGlobalHolmSigCount/36$ survive global step-down Holm
-control ($m=36$), and $\ESevenHolmSigCount/36$ survive per-contrast Holm
-control ($m=6$: $\ESevenAggHolmSig/6$ aggregation, $\ESevenNormGrdHolmSig/6$
+control ($M_{\mathrm{Holm}}=36$), and $\ESevenHolmSigCount/36$ survive per-contrast Holm
+control ($M_{\mathrm{Holm}}=6$: $\ESevenAggHolmSig/6$ aggregation, $\ESevenNormGrdHolmSig/6$
 greedy normalisation, $6/6$ optimal normalisation, $4/6$ SAW/vec assembly,
 $3/6$ TOPSIS/vec assembly, and $\ESevenAsmMmTopHolmSig/6$ TOPSIS/mm assembly,
 dropping only $\kappa=200$).

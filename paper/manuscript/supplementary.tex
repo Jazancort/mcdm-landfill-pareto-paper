@@ -1319,82 +1319,82 @@ ordered by date.
 \bottomrule
 \endlastfoot
 \midrule
-SD-1 (ZDTI) & 2026-10-27 & Before MC &
+Dev-1 (ZDTI) & 2026-10-27 & Before MC &
   A2 (ZDTI) dropped via unavailability rule; remaining weights renormalised.
   WFS returned HTTP\,500. & No & None \\[2pt]
-SD-2 (A5 excl.) & 2026-10-28 & Before MC &
+Dev-2 (A5 excl.) & 2026-10-28 & Before MC &
   Agricultural exclusions: Regadios only.
   All-type exclusion made S-N degenerate ($N_\text{adm}=0$). &
   No (degeneracy) & None \\[2pt]
-SD-3 (A4 point) & 2026-10-28 & Before MC &
+Dev-3 (A4 point) & 2026-10-28 & Before MC &
   A4 cultural heritage: single-point $100$~m-radius circular buffer centred at $(-23.605,\,14.922)$,
   to which Cabral's $500$~m buffer applies for an effective $600$~m exclusion radius
   (Cidade Velha; UNESCO boundary shapefile unavailable). & No & None \\[2pt]
-SD-4 (Spacing) & 2026-10-28 & Before MC &
+Dev-4 (Spacing) & 2026-10-28 & Before MC &
   S-N spacing 1{,}250\,m $\to$ 1{,}000\,m per \prereg{} rule;
   S-T stayed at 1{,}250\,m. & No & None \\[2pt]
-SD-5 (B1 cat.) & 2026-10-28 & Before MC &
+Dev-5 (B1 cat.) & 2026-10-28 & Before MC &
   B1 classified as categorical; excluded from S5 point-mass check.
   S-N S5 testable under this classification. & No & S-N S5: testable \\[2pt]
-SD-6 (DEM/order) & 2026-10-28 & Before MC &
+Dev-6 (DEM/order) & 2026-10-28 & Before MC &
   S-T extraction initially ran before Stage~1 confirmation using
   Copernicus GLO-30; re-extracted with ASTER GDEM v3 prior to Stage~4. & No & None \\[2pt]
-SD-7 (GPU) & 2026-10-28 & Before seal &
+Dev-7 (GPU) & 2026-10-28 & Before seal &
   GPU substituted for CPU after $\sim$3\% of Stage~4 completed.
   CPU--GPU equivalence verified on 500 draws $\times$ 8 cells. & No & None \\[2pt]
-SD-8 ($\kappa\!=\!\infty$) & 2026-10-29 & Before seal &
+Dev-8 ($\kappa\!=\!\infty$) & 2026-10-29 & Before seal &
   $\kappa\!=\!\infty$: 1 deterministic draw instead of 500.
   All 500 would be identical; 1 is sufficient. & No & None \\[2pt]
-SD-9 (Stage~4) & 2026-10-28 & Before seal &
+Dev-9 (Stage~4) & 2026-10-28 & Before seal &
   Stage~4 launch milestones re-issued sequentially as blockers
   were resolved prior to sealing. & No & None \\[2pt]
-SD-10 (Timing) & 2026-10-29 & Before seal &
+Dev-10 (Timing) & 2026-10-29 & Before seal &
   Timing probe checked K1 implicitly on 5 draws without persisting $Q_2$. &
   No & None \\[2pt]
-SD-11 ($w_0$ check) & 2026-10-28 & After seal &
+Dev-11 ($w_0$ check) & 2026-10-28 & After seal &
   S-N weight vector $w_0$ post-run audit vs Cabral (2012) Annex~C.
   No change to code or data. & After seal & None \\[2pt]
-SD-12 (E1 cells) & 2026-10-29 & After seal &
+Dev-12 (E1 cells) & 2026-10-29 & After seal &
   E1 cells evaluated against common mm frontier with fixed $w_0$-derived
   group means $\bar A_g$. &
   After ($Q_2=100\%$ fixed) & S3a, S3b, S7a, S7b \\[2pt]
-SD-13 (K5 def.) & 2026-10-30 & After seal &
+Dev-13 (K5 def.) & 2026-10-30 & After seal &
   K5 metric aligned to \prereg{} definition before final evaluation. &
   Before & None \\[2pt]
-SD-14 (Regret $R$) & 2026-11-03 & After seal &
+Dev-14 (Regret $R$) & 2026-11-03 & After seal &
   $R = 1-Q_2$ replaced by continuous value regret. & Before ($R$ not yet computed) &
   S6, S7a, S7b \\[2pt]
-SD-15 (K6 pool) & 2026-11-03 & After seal &
+Dev-15 (K6 pool) & 2026-11-03 & After seal &
   K6 pooled over 3 informative cells matching Fogo E7;
   S-T K5(b) sign indeterminate under both definitions. &
   After (4-cell log) & K6 values \\[2pt]
-SD-16 (K5 $\kappa\!=\!\infty$) & 2026-10-28 & After seal &
+Dev-16 (K5 $\kappa\!=\!\infty$) & 2026-10-28 & After seal &
   Deterministic $\kappa\!=\!\infty$ K5 check evaluated in Stage~4 from
   nominal weights. &
   After (Stage 4) & None (K5 descriptive) \\[2pt]
-SD-17 (A6 buf.) & 2026-11-04 & After eval &
+Dev-17 (A6 buf.) & 2026-11-04 & After eval &
   Post-seal audit flagged omitted $3\,\mathrm{km}$ aerodrome buffer on A6,
   retaining $\SantSNExclRemovedA$ sites at $\SantSNExclAsixMin$--$\SantSNExclAsixMax\,\mathrm{m}$. &
   After & S3a, S3b flip in sensitivity \\[2pt]
-SD-18 (B2 buf.) & 2026-11-04 & After eval &
+Dev-18 (B2 buf.) & 2026-11-04 & After eval &
   Post-seal audit flagged omitted $400\,\mathrm{m}$ water-point buffer on B2
   ($\SantSNExclRemovedB$ sites affected, min distance $\SantSNExclBtwoMin\,\mathrm{m}$). &
   After & None \\[2pt]
-SD-19 (B2 trig.) & 2026-11-04 & After eval &
+Dev-19 (B2 trig.) & 2026-11-04 & After eval &
   Post-seal audit noted omitted $<20$-feature trigger for B2 (sparse-layer omission rule;
   B2 spans $\SantSNNadm$ distinct distances). &
   After & None \\[2pt]
-SD-20 (A5 layer) & 2026-11-04 & After eval &
+Dev-20 (A5 layer) & 2026-11-04 & After eval &
   \texttt{extract\_sn()} used irrigated \texttt{Regadios} polygons instead of a
   full-island agricultural union for A5 distance. &
   After & None (not re-extracted; lowest nominal weight in S-N, effective ratio $1.28\times$ in Table~\ref{tab:sn-weights}, residual within Group~A) \\[2pt]
-SD-21 (Restored) & 2026-12-07 & Excl.\ amend &
+Dev-21 (Restored) & 2026-12-07 & Excl.\ amend &
   Restored pre-specified S-N buffers (B3 $\ge 20\,\mathrm{m}$, B2 $\ge 400\,\mathrm{m}$,
   A6 $\ge 3{,}000\,\mathrm{m}$, sparse-feature rule omitting B2, $\SantSNm$ criteria,
   $N=\SantSNNadm$), projected UTM \texttt{EPSG:32627} aspect in S-T/S-N
   ($46/601$ S-T flips), and strict B1 mapping. &
   Before rest. & $\mathrm{TV}_W$ in S-N drops to $0.0460<0.05$ (S2, S3a, S3b, S6, S7b $\to$ \textsc{Not Testable}; S1 $\to$ \textsc{Inconclusive}; S5, S7a \textsc{Confirmed}) \\[2pt]
-SD-22 (Holm adj.) & 2026-11-04 & After eval &
+Dev-22 (Holm adj.) & 2026-11-04 & After eval &
   Holm adjustment recomputed after verdicts were first obtained. &
   After & One $p$-value \\
 \end{longtable}
@@ -1403,9 +1403,9 @@ In the Fogo section, the E1-B zero-regret fraction was updated from
 $28\%$ to $\RegretEoneBfracZero\%$ after Fogo evaluation (prose update
 excluded from Table~\ref{tab:sant-dev}, which tracks Santiago departures).
 For Santiago~S-N, the four post-seal extraction discrepancies in
-\texttt{scripts/santiago\_extract.py} (SD-17 through SD-20) are logged in
+\texttt{scripts/santiago\_extract.py} (Dev-17 through Dev-20) are logged in
 Table~\ref{tab:sant-dev} while keeping sealed intermediate CSV outputs intact;
-exploratory buffer sensitivity on SD-17 and SD-18 is reported in
+exploratory buffer sensitivity on Dev-17 and Dev-18 is reported in
 Section~\ref{sec:sens-sn-buffers}.
 Overall, Table~\ref{tab:sant-dev} documents that under the pre-specified protocol,
 S0/K1, K2, S5, and S7a remain invariant across S-N exclusion restoration, whereas
@@ -1418,12 +1418,12 @@ $0.05$ and shifts S2, S3a, S3b, S6, and S7b to non-testable.
 \subsection{S-N with redistributed A2 weight}
 \label{sec:sens-zdti}
 
-This sensitivity analysis is pre-specified conditionally (SD-1), descriptive
+This sensitivity analysis is pre-specified conditionally (Dev-1), descriptive
 only, and evaluated on the restored $\SantSNm$-criterion, $N=\SantSNNadm$ S-N
 branch via \texttt{run\_sens\_zdti\_distrib.py}.
 
 Criterion~A2 (ZDTI) was dropped from the S-N value model because the WFS
-returned HTTP~500 (SD-1).
+returned HTTP~500 (Dev-1).
 This sensitivity repeats Stage~4 S-N with the A2 weight ($w_{A2}=0.0314$)
 redistributed proportionally among the six remaining Group~A criteria
 (A1, A3--A7), preserving the Cabral group weights for Groups~B, C, D.
@@ -1498,7 +1498,7 @@ Item & S-T (restored) & S-N (baseline) & S-N (restored) \\
 \midrule
 Criteria / $N_\text{adm}$ & $\SantSTMcrit$ / $\SantSTNadm$ & $13$ / $190$ & $\SantSNm$ / $\SantSNNadm$ \\
 $\mathrm{TV}$ / $\mathrm{TV}_B$ / $\mathrm{TV}_W$ & $\SantSTTV$ / $\SantSTTVB$ / $\SantSTTVW$ & $0.098$ / $0.085$ / $0.057$ & $\SantSNTV$ / $\SantSNTVB$ / $\SantSNTVW$ ($<0.05$) \\
-S1   & Confirmed ($+\SantSTSoneDiff$\,pp) & Confirmed & Inconclusive ($p_\text{Holm}=\SantSNKfourHolmP$ at $\kappa=25$) \\
+S1   & Confirmed ($+\SantSTSoneDiff$\,pp) & Confirmed & Inconclusive ($p_{\mathrm{Holm}}=\SantSNKfourHolmP$ at $\kappa=25$) \\
 S2   & Effect absent ($\SantSTStwoDiff$\,pp) & Not confirmed & Not testable ($\mathrm{TV}_W<0.05$; expl.\ $+\SantSNStwoDiff$\,pp) \\
 S3a  & Confirmed ($\SantSTSthreeaEoneW\%$, $\SantSTSthreeaEoneV\%$) & Confirmed & Not testable ($\mathrm{TV}_W<0.05$; expl.\ $100.0\%$) \\
 S3b  & Not confirmed ($+\SantSTSthreebDiff$\,pp) & Confirmed & Not testable ($\mathrm{TV}_W<0.05$; $0$ vs $0$ disc.) \\
@@ -1507,7 +1507,7 @@ S5   & Not testable ($p_\text{max}^c=\SantSTSfivePerm$) & Confirmed & Confirmed 
 S6   & Effect absent ($\SantSTSsixDiff$\,pp) & Confirmed & Not testable ($\mathrm{TV}_W<0.05$; expl.\ $-\SantSNSsixDiff$\,pp) \\
 S7a  & Confirmed ($\SantSTSsvnaREoneB$\,pp) & Confirmed & Confirmed ($\SantSNSsvnaREoneB$\,pp, CI $[\SantSNSsvnaCIlo,\,\SantSNSsvnaCIhi]$) \\
 S7b  & Confirmed ($\SantSTSsvnbREoneB < \SantSTSsvnbREoneW$) & Confirmed & Not testable ($\mathrm{TV}_W<0.05$; expl.\ $\SantSNSsvnbREoneB < \SantSNSsvnbREoneW$) \\
-K3 / K4 & \MakeLowercase{\SantSTKthreeResult} / confirmed & Confirmed / Confirmed & \MakeLowercase{\SantSNKthreeResult} / Not conf.\ ($p_\text{Holm}=\SantSNKfourHolmP$) \\
+K3 / K4 & \MakeLowercase{\SantSTKthreeResult} / confirmed & Confirmed / Confirmed & \MakeLowercase{\SantSNKthreeResult} / Not conf.\ ($p_{\mathrm{Holm}}=\SantSNKfourHolmP$) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1643,15 +1643,15 @@ optimality gap $0$):
   some feasible $x$ improves at least one objective without worsening the
   others ($\sigma(t)>0$).
 \item \emph{Chebyshev minimax-gap MILP (Eq.~\eqref{eq:gap}):}
-  Over $(x,\delta)\in\mathcal{X}_k\times[0,1]$, solve
+  Over $(x,\gamma)\in\mathcal{X}_k\times[0,1]$, solve
   \begin{equation}
     \label{eq:gap-milp}
-    \mathrm{gap}(t) = \max_{(x,\delta)\in\mathcal{X}_k\times[0,1]} \delta
+    \mathrm{gap}(t) = \max_{(x,\gamma)\in\mathcal{X}_k\times[0,1]} \gamma
     \quad\text{s.t.}\quad
     \begin{aligned}[t]
-      F_1(x) + \Lambda_1\delta &\le F_1(t),\\
-      F_2(x) + \Lambda_2\delta &\le F_2(t),\\
-      -F_3(x) + \Lambda_3\delta &\le -F_3(t),
+      F_1(x) + \Lambda_1\gamma &\le F_1(t),\\
+      F_2(x) + \Lambda_2\gamma &\le F_2(t),\\
+      -F_3(x) + \Lambda_3\gamma &\le -F_3(t),
     \end{aligned}
   \end{equation}
   returning $\mathrm{gap}(t)=0$ when $t\in\Fset(w)$ (evaluating directly
@@ -1771,8 +1771,8 @@ $\VikSensVHighOpt\%$ at $v=0.75$); at $v=0.50$, greedy reaches
 $\VikGrdKtwoQtwo\%$ vs.\ $\VikOptKtwoQtwo\%$ optimal (a statistically
 non-significant difference of $\VikAsmDiffKtwo$~pp, 95\% CI
 $[\VikAsmCILoKtwo,\,\VikAsmCIHiKtwo]$), consistent with exact 0--1 ILP
-minimising the compromise scalar $Q_i$ (equivalently maximising $1-Q_i$) more
-tightly toward individual regret $R_i$ than greedy scanning. Continuous linear PROMETHEE~II (Type~V at $q>0$, Type~III at $q=0$) dips at
+minimising the compromise scalar $Q_i^{\mathrm{VIK}}$ (equivalently maximising $1-Q_i^{\mathrm{VIK}}$) more
+tightly toward individual regret $R_i^{\mathrm{VIK}}$ than greedy scanning. Continuous linear PROMETHEE~II (Type~V at $q>0$, Type~III at $q=0$) dips at
 narrow thresholds $(q,p)=(0.05,0.25)$ ($\PromMidGrd\%$ greedy / $\PromMidOpt\%$
 optimal) below Type~I usual ($\PromTypeOneGrd\%$ / $\PromTypeOneOpt\%$) because
 intermediate clipping flattens near-indifferent pairs before rising at
