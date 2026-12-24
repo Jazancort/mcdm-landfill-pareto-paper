@@ -257,8 +257,8 @@ discuss implications, limitations, and conclusions.
 Two traditions address multi-site selection. Combinatorial MCDM appends an
 integer programme to scalar rankings, as in PROMETHEE~V
 \citep{BransMareschal1992,Mavrotas2006,Mavrotas2008,VetscheraDeAlmeida2012};
-\citet{DeAlmeidaVetschera2012} showed that positive affine shifts
-of flow scores alter optimal portfolios unless portfolio cardinality is fixed. Conversely, Portfolio Decision Analysis
+\citet{DeAlmeidaVetschera2012} showed that PROMETHEE~V is sensitive to scale
+transformations of the net flows, which biases it toward larger portfolios. Conversely, Portfolio Decision Analysis
 (PDA) computes non-dominated portfolios directly in value or polyhedral
 spaces, including Robust Portfolio Modelling \citep{Liesio2007,Liesio2008,Mild2015},
 stochastic multicriteria acceptability analysis for portfolio optimisation
@@ -273,8 +273,8 @@ Spatial separation originates in the $r$-separation and $p$-dispersion
 problems \citep{MoonChaudhry1984,Kuby1987,Current1990}, with clique-tightened
 mixed-integer programming (MIP) formulations in \citet{Erkut1996} and undesirable-facility and network
 reviews by \citet{Erkut1989,Colebrook2007,Church2022,Marti2022}. Across 288
-multi-objective location studies reviewed by \citet{Fugaro2026} and recent
-exact/metaheuristic dispersion models \citep{EiseltMarianov2014,Paul2017,Kinay2019,Oh2023,Gomez2022,Lu2023,Gomez2023} and exact bi-objective $\varepsilon$-constraint methods \citep{Berube2009},
+multi-objective location studies reviewed by \citet{Fugaro2026}, and in recent
+multi-objective location models \citep{EiseltMarianov2014,Paul2017,Kinay2019}, the exact $p$-dispersed-median model \citep{Oh2023}, capacitated dispersion heuristics \citep{Gomez2022,Lu2023,Gomez2023}, and exact bi-objective $\varepsilon$-constraint methods \citep{Berube2009},
 pairwise distance constraints are studied independently of MCDM
 normalisation distortion. Similarly, GIS-based landfill siting relies
 heavily on the analytic hierarchy process (AHP), fuzzy AHP, weighted linear
@@ -300,7 +300,7 @@ frontier reference.
 
 Complementary work showed set-dependent rank reversals
 under TOPSIS, VIKOR, and PROMETHEE~II
-\citep{OpricovicTzeng2004,GarciaCascales2012,Kuo2017,Mareschal2008,Dejaegere2022,Coquelet2024}
+\citep{OpricovicTzeng2004,GarciaCascales2012,ShyurShih2024,Mareschal2008,Dejaegere2022,Coquelet2024}
 and double-normalisation schemes \citep{Liao2020}. Broader MCDM benchmarks
 similarly rely on Spearman or ranking agreement
 \citep{Salabun2020Sym,Mulliner2016,Mohammadi2020} or on an external scalar
@@ -342,12 +342,12 @@ Effective-weight theory & \citet{Choo1999} & No & No & No & No & Yes \\
 Scale sensitivity in PROMETHEE portfolios & \citet{VetscheraDeAlmeida2012,DeAlmeidaVetschera2012} & Yes & No & No & Partial & No \\
 Portfolio decision analysis (RPM, SMAA-PO) & \citet{Liesio2007,Liesio2021,Barra2026} & Yes & No & Weight-set & No & No \\
 MCDM normalisation \& ranking benchmarks & \citet{Chakraborty2009,Salabun2020Sym,Ciardiello2023,ShyurShih2024} & No & No & No & Rank-only & No \\
-Bi-objective MIP siting \& dispersion & \citet{EiseltMarianov2014,Oh2023} & Yes & Partial & Bi-obj. & No & No \\
+Bi-objective MIP landfill siting & \citet{EiseltMarianov2014} & Yes & Partial & Bi-obj. & No & No \\
 GIS-MCDM \& NSGA-II landfill siting & \citet{Demesouka2019,Bechroune2024,AzancortNeto2026} & Partial & Partial & Heuristic & No & No \\
 \midrule
 Present paper & This study & Yes & Yes & Yes & Yes & Yes \\
 \bottomrule
-\multicolumn{7}{@{}p{\textwidth}@{}}{\footnotesize Exact Pareto benchmark. \textit{Weight-set}: non-dominated portfolios under a set of admissible weight vectors, not over the multi-objective partial-value space; \textit{Bi-obj.}: exact two-objective frontier; \textit{Heuristic}: metaheuristic frontier approximation. \textit{Partial}: addressed only for part of the cited studies or only indirectly (spatial criteria as overlays rather than a pairwise separation rule; normalisation varied without a factorial design). \textit{Rank-only}: normalisations compared only through rank agreement, not Pareto efficiency. RPM: Robust Portfolio Modelling; SMAA-PO: Stochastic Multicriteria Acceptability Analysis for Portfolio Optimisation; MIP: mixed-integer programming; NSGA-II: non-dominated sorting genetic algorithm II.} \\
+\multicolumn{7}{@{}p{\textwidth}@{}}{\footnotesize Exact Pareto benchmark. \textit{Weight-set}: non-dominated portfolios under a set of feasible weight vectors, as in RPM \citep{Liesio2007}, which reduces to the usual Pareto set only when no weight information is assumed; \textit{Bi-obj.}: exact two-objective frontier; \textit{Heuristic}: metaheuristic frontier approximation. \textit{Partial}: addressed only for part of the cited studies or only indirectly (spatial criteria as overlays rather than a pairwise separation rule; normalisation varied without a factorial design). \textit{Rank-only}: normalisations compared only through rank agreement, not Pareto efficiency. RPM: Robust Portfolio Modelling; SMAA-PO: Stochastic Multicriteria Acceptability Analysis for Portfolio Optimisation; MIP: mixed-integer programming; NSGA-II: non-dominated sorting genetic algorithm II.} \\
 \end{tabular*}
 \end{table*}
 
@@ -597,7 +597,7 @@ $\Aspace'$ criteria with $\min=0$, differs by $\le\RhoShiftMaxPct\%$
 (\texttt{\RhoShiftMaxCrit}) on the other seven, leaves SAW/TOPSIS
 portfolios identical in $\RawSensSawOptSame$--$\RawSensTopsisGrdSame$ of
 $\RawSensTotal$ draws, and alters $Q_2$ by $\le\RawSensMaxDeltaQtwo$~pp.
-All three maps depend on the candidate set \citep{GarciaCascales2012,Kuo2017}
+All three maps depend on the candidate set, as shown for TOPSIS by \citet{GarciaCascales2012}
 and interact with aggregation \citep{OpricovicTzeng2004}.
 
 \subsection{Aggregation}
@@ -1644,8 +1644,8 @@ greedy normalisation, $6/6$ optimal normalisation, $4/6$ SAW/vec assembly,
 $3/6$ TOPSIS/vec assembly, and $\ESevenAsmMmTopHolmSig/6$ TOPSIS/mm assembly,
 dropping only $\kappa=200$).
 
-In high-cardinality Experiment~E8 ($k\in\{5,10\}$), binary \citet{Benson1978}
-Pareto-efficiency and minimax-gap MILPs over clique constraints~\eqref{eq:milp}
+In high-cardinality Experiment~E8 ($k\in\{5,10\}$), binary MILP adaptations of Benson's efficiency test \citep{Benson1978}
+and minimax-gap MILPs over clique constraints~\eqref{eq:milp}
 ($\kappa=200$, $N_{\mathrm{draws}}=\EeightDraws$ draws; Supplementary
 Section~\ref{sec:e8-milp-supp}) indicate that vector loss persists above $k=3$
 (Supplementary Table~\ref{tab:e8-highk}). The MILPs match exhaustive $k=3$
@@ -1726,7 +1726,7 @@ coding mismatches are eliminated by auditing score definitions against objective
 
 Combinatorial MCDM methods pair scalar scores with integer programming
 \citep{BransMareschal1992,Mavrotas2006,VetscheraDeAlmeida2012} and detect
-sensitivity to affine shifts of flow scores \citep{DeAlmeidaVetschera2012},
+sensitivity to scale transformations of net flows \citep{DeAlmeidaVetschera2012},
 while RPM \citep{Liesio2007,Liesio2008} and SMAA-PO \citep{Yang2015SMAAPO}
 solve exact programmes in a scalar value space. The proposed framework complements
 both by retaining unaggregated group objectives $(F_1,F_2,F_3)$ under
@@ -1740,7 +1740,7 @@ must preserve within-group weight ratios ($\mathrm{TV}_W=0$).
 Identity~\eqref{eq:weff} unifies three artefacts under one law: vector
 distortion (Section~\ref{sec:three_norms}), rank contraction of binary
 criteria~\eqref{eq:Arank_binary}, and admissible-set scaling
-\citep{GarciaCascales2012,Kuo2017}. It also refines the VIKOR--TOPSIS
+\citep{GarciaCascales2012,ShyurShih2024}. It also refines the VIKOR--TOPSIS
 contrast of \citet{OpricovicTzeng2004}: VIKOR's ratio $(f_j^*-f_{ij})/(f_j^*-f_j^-)$
 is strictly invariant across per-criterion affine normalisations, whereas
 SAW ($\topsisexp=1$) and TOPSIS ($\topsisexp=2$, Remarks~\ref{rem:exponent}
