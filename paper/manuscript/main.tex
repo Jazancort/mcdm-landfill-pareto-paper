@@ -51,6 +51,11 @@
 
 % 5.01: TOST equivalence margin (was \delta; changed to \Delta to separate from deviation vector)
 \newcommand{\eqmargin}{\Delta}
+% unsigned magnitude of a macro that carries an explicit leading plus sign
+\makeatletter
+\newcommand{\unsigned}[1]{\expandafter\unsigned@i#1\@nil}
+\def\unsigned@i#1#2\@nil{\if+#1\relax#2\else#1#2\fi}
+\makeatother
 % 5.01: Deviation vector \delta_j = w_j^eff - w_j (keeps \delta)
 \newcommand{\devvec}{\delta}
 % 5.03: TOPSIS homogeneity exponent (was \alpha; changed to \gamma which is unused elsewhere)
@@ -1360,14 +1365,14 @@ TOPSIS dilutes vector losses, so outranking and compromise operators are
 reported separately.
 
 In post hoc stochastic runs on Fogo ($\ndraws$ draws; Supplementary
-Table~\ref{tab:vikor-prom-supp}), affine-invariant VIKOR ($v=0.50$) attains
+Table~\ref{tab:vikor-prom-supp}), affine-invariant VIKOR at the primary compromise weight attains
 $Q_2=\VikGrdKtwoQtwo\%$ greedy ($R=\VikGrdKtwoR$~pp) and $\VikOptKtwoQtwo\%$
 optimal ($R=\VikOptKtwoR$~pp). The assembly difference is non-significant
 ($\VikAsmDiffKtwo$~pp, 95\% CI $[\VikAsmCILoKtwo,\,\VikAsmCIHiKtwo]$), and
 attainment at $\kappa=50$ is $\VikGrdKfiftyQtwo\%$ greedy vs.\
 $\VikOptKfiftyQtwo\%$ optimal. Optimal attainment increases monotonically across
 $v\in\{0.25,0.50,0.75\}$ ($\VikSensVLowOpt\%\to\VikOptKtwoQtwo\%\to\VikSensVHighOpt\%$),
-whereas at $v=0.50$ exact assembly trails greedy slightly inside noise,
+whereas at the primary weight exact assembly trails greedy slightly inside noise,
 consistent with a trade-off between regret-$R_i^{\mathrm{VIK}}$ compromise
 alignment and pure MAVT utility.
 
@@ -1671,7 +1676,7 @@ distinguishable from zero: $\NormKtwentyfive$~pp ($\kappa=25$),
 $+\NormGreedyContrastKfifty$~pp ($\kappa=50$), $\NormKfourhundred$~pp ($\kappa=400$),
 and non-significant $\NormKthousand$~pp at $\kappa=1000$. At $\kappa=1000$,
 SAW favours vector by $\NormSAWKthousandAbs$~pp ($\mathrm{SE}=\NormSAWKthousandSE$~pp),
-whereas TOPSIS still favours min--max ($\NormTOPKthousand$~pp); nominal
+whereas TOPSIS still favours min--max by $\unsigned{\NormTOPKthousand}$~pp; nominal
 $\kappa\to\infty$ ties at $0.0$~pp.
 Third, vector assembly (opt$-$grd) shifts from $+\AsmVecSAWKtwentyfiveMag$~pp
 (SAW at $\kappa=25$, CI $[\AsmVecSAWKtwentyfiveLo,\,\AsmVecSAWKtwentyfiveHi]$)
@@ -1706,9 +1711,9 @@ ten-site portfolio is feasible at $\dmin\;\mathrm{km}$
 (Supplementary Table~\ref{tab:milp-cliques}).
 
 On Fogo at $d_{\min}=5\;\mathrm{km}$, greedy SAW favours min--max by
-$+\EeightFogoDfiveKfiveSawNormGrdMean$~pp at $k=5$
+$\EeightFogoDfiveKfiveSawNormGrdMean$~pp at $k=5$
 (CI $[\EeightFogoDfiveKfiveSawNormGrdLo,\,\EeightFogoDfiveKfiveSawNormGrdHi]$)
-and $+\EeightFogoDfiveKtenSawNormGrdMean$~pp at $k=10$
+and $\EeightFogoDfiveKtenSawNormGrdMean$~pp at $k=10$
 (CI $[\EeightFogoDfiveKtenSawNormGrdLo,\,\EeightFogoDfiveKtenSawNormGrdHi]$).
 Notably, exact assembly under SAW/vec reverses from losing at $k=3$ to
 gaining $\EeightFogoDfiveKtenSawVecAsmMean$~pp over greedy at $k=10$
@@ -1756,15 +1761,16 @@ assembly at $\kappa=200$, invisible in standard reports).
 
 Second, a non-monotone \emph{score--evaluator coding mismatch} falls outside
 Theorem~\ref{thm:groupconst} and collapses SAW/min--max/optimal $Q_2$ by
-$\RaspLoss$~pp ($100.0\%\to\RaspOptimal\%$ in $\Aspace'$), whereas under
-consistent coding normalising over $\Ncand$ sites incurs $\RoneOneOptDelta$~pp
-optimal and adds $\RefSetGreedyGain$~pp greedy ($95\%$~CI
-$[\RoneTwoGrdCIlo,\,\RoneTwoGrdCIhi]$; under inconsistent coding, $\Ncand$
-cuts $Q_2$ by a further $\ResidualRefOptDelta$~pp optimal,
-$[\ResidualRefOptCIlo,\,\ResidualRefOptCIhi]$, and $\ResidualRefGrdDelta$~pp
-greedy, $[\ResidualRefGrdCIlo,\,\ResidualRefGrdCIhi]$; Table~\ref{tab:coding2x2}).
-Whereas distributional re-weighting requires selecting an appropriate scale,
-coding mismatches are eliminated by auditing score definitions against objective definitions.
+$\RaspLoss$~pp ($100.0\%\to\RaspOptimal\%$ in $\Aspace'$). Under consistent
+coding, normalising over $\Ncand$ sites incurs $\RoneOneOptDelta$~pp optimal and
+adds $\RefSetGreedyGain$~pp greedy ($95\%$~CI
+$[\RoneTwoGrdCIlo,\,\RoneTwoGrdCIhi]$). Under inconsistent coding, $\Ncand$ cuts
+$Q_2$ by a further $\ResidualRefOptDelta$~pp optimal
+($[\ResidualRefOptCIlo,\,\ResidualRefOptCIhi]$) and $\ResidualRefGrdDelta$~pp
+greedy ($[\ResidualRefGrdCIlo,\,\ResidualRefGrdCIhi]$;
+Table~\ref{tab:coding2x2}). Distributional re-weighting requires selecting an
+appropriate scale, whereas coding mismatches are eliminated by auditing score
+definitions against objective definitions.
 
 \subsection{Relation to prior literature}
 \label{sec:normliterature}
@@ -1938,7 +1944,7 @@ Benson and minimax-gap MILPs), pooled greedy normalisation under Convention~A
 against $\mathcal{F}(\mathrm{mm})$ favoured min--max whenever detectable
 ($\NormSigMin$--$\NormSigMax$~pp on Fogo for $\kappa\le400$ and on Santiago~S-T).
 At $\kappa=1000$, SAW flipped toward vector by $\NormSAWKthousandAbs$~pp, while
-TOPSIS remained at $\NormTOPKthousand$~pp.
+TOPSIS still favoured min--max by $\unsigned{\NormTOPKthousand}$~pp.
 
 The SAW--TOPSIS ordering reversed with $\kappa$, and optimal-versus-greedy
 reversals depended on instance geometry. Non-monotone criterion coding caused a
