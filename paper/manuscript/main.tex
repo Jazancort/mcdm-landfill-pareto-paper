@@ -347,7 +347,7 @@ GIS-MCDM \& NSGA-II landfill siting & \citet{Demesouka2019,Bechroune2024,Azancor
 \midrule
 Present paper & This study & Yes & Yes & Yes & Yes & Yes \\
 \bottomrule
-\multicolumn{7}{@{}p{\textwidth}@{}}{\footnotesize Exact Pareto benchmark. \textit{Weight-set}: non-dominated portfolios under a set of feasible weight vectors, as in RPM \citep{Liesio2007}, which reduces to the usual Pareto set only when no weight information is assumed; \textit{Bi-obj.}: exact two-objective frontier; \textit{Heuristic}: metaheuristic frontier approximation. \textit{Partial}: addressed only for part of the cited studies or only indirectly (spatial criteria as overlays rather than a pairwise separation rule; normalisation varied without a factorial design). \textit{Rank-only}: normalisations compared only through rank agreement, not Pareto efficiency. RPM: Robust Portfolio Modelling; SMAA-PO: Stochastic Multicriteria Acceptability Analysis for Portfolio Optimisation; MIP: mixed-integer programming; NSGA-II: non-dominated sorting genetic algorithm II.} \\
+\multicolumn{7}{@{}p{\textwidth}@{}}{\footnotesize Exact Pareto benchmark. \textit{Weight-set}: portfolios analysed under a set of feasible weight vectors, either as non-dominated portfolios (RPM; \citealp{Liesio2007}), which reduce to the usual Pareto set only when no weight information is assumed, or through acceptability over the weight space (SMAA-PO; \citealp{Yang2015SMAAPO}); \textit{Bi-obj.}: exact two-objective frontier; \textit{Heuristic}: metaheuristic frontier approximation. \textit{Partial}: addressed only for part of the cited studies or only indirectly (spatial criteria as overlays rather than a pairwise separation rule; normalisation varied without a factorial design). \textit{Rank-only}: normalisations compared only through rank agreement, not Pareto efficiency. RPM: Robust Portfolio Modelling; SMAA-PO: Stochastic Multicriteria Acceptability Analysis for Portfolio Optimisation; MIP: mixed-integer programming; NSGA-II: non-dominated sorting genetic algorithm II.} \\
 \end{tabular*}
 \end{table*}
 
@@ -498,7 +498,7 @@ that follow correspond to Stages~1--6 in order.
 \includegraphics[width=0.98\textwidth]{figures/fig_workflow.pdf}
 \caption{Six-stage MCDM and replication workflow. Stage~1 constructs admissible
   candidate grids and objective groups across Fogo ($\Nvia$ sites, $G_1$--$G_3$)
-  and Santiago (S-T $\SantSTNadm$ sites, $G_1$--$G_3$; S-N $\SantSNNadm$ sites, $G_A$--$G_D$).
+  and Santiago (S-T $\SantSTNadm$ sites, $G_1$--$G_3$; S-N $\SantSNNadm$ sites, four groups $G_A$--$G_D$ for land use, hydrogeology, morphology, and accessibility \citep{Cabral2012}).
   Stage~2 applies AHP nominal weights (consistency ratio $\mathrm{CR}=\CR$) and $500$ Dirichlet
   draws per $\kappa$. Stage~3 (focus) maps column amplitudes $A_j$ onto
   effective weights $w_j^{\mathrm{eff}}\propto w_jA_j$ (Definition~\ref{def:weff}).
@@ -739,7 +739,7 @@ E7 & Sensitivity sweep of factorial contrasts over weight concentration~$\kappa$
 E8 & High-cardinality extension ($k\in\{5,10\}$) via clique 0--1 ILP, Benson efficiency, and minimax-gap MILPs ($\kappa=200$) & Exploratory extension; plan committed prior to run & \S\ref{sec:e8} / Suppl. \\
 Conv.~B & Pre-normalisation cost orientation diagnostic on Fogo, S-T, and S-N ($\kappa=200$) & Post hoc exploratory & \S\ref{sec:alignment} \\
 Ideal/Nadir & Sensitivity of $Q_3$ and $R$ to Pareto-frontier range $\mathcal{F}(w)$ at $k=3$ ($\kappa=200$) & Post hoc sensitivity & Suppl.\ \S\ref{sec:ideal-nadir} \\
-E5 & Synthetic regression of greedy shortfall across $405$ instances & Post hoc (declared deviations; Suppl.) & \S\ref{sec:greedy} \\
+E5 & Synthetic regression of greedy shortfall across $405$ instances & Post hoc (declared deviations; Suppl.) & Suppl.\ \S\ref{sec:e5} \\
 Santiago & Internal replication (16 labels: 3 deterministic labels for 2 unique checks, 10 directional predictions, 3 descriptors) on S-T and S-N \citep{Cabral2012} & \Prereg{} (S1--S7b, K3--K4; exclusion restoration); K5/K6 descriptive & \S\ref{sec:santiago} \\
 \bottomrule
 \end{tabular}
@@ -843,14 +843,15 @@ ones) has midranks $(1+n_0)/2$ and $(n_0+1+N)/2$, yielding
 \end{equation}
 halving its effective weight relative to tie-free criteria regardless of $n_1$.
 
-On Fogo ($\Nvia$ sites; Table~\ref{tab:amplitude}, Figure~\ref{fig:slope_weights}),
-vector normalisation ($\mathrm{TV}=\TVvec$) inflates \textit{perm} ($\rho_j=\RhoPerm$,
-$\mathbf{\PermInflation\times}$), shrinks \textit{urban} ($\mathbf{\UrbanRatioVec\times}$),
-and reduces \textit{aspect} ($1/\sqrt{94}=\RhoAspect$, $\mathbf{\AspectRatioVec\times}$).
-Under midranks ($\mathrm{TV}=\TVrnk$), \textit{perm}'s 350 tied zeros deflate it
-($A_j=0.547$, $\mathbf{0.616\times}$), \textit{aspect} contracts to
-$0.499$ ($\mathbf{0.562\times}$), and continuous tie-free criteria gain
-$\approx\RnkContinuousGainPct\%$ (Supplementary Figure~\ref{fig:binary_amplitude}).
+As a running illustration on Fogo ($\Nvia$ sites; Table~\ref{tab:amplitude},
+Figure~\ref{fig:slope_weights}), vector normalisation ($\mathrm{TV}=\TVvec$)
+inflates \textit{perm} ($\rho_j=\RhoPerm$, $\mathbf{\PermInflation\times}$), shrinks
+\textit{urban} ($\mathbf{\UrbanRatioVec\times}$), and reduces \textit{aspect}
+($1/\sqrt{n_1}=\RhoAspect$, $\mathbf{\AspectRatioVec\times}$). Under midranks
+($\mathrm{TV}=\TVrnk$), the tied zeros of \textit{perm} deflate it
+($\mathbf{0.616\times}$), \textit{aspect} contracts ($\mathbf{0.562\times}$), and
+continuous tie-free criteria gain $\approx\RnkContinuousGainPct\%$
+(Supplementary Figure~\ref{fig:binary_amplitude}).
 
 % ----------------------------------------------------------
 \begin{table*}[!t]
@@ -862,13 +863,15 @@ $\approx\RnkContinuousGainPct\%$ (Supplementary Figure~\ref{fig:binary_amplitude
   $A_j=(N-1)/(N+1)=0.995$, while a binary criterion has
   $A_j=N/[2(N+1)]=0.499$ by \eqref{eq:Arank_binary};
   \textit{perm}, with 350 tied zeros, falls between at $A_j=0.547$.
-  $\mathrm{TV}=\tfrac{1}{2}\sum_j|w_j^{\mathrm{eff}}-w_j|$.}
+  $\mathrm{TV}=\tfrac{1}{2}\sum_j|w_j^{\mathrm{eff}}-w_j|$. Boldface marks the
+  three criteria with the largest distortions. Vector normalisation follows
+  Convention~A.}
 \label{tab:amplitude}
 \begin{tabular}{lcrrrrrr}
 \toprule
 Criterion & Group & $w_j$ & $A_j^{\text{mm}}$ & $A_j^{\text{vec}}$ &
   $A_j^{\text{rank}}$ &
-  $\frac{w^{\mathrm{eff}}}{w}$ (vec) & $\frac{w^{\mathrm{eff}}}{w}$ (rank) \\
+  $w_j^{\mathrm{eff}}/w_j$ (vec) & $w_j^{\mathrm{eff}}/w_j$ (rank) \\
 \midrule
 \textit{perm}      & $G_1$ & 0.152 & 1.000 & 0.583 & 0.547 & \textbf{\PermInflation} & 0.62 \\
 \textit{slope}     & $G_1$ & 0.113 & 1.000 & 0.139 & 0.995 & 0.68 & 1.12 \\
@@ -887,23 +890,23 @@ $\mathrm{TV}$ & & & 0.000 & $\TVvec$ & $\TVrnk$ & & \\
 \end{tabular}
 \end{table*}
 
-Comparing the two rightmost columns of Table~\ref{tab:amplitude} shows how
-tie concentration under vector normalisation amplifies \textit{perm} while
-midranks compress both \textit{perm} and \textit{aspect}; Figure~\ref{fig:slope_weights}
-visualises the resulting shifts across all eleven criteria.
+The two rightmost columns of Table~\ref{tab:amplitude} show that vector
+normalisation amplifies \textit{perm}, whereas midranks compress both \textit{perm}
+and \textit{aspect}; Figure~\ref{fig:slope_weights} plots the resulting shifts
+across all eleven criteria.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.88\textwidth]{figures/fig_F1_slope_weights.pdf}
 \caption{%
-  Effective weights $w_j^{\rm eff}$ (\%) under three normalisations for all
-  eleven criteria (min--max left, vector centre, midranks right).
-  Dashed lines show nominal elicited weights; grey lines show the eight
-  remaining criteria; ratios in parentheses report $w_j^{\rm eff}/w_j$.}
+  Effective weights $w_j^{\mathrm{eff}}$ (\%) under three normalisations for all
+  eleven criteria on the $\Nvia$ admissible Fogo sites (min--max left, vector
+  centre under Convention~A, midranks right). Dashed lines show nominal
+  elicited weights; highlighted lines show \textit{perm}, \textit{urban}, and
+  \textit{aspect}; grey lines show the eight remaining criteria; ratios in
+  parentheses report $w_j^{\mathrm{eff}}/w_j$.}
 \label{fig:slope_weights}
 \end{figure*}
-
-Figure~\ref{fig:slope_weights} illustrates this mechanism directly: min--max preserves every criterion's nominal weight, vector normalisation concentrates amplification on \textit{perm} ($\PermInflation\times$), and midranks compress it to $0.616\times$ through its $350$ tied zeros.
 
 % Figure S1 moved to supplementary.tex (binary amplitude; purely analytical)
 
@@ -935,8 +938,7 @@ properly Pareto-efficient ($t^{*}\in\Fset$) by \citet{Geoffrion1968}.
 \label{rem:definitional}
 Remark~\ref{rem:p1:stmt} holds for \emph{any} common normalisation shared by
 score and objectives; hence $Q_2=1$ is an implementation regression check
-rather than substantive evidence ($Q_2[\mathcal{A}']=100.0\%$ at
-$\kappa\in\{50,200\}$), whereas cells below $100\%$ diagnose failure of
+rather than substantive evidence, whereas cells below $100\%$ diagnose failure of
 group-constant amplitudes (Theorem~\ref{thm:groupconst}), additivity, or
 optimal assembly.
 \end{remark}
@@ -1108,11 +1110,17 @@ For a binary column $\mathbf{x}\in\{0,1\}^N$ ($n_1>0$ ones, $n_0=N-n_1>0$ zeros)
 complement-first $L_2$ normalisation yields $A_j^{\rm comp\text{-}first}=1/\sqrt{n_0}$,
 whereas norm-first yields $A_j^{\rm norm\text{-}first}=1/\sqrt{n_1}$. The two
 transformed columns obey the exact positive affine identity
-$(\mathbf{1}-\mathbf{x})/\sqrt{n_0}=\frac{1-\sqrt{n_1}}{\sqrt{n_0}}\mathbf{1}+\sqrt{\frac{n_1}{n_0}}(\mathbf{1}-\mathbf{x}/\sqrt{n_1})$
-when $n_1>0$ and $n_0>0$; they preserve single-column ordering identically yet
-shift the criterion's multi-attribute effective weight ratio by
-$\sqrt{n_1/n_0}$ (reciprocal $\sqrt{n_0/n_1}$), while min--max stays
-invariant. On Fogo \textit{aspect} ($n_1=94$, $n_0=295$), the two orders give
+\begin{equation}
+  \label{eq:order_identity}
+  \frac{\mathbf{1}-\mathbf{x}}{\sqrt{n_0}}
+  = \frac{1-\sqrt{n_1}}{\sqrt{n_0}}\,\mathbf{1}
+  + \sqrt{\frac{n_1}{n_0}}\Bigl(\mathbf{1}-\frac{\mathbf{x}}{\sqrt{n_1}}\Bigr),
+\end{equation}
+which holds whenever $n_1>0$ and $n_0>0$. The two orders therefore preserve
+single-column ordering identically. They differ in amplitude by
+$A_j^{\rm norm\text{-}first}/A_j^{\rm comp\text{-}first}=\sqrt{n_0/n_1}$, which
+shifts the criterion's effective weight relative to the other criteria, whereas
+min--max stays invariant. On Fogo \textit{aspect} ($n_1=94$, $n_0=295$), the two orders give
 $A_j\in\{\RhoAspectFlipped,\,\RhoAspect\}$ (ratio $\AspectAmplitudeRatio\times$)
 and TOPSIS rank agreement $\tau_b=\AspectTauB$ (top-100 agreement
 $\AspectTopKAgree$), an order effect hidden in single-column diagnostics.
@@ -1159,8 +1167,10 @@ Pareto membership across every evaluated portfolio.
   The $\in\mathcal{F}$ and $\in\mathcal{F}'$ columns indicate Pareto membership in spaces~$\Aspace$ and~$\Aspace'$, respectively
   (determined by separate dominance tests);
   Figure~\ref{fig:pareto} plots these portfolios in space~$\Aspace'$.
-  The gap is defined in~\eqref{eq:gap} and computed against the
-  space-$\Aspace$ Pareto frontier.}
+  The gap is defined in~\eqref{eq:gap} (a fraction of the feasible range) and
+  computed against the space-$\Aspace$ Pareto frontier. Methods are labelled
+  by aggregation and normalisation; vector rows follow Convention~A. $F_1$ and
+  $F_2$ are minimised and $F_3$ is maximised.}
 \label{tab:canonical}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l@{\hspace{4pt}}l@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c}
 \toprule
@@ -1200,7 +1210,8 @@ Section~\ref{sec:coding}.
   (c): environmental impact vs.\ social safety (labels denote SAW-g/o:
   SAW greedy/optimal; TOP-m/vg/vo: TOPSIS min--max greedy, vector greedy/optimal;
   VIK: VIKOR greedy; PROM: PROMETHEE~II greedy).
-  $F_1$ and $F_2$ are minimised; $F_3$ is maximised.
+  $F_1$ and $F_2$ are minimised; $F_3$ is maximised. Portfolios are those of
+  Table~\ref{tab:canonical} (nominal weights $\wahp$, Convention~A).
   Portfolios inside the frontier in any panel may still be efficient in
   the full three-objective space; classification is based on
   three-objective dominance.}
@@ -1221,7 +1232,8 @@ space~$\Aspace'$) with the scale-invariant distortion $\mathrm{TV}$~\eqref{eq:TV
 \caption{Weight distortion ($\mathrm{TV}$) and observed Pareto attainment
   under additive aggregation (SAW), $\kappa=200$, space~$\Aspace'$,
   $N_{\mathrm{draws}}=\ndraws$ draws ($\mathrm{TV}$ computed from the
-  amplitudes of Table~\ref{tab:amplitude}).}
+  amplitudes of Table~\ref{tab:amplitude}; $\mathrm{TV}$ is dimensionless, half the
+  $L_1$ distance between effective and nominal weights).}
 \label{tab:tvorder}
 \begin{tabular}{lcccc}
 \toprule
@@ -1257,7 +1269,9 @@ $Q_3$ is the expected gap~\eqref{eq:Q3} in
 percent of the attainable range; CG $= Q_3/(1-Q_2)$ is the mean shortfall
 over draws in which the portfolio misses the frontier. Both are computed
 against the same reference set as $Q_2$, with SAW/mm/opt
-fixed at $100\%$ by Remark~\ref{rem:p1:stmt}.}
+fixed at $100\%$ by Remark~\ref{rem:p1:stmt}. Convention~A, space~$\Aspace'$,
+$N_{\mathrm{draws}}=\ndraws$; a dash marks a quantity undefined for a
+deterministic cell.}
 \label{tab:factorial}
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
@@ -1288,7 +1302,9 @@ Section~\ref{sec:kappa}; paired draw-level bootstrap replicates use $B=10{,}000$
 at $\kappa=200$ and $B=\nboot$ at $\kappa=50$).
 $^\dagger$ Informative cells only: SAW/min--max/optimal is excluded because
 $Q_2=100\%$ by Remark~\ref{rem:p1:stmt}.
-Assembly contrasts: optimal $-$ greedy.
+Assembly contrasts: optimal $-$ greedy. Convention~A and
+$\mathcal{F}(\mathrm{mm})$; the sign of each effect is first-named minus
+second-named level.
 $^\ddagger$ Effect at $\kappa=50$ is not significant (CI includes zero).}
 \label{tab:contrasts}
 \begin{tabular}{lrc@{\hspace{10pt}}rc}
@@ -1309,29 +1325,32 @@ Assembly $\times$ normalisation (TOPSIS)      & $+\InteractionTOPSIS$ & $[+\Inte
 \end{table*}
 
 The secondary measure $Q_3$ separates the min--max cells from the vector
-cells as $Q_2$ does: it is below $0.2\%$ of the attainable range in
-every min--max cell and between $\QthreeVecMin\%$ and $\QthreeVecMax\%$ in every vector cell.
-Within vector cells, $Q_3$ combines miss frequency and shortfall: misses
-average $1$--$3\%$ of the feasible span (Table~\ref{tab:factorial}, CG column),
-and optimal vector cells miss by smaller conditional gaps than greedy
+cells as $Q_2$ does: it is below $0.2\%$ of the attainable range in every
+min--max cell and between $\QthreeVecMin\%$ and $\QthreeVecMax\%$ in every vector
+cell. Within vector cells, $Q_3$ combines miss frequency and shortfall. Misses
+average $1$--$3\%$ of the feasible span (Table~\ref{tab:factorial}, CG column).
+Optimal vector cells miss by smaller conditional gaps than greedy
 ($\CondGapSAWvecOpt\%$ vs.\ $\CondGapSAWvecGrd\%$ for SAW;
-$\CondGapTOPSISvecOpt\%$ vs.\ $\CondGapTOPSISvecGrd\%$ for TOPSIS) because
-they attain the nearby frontier of $w^{\mathrm{eff}}$ (all $Q_3$ differences
-stay below $2.5$~pp). Value regret $R$~\eqref{eq:R} differs from $Q_2$:
-TOPSIS/mm/optimal hits the frontier in $\QtwoTOPSISmmOpt\%$ of draws yet
-incurs $\RegrTOPSISmmOpt$~pp regret relative to $V_{\mathrm{mm}}$-optimal
-$t^*$ ($R=0$ only for SAW/mm/opt, against random baseline $\approx\RRegretRandom$~pp),
-while SAW/vec optimal vs.\ greedy regret differs by only $\RegrDiffSAWvec$~pp
-($95\%$ CI $[\RegrDiffSAWvecLo,\,\RegrDiffSAWvecHi]$~pp, below $\eqmargin=2.5$~pp).
+$\CondGapTOPSISvecOpt\%$ vs.\ $\CondGapTOPSISvecGrd\%$ for TOPSIS) because they
+attain the nearby frontier of $w^{\mathrm{eff}}$, and all $Q_3$ differences stay
+below $2.5$~pp.
 
-The pooled SAW--TOPSIS contrast ($\AggContrast$~pp at $\kappa=200$,
-$95\%$ CI $[\AggLo,\,\AggHi]$, TOST $p=\TOSTp$ within $\eqmargin=2.5$~pp;
-$\AggContrastKfifty$~pp, CI $[+\AggLoKfifty,\,+\AggHiKfifty]$ at $\kappa=50$)
-masks a strong interaction spanning $\AggStratumMMgrd$~pp
-($[\AggMMgrdCIlo,\,\AggMMgrdCIhi]$) under min--max$\times$greedy to
+Value regret $R$~\eqref{eq:R} differs from $Q_2$. TOPSIS/mm/optimal hits the
+frontier in $\QtwoTOPSISmmOpt\%$ of draws yet incurs $\RegrTOPSISmmOpt$~pp regret
+relative to the $V_{\mathrm{mm}}$-optimal $t^*$; $R=0$ holds only for
+SAW/mm/opt, against a random baseline of $\approx\RRegretRandom$~pp. The
+optimal and greedy regret of SAW/vec differ by only $\RegrDiffSAWvec$~pp
+($95\%$ CI $[\RegrDiffSAWvecLo,\,\RegrDiffSAWvecHi]$~pp, below
+$\eqmargin=2.5$~pp).
+
+The pooled SAW--TOPSIS contrast is $\AggContrast$~pp at $\kappa=200$ ($95\%$ CI
+$[\AggLo,\,\AggHi]$; TOST $p=\TOSTp$ within $\eqmargin=2.5$~pp) and
+$\AggContrastKfifty$~pp at $\kappa=50$ (CI $[+\AggLoKfifty,\,+\AggHiKfifty]$). It
+masks a strong interaction: the contrast spans $\AggStratumMMgrd$~pp
+($[\AggMMgrdCIlo,\,\AggMMgrdCIhi]$) under min--max$\times$greedy and
 $+\AggStratumVecopt$~pp ($[\AggVecoptCIlo,\,\AggVecoptCIhi]$) under
-vector$\times$optimal: normalisation fixes $w^{\mathrm{eff}}$ upstream, and
-the two operators propagate that distortion differently. The greedy-only
+vector$\times$optimal. Normalisation fixes $w^{\mathrm{eff}}$ upstream, and the
+two operators propagate that distortion differently. The greedy-only
 normalisation contrast is emphasised because SAW/mm/opt is deterministic
 ($100\%$).
 
@@ -1340,29 +1359,32 @@ $\text{VIKOR} \times \text{min--max}$), pooling affine-invariant operators with 
 TOPSIS dilutes vector losses, so outranking and compromise operators are
 reported separately.
 
-In post hoc stochastic runs on Fogo ($\ndraws$ draws), affine-invariant
-VIKOR ($v=0.50$) attains $Q_2=\VikGrdKtwoQtwo\%$ greedy ($R=\VikGrdKtwoR$~pp)
-and $\VikOptKtwoQtwo\%$ optimal ($R=\VikOptKtwoR$~pp; non-significant assembly
-difference $\VikAsmDiffKtwo$~pp, 95\% CI $[\VikAsmCILoKtwo,\,\VikAsmCIHiKtwo]$;
-$\VikGrdKfiftyQtwo\%$ vs.\ $\VikOptKfiftyQtwo\%$ at $\kappa=50$). Optimal
-attainment increases monotonically across $v\in\{0.25,0.50,0.75\}$
-($\VikSensVLowOpt\%\to\VikOptKtwoQtwo\%\to\VikSensVHighOpt\%$), whereas at
-$v=0.50$ exact assembly trails greedy slightly inside noise, consistent with a
-trade-off between regret-$R_i^{\mathrm{VIK}}$ compromise alignment and pure MAVT utility. Continuous linear PROMETHEE~II (Type~V at $q=\PromFiveQ$, $p=\PromFiveP$)
+In post hoc stochastic runs on Fogo ($\ndraws$ draws; Supplementary
+Table~\ref{tab:vikor-prom-supp}), affine-invariant VIKOR ($v=0.50$) attains
+$Q_2=\VikGrdKtwoQtwo\%$ greedy ($R=\VikGrdKtwoR$~pp) and $\VikOptKtwoQtwo\%$
+optimal ($R=\VikOptKtwoR$~pp). The assembly difference is non-significant
+($\VikAsmDiffKtwo$~pp, 95\% CI $[\VikAsmCILoKtwo,\,\VikAsmCIHiKtwo]$), and
+attainment at $\kappa=50$ is $\VikGrdKfiftyQtwo\%$ greedy vs.\
+$\VikOptKfiftyQtwo\%$ optimal. Optimal attainment increases monotonically across
+$v\in\{0.25,0.50,0.75\}$ ($\VikSensVLowOpt\%\to\VikOptKtwoQtwo\%\to\VikSensVHighOpt\%$),
+whereas at $v=0.50$ exact assembly trails greedy slightly inside noise,
+consistent with a trade-off between regret-$R_i^{\mathrm{VIK}}$ compromise
+alignment and pure MAVT utility.
+
+Continuous linear PROMETHEE~II (Type~V at $q=\PromFiveQ$, $p=\PromFiveP$)
 attains $\PromGrdKtwoQtwo\%$ greedy ($R=\PromGrdKtwoR$~pp) vs.\
-$\PromOptKtwoQtwo\%$ optimal ($R=\PromOptKtwoR$~pp; gain $\PromAsmDiffKtwo$~pp,
-CI $[\PromAsmCILoKtwo,\,\PromAsmCIHiKtwo]$; $\PromGrdKfiftyQtwo\%$ vs.\
-$\PromOptKfiftyQtwo\%$ at $\kappa=50$); narrow Type~V thresholds $(0.05,0.25)$
-drop attainment ($\PromMidGrd\%$/$\PromMidOpt\%$) below Type~I $(0,0)$
-($\PromTypeOneGrd\%$/$\PromTypeOneOpt\%$) by suppressing small site differences below $q=0.05$ and saturating differences above $p=0.25$
-before Type~III $(0,1.0)$ recovers exact affine SAW/min--max equivalence
-($\PromAffineGrd\%$/$\PromAffineOpt\%$; Supplementary
-Table~\ref{tab:vikor-prom-supp}). Notably, Type~I PROMETHEE~II reproduces the
-midrank SAW attainment identically ($\PromTypeOneGrd\%$/$\PromTypeOneOpt\%$
-vs.\ $\QtwoRanksGreedy\%$/$\QtwoRanksOptimal\%$, confirming the PROMETHEE--Borda
-identity), while the Type~III $(0,1.0)$ linear preference rule reproduces
-affine min--max SAW ($\PromAffineGrd\%$/$\PromAffineOpt\%$ vs.\
-$\QtwommGreedy\%$/$\QtwommOptimal\%$).
+$\PromOptKtwoQtwo\%$ optimal ($R=\PromOptKtwoR$~pp; gain $\PromAsmDiffKtwo$~pp, CI
+$[\PromAsmCILoKtwo,\,\PromAsmCIHiKtwo]$), and $\PromGrdKfiftyQtwo\%$ vs.\
+$\PromOptKfiftyQtwo\%$ at $\kappa=50$. Narrow Type~V thresholds $(0.05,0.25)$ lower
+attainment ($\PromMidGrd\%$/$\PromMidOpt\%$) below Type~I $(0,0)$
+($\PromTypeOneGrd\%$/$\PromTypeOneOpt\%$), because they suppress site differences
+below $q=0.05$ and saturate differences above $p=0.25$. Type~III $(0,1.0)$
+recovers exact affine SAW/min--max equivalence ($\PromAffineGrd\%$/$\PromAffineOpt\%$).
+Type~I PROMETHEE~II also reproduces the midrank SAW attainment identically
+($\PromTypeOneGrd\%$/$\PromTypeOneOpt\%$ vs.\
+$\QtwoRanksGreedy\%$/$\QtwoRanksOptimal\%$), which is the PROMETHEE--Borda identity,
+and the Type~III $(0,1.0)$ linear preference rule reproduces affine min--max SAW
+(min--max SAW attains $\QtwommGreedy\%$/$\QtwommOptimal\%$).
 
 % ----------------------------------------------------------
 \subsection{Conditional effect of exact assembly}
@@ -1481,7 +1503,7 @@ proposed as a coding convention.
 Evaluating \textit{aspect} via continuous geographic azimuth $\theta\in[0^\circ,360^\circ)$
 while objectives use the binary southeast-facing indicator ($90^\circ$--$180^\circ$)
 creates a non-monotone discontinuity at due north ($359^\circ$ vs.\ $1^\circ$),
-placing WNW minimum-suitability slopes \citep{Andrade2015} in the top
+placing west-northwest minimum-suitability slopes \citep{Andrade2015} in the top
 quartile ($r_s=\AspSpearman$ against southeast-facing). Table~\ref{tab:coding2x2}
 crosses aspect coding with normalisation reference set: the coding mismatch
 alone drops optimal SAW/min--max $Q_2[\cdot]$ from $100\%$ to $\RaspOptimal\%$
@@ -1500,7 +1522,9 @@ scalar tie-breaks that steer early greedy picks away from myopic traps.
 \caption{Coding $\times$ reference set, $Q_2[\mathcal{A}']$, SAW min--max,
 $\kappa=200$, $N_{\mathrm{draws}}=\ndraws$ draws. Post hoc exploratory cells.
 Rows differ only in \textit{aspect} coding; columns only in reference set;
-objectives use binary southeast-facing throughout. R-V uses continuous aspect, not vector normalisation.}
+objectives use binary southeast-facing throughout. Cells: R-M (binary aspect,
+$\Nvia$-site set), R-V$^*$ (binary, $\Ncand$-site set), R-asp (continuous
+azimuth, $\Nvia$-site set), and R-V (continuous, $\Ncand$-site set; the V does not denote vector normalisation).}
 \label{tab:coding2x2}
 \centering\small
 \begin{tabular}{@{}l@{\hspace{4pt}}l@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
@@ -1527,7 +1551,6 @@ partial value; this is therefore a distinct failure mode, not the
 amplitude mechanism.
 \end{remark}
 
-\label{sec:greedy}
 With score, aggregation, and normalisation identical, greedy SAW/min--max
 attains only $\QtwommGreedy\%$ vs.\ $100\%$ for optimal assembly
 (Table~\ref{tab:factorial}). On Draw~$302$ ($\kappa=200$), greedy selects
@@ -1572,19 +1595,23 @@ V (vector)       & \TVBvec & \TVWvec & $\QtwoEoneVGrd$\%  & $\QtwoEoneVOpt$\%  &
 
 P1 holds by Theorem~\ref{thm:groupconst} ($Q_2=\QtwoEoneBOpt\%$, implementation
 check), while within-group distortion alone costs $\EoneWloss$~pp vs.\
-$\EoneVloss$~pp for full vector distortion. P2 is not confirmed
-($+\EonePtwoDiff$~pp, $95\%$ CI $[+\EonePtwoBootCILo,\,+\EonePtwoBootCIHi]$,
-$B=\nbootEone$, interval spans $<5$~pp): between-group distortion alone induces
-zero frontier loss and $\RegretEoneB$~pp value regret (median $\RegretEoneBMed$,
-SE~$\RegretEoneBSE$, $\RegretEoneBfracZero\%$ zero-regret draws; order
-$M<B<V<W$), whereas adding it to W lowers $Q_2$ ($\QtwoEoneWOpt\%\to\QtwoEoneVOpt\%$)
-while lowering regret ($\RegretEoneW\to\RegrSAWvecOpt$~pp), likely because
-vector normalisation inflates $G_1$ from $0.295$ to $0.544$. P3 is falsified:
-B~greedy attains $100\%$ ($\EoneBGrdOptCoincide\%$ identical to optimal;
-median $\EoneBGrdFonePercentile$th percentile of~$F_1$) because $2.5\times$
-weight on $F_1$ turns the score nearly lexicographic, yet incurs higher
-regret than B~optimal ($\RegretEoneBGrd$ vs.\ $\RegretEoneB$~pp; difference
-$\RegretEoneBGrdOptDiff$~pp, CI $[\RegretEoneBGrdOptDiffLo,\,\RegretEoneBGrdOptDiffHi]$).
+$\EoneVloss$~pp for full vector distortion.
+
+P2 is not confirmed ($+\EonePtwoDiff$~pp, $95\%$ CI
+$[+\EonePtwoBootCILo,\,+\EonePtwoBootCIHi]$, $B=\nbootEone$; the interval spans
+$<5$~pp). Between-group distortion alone induces zero frontier loss and
+$\RegretEoneB$~pp value regret (median $\RegretEoneBMed$, SE~$\RegretEoneBSE$,
+$\RegretEoneBfracZero\%$ zero-regret draws; order $M<B<V<W$). Adding it to W
+lowers $Q_2$ ($\QtwoEoneWOpt\%\to\QtwoEoneVOpt\%$) while lowering regret
+($\RegretEoneW\to\RegrSAWvecOpt$~pp), likely because vector normalisation
+inflates $G_1$ from $0.295$ to $0.544$.
+
+P3 is falsified: B~greedy attains $100\%$ ($\EoneBGrdOptCoincide\%$ identical to
+optimal; median $\EoneBGrdFonePercentile$th percentile of~$F_1$) because a
+$2.5\times$ weight on $F_1$ turns the score nearly lexicographic. It still
+incurs higher regret than B~optimal ($\RegretEoneBGrd$ vs.\ $\RegretEoneB$~pp;
+difference $\RegretEoneBGrdOptDiff$~pp, CI
+$[\RegretEoneBGrdOptDiffLo,\,\RegretEoneBGrdOptDiffHi]$).
 
 \begin{remark}[TV$_W > 0$ is not sufficient for efficiency loss]
 \label{rem:TVW}
@@ -1895,35 +1922,38 @@ optimal--greedy $Q_3$ pair (Supplementary Section~\ref{sec:ideal-nadir}).
 % =======================================================================
 
 Evaluating multi-site landfill selection against exact Pareto frontiers
-reveals why normalisation governs downstream efficiency: under additive
+reveals why normalisation governs downstream efficiency. Under additive
 aggregation and fixed affine maps, effective weights satisfy
-$w_j^{\mathrm{eff}}\propto w_j A_j$, min--max uniquely preserves elicited
-weights ($A_j\equiv 1$), and exact assembly is Pareto-efficient on all
-instances if and only if amplitudes are constant within each objective group
-(Theorem~\ref{thm:groupconst}). In Fogo's E1 intervention, within-group
-distortion drove a $\EoneWloss$~pp frontier loss whereas between-group
-distortion kept $Q_2[\cdot]=100\%$ at $\RegretEoneB$~pp value regret (P2 not
-confirmed, P3 falsified). Across exploratory weight dispersions
-($\kappa=25$--$1000$) and higher cardinalities ($k\in\{5,10\}$ via Benson
-and minimax-gap MILPs), pooled greedy normalisation under Convention~A
-against $\mathcal{F}(\mathrm{mm})$ consistently favoured min--max whenever
-detectable ($\NormSigMin$--$\NormSigMax$~pp on Fogo $\kappa\le400$ and on
-Santiago~S-T; at $\kappa=1000$, SAW flipped toward vector by
-$\NormSAWKthousandAbs$~pp while TOPSIS remained at $\NormTOPKthousand$~pp),
-whereas SAW--TOPSIS rankings reversed with $\kappa$, optimal vs.\ greedy
-reversals depended on instance geometry, and non-monotone criterion
-coding caused a $\RaspLoss$~pp drop independently of Theorem~\ref{thm:groupconst}
-(consistent $\Ncand$ normalisation attains $\RVstarOptimal\%$ optimal /
-$\RVstarGreedy\%$ greedy vs.\ $\QtwommGreedy\%$ baseline, $+\RefSetGreedyGain$~pp,
-an instance-specific tie-breaking artefact on Fogo rather than a transferable
-rule).
+$w_j^{\mathrm{eff}}\propto w_j A_j$ and min--max uniquely preserves elicited
+weights ($A_j\equiv 1$). Exact assembly is Pareto-efficient on all instances if
+and only if amplitudes are constant within each objective group
+(Theorem~\ref{thm:groupconst}).
+
+In the Fogo intervention (E1), within-group distortion drove a $\EoneWloss$~pp
+frontier loss, whereas between-group distortion kept $Q_2[\cdot]=100\%$ at
+$\RegretEoneB$~pp value regret; of the three pre-specified predictions, one held,
+one was not confirmed, and one was falsified. Across exploratory weight
+dispersions ($\kappa=25$--$1000$) and higher cardinalities ($k\in\{5,10\}$ via
+Benson and minimax-gap MILPs), pooled greedy normalisation under Convention~A
+against $\mathcal{F}(\mathrm{mm})$ favoured min--max whenever detectable
+($\NormSigMin$--$\NormSigMax$~pp on Fogo for $\kappa\le400$ and on Santiago~S-T).
+At $\kappa=1000$, SAW flipped toward vector by $\NormSAWKthousandAbs$~pp, while
+TOPSIS remained at $\NormTOPKthousand$~pp.
+
+The SAW--TOPSIS ordering reversed with $\kappa$, and optimal-versus-greedy
+reversals depended on instance geometry. Non-monotone criterion coding caused a
+$\RaspLoss$~pp drop independently of Theorem~\ref{thm:groupconst}. Consistent
+$\Ncand$-site normalisation attains $\RVstarOptimal\%$ optimal and
+$\RVstarGreedy\%$ greedy, against $\QtwommGreedy\%$ at baseline
+($+\RefSetGreedyGain$~pp), an instance-specific tie-breaking artefact on Fogo
+rather than a transferable rule.
 
 Practitioners should align score and objective encodings, verify
-$\mathrm{TV}_W=0$ before integer programming, report $(\mathrm{TV},m_{\mathrm{eff}})$
-and $(\mathrm{TV}_B,\mathrm{TV}_W)$ alongside orientation order, and, under
-additive MAVT weights over the admissible set, retain min--max normalisation
-with exact 0--1 ILP assembly (using $\hat{\kappa}$ only as a diagnostic when
-interpreting rankings or vector-normalised heuristics).
+$\mathrm{TV}_W=0$ before integer programming, and report
+$(\mathrm{TV},m_{\mathrm{eff}})$ and $(\mathrm{TV}_B,\mathrm{TV}_W)$ alongside
+the orientation order. Under additive MAVT weights over the admissible set, they
+should retain min--max normalisation with exact 0--1 ILP assembly, and treat
+vector-normalised rankings as diagnostics only.
 
 % -----------------------------------------------------------------------
 \section*{CRediT authorship contribution statement}
