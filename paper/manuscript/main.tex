@@ -136,8 +136,7 @@
 \begin{abstract}
 Multi-site facility siting is a portfolio problem under a minimum separation
 rule, yet applied studies rank sites top-down and methodological comparisons
-measure rank agreement rather than Pareto efficiency. This study asks how data
-normalisation changes the portfolio that a multi-criteria method selects.
+measure rank agreement rather than Pareto efficiency.
 Analytically, under additive aggregation and fixed affine normalisation, the
 effective weight of a criterion equals its nominal weight times the amplitude of
 its normalised values, and exact portfolio assembly is Pareto-efficient on all
@@ -148,14 +147,16 @@ environmental impact, and social safety. Pooled across aggregation rules,
 greedy assembly under min--max normalisation attains $\NormSigMin$ to $\NormSigMax$
 percentage points (pp) more of the min--max Pareto frontier than under vector
 normalisation wherever the difference is detectable, at weight-concentration
-levels $\kappa\le400$ of a Dirichlet distribution. A pre-specified intervention shows that within-group distortion
-causes frontier loss ($\EoneWloss$~pp), whereas between-group distortion keeps
-$100\%$ frontier attainment at $\RegretEoneB$~pp value regret. Replication on
-two Santiago Island models, one transferred from Fogo and one native, under
-pre-specified predictions reproduces the min--max advantage on the transferred
-model, while assembly and aggregation reversals depend on the instance. Exact
-high-cardinality extensions ($k\in\{5,10\}$) indicate that the loss from vector
-normalisation persists in larger portfolios.
+levels $\kappa\le400$ of a Dirichlet distribution; at $\kappa=1000$ SAW reverses toward
+vector normalisation. Because that frontier is built from min--max values, the contrast
+measures fidelity to the min--max value model. An intervention on amplitudes, with three
+pre-specified predictions (one held, one was not confirmed, one was falsified), isolates
+within-group distortion as the source of frontier loss ($\EoneWloss$~pp), whereas
+between-group distortion keeps $100\%$ frontier attainment at $\RegretEoneB$~pp value
+regret. Two Santiago Island models, one transferred from Fogo and one native, reproduce
+the min--max advantage on the transferred model, while assembly and aggregation reversals
+depend on the instance. Exact extensions to $k\in\{5,10\}$ show that the loss persists in
+larger portfolios.
 \end{abstract}
 
 \begin{keywords}
@@ -176,7 +177,7 @@ normalisation persists in larger portfolios.
 Multi-site facility siting requires selecting $k$ spatially dispersed locations (here $k = 3$ in the core benchmark) out of $N$ candidates under a minimum pairwise separation rule,
 yet applied geographic information system (GIS) workflows for multi-criteria
 decision making (MCDM) routinely rank individual sites top-down
-\citep{Rezaeisabzevar2020,EiseltMarianov2015} and compare methods by
+\citep{Rezaeisabzevar2020} and compare methods by
 inter-ranking agreement \citep{Chakraborty2009,Vafaei2018,Aytekin2021,Salabun2020Sym}.
 Agreement metrics show that methods disagree, not which design choice loses
 value relative to an explicit multi-objective Pareto benchmark within an
@@ -193,9 +194,10 @@ with portfolio assembly (greedy selection versus exact integer programming), at
 several levels of weight dispersion. VIKOR and the Preference Ranking
 Organisation Method for Enrichment Evaluation~II (PROMETHEE~II) serve as
 supplementary checks. The central observation is that normalisation acts
-upstream of aggregation: it silently re-weights criteria. Extending
-\citet{Choo1999}, the effective weight of a criterion is its nominal weight
-scaled by the amplitude of its normalised values. Min--max normalisation leaves
+upstream of aggregation: it silently re-weights criteria. Following
+\citet{Choo1999}, who showed that nominal and effective weights diverge, the effective
+weight of a criterion is its nominal weight scaled by the amplitude of its normalised
+values; the new results concern the consequences of that scaling for portfolios. Min--max normalisation leaves
 the weights intact, vector normalisation rescales them according to the shape
 of each criterion's distribution, and rank-based normalisation shrinks binary
 criteria whatever their class balance.
@@ -205,10 +207,10 @@ is Pareto-efficient across all instances under fixed affine maps if and only
 if amplitudes are constant within each objective group
 (Theorem~\ref{thm:groupconst}). Vector normalisation can therefore drive exact
 assembly off the frontier, and on Fogo it falls even below greedy assembly at
-moderate to high weight dispersion. A pre-specified intervention confirms that
-within-group distortion, not between-group distortion, is the source of
-frontier loss; the latter produces value regret instead
-(Section~\ref{sec:e1}). A separate source of loss is a mismatch between how one
+moderate to high weight dispersion. An intervention with pre-specified predictions
+(one held, one was not confirmed, one was falsified) indicates that within-group
+distortion, not between-group distortion, is the source of frontier loss; the latter
+produces value regret instead (Section~\ref{sec:e1}). A separate source of loss is a mismatch between how one
 criterion is scored and how it is defined in the objectives, which sharply
 reduces the frontier attainment of exact assembly regardless of whether the
 normalisation bounds are computed on the admissible sites or on the full
@@ -284,16 +286,19 @@ weight distribution fixed and varies the normalisation.
 Spatial separation originates in the $r$-separation and $p$-dispersion
 problems \citep{MoonChaudhry1984,Kuby1987,Current1990}, with clique-tightened
 mixed-integer programming (MIP) formulations in \citet{Erkut1996} and undesirable-facility and network
-reviews by \citet{Erkut1989,Colebrook2007,Church2022,Marti2022}. Across 288
+reviews by \citet{Erkut1989,Colebrook2007,Church2022,Marti2022,EiseltMarianov2015}. Across 288
 multi-objective location studies reviewed by \citet{Fugaro2026}, and in recent
 multi-objective location models \citep{EiseltMarianov2014,Paul2017,Kinay2019}, the exact $p$-dispersed-median model \citep{Oh2023}, capacitated dispersion heuristics \citep{Gomez2022,Lu2023,Gomez2023}, and exact bi-objective $\varepsilon$-constraint methods \citep{Berube2009},
 pairwise distance constraints are studied independently of MCDM
 normalisation distortion. Similarly, GIS-based landfill siting relies
 heavily on the analytic hierarchy process (AHP), fuzzy AHP, weighted linear
 combination, ordered weighted averaging, or single-site suitability overlays
-\citep{Rezaeisabzevar2020,Korucu2012,Demesouka2019,Spigolon2018,Bechroune2024,Simsek2022,Mousavi2022},
-including island cases such as Mauritius \citep{RamjeawonBeerachee2008} and Lesbos \citep{Kontos2005},
-without an exhaustive multi-objective portfolio benchmark under $r$-separation.
+\citep{Rezaeisabzevar2020,Korucu2012,Bechroune2024,Simsek2022,Mousavi2022},
+including island cases such as Mauritius \citep{RamjeawonBeerachee2008} and Lesbos \citep{Kontos2005}.
+Two further studies depart from pure overlays: \citet{Demesouka2019} derive robust land-use suitability
+for landfill siting in Northeastern Greece, and \citet{Spigolon2018} follow multi-criteria weighting with
+mixed-integer quadratic programming for transport and operating costs. Neither offers
+an exhaustive multi-objective portfolio benchmark under $r$-separation.
 
 \subsection{Normalisation, effective weights, and method benchmarks}
 \label{sec:lit_norm}
@@ -308,15 +313,18 @@ favoured vector normalisation for TOPSIS RCI, whereas \citet{Vafaei2022}
 favoured linear min--max/max for SAW; \citet{Celen2014} compared normalisation procedures in
 TOPSIS, \citet{PalczewskiSalabun2019} did so for PROMETHEE~II, and \citet{ZavadskasTurskis2008}
 proposed a logarithmic alternative; \citet{Jahan2015}, \citet{Aytekin2021},
-\citet{Ciardiello2023}, \citet{ShyurShih2024}, \citet{Jiang2024}, and
+\citet{ShyurShih2024}, and
 \citet{Roszkowska2026} documented extensive rank instability across
 normalisations, metrics, and criterion entropies without an exact
 frontier reference.
 
 Complementary work showed set-dependent rank reversals
 under TOPSIS, VIKOR, and PROMETHEE~II
-\citep{OpricovicTzeng2004,GarciaCascales2012,ShyurShih2024,Mareschal2008,Dejaegere2022,Coquelet2024}
-and double-normalisation schemes \citep{Liao2020}. Rank reversal was first reported for the analytic
+\citep{GarciaCascales2012,ShyurShih2024,Mareschal2008,Dejaegere2022,Coquelet2024}
+and double-normalisation schemes \citep{Liao2020}; \citet{Jiang2024} simulate rank-reversal
+probabilities across methods, and \citet{Ciardiello2023} compare TOPSIS with SAW under Minkowski
+distances. \citet{OpricovicTzeng2004} contrast VIKOR with TOPSIS and note that VIKOR depends on the
+alternative set, without examining the trade-offs of normalisation. Rank reversal was first reported for the analytic
 hierarchy process \citep{BeltonGear1983} and later for ELECTRE \citep{WangTriantaphyllou2008};
 \citet{AiresFerreira2018} review the problem and \citet{AiresFerreira2019} propose a TOPSIS
 procedure that avoids it. Broader MCDM benchmarks
@@ -327,8 +335,8 @@ and reviews catalogue methods and weighting schemes
 \citep{Cinelli2020,Watrobski2019,Ayan2023,Sahoo2023}, and sensitivity
 analyses of additive methods perturb weights or scores \citep{Wolters1995},
 none against an exact portfolio frontier. Pareto-front sensitivity has been
-studied for power systems \citep{Giannelos2024}, and \citet{Korotkov2021} and
-\citet{Guerreiro2023} approximate or compute Pareto sets, all without
+studied for power systems \citep{Giannelos2024}, and \citet{Guerreiro2023}
+approximate or compute Pareto sets, all without
 factorial evaluation of normalisation and assembly.
 The four underlying operators are standard: SAW and TOPSIS \citep{Hwang1981},
 VIKOR \citep{OpricovicTzeng2004}, and PROMETHEE~II \citep{Brans1986,Bouyssou1992,Marchant1996}; Supplementary
@@ -358,7 +366,7 @@ Scale sensitivity in PROMETHEE portfolios & \citet{VetscheraDeAlmeida2012,DeAlme
 Portfolio decision analysis (RPM, SMAA-PO) & \citet{Liesio2007,Liesio2021,Barra2026} & Yes & No & Weight-set & No & No \\
 MCDM normalisation \& ranking benchmarks & \citet{Chakraborty2009,Salabun2020Sym,Ciardiello2023,ShyurShih2024} & No & No & No & Rank-only & No \\
 Bi-objective MIP landfill siting & \citet{EiseltMarianov2014,Ratkovic2022} & Yes & Partial & Bi-obj. & No & No \\
-GIS-MCDM \& NSGA-II landfill siting & \citet{Demesouka2019,Bechroune2024,AzancortNeto2026} & Partial & Partial & Heuristic & No & No \\
+GIS-MCDM \& NSGA-II landfill siting & \citet{Bechroune2024,AzancortNeto2026} & Partial & Partial & Heuristic & No & No \\
 \midrule
 Present paper & This study & Yes & Yes & Yes & Yes & Yes \\
 \bottomrule
@@ -377,7 +385,7 @@ The decision problem is defined in three steps: the admissible candidate sites a
 \subsection{Candidate sites and the separation constraint}
 
 Of $\Ncand$ initial centroids, $\Nexcl$ overlap protected areas and are
-excluded (Section~\ref{sec:methods}), leaving $\Sites$ ($|\Sites|=N=\Nvia$)
+excluded (Section~\ref{sec:methods}; cf.\ \citealp{AzancortNeto2021RSD} on socioenvironmental restrictions), leaving $\Sites$ ($|\Sites|=N=\Nvia$)
 described by $m=11$ criteria. A \emph{portfolio} $t\subseteq\Sites$ with
 $|t|=k$ must satisfy the hard $r$-separation constraint
 \citep{MoonChaudhry1984,Erkut1996}
@@ -534,7 +542,7 @@ land coverage, World Geodetic System 1984, WGS~84, with Universal Transverse Mer
 criteria (metres, except slope in degrees and binary southeast-facing aspect)
 reused from \citet{AzancortNeto2026}; the dataset serves as a methodological
 testbed rather than an operational permitting study. The released
-\texttt{slope\_aspect} column stores a reflected azimuth
+aspect column stores a reflected azimuth
 $\theta_{\text{pub}}=(270^\circ-\theta)\bmod 360^\circ$, verified against
 bearings from the Advanced Spaceborne Thermal Emission and Reflection Radiometer Global Digital Elevation Model (ASTER GDEM~v3) summit to each site
 (the true descent azimuth~$\theta$ agrees with these bearings, whereas
@@ -545,7 +553,7 @@ uses geographic~$\theta$. Three missing entries (sites~41 on
 \textit{roads}, 385 on \textit{urban}, and 429 on \textit{aero}) are
 imputed by $\Ncand$-site midpoints, leaving min--max bounds unchanged and
 never entering $\Fset(\wahp)$. Removing the $\Nexcl$ protected-area sites
-(\texttt{dist\_protected}$=0$) leaves $\Nvia=\Ncand-\Nexcl$ admissible
+(distance to protected areas equal to zero) leaves $\Nvia=\Ncand-\Nexcl$ admissible
 sites (Figure~\ref{fig:map}).
 
 \begin{figure*}[!t]
@@ -1910,9 +1918,9 @@ choices: $[90^\circ,180^\circ]$ SE in \citet{Andrade2015} on Fogo and S-T vs.\
 a cosine preference peaking at SSW $202.5^\circ$ and bottoming at NNE $22.5^\circ$
 in \citet{Cabral2012} on S-N. All objectives $(F_1,F_2,F_3)$ remain
 dimensionless GIS screening proxies excluding haulage, landfill capacity,
-capital-cost estimation, and hydrogeological testing. Finally, AHP anchoring
+capital-cost estimation, and hydrogeological testing. Confidence intervals, equivalence tests, and Holm adjustments quantify Monte Carlo variation over weight draws on a fixed instance, conditional on that instance; they do not capture variation across instances or across elicitations of the weights. Finally, the range sensitivity of elicited weights
 \citep{vonNitzsch1993,Fischer1995}, symmetric Dirichlet noise
-(cf.\ \citealp{Lahdelma2002,Engau2020}), and working spacing $d_{\min}=\dmin$~km
+(cf.\ \citealp{LahdelmaSalminen2001,TervonenFigueira2007}), and working spacing $d_{\min}=\dmin$~km
 define structural bounds alongside Section~\ref{sec:coding}'s $\Nvia$ vs.\
 $\Ncand$ separation.
 
@@ -1938,7 +1946,7 @@ weights ($A_j\equiv 1$). Exact assembly is Pareto-efficient on all instances if
 and only if amplitudes are constant within each objective group
 (Theorem~\ref{thm:groupconst}).
 
-In the Fogo intervention (E1), within-group distortion drove a $\EoneWloss$~pp
+In the Fogo intervention, within-group distortion drove a $\EoneWloss$~pp
 frontier loss, whereas between-group distortion kept $Q_2[\cdot]=100\%$ at
 $\RegretEoneB$~pp value regret; of the three pre-specified predictions, one held,
 one was not confirmed, and one was falsified. Across exploratory weight
@@ -1957,12 +1965,14 @@ $\RVstarGreedy\%$ greedy, against $\QtwommGreedy\%$ at baseline
 ($+\RefSetGreedyGain$~pp), an instance-specific tie-breaking artefact on Fogo
 rather than a transferable rule.
 
-Practitioners should align score and objective encodings, verify
+These magnitudes rest on one weight vector and one primary instance, and the
+Santiago~S-T model reuses the Fogo weights and pipeline, so they do not transfer
+without replication. Practitioners should align score and objective encodings, verify
 $\mathrm{TV}_W=0$ before integer programming, and report
 $(\mathrm{TV},m_{\mathrm{eff}})$ and $(\mathrm{TV}_B,\mathrm{TV}_W)$ alongside
-the orientation order. Under additive MAVT weights over the admissible set, they
-should retain min--max normalisation with exact 0--1 ILP assembly, and treat
-vector-normalised rankings as diagnostics only.
+the orientation order. Under additive MAVT weights over the admissible set,
+min--max normalisation with exact 0--1 ILP assembly preserves the elicited weights, and
+vector-normalised rankings then serve as diagnostics.
 
 % -----------------------------------------------------------------------
 \section*{CRediT authorship contribution statement}

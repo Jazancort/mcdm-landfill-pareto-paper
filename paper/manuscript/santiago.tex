@@ -38,15 +38,15 @@ Supplementary Table~\ref{tab:sant-dev} logs all departures from the
 \preregdoc{} (unavailable~A2, single-point heritage~A4 fallback, $1{,}000$\,m
 S-N spacing, categorical hydrogeological unit~B1, Regadios exclusion, and audits comparing the
 baseline and restored extractions). Under the exclusion-restoration
-amendment (rules and seeds unchanged), \texttt{extract\_sn()} was reconnected
-to \texttt{apply\_exclusion\_sn()}, which enforces stream distance~B3 $\ge 20\,\mathrm{m}$,
+amendment (rules and seeds unchanged), the extraction routine was reconnected
+to the exclusion routine, which enforces stream distance~B3 $\ge 20\,\mathrm{m}$,
 water-point distance~B2 $\ge 400\,\mathrm{m}$, and airport distance~A6
 $\ge 3{,}000\,\mathrm{m}$ as exclusion rules (Dev-18, Dev-19, and Dev-21 in
 Supplementary Table~\ref{tab:sant-dev}). The sparse-layer rule then omits~B2 as a
 weighted criterion, leaving $\SantSNm$ criteria and $\SantSNNadm$ sites. DEM slope and Sobel-gradient
 aspect were recomputed in \texttt{EPSG:32627} ($46/601$ S-T class flips;
-\texttt{flat\_cells\_aspect} $=0$), and \texttt{classify\_b1\_pc()} replaced
-silent fallback with an explicit error. S-T retains Fogo's single
+no flat cells in the aspect layer), and the hydrogeological classifier
+now raises an explicit error instead of a silent fallback. S-T retains Fogo's single
 protected-area rule as a controlled methodological transfer benchmark rather
 than an engineering viability screen. In an exploratory planning-exclusion
 sensitivity removing $\SantSTExclRemoved$ infeasible sites ($N=\SantSTExclN$;
