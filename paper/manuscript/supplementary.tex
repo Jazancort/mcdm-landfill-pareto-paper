@@ -210,7 +210,7 @@ A dash marks quantities that do not apply to the control cells.
 Rows are grouped by $n_{\mathrm{sparse}}$, the manipulated factor, and ordered by increasing $p_0$ within each group, so that the effect of zero mass can be read down each block.\par}
 \end{table*}
 
-Table~\ref{tab:external} demonstrates that within each level of $p_0$ the loss decreases as distortion is spread across criteria, while $\mathrm{TV}$ does not decrease correspondingly and peaks at $n_{\mathrm{sparse}}=2$ for $p_0=0.95$; this divergence motivates Remark~\ref{rem:concentration}.
+Table~\ref{tab:external} shows that for $p_0\ge0.75$ the loss decreases monotonically as distortion is spread across criteria (the lowest $p_0$ level is non-monotone, with the loss rising between one and two sparse criteria), while $\mathrm{TV}$ does not decrease correspondingly and peaks at $n_{\mathrm{sparse}}=2$ for $p_0=0.95$; this divergence motivates Remark~\ref{rem:concentration}.
 
 
 % =======================================================================
@@ -699,7 +699,7 @@ the direct scalarisation $-(F_1+F_2)+F_3$ using those column values, after a
 five-draw regression check verified vec/opt $=100\%$.
 
 Table~\ref{tab:f8-circularity} summarises the F8 outcomes computed by
-\texttt{compute\_f8\_circularity.py} v2 against endogenous
+the F8 computation against endogenous
 $\mathcal{F}(\mathrm{vec})$ ($\kappa=200$, $N_{\mathrm{draws}}=\ndraws$).
 
 \begin{table}[!ht]
@@ -784,7 +784,7 @@ Three geometries: uniform random, three-cluster Gaussian, regular
 grid with jitter.
 Amplitude vectors are imposed directly via $s_W\in[0,1]$, ensuring
 $\mathrm{TV}_W$ spans $[0,\,0.096]$ independently of $N$
-(\texttt{run\_e5\_grid.py} v4).
+(E5 grid).
 
 \subsubsection*{Pre-specified decision rules}
 
@@ -803,7 +803,7 @@ departs from it in seven respects:
 \item[Departure~1] \emph{Instance size.}
   Declared $N\in\{50,100,200,389\}$; executed $N\in\{50,100,200\}$.
   $N=389$ was dropped because its $O(n^3)$ trio enumeration
-  (${\approx}9.4\times10^6$ trios) would have required $\approx7$~h per
+  (${\approx}9.7\times10^6$ trios) would have required $\approx7$~h per
   instance without parallelism.
   Consequence: no synthetic instance matches the size of Fogo ($N=389$),
   and the grid cannot place Fogo within a size-comparable distribution.
@@ -915,12 +915,12 @@ generator scripts inline in the sections below.
   encoding audit; No indicates unchanged values.}
 \label{tab:provenance}\\
 \toprule
-Quantity & Script & Updated \\
+Quantity & Source run & Updated \\
 \midrule
 \endfirsthead
 \multicolumn{3}{l}{\footnotesize\textit{(continued from previous page)}}\\[2pt]
 \toprule
-Quantity & Script & Updated \\
+Quantity & Source run & Updated \\
 \midrule
 \endhead
 \midrule
@@ -929,40 +929,40 @@ Quantity & Script & Updated \\
 \bottomrule
 \endlastfoot
 % --- Main factorial ---
-$Q_2[\text{SAW/mm/grd}] = \QtwommGreedy\%$     & \texttt{mc\_unified.py} & No \\
-$Q_2[\text{SAW/mm/opt}] = \QtwommOptimal\%$    & \texttt{mc\_unified.py} & No \\
-$Q_2[\text{SAW/vec/grd}] = \QtwovecGreedy\%$   & \texttt{mc\_unified.py} & No \\
-$Q_2[\text{SAW/vec/opt}] = \QtwovecOptimal\%$  & \texttt{mc\_unified.py} & No \\
-$Q_2[\text{TOPSIS/mm/opt}] = \QtwoTOPSISmmOpt\%$  & \texttt{mc\_unified.py} & No \\
-$Q_2[\text{TOPSIS/vec/opt}] = \QtwoTOPSISvecOpt\%$ & \texttt{mc\_unified.py} & No \\
+$Q_2[\text{SAW/mm/grd}] = \QtwommGreedy\%$     & factorial run & No \\
+$Q_2[\text{SAW/mm/opt}] = \QtwommOptimal\%$    & factorial run & No \\
+$Q_2[\text{SAW/vec/grd}] = \QtwovecGreedy\%$   & factorial run & No \\
+$Q_2[\text{SAW/vec/opt}] = \QtwovecOptimal\%$  & factorial run & No \\
+$Q_2[\text{TOPSIS/mm/opt}] = \QtwoTOPSISmmOpt\%$  & factorial run & No \\
+$Q_2[\text{TOPSIS/vec/opt}] = \QtwoTOPSISvecOpt\%$ & factorial run & No \\
 % --- Contrasts ---
-Norm.\ greedy contrast $+\NormGreedyContrast\,\mathrm{pp}$ & \texttt{mc\_unified.py} + bootstrap & No \\
-SAW$-$TOPSIS pooled $\AggContrast\,\mathrm{pp}$ & \texttt{mc\_unified.py} + bootstrap & No \\
-Opt.$-$grd within mm $+\AsmMM\,\mathrm{pp}$ & \texttt{mc\_unified.py} + bootstrap & No \\
-Opt.$-$grd within vec $-\AsmVec\,\mathrm{pp}$ & \texttt{mc\_unified.py} + bootstrap & No \\
+Norm.\ greedy contrast $+\NormGreedyContrast\,\mathrm{pp}$ & factorial run and bootstrap & No \\
+SAW$-$TOPSIS pooled $\AggContrast\,\mathrm{pp}$ & factorial run and bootstrap & No \\
+Opt.$-$grd within mm $+\AsmMM\,\mathrm{pp}$ & factorial run and bootstrap & No \\
+Opt.$-$grd within vec $-\AsmVec\,\mathrm{pp}$ & factorial run and bootstrap & No \\
 % --- E1 ---
-E1-W optimal $Q_2 = \QtwoEoneWOpt\%$ & \texttt{run\_e1.py} & No \\
-E1-V optimal $Q_2 = \QtwoEoneVOpt\%$ & \texttt{run\_e1.py} & No \\
+E1-W optimal $Q_2 = \QtwoEoneWOpt\%$ & E1 run & No \\
+E1-V optimal $Q_2 = \QtwoEoneVOpt\%$ & E1 run & No \\
 % --- R1 ---
-$Q_2[\text{R-V}^*,\mathcal{A}',\text{opt}]=\RVstarOptimal\%$ & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & No \\
-$Q_2[\text{R-V}^*,\mathcal{A}',\text{grd}]=\RVstarGreedy\%$  & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & No \\
-$Q_2[\text{R-asp},\mathcal{A}',\text{opt}]=\RaspOptimal\%$  & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & Yes \\
-$Q_2[\text{R-V},\mathcal{A}',\text{opt}]=\RVoptimal\%$ (geog.\ az.) & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & Yes \\
-Greedy gain R-V$^*$ vs R-M $+\RefSetGreedyGain\,\mathrm{pp}$ ($[+\RoneTwoGrdCIlo,\,+\RoneTwoGrdCIhi]$) & \texttt{analyze\_r1.py} & No \\
+$Q_2[\text{R-V}^*,\mathcal{A}',\text{opt}]=\RVstarOptimal\%$ & R-cell run & No \\
+$Q_2[\text{R-V}^*,\mathcal{A}',\text{grd}]=\RVstarGreedy\%$  & R-cell run & No \\
+$Q_2[\text{R-asp},\mathcal{A}',\text{opt}]=\RaspOptimal\%$  & R-cell run & Yes \\
+$Q_2[\text{R-V},\mathcal{A}',\text{opt}]=\RVoptimal\%$ (geog.\ az.) & R-cell run & Yes \\
+Greedy gain R-V$^*$ vs R-M $+\RefSetGreedyGain\,\mathrm{pp}$ ($[+\RoneTwoGrdCIlo,\,+\RoneTwoGrdCIhi]$) & R1 analysis & No \\
 % --- tab:coding2x2 aspect audit ---
-$\Ncand/\mathcal{A}'$ greedy ($\RVgreedy\%\to\RVstarGreedy\%$) & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & Yes \\
-$\Ncand/\mathcal{A}'$ optimal ($\RVoptimal\%\to\RVstarOptimal\%$) & \texttt{run\_fourthcell\_}\allowbreak\texttt{consistent.py} & Yes \\
+$\Ncand/\mathcal{A}'$ greedy ($\RVgreedy\%\to\RVstarGreedy\%$) & R-cell run & Yes \\
+$\Ncand/\mathcal{A}'$ optimal ($\RVoptimal\%\to\RVstarOptimal\%$) & R-cell run & Yes \\
 % --- space A (corrected run) ---
-$\Ncand/\mathcal{A}$ greedy $=84.6\%$ & \texttt{compute\_b1\_}\allowbreak\texttt{spaceA.py} & No \\
-$\Ncand/\mathcal{A}$ optimal $=100.0\%$ (Remark~\ref{rem:p1:stmt}) & \texttt{compute\_b1\_}\allowbreak\texttt{spaceA.py} & No \\
-$\Nvia/\mathcal{A}$ greedy $=58.8\%$ & \texttt{compute\_b1\_}\allowbreak\texttt{spaceA.py} & No \\
-$\Nvia/\mathcal{A}$ optimal $=95.0\%$ & \texttt{compute\_b1\_}\allowbreak\texttt{spaceA.py} & No \\
+$\Ncand/\mathcal{A}$ greedy $=84.6\%$ & space-$\mathcal{A}$ run & No \\
+$\Ncand/\mathcal{A}$ optimal $=100.0\%$ (Remark~\ref{rem:p1:stmt}) & space-$\mathcal{A}$ run & No \\
+$\Nvia/\mathcal{A}$ greedy $=58.8\%$ & space-$\mathcal{A}$ run & No \\
+$\Nvia/\mathcal{A}$ optimal $=95.0\%$ & space-$\mathcal{A}$ run & No \\
 \multicolumn{3}{p{13.4cm}}{\footnotesize Note: an early exploratory trial incorrectly formed candidate trios from all $\Ncand$ sites and was discarded upon admissibility verification.} \\
 % --- F8 circularity ---
-$Q_2[\text{vec/opt},\,\mathcal{F}(\mathrm{vec})]=100.0\%$ (Remark~\ref{rem:p1:stmt}) & \texttt{compute\_f8\_circularity.py} v2 & No \\
-$Q_2[\text{mm/opt},\,\mathcal{F}(\mathrm{vec})]=94.4\%$ & \texttt{compute\_f8\_circularity.py} v2 & No \\
+$Q_2[\text{vec/opt},\,\mathcal{F}(\mathrm{vec})]=100.0\%$ (Remark~\ref{rem:p1:stmt}) & F8 run & No \\
+$Q_2[\text{mm/opt},\,\mathcal{F}(\mathrm{vec})]=94.4\%$ & F8 run & No \\
 % --- Geometry ---
-$|\mathcal{F}_\mathcal{A}|=\FAsize$ & \texttt{mc\_unified.py} & No \\
+$|\mathcal{F}_\mathcal{A}|=\FAsize$ & factorial run & No \\
 $|\mathcal{F}_{\mathcal{A}'}|=\Fmmsize$ & sorted dominance audit & No \\
 $|\mathcal{F}_\mathcal{A} \cap \mathcal{F}_{\mathcal{A}'}|=\FAinter$ & sorted dominance audit & No \\
 \end{longtable}
@@ -1425,7 +1425,7 @@ In the Fogo section, the E1-B zero-regret fraction was updated from
 $28\%$ to $\RegretEoneBfracZero\%$ after Fogo evaluation (prose update
 excluded from Table~\ref{tab:sant-dev}, which tracks Santiago departures).
 For Santiago~S-N, the four post-seal extraction discrepancies in
-\texttt{scripts/santiago\_extract.py} (Dev-17 through Dev-20) are logged in
+the Santiago extraction routine (Dev-17 through Dev-20) are logged in
 Table~\ref{tab:sant-dev} while keeping sealed intermediate CSV outputs intact;
 exploratory buffer sensitivity on Dev-17 and Dev-18 is reported in
 Section~\ref{sec:sens-sn-buffers}.
@@ -1442,7 +1442,7 @@ $0.05$ and shifts S2, S3a, S3b, S6, and S7b to non-testable.
 
 This sensitivity analysis is pre-specified conditionally (Dev-1), descriptive
 only, and evaluated on the restored $\SantSNm$-criterion, $N=\SantSNNadm$ S-N
-branch via \texttt{run\_sens\_zdti\_distrib.py}.
+branch via the ZDTI distribution sensitivity run.
 
 Criterion~A2 (ZDTI) was dropped from the S-N value model because the WFS
 returned HTTP~500 (Dev-1).
@@ -1473,8 +1473,7 @@ is unchanged.
   weight redistributed within Group~A (scale factor $1.17780$).
   Compare with Table~\ref{tab:sant-kappa} (main S-N run).
   SAW/mm/opt is fixed at $100\%$ by Remark~\ref{rem:p1:stmt}.
-  Generated by \texttt{make\_sens\_zdti\_macros.py} from
-  \texttt{sens\_zdti\_distrib.csv} (SHA \texttt{a54fc0deef6e1be8}).}
+  Generated from the ZDTI sensitivity output of the replication package.}
 \label{tab:sens-zdti}
 \small
 \begin{tabular}{@{}lrrrrrrr@{}}
@@ -1545,7 +1544,7 @@ changing S5, S7a, or K3.
 \label{sec:sens-st-exclusions}
 
 This post hoc exploratory sensitivity analysis preserves S-T/Fogo admissibility
-symmetry in the main evaluation (\texttt{run\_st\_excl\_sensitivity.py}).
+symmetry in the main evaluation (S-T exclusion sensitivity run).
 Applying realistic planning exclusions to S-T (urban, aerodrome, cultivation,
 stream buffers, $500$\,m protected-area buffer, and slopes $>20^\circ$) removes
 $\SantSTExclRemoved$ of $\SantSTNadm$ sites, leaving $\SantSTExclN$ admissible
@@ -1561,7 +1560,7 @@ Under realistic exclusions, S1 ($+\SantSTExclSoneDiff$\,pp, 95\%~CI $[\SantSTExc
 
 Triggered by a post-seal audit of A6 and B2 buffers prior to full exclusion
 restoration, this exploratory post hoc sensitivity is descriptive only
-(\texttt{run\_sn\_excl\_sensitivity.py}). On the earlier S-N extraction
+(S-N exclusion sensitivity run). On the earlier S-N extraction
 ($N=190$, $13$ criteria prior to dropping B2), enforcing the $3\,\mathrm{km}$ A6
 aerodrome buffer and $400\,\mathrm{m}$ B2 buffer removed $\SantSNExclRemovedA$
 and $\SantSNExclRemovedB$ sites respectively (leaving $\SantSNExclN$ sites and
@@ -1589,8 +1588,7 @@ Following Erkut et~al.~(1996), replacing pairwise conflict inequalities
 $x_i+x_j\le 1$ with an edge-covering family $\mathcal{C}$ of maximal cliques
 ($\sum_{i\in C} x_i \le 1$, $\forall C\in\mathcal{C}$) generated by a greedy
 edge-cover heuristic tightens the LP relaxation gap empirically across every
-tested cardinality and instance (Table~\ref{tab:milp-cliques}, generated by
-\texttt{scripts/run\_milp\_benchmark.py}; $0.00\%$ gaps are empirical on these
+tested cardinality and instance (Table~\ref{tab:milp-cliques}, generated by the MILP benchmark run; $0.00\%$ gaps are empirical on these
 instances because unit-disk conflict graphs are not in general perfect).
 
 \begin{table}[!ht]
@@ -1637,7 +1635,7 @@ Let $\mathcal{X}_k=\bigl\{x\in\{0,1\}^{|\mathcal{S}|} : \sum_{i\in\mathcal{S}} x
 \sum_{i\in C} x_i \le 1\ \forall C\in\mathcal{C}\bigr\}$ denote the feasible
 set~\eqref{eq:T} over clique cuts, and write $F_\ell(x)=\sum_{i\in\mathcal{S}} f_{\ell,i} x_i$
 for each group objective $\ell\in\{1,2,3\}$ of~\eqref{eq:F1}--\eqref{eq:F3}.
-For every weight draw $w$, Experiment~E8 (\texttt{scripts/run\_e8\_highk.py})
+For every weight draw $w$, Experiment~E8 (high-$k$ run)
 evaluates exact frontier membership and minimax gap via three MILP families
 (solved in HiGHS with primal/dual feasibility tolerances $10^{-7}$ and MIP
 optimality gap $0$):
@@ -1750,7 +1748,7 @@ $\IdNadFogoSAWvecOptQthreeT\to\IdNadFogoSAWvecOptQthreePF$~pp) and $R$
 ($1.73\times$--$1.77\times$; $\IdNadFogoSAWvecOptRT\to\IdNadFogoSAWvecOptRPF$~pp)
 with proportional rescaling on S-T and S-N.
 
-In \texttt{scripts/run\_k3\_ideal\_nadir.py} ($N_{\mathrm{draws}}=\ndraws$ at
+In the ideal--nadir sensitivity run ($N_{\mathrm{draws}}=\ndraws$ at
 $\kappa=200$), each feasible-set range $\Lambda_\ell(\mathcal{T})$ and
 feasible utility span $\max_{\mathcal{T}}V_{\mathrm{mm}}-\min_{\mathcal{T}}V_{\mathrm{mm}}$
 is replaced by the corresponding Pareto-frontier range

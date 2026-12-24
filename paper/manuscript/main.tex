@@ -256,6 +256,8 @@ discuss implications, limitations, and conclusions.
 \section{Literature review}
 \label{sec:litreview}
 
+This section covers the two literatures that the paper connects. Section~\ref{sec:lit_portfolio} reviews portfolio construction and spatial siting, and Section~\ref{sec:lit_norm} reviews normalisation, effective weights, and method benchmarks. The closing paragraphs state the gap between them.
+
 \subsection{Portfolio construction and spatial siting}
 \label{sec:lit_portfolio}
 
@@ -272,7 +274,12 @@ stochastic multicriteria acceptability analysis for portfolio optimisation
 portfolio frameworks \citep{Brunelli2024,Banerjee2024,Souza2022}. Reviews by
 \citet{Liesio2021} and \citet{Salo2024} document the dominance of scalar
 value aggregation; none integrates pairwise spatial dispersion across
-multi-objective MCDM method comparisons.
+multi-objective MCDM method comparisons. Stochastic multicriteria acceptability
+analysis samples the weight space instead of fixing it
+\citep{Lahdelma1998,LahdelmaSalminen2001,TervonenFigueira2007} and has been coupled with
+PROMETHEE \citep{Corrente2014}; \citet{DiasVetschera2019} study how its utility functions are
+generated. This weight-space sampling complements the present design, which holds the
+weight distribution fixed and varies the normalisation.
 
 Spatial separation originates in the $r$-separation and $p$-dispersion
 problems \citep{MoonChaudhry1984,Kuby1987,Current1990}, with clique-tightened
@@ -285,6 +292,7 @@ normalisation distortion. Similarly, GIS-based landfill siting relies
 heavily on the analytic hierarchy process (AHP), fuzzy AHP, weighted linear
 combination, ordered weighted averaging, or single-site suitability overlays
 \citep{Rezaeisabzevar2020,Korucu2012,Demesouka2019,Spigolon2018,Bechroune2024,Simsek2022,Mousavi2022},
+including island cases such as Mauritius \citep{RamjeawonBeerachee2008} and Lesbos \citep{Kontos2005},
 without an exhaustive multi-objective portfolio benchmark under $r$-separation.
 
 \subsection{Normalisation, effective weights, and method benchmarks}
@@ -297,7 +305,9 @@ goal-programming scaling tensions \citep{Kettani2004}. Yet normalisation
 comparisons overwhelmingly measure internal rank consistency rather than
 value-model optimality: \citet{Chakraborty2009} and \citet{Vafaei2018}
 favoured vector normalisation for TOPSIS RCI, whereas \citet{Vafaei2022}
-favoured linear min--max/max for SAW; \citet{Jahan2015}, \citet{Aytekin2021},
+favoured linear min--max/max for SAW; \citet{Celen2014} compared normalisation procedures in
+TOPSIS, \citet{PalczewskiSalabun2019} did so for PROMETHEE~II, and \citet{ZavadskasTurskis2008}
+proposed a logarithmic alternative; \citet{Jahan2015}, \citet{Aytekin2021},
 \citet{Ciardiello2023}, \citet{ShyurShih2024}, \citet{Jiang2024}, and
 \citet{Roszkowska2026} documented extensive rank instability across
 normalisations, metrics, and criterion entropies without an exact
@@ -306,7 +316,10 @@ frontier reference.
 Complementary work showed set-dependent rank reversals
 under TOPSIS, VIKOR, and PROMETHEE~II
 \citep{OpricovicTzeng2004,GarciaCascales2012,ShyurShih2024,Mareschal2008,Dejaegere2022,Coquelet2024}
-and double-normalisation schemes \citep{Liao2020}. Broader MCDM benchmarks
+and double-normalisation schemes \citep{Liao2020}. Rank reversal was first reported for the analytic
+hierarchy process \citep{BeltonGear1983} and later for ELECTRE \citep{WangTriantaphyllou2008};
+\citet{AiresFerreira2018} review the problem and \citet{AiresFerreira2019} propose a TOPSIS
+procedure that avoids it. Broader MCDM benchmarks
 similarly rely on Spearman or ranking agreement
 \citep{Salabun2020Sym,Mulliner2016}, on rank aggregation \citep{Mohammadi2020},
 or on an external scalar proxy such as stock return \citep{Baydas2024b}. Method-selection frameworks
@@ -321,9 +334,6 @@ The four underlying operators are standard: SAW and TOPSIS \citep{Hwang1981},
 VIKOR \citep{OpricovicTzeng2004}, and PROMETHEE~II \citep{Brans1986,Bouyssou1992,Marchant1996}; Supplementary
 Section~\ref{sec:p2} records an exact PROMETHEE~II--Borda identity
 \citep{Bouyssou1992,Marchant1996}.
-
-\subsection{Research gap}
-\label{sec:lit_gap}
 
 Prior literature therefore leaves an unbridged gap: effective-weight theory
 lacks combinatorial portfolio evaluation; portfolio decision analysis and
@@ -347,7 +357,7 @@ Effective-weight theory & \citet{Choo1999} & No & No & No & No & Yes \\
 Scale sensitivity in PROMETHEE portfolios & \citet{VetscheraDeAlmeida2012,DeAlmeidaVetschera2012} & Yes & No & No & Partial & No \\
 Portfolio decision analysis (RPM, SMAA-PO) & \citet{Liesio2007,Liesio2021,Barra2026} & Yes & No & Weight-set & No & No \\
 MCDM normalisation \& ranking benchmarks & \citet{Chakraborty2009,Salabun2020Sym,Ciardiello2023,ShyurShih2024} & No & No & No & Rank-only & No \\
-Bi-objective MIP landfill siting & \citet{EiseltMarianov2014} & Yes & Partial & Bi-obj. & No & No \\
+Bi-objective MIP landfill siting & \citet{EiseltMarianov2014,Ratkovic2022} & Yes & Partial & Bi-obj. & No & No \\
 GIS-MCDM \& NSGA-II landfill siting & \citet{Demesouka2019,Bechroune2024,AzancortNeto2026} & Partial & Partial & Heuristic & No & No \\
 \midrule
 Present paper & This study & Yes & Yes & Yes & Yes & Yes \\
@@ -361,6 +371,8 @@ Present paper & This study & Yes & Yes & Yes & Yes & Yes \\
 % =======================================================================
 \section{Problem formulation}
 \label{sec:problem}
+
+The decision problem is defined in three steps: the admissible candidate sites and the separation constraint, the three partial value functions, and the reference set against which the optimality gap is measured.
 
 \subsection{Candidate sites and the separation constraint}
 
@@ -415,12 +427,7 @@ written $\mathbf{F}(t;w)=(F_1,F_2,F_3)$ when marking weight dependence.
 \centering
 \caption{Criterion groups, descriptions, partial-value sense, and SAW score
   term for site~$i$. Criteria in $G_1$ and $G_2$ are costs ($c_j(i)=0$ is most
-  favourable); the SAW score uses $1-c_j(i)$ to orient them as benefits.
-  \textit{Aspect} ($G_2$, non-monotone) uses the binary southeast-facing indicator
-  $b_\mathrm{asp}(i)=\mathbf{1}[\mathrm{aspect}(i)\in[90^\circ,180^\circ]]$
-  directly in the score; $F_2$ uses $1-b_\mathrm{asp}(i)$.
-  Criteria in $G_3$ are benefits ($c_j(i)=1$ most favourable); score and
-  objective both use $c_j(i)$.}
+  favourable); the SAW score uses $1-c_j(i)$ to orient them as benefits.}
 \label{tab:criteria}
 \small
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{1.8cm}c>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{6.5cm}c@{}}
@@ -440,6 +447,10 @@ Criterion & Group & Sense & Description & SAW term \\
 \textit{cult}      & $G_3$ & max    & Distance to cultural-heritage sites (m) & $c_j(i)$ \\
 \bottomrule
 \end{tabular*}
+\par\smallskip{\footnotesize \textit{Aspect} ($G_2$, non-monotone) uses the binary southeast-facing indicator
+  $b_\mathrm{asp}(i)=\mathbf{1}[\mathrm{aspect}(i)\in[90^\circ,180^\circ]]$
+  directly in the score; $F_2$ uses $1-b_\mathrm{asp}(i)$. Criteria in $G_3$ are benefits ($c_j(i)=1$ most favourable); score and
+  objective both use $c_j(i)$.}
 \end{table*}
 
 For \textit{aspect}, decision-matrix coding ($b_\mathrm{asp}=1$ for
@@ -503,16 +514,15 @@ that follow correspond to Stages~1--6 in order.
 \includegraphics[width=0.98\textwidth]{figures/fig_workflow.pdf}
 \caption{Six-stage MCDM and replication workflow. Stage~1 constructs admissible
   candidate grids and objective groups across Fogo ($\Nvia$ sites, $G_1$--$G_3$)
-  and Santiago (S-T $\SantSTNadm$ sites, $G_1$--$G_3$; S-N $\SantSNNadm$ sites, four groups $G_A$--$G_D$ for land use, hydrogeology, morphology, and accessibility \citep{Cabral2012}).
-  Stage~2 applies AHP nominal weights (consistency ratio $\mathrm{CR}=\CR$) and $500$ Dirichlet
+  and Santiago (S-T $\SantSTNadm$ sites, $G_1$--$G_3$; S-N $\SantSNNadm$ sites, four groups $G_A$--$G_D$ for land use, hydrogeology, morphology, and accessibility \citep{Cabral2012}).}
+\label{fig:workflow}
+\par\smallskip{\footnotesize Stage~2 applies AHP nominal weights (consistency ratio $\mathrm{CR}=\CR$) and $500$ Dirichlet
   draws per $\kappa$. Stage~3 (focus) maps column amplitudes $A_j$ onto
-  effective weights $w_j^{\mathrm{eff}}\propto w_jA_j$ (Definition~\ref{def:weff}).
-  Stage~4 evaluates the balanced $2^3$ core (SAW, TOPSIS) plus VIKOR and
+  effective weights $w_j^{\mathrm{eff}}\propto w_jA_j$ (Definition~\ref{def:weff}). Stage~4 evaluates the balanced $2^3$ core (SAW, TOPSIS) plus VIKOR and
   PROMETHEE~II. Stage~5 contrasts greedy top-down assembly ($d_{\min}=\dmin$~km)
   against exact $0$--$1$ integer linear programming (ILP) over maximal cliques. Stage~6 audits efficiency $Q_2$,
   gap $Q_3$, and the total-variation (TV) indices $(\mathrm{TV}_B,\mathrm{TV}_W)$ against exact Pareto benchmarks
   (enumeration for $k=3$; Benson mixed-integer linear programs, MILPs, for $k>3$).}
-\label{fig:workflow}
 \end{figure*}
 
 The six stages construct the admissible candidate grid, specify weights, normalise criteria, rank candidates, assemble portfolios, and evaluate frontier attainment against $\mathcal{F}(w)$.
@@ -574,7 +584,7 @@ Three normalisations are compared, spanning the standard taxonomies of
   \text{vector:} \quad &
     u_j(i) = \frac{\tilde{x}_{ij}}{\lVert\tilde{\mathbf{x}}_j\rVert_2},
     \label{eq:vec}\\
-  &\quad\tilde{x}_{ij} = \frac{x_{ij}-\min_k x_{kj}}{\max_k x_{kj}-\min_k x_{kj}},
+  &\quad\tilde{x}_{ij} = \frac{x_{ij}-\min_{i'} x_{i'j}}{\max_{i'} x_{i'j}-\min_{i'} x_{i'j}},
     \notag\\
   \text{ranks:} \quad &
     u_j(i) = \frac{r_j(i)}{N+1}, \label{eq:ranks}
@@ -662,6 +672,8 @@ minimax-gap models in Experiment~E8.
 % =======================================================================
 \section{Experimental design}
 \label{sec:design}
+
+The design specifies where weights enter the analysis (Section~\ref{sec:entries}), the performance measures with their pre-specification status, and the reference set and factorial layout of the experiments.
 
 \subsection{Weight vector entry points}
 \label{sec:entries}
@@ -781,7 +793,7 @@ $s(i) = \sum_j w_j \tilde{n}_j(x_{ij})$ ($w_j > 0$, $\sum_j w_j = 1$),
 following \citet{Choo1999}, the \emph{effective weight} of criterion~$j$ is
 \begin{equation}
   \label{eq:weff}
-  w_j^{\mathrm{eff}} = \frac{w_j A_j}{\sum_k w_k A_k}.
+  w_j^{\mathrm{eff}} = \frac{w_j A_j}{\sum_{l} w_l A_l}.
 \end{equation}
 For non-linear maps such as scaled midranks, $A_j$ serves only as an
 empirical spread proxy rather than an exact marginal rate.
@@ -802,7 +814,7 @@ identical to SAW on min--max columns with weights $w^{\mathrm{eff}}$.
 
 \begin{proof}
 Because $w^{\mathrm{eff}} = w$ holds for a fixed weight vector $w>0$ summing to
-unity if and only if $w_j A_j / \sum_k w_k A_k = w_j$ for all $j$, cancelling
+unity if and only if $w_j A_j / \sum_{l} w_l A_l = w_j$ for all $j$, cancelling
 $w_j>0$ shows that $w^{\mathrm{eff}} = w$ if and only if all amplitudes $A_j$
 equal the same positive constant.
 For affine $\tilde{n}_j(x) = b_j + A_j \tilde{c}_j(x)$ (which includes min--max
@@ -812,7 +824,7 @@ with weights $w^{\mathrm{eff}}$ on the column $\tilde{c}_j$.
 The ranking under any affine normalisation is therefore equivalent to SAW
 under min--max with weights $w^{\mathrm{eff}}$.
 For fixed portfolio size $|t|=k$, $\sum_{i\in t}s(i)=k\,\mathrm{const}+U\sum_{i\in t}\tilde{s}(i)$
-with $U=\sum_k w_kA_k>0$, so the argmax over $\Tset$ is unchanged.
+with $U=\sum_{l} w_lA_l>0$, so the argmax over $\Tset$ is unchanged.
 \end{proof}
 
 Identity~\eqref{eq:weff} is exact for additive aggregation under affine
@@ -836,7 +848,7 @@ Across the three families:
 \emph{Min--max} has $A_j\equiv 1$, uniquely preserving elicited weights
 ($\mathrm{TV}=0$).
 \emph{Vector} gives $A_j=\rho_j=1/\lVert\tilde{\mathbf{x}}_j\rVert_2$,
-where $\tilde{x}_{ij}=(x_{ij}-\min_k x_{kj})/(\max_k x_{kj}-\min_k x_{kj})$ has
+where $\tilde{x}_{ij}=(x_{ij}-\min_{i'} x_{i'j})/(\max_{i'} x_{i'j}-\min_{i'} x_{i'j})$ has
 unit range ($1/\sqrt{n_1}$ for binary criteria); columns concentrated near zero
 (\textit{perm}: 350 zeros) obtain high $\rho_j$.
 \emph{Midranks scaled by $N+1$} give $A_j=(r_j^{\max}-r_j^{\min})/(N+1)$,
@@ -862,15 +874,7 @@ continuous tie-free criteria gain $\approx\RnkContinuousGainPct\%$
 \begin{table*}[!t]
 \centering
 \caption{Effective-weight amplitudes $A_j$ and ratios
-  $w_j^{\mathrm{eff}}/w_j$ for the $\Nvia$ admissible Fogo Island sites.
-  Min--max gives $A_j=1$ by construction.
-  Under midranks scaled by $N+1$, a continuous criterion without ties has
-  $A_j=(N-1)/(N+1)=0.995$, while a binary criterion has
-  $A_j=N/[2(N+1)]=0.499$ by \eqref{eq:Arank_binary};
-  \textit{perm}, with 350 tied zeros, falls between at $A_j=0.547$.
-  $\mathrm{TV}=\tfrac{1}{2}\sum_j|w_j^{\mathrm{eff}}-w_j|$. Boldface marks the
-  three criteria with the largest distortions. Vector normalisation follows
-  Convention~A.}
+  $w_j^{\mathrm{eff}}/w_j$ for the $\Nvia$ admissible Fogo Island sites. Min--max gives $A_j=1$ by construction.}
 \label{tab:amplitude}
 \begin{tabular}{lcrrrrrr}
 \toprule
@@ -893,6 +897,12 @@ Criterion & Group & $w_j$ & $A_j^{\text{mm}}$ & $A_j^{\text{vec}}$ &
 $\mathrm{TV}$ & & & 0.000 & $\TVvec$ & $\TVrnk$ & & \\
 \bottomrule
 \end{tabular}
+\par\smallskip{\footnotesize Under midranks scaled by $N+1$, a continuous criterion without ties has
+  $A_j=(N-1)/(N+1)=0.995$, while a binary criterion has
+  $A_j=N/[2(N+1)]=0.499$ by \eqref{eq:Arank_binary};
+  \textit{perm}, with 350 tied zeros, falls between at $A_j=0.547$. $\mathrm{TV}=\tfrac{1}{2}\sum_j|w_j^{\mathrm{eff}}-w_j|$. Boldface marks the
+  three criteria with the largest distortions. Vector normalisation follows
+  Convention~A.}
 \end{table*}
 
 The two rightmost columns of Table~\ref{tab:amplitude} show that vector
@@ -1144,6 +1154,8 @@ non-additive aggregation ($\topsisexp=2$), and reference-set/coding shifts
 \section{Results}
 \label{sec:results}
 
+Results move from the base portfolios under nominal weights (Section~\ref{sec:base}) through the factorial contrasts (Section~\ref{sec:factorial}) and the alignment and coding diagnostics (Sections~\ref{sec:alignment} and~\ref{sec:coding}) to the within-group intervention and synthetic tests (Section~\ref{sec:e1}) and the dispersion and cardinality sweeps (Section~\ref{sec:kappa}).
+
 \subsection{Base portfolios under nominal weights}
 \label{sec:base}
 
@@ -1168,14 +1180,9 @@ Pareto membership across every evaluated portfolio.
 \centering
 \caption{Portfolios under nominal weights $\wahp$, space~$\Aspace$
   (normalisation over all $\Ncand$ candidates; aspect encoded as
-  binary southeast-facing indicator).
-  The $\in\mathcal{F}$ and $\in\mathcal{F}'$ columns indicate Pareto membership in spaces~$\Aspace$ and~$\Aspace'$, respectively
+  binary southeast-facing indicator). The $\in\mathcal{F}$ and $\in\mathcal{F}'$ columns indicate Pareto membership in spaces~$\Aspace$ and~$\Aspace'$, respectively
   (determined by separate dominance tests);
-  Figure~\ref{fig:pareto} plots these portfolios in space~$\Aspace'$.
-  The gap is defined in~\eqref{eq:gap} (a fraction of the feasible range) and
-  computed against the space-$\Aspace$ Pareto frontier. Methods are labelled
-  by aggregation and normalisation; vector rows follow Convention~A. $F_1$ and
-  $F_2$ are minimised and $F_3$ is maximised.}
+  Figure~\ref{fig:pareto} plots these portfolios in space~$\Aspace'$.}
 \label{tab:canonical}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l@{\hspace{4pt}}l@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c}
 \toprule
@@ -1192,6 +1199,10 @@ PROMETHEE~II      & greedy  & $\{51,233,345\}$  & 0.0447 & 0.5900 & 0.4852 & 0.0
 Source study      & ---     & $\{184,430,460\}$ & 0.0811 & 0.5568 & 0.6170 & 0.000 & yes & yes \\
 \bottomrule
 \end{tabular*}
+\par\smallskip{\footnotesize The gap is defined in~\eqref{eq:gap} (a fraction of the feasible range) and
+  computed against the space-$\Aspace$ Pareto frontier. Methods are labelled
+  by aggregation and normalisation; vector rows follow Convention~A. $F_1$ and
+  $F_2$ are minimised and $F_3$ is maximised.}
 \end{table*}
 
 Testing those seven fixed space-$\Aspace$ portfolios against the admissible
@@ -1203,24 +1214,20 @@ Section~\ref{sec:coding}.
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig_F3_pareto.pdf}
-\caption{%
-  Two-dimensional projections of the exact Pareto frontier ($n=\Fmmsize$
+\caption{Two-dimensional projections of the exact Pareto frontier ($n=\Fmmsize$
   portfolios in $\mathcal{A}'$, grey dots) and the seven canonical
   portfolios of Table~\ref{tab:canonical} (evaluated against
-  $\mathcal{A}'$).
-  Blue diamonds: Pareto-efficient portfolios in~$\mathcal{A}'$;
-  red crosses: dominated portfolios in~$\mathcal{A}'$.
-  Panel~(a): siting cost ($F_1$) vs.\ environmental impact ($F_2$);
+  $\mathcal{A}'$). Blue diamonds: Pareto-efficient portfolios in~$\mathcal{A}'$;
+  red crosses: dominated portfolios in~$\mathcal{A}'$.}
+\label{fig:pareto}
+\par\smallskip{\footnotesize Panel~(a): siting cost ($F_1$) vs.\ environmental impact ($F_2$);
   (b): siting cost vs.\ social safety ($F_3$);
   (c): environmental impact vs.\ social safety (labels denote SAW-g/o:
   SAW greedy/optimal; TOP-m/vg/vo: TOPSIS min--max greedy, vector greedy/optimal;
-  VIK: VIKOR greedy; PROM: PROMETHEE~II greedy).
-  $F_1$ and $F_2$ are minimised; $F_3$ is maximised. Portfolios are those of
-  Table~\ref{tab:canonical} (nominal weights $\wahp$, Convention~A).
-  Portfolios inside the frontier in any panel may still be efficient in
+  VIK: VIKOR greedy; PROM: PROMETHEE~II greedy). $F_1$ and $F_2$ are minimised; $F_3$ is maximised. Portfolios are those of
+  Table~\ref{tab:canonical} (nominal weights $\wahp$, Convention~A). Portfolios inside the frontier in any panel may still be efficient in
   the full three-objective space; classification is based on
   three-objective dominance.}
-\label{fig:pareto}
 \end{figure*}
 
 Across the three two-dimensional projections in Figure~\ref{fig:pareto} (evaluated in space~$\Aspace'$), six of the seven canonical portfolios are non-dominated (blue diamonds): min--max optimal SAW, min--max greedy TOPSIS, and PROMETHEE~II (already efficient in~$\Aspace$), together with greedy min--max SAW, greedy vector TOPSIS, and VIKOR, which shift onto the frontier when inadmissible candidates are removed from the normalisation range. Only optimal vector TOPSIS ($\{227,233,345\}$, red cross) remains strictly dominated in~$\Aspace'$.
@@ -1269,14 +1276,7 @@ intervals ($B=10{,}000$ at $\kappa=200$ and $B=\nboot$ at $\kappa=50$).
 \begin{table*}[!t]
 \centering\small
 \caption{$Q_2[\mathcal{A}']$ with standard error (SE) in parentheses, value regret~$R$~\eqref{eq:R} (percentage of achievable $V$-range, SE in parentheses), $Q_3$ and conditional gap (CG) for the balanced $2^3$ design
-($\kappa=200$, reference level; $\kappa=50$, second level; full grid in Section~\ref{sec:kappa}).
-$Q_3$ is the expected gap~\eqref{eq:Q3} in
-percent of the attainable range; CG $= Q_3/(1-Q_2)$ is the mean shortfall
-over draws in which the portfolio misses the frontier. Both are computed
-against the same reference set as $Q_2$, with SAW/mm/opt
-fixed at $100\%$ by Remark~\ref{rem:p1:stmt}. Convention~A, space~$\Aspace'$,
-$N_{\mathrm{draws}}=\ndraws$; a dash marks a quantity undefined for a
-deterministic cell.}
+($\kappa=200$, reference level; $\kappa=50$, second level; full grid in Section~\ref{sec:kappa}).}
 \label{tab:factorial}
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
@@ -1293,6 +1293,13 @@ TOPSIS & mm, greedy   & $\QtwoTOPSISmmGrd$\% (\QtwoSETOPSISmmGrd)  & \RegrTOPSIS
        & vec, optimal & $\QtwoTOPSISvecOpt$\% (\QtwoSETOPSISvecOpt) & \RegrTOPSISvecOpt{} (\RegrTOPSISvecOptSE) & \QthreeTOPSISvecOptPct & \CondGapTOPSISvecOpt & $\QtwoTOPSISvecOptKfifty$\% (\QtwoSETOPSISvecOptKfifty) \\
 \bottomrule
 \end{tabular}
+\par\smallskip{\footnotesize $Q_3$ is the expected gap~\eqref{eq:Q3} in
+percent of the attainable range; CG $= Q_3/(1-Q_2)$ is the mean shortfall
+over draws in which the portfolio misses the frontier. Both are computed
+against the same reference set as $Q_2$, with SAW/mm/opt
+fixed at $100\%$ by Remark~\ref{rem:p1:stmt}. Convention~A, space~$\Aspace'$,
+$N_{\mathrm{draws}}=\ndraws$; a dash marks a quantity undefined for a
+deterministic cell.}
 \end{table*}
 
 Under $\kappa=200$ in Table~\ref{tab:factorial}, min--max cells attain $\QtwommGreedy\%$--$100\%$ for SAW and $\QtwoTOPSISmmGrd\%$--$\QtwoTOPSISmmOpt\%$ for TOPSIS, whereas vector normalisation reduces attainment to $\QtwovecOptimal\%$--$\QtwovecGreedy\%$ and $\QtwoTOPSISvecOpt\%$--$\QtwoTOPSISvecGrd\%$. Table~\ref{tab:contrasts} formalises the marginal and interaction contrasts
@@ -1304,13 +1311,7 @@ using paired draw-level bootstrap intervals.
 \caption{Contrasts in percentage points of $Q_2[\mathcal{A}']$
 ($\kappa=200$, reference level; $\kappa=50$, second level; full grid in
 Section~\ref{sec:kappa}; paired draw-level bootstrap replicates use $B=10{,}000$
-at $\kappa=200$ and $B=\nboot$ at $\kappa=50$).
-$^\dagger$ Informative cells only: SAW/min--max/optimal is excluded because
-$Q_2=100\%$ by Remark~\ref{rem:p1:stmt}.
-Assembly contrasts: optimal $-$ greedy. Convention~A and
-$\mathcal{F}(\mathrm{mm})$; the sign of each effect is first-named minus
-second-named level.
-$^\ddagger$ Effect at $\kappa=50$ is not significant (CI includes zero).}
+at $\kappa=200$ and $B=\nboot$ at $\kappa=50$).}
 \label{tab:contrasts}
 \begin{tabular}{lrc@{\hspace{10pt}}rc}
 \toprule
@@ -1327,6 +1328,10 @@ Assembly within vector (mean of SAW, TOPSIS)  & $-\AsmVec$ & $[-\AsmVecLo,\,-\As
 Assembly $\times$ normalisation (TOPSIS)      & $+\InteractionTOPSIS$ & $[+\InteractionTOPSISLo,\,+\InteractionTOPSISHi]$ & $+\InteractionTOPSISKfifty^\ddagger$ & $[\InteractionTOPSISKfiftyLo,\,+\InteractionTOPSISKfiftyHi]$ \\
 \bottomrule
 \end{tabular}
+\par\smallskip{\footnotesize $^\dagger$ Informative cells only: SAW/min--max/optimal is excluded because
+$Q_2=100\%$ by Remark~\ref{rem:p1:stmt}. Assembly contrasts: optimal $-$ greedy. Convention~A and
+$\mathcal{F}(\mathrm{mm})$; the sign of each effect is first-named minus
+second-named level. $^\ddagger$ Effect at $\kappa=50$ is not significant (CI includes zero).}
 \end{table*}
 
 The secondary measure $Q_3$ separates the min--max cells from the vector
@@ -1433,11 +1438,7 @@ off-diagonal cells isolate misalignment loss.
 \caption{Cross-model alignment matrix:
   $Q_2[\mathcal{A}']$ (\%) for SAW under each combination of
   scoring normalisation (rows) and Pareto frontier normalisation
-  (columns), at $\kappa=200$ and $N_{\mathrm{draws}}=\ndraws$ draws.
-  Standard errors in parentheses.
-  Diagonal entries are structural guarantees of Remark~\ref{rem:p1:stmt}
-  under optimal assembly; greedy diagonal entries are empirical observations on this instance.
-  Off-diagonal entries measure the loss from misalignment.}
+  (columns), at $\kappa=200$ and $N_{\mathrm{draws}}=\ndraws$ draws. Standard errors in parentheses.}
 \label{tab:alignment}
 \begin{tabular}{@{}llcccc@{}}
 \toprule
@@ -1453,6 +1454,8 @@ Vector   & optimal & $\FEightMmVecOptQ$\% & ($\FEightMmVecOptSE$) & $\FEightVecV
          & greedy  & $\FEightMmVecGrdQ$\% & ($\FEightMmVecGrdSE$) & $\FEightVecVecGrdQ$\% & {---} \\
 \bottomrule
 \end{tabular}
+\par\smallskip{\footnotesize Diagonal entries are structural guarantees of Remark~\ref{rem:p1:stmt}
+  under optimal assembly; greedy diagonal entries are empirical observations on this instance. Off-diagonal entries measure the loss from misalignment.}
 \end{table*}
 
 Under optimal assembly, moving the score from min--max to vector while keeping
@@ -1525,11 +1528,8 @@ scalar tie-breaks that steer early greedy picks away from myopic traps.
 
 \begin{table}[!t]
 \caption{Coding $\times$ reference set, $Q_2[\mathcal{A}']$, SAW min--max,
-$\kappa=200$, $N_{\mathrm{draws}}=\ndraws$ draws. Post hoc exploratory cells.
-Rows differ only in \textit{aspect} coding; columns only in reference set;
-objectives use binary southeast-facing throughout. Cells: R-M (binary aspect,
-$\Nvia$-site set), R-V$^*$ (binary, $\Ncand$-site set), R-asp (continuous
-azimuth, $\Nvia$-site set), and R-V (continuous, $\Ncand$-site set; the V does not denote vector normalisation).}
+$\kappa=200$, $N_{\mathrm{draws}}=\ndraws$ draws. Post hoc exploratory cells. Rows differ only in \textit{aspect} coding; columns only in reference set;
+objectives use binary southeast-facing throughout.}
 \label{tab:coding2x2}
 \centering\small
 \begin{tabular}{@{}l@{\hspace{4pt}}l@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
@@ -1542,6 +1542,9 @@ Continuous azimuth  & optimal & $\RaspOptimal\%$ (R-asp) & $\RVoptimal\%$ (R-V) 
                     & greedy  & $\RaspGreedy\%$   & $\RVgreedy\%$ \\
 \bottomrule
 \end{tabular}
+\par\smallskip{\footnotesize Cells: R-M (binary aspect,
+$\Nvia$-site set), R-V$^*$ (binary, $\Ncand$-site set), R-asp (continuous
+azimuth, $\Nvia$-site set), and R-V (continuous, $\Ncand$-site set; the V does not denote vector normalisation).}
 \end{table}
 
 In Table~\ref{tab:coding2x2}, score--objective coding errors operate largely
@@ -1563,7 +1566,7 @@ $\{184,279,320\}$ ($\mathrm{gap}=0.028$): myopic top-down commitments
 foreclose optimal feasible combinations under hard separation~\eqref{eq:rsep}
 \citep{Erkut1996,MoonChaudhry1984} that no subsequent reweighting can restore.
 
-\subsection{Intervention isolating within-group distortion}
+\subsection{Within-group distortion tests}
 \label{sec:e1}
 
 Experiment~E1 intervenes directly on amplitudes across four SAW score matrices
@@ -1603,8 +1606,8 @@ check), while within-group distortion alone costs $\EoneWloss$~pp vs.\
 $\EoneVloss$~pp for full vector distortion.
 
 P2 is not confirmed ($+\EonePtwoDiff$~pp, $95\%$ CI
-$[+\EonePtwoBootCILo,\,+\EonePtwoBootCIHi]$, $B=\nbootEone$; the interval spans
-$<5$~pp). Between-group distortion alone induces zero frontier loss and
+$[+\EonePtwoBootCILo,\,+\EonePtwoBootCIHi]$, $B=\nbootEone$; the interval does not lie within
+the $\pm5$~pp equivalence band). Between-group distortion alone induces zero frontier loss and
 $\RegretEoneB$~pp value regret (median $\RegretEoneBMed$, SE~$\RegretEoneBSE$,
 $\RegretEoneBfracZero\%$ zero-regret draws; order $M<B<V<W$). Adding it to W
 lowers $Q_2$ ($\QtwoEoneWOpt\%\to\QtwoEoneVOpt\%$) while lowering regret
@@ -1621,13 +1624,12 @@ $[\RegretEoneBGrdOptDiffLo,\,\RegretEoneBGrdOptDiffHi]$).
 \begin{remark}[TV$_W > 0$ is not sufficient for efficiency loss]
 \label{rem:TVW}
 Theorem~\ref{thm:groupconst} is universal over all instances: on a fixed
-instance, R-V$^*$ has $\mathrm{TV}_W\approx0.0815$ ($40\%$ of the $\TVWvec$ of cell~W in Experiment~E1)
+instance, R-V$^*$ has $\mathrm{TV}_W\approx0.0815$ ($42\%$ of the $\TVWvec$ of cell~W in Experiment~E1)
 with zero optimal loss because R-V$^*$ deflates \textit{perm} ($0.482$) whereas
 cell~W inflates it ($\IntraGperm\times$).
 Section~\ref{sec:e6main} tests this across synthetic instances.
 \end{remark}
 
-\subsection{Synthetic test of within-group distortion (E6)}
 \label{sec:e6main}
 
 Experiment~E6 is a post hoc synthetic test across
@@ -1650,7 +1652,7 @@ were $\EsixLossLognRatio\times$--$\EsixLossBetaRatio\times$ those of continuous
 families ($\EsixLossBetaWinfF$--$\EsixLossLognWinfF$~pp).
 
 
-\subsection{Weight-dispersion sensitivity of contrasts}
+\subsection{Dispersion and cardinality sweeps}
 \label{sec:kappa}
 
 An exploratory sweep over $w\sim\mathrm{Dir}(\kappa\,\mathbf{w}_0)$
@@ -1691,7 +1693,6 @@ greedy normalisation, $6/6$ optimal normalisation, $4/6$ SAW/vec assembly,
 $3/6$ TOPSIS/vec assembly, and $\ESevenAsmMmTopHolmSig/6$ TOPSIS/mm assembly,
 dropping only $\kappa=200$).
 
-\subsection{High-cardinality extensions (E8)}
 \label{sec:e8}
 
 In high-cardinality Experiment~E8 ($k\in\{5,10\}$), binary MILP adaptations of Benson's efficiency test \citep{Benson1978}
@@ -1701,7 +1702,7 @@ Section~\ref{sec:e8-milp-supp}) indicate that vector loss persists above $k=3$
 (Supplementary Table~\ref{tab:e8-highk}). The MILPs match exhaustive $k=3$
 enumeration across $\EeightValDraws$ draws ($\EeightValChecked$ evaluations) to
 within $5\times 10^{-11}$. Where greedy scanning exhibits $0\%$ infeasibility
-($d_{\min}=5\;\mathrm{km}$ on Fogo and Santiago~S-T), all $\EeightDraws$ draws
+($d_{\min}=5\;\mathrm{km}$ on Fogo; $\dmin\;\mathrm{km}$, $k=5$ on Santiago~S-T), all $\EeightDraws$ draws
 enter $Q_2$ and $Q_3$; on Fogo at $d_{\min}=\dmin\;\mathrm{km}$ ($k=5$), where
 greedy assembly fails feasibility in $\EeightFogoDtenKfiveTopsisVectorGrdInfeas\%$--$\EeightFogoDtenKfiveSawVectorGrdInfeas\%$
 of draws, greedy $Q_2$ and minimax gap ($Q_3$) are omitted from
@@ -1731,7 +1732,7 @@ of Fogo draws, whereas exact assembly remains $100\%$ feasible
 ($\EeightFogoDtenKfiveSawMinmaxOptimalQtwo\%$ vs.\
 $\EeightFogoDtenKfiveSawVectorOptimalQtwo\%$ for SAW;
 $\EeightFogoDtenKfiveTopsisMinmaxOptimalQtwo\%$ vs.\
-$\EeightFogoDtenKfiveTopsisVectorOptimalQtwo\%$ for TOPSIS). Santiago~S-T
+$\EeightFogoDtenKfiveTopsisVectorOptimalQtwo\%$ for TOPSIS). Santiago~S-T ($\dmin\;\mathrm{km}$, $k=5$)
 replicates this efficiency drop ($+\EeightSTfiveSawNormGrdMean$~pp SAW greedy,
 CI $[\EeightSTfiveSawNormGrdLo,\,\EeightSTfiveSawNormGrdHi]$; TOPSIS/vec/opt
 $\EeightSTfiveTopsisVectorOptimalQtwo\%$ vs.\ min--max
@@ -1748,6 +1749,8 @@ $\EeightSTfiveTopsisMinmaxOptimalQtwo\%$).
 % =======================================================================
 \section{Discussion}
 \label{sec:discussion}
+
+The discussion separates the two channels of efficiency loss, places the findings against the normalisation literature (Section~\ref{sec:normliterature}), draws operational safeguards (Section~\ref{sec:practice}), delimits what generalises beyond Fogo (Section~\ref{sec:generalises}), and closes with the limitations (Section~\ref{sec:limitations}).
 
 \subsection{Implicit re-weighting vs.\ coding mismatch}
 
@@ -2027,8 +2030,7 @@ service (\url{https://idecv.cv}, accessed 2026-10-27);
 and the Cidade Velha cultural-heritage reference point (UNESCO World Heritage
 Property~1310, inscribed 2009; \url{https://whc.unesco.org/en/list/1310},
 approximated by a $100$~m-radius circular buffer centred at $(-23.605,\,14.922)$, to which the
-Cabral~$500$~m exclusion buffer applies for an effective $600$~m radius, in
-\texttt{scripts/santiago\_extract.py}). Code and author-computed derivative
+Cabral~$500$~m exclusion buffer applies for an effective $600$~m radius, in the extraction routine of the replication package). Code and author-computed derivative
 tables are released under the MIT licence, whereas derived OpenStreetMap
 vector layers remain subject to ODbL~v1.0.
 
@@ -2041,11 +2043,11 @@ derivatives separately under ODbL~v1.0) is publicly available
 online\footnote{\url{https://github.com/Jazancort/mcdm-landfill-pareto-paper}}
 (Zenodo, Concept DOI~\url{https://doi.org/10.5281/zenodo.23676428};
 public replication archive).
-The provenance audit script \texttt{verify\_macros\_permanent.py}
+The provenance audit script of the replication package
 recomputes the factorial $Q_2$ cell means and contrasts,
 E1 amplitude-intervention losses, and TV distortion indices
 from raw data, and exits~0 on exact agreement with the values
-in this article; with \texttt{{-}{-}santiago} it also regenerates
+in this article; with its Santiago option it also regenerates
 and compares the Santiago macro files.
 
 % -----------------------------------------------------------------------
