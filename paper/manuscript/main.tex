@@ -146,14 +146,14 @@ Island, Cape Verde, gives the exact Pareto frontier over siting cost,
 environmental impact, and social safety. Pooled across aggregation rules,
 greedy assembly under min--max normalisation attains $\NormSigMin$ to $\NormSigMax$
 percentage points (pp) more of the min--max Pareto frontier than under vector
-normalisation wherever the difference is detectable, at weight-concentration
-levels $\kappa\le400$ of a Dirichlet distribution; at $\kappa=1000$ SAW reverses toward
+normalisation wherever the difference is detectable, at Dirichlet concentration
+$\kappa\le400$; at $\kappa=1000$ SAW reverses toward
 vector normalisation. Because that frontier is built from min--max values, the contrast
 measures fidelity to the min--max value model. An intervention on amplitudes, with three
-pre-specified predictions (one held, one was not confirmed, one was falsified), isolates
+pre-specified predictions (the check of the theorem held, one prediction was not confirmed, and one was falsified), isolates
 within-group distortion as the source of frontier loss ($\EoneWloss$~pp), whereas
 between-group distortion keeps $100\%$ frontier attainment at $\RegretEoneB$~pp value
-regret. Two Santiago Island models, one transferred from Fogo and one native, reproduce
+regret. Two Santiago models, one transferred and one native, reproduce
 the min--max advantage on the transferred model, while assembly and aggregation reversals
 depend on the instance. Exact extensions to $k\in\{5,10\}$ show that the loss persists in
 larger portfolios.
@@ -208,7 +208,7 @@ if amplitudes are constant within each objective group
 (Theorem~\ref{thm:groupconst}). Vector normalisation can therefore drive exact
 assembly off the frontier, and on Fogo it falls even below greedy assembly at
 moderate to high weight dispersion. An intervention with pre-specified predictions
-(one held, one was not confirmed, one was falsified) indicates that within-group
+(the check of the theorem held, one prediction was not confirmed, and one was falsified) indicates that within-group
 distortion, not between-group distortion, is the source of frontier loss; the latter
 produces value regret instead (Section~\ref{sec:e1}). A separate source of loss is a mismatch between how one
 criterion is scored and how it is defined in the objectives, which sharply
@@ -290,11 +290,12 @@ reviews by \citet{Erkut1989,Colebrook2007,Church2022,Marti2022,EiseltMarianov201
 multi-objective location studies reviewed by \citet{Fugaro2026}, and in recent
 multi-objective location models \citep{EiseltMarianov2014,Paul2017,Kinay2019}, the exact $p$-dispersed-median model \citep{Oh2023}, capacitated dispersion heuristics \citep{Gomez2022,Lu2023,Gomez2023}, and exact bi-objective $\varepsilon$-constraint methods \citep{Berube2009},
 pairwise distance constraints are studied independently of MCDM
-normalisation distortion. Similarly, GIS-based landfill siting relies
+normalisation distortion. Among landfill models, \citet{Ratkovic2022} impose a minimum distance
+between facilities in a bi-objective regional model, without comparing normalisations. Similarly, GIS-based landfill siting relies
 heavily on the analytic hierarchy process (AHP), fuzzy AHP, weighted linear
 combination, ordered weighted averaging, or single-site suitability overlays
 \citep{Rezaeisabzevar2020,Korucu2012,Bechroune2024,Simsek2022,Mousavi2022},
-including island cases such as Mauritius \citep{RamjeawonBeerachee2008} and Lesbos \citep{Kontos2005}.
+(survey: \citealp{Malczewski2006}), including island cases such as Mauritius \citep{RamjeawonBeerachee2008} and Lesbos \citep{Kontos2005}.
 Two further studies depart from pure overlays: \citet{Demesouka2019} derive robust land-use suitability
 for landfill siting in Northeastern Greece, and \citet{Spigolon2018} follow multi-criteria weighting with
 mixed-integer quadratic programming for transport and operating costs. Neither offers
@@ -305,7 +306,8 @@ an exhaustive multi-objective portfolio benchmark under $r$-separation.
 
 \citet{Choo1999} established that nominal weights diverge from effective
 weights whenever normalised criterion ranges differ, echoing behavioural
-range-insensitivity findings \citep{vonNitzsch1993,Fischer1995} and
+range-insensitivity findings \citep{vonNitzsch1993,Fischer1995} and the value
+trade-off errors catalogued by \citet{Keeney2002} and
 goal-programming scaling tensions \citep{Kettani2004}. Yet normalisation
 comparisons overwhelmingly measure internal rank consistency rather than
 value-model optimality: \citet{Chakraborty2009} and \citet{Vafaei2018}
@@ -325,12 +327,16 @@ and double-normalisation schemes \citep{Liao2020}; \citet{Jiang2024} simulate ra
 probabilities across methods, and \citet{Ciardiello2023} compare TOPSIS with SAW under Minkowski
 distances. \citet{OpricovicTzeng2004} contrast VIKOR with TOPSIS and note that VIKOR depends on the
 alternative set, without examining the trade-offs of normalisation. Rank reversal was first reported for the analytic
-hierarchy process \citep{BeltonGear1983} and later for ELECTRE \citep{WangTriantaphyllou2008};
+hierarchy process \citep{BeltonGear1983} and later for ELECTRE \citep{WangTriantaphyllou2008,Liu2021Omega} and PROMETHEE~II
+\citep{Liu2024Omega};
 \citet{AiresFerreira2018} review the problem and \citet{AiresFerreira2019} propose a TOPSIS
 procedure that avoids it. Broader MCDM benchmarks
 similarly rely on Spearman or ranking agreement
 \citep{Salabun2020Sym,Mulliner2016}, on rank aggregation \citep{Mohammadi2020},
-or on an external scalar proxy such as stock return \citep{Baydas2024b}. Method-selection frameworks
+or on an external scalar proxy such as stock return \citep{Baydas2024b}. Simulation and
+experimental comparisons of methods \citep{Zanakis1998,IshizakaSiraj2018}, including one for
+equity portfolio selection \citep{Patari2018}, likewise compare methods with one another rather
+than with an exact frontier. Method-selection frameworks
 and reviews catalogue methods and weighting schemes
 \citep{Cinelli2020,Watrobski2019,Ayan2023,Sahoo2023}, and sensitivity
 analyses of additive methods perturb weights or scores \citep{Wolters1995},
@@ -1692,7 +1698,8 @@ Third, vector assembly (opt$-$grd) shifts from $+\AsmVecSAWKtwentyfiveMag$~pp
 (SAW at $\kappa=25$, CI $[\AsmVecSAWKtwentyfiveLo,\,\AsmVecSAWKtwentyfiveHi]$)
 to $-\AsmVecSAW$~pp / $-\AsmVecTOPSIS$~pp ($\kappa=200$) and
 $-\AsmVecSAWKthousandMag$~pp / $-\AsmVecTOPKthousandMag$~pp ($\kappa=1000$).
-The loss persists at nominal $\kappa\to\infty$ ($\QtwoInfSVeOpt\%$ and $\QtwoInfTVeOpt\%$).
+At nominal $\kappa\to\infty$ the optimal vector portfolio is dominated for both aggregations
+($Q_2=\QtwoInfSVeOpt\%$ and $\QtwoInfTVeOpt\%$), so the loss persists.
 Across all $36$ exploratory intervals ($6\times 6$), $\ESevenUnadjSigCount/36$
 exclude zero, $\ESevenGlobalHolmSigCount/36$ survive global step-down Holm
 control ($M_{\mathrm{Holm}}=36$), and $\ESevenHolmSigCount/36$ survive per-contrast Holm
@@ -1736,11 +1743,11 @@ at $k=10$, compared with $\EeightFogoDfiveKfiveTopsisMinmaxOptimalQtwo\%$ and
 $\EeightFogoDfiveKtenTopsisMinmaxOptimalQtwo\%$ under min--max.
 At $d_{\min}=\dmin\;\mathrm{km}$ ($k=5$), greedy assembly becomes infeasible in
 $\EeightFogoDtenKfiveTopsisVectorGrdInfeas\%$--$\EeightFogoDtenKfiveSawVectorGrdInfeas\%$
-of Fogo draws, whereas exact assembly remains $100\%$ feasible
-($\EeightFogoDtenKfiveSawMinmaxOptimalQtwo\%$ vs.\
+of Fogo draws, whereas exact assembly remains always feasible and attains $Q_2$ of
+$\EeightFogoDtenKfiveSawMinmaxOptimalQtwo\%$ vs.\
 $\EeightFogoDtenKfiveSawVectorOptimalQtwo\%$ for SAW;
 $\EeightFogoDtenKfiveTopsisMinmaxOptimalQtwo\%$ vs.\
-$\EeightFogoDtenKfiveTopsisVectorOptimalQtwo\%$ for TOPSIS). Santiago~S-T ($\dmin\;\mathrm{km}$, $k=5$)
+$\EeightFogoDtenKfiveTopsisVectorOptimalQtwo\%$ for TOPSIS. Santiago~S-T ($\dmin\;\mathrm{km}$, $k=5$)
 replicates this efficiency drop ($+\EeightSTfiveSawNormGrdMean$~pp SAW greedy,
 CI $[\EeightSTfiveSawNormGrdLo,\,\EeightSTfiveSawNormGrdHi]$; TOPSIS/vec/opt
 $\EeightSTfiveTopsisVectorOptimalQtwo\%$ vs.\ min--max
@@ -1948,7 +1955,7 @@ and only if amplitudes are constant within each objective group
 
 In the Fogo intervention, within-group distortion drove a $\EoneWloss$~pp
 frontier loss, whereas between-group distortion kept $Q_2[\cdot]=100\%$ at
-$\RegretEoneB$~pp value regret; of the three pre-specified predictions, one held,
+$\RegretEoneB$~pp value regret; of the three pre-specified predictions, the check of the theorem held,
 one was not confirmed, and one was falsified. Across exploratory weight
 dispersions ($\kappa=25$--$1000$) and higher cardinalities ($k\in\{5,10\}$ via
 Benson and minimax-gap MILPs), pooled greedy normalisation under Convention~A
