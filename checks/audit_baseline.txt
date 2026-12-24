@@ -85,7 +85,7 @@
   [FAIL] main.tex:1521  '1'           context: 'one discontinuity at due north ($359^     $ vs.\\ $1^     $),'
   [FAIL] main.tex:1581  '1'           context: "$ draws, space~$       '$): cell~M ($A_j      1$),"
   [FAIL] main.tex:1602  '0.0'         context: '0       & $             $\\% & $             $\\% & 0.0 & $\\RegretEoneB{}    $ & $               $ \\\\'
-  [FAIL] main.tex:1677  '0.0'         context: 'returning to $0.0$~pp at nominal $               $ as SAW drops'
+  [FAIL] main.tex:1677  '0.0'         context: 'The contrast returns to $0.0$~pp at nominal $               $, as SAW drops'
   [FAIL] main.tex:1690  '0.0'         context: '$               $ ties at $0.0$~pp.'
   [FAIL] main.tex:1808  '1'           context: 'SAW ($          =1$) and TOPSIS ($          =2$, Remarks~'
   [FAIL] main.tex:1831  '4.0'         context: '$m              }=4.0$ on $[2,m-1/m]$) and declare orientation-befor'
@@ -734,7 +734,7 @@
   [FAIL] main.tex:1521  '1'           context: 'one discontinuity at due north ($359^     $ vs.\\ $1^     $),'
   [FAIL] main.tex:1581  '1'           context: "$ draws, space~$       '$): cell~M ($A_j      1$),"
   [FAIL] main.tex:1602  '0.0'         context: '0       & $             $\\% & $             $\\% & 0.0 & $\\RegretEoneB{}    $ & $               $ \\\\'
-  [FAIL] main.tex:1677  '0.0'         context: 'returning to $0.0$~pp at nominal $               $ as SAW drops'
+  [FAIL] main.tex:1677  '0.0'         context: 'The contrast returns to $0.0$~pp at nominal $               $, as SAW drops'
   [FAIL] main.tex:1690  '0.0'         context: '$               $ ties at $0.0$~pp.'
   [FAIL] main.tex:1808  '1'           context: 'SAW ($          =1$) and TOPSIS ($          =2$, Remarks~'
   [FAIL] main.tex:1831  '4.0'         context: '$m              }=4.0$ on $[2,m-1/m]$) and declare orientation-befor'

@@ -1493,11 +1493,11 @@ In a post hoc orientation check ($\kappa=200$), uniform pre-normalisation benefi
 (Convention~B, orienting all cost columns into benefit $\tilde{c}_j$ before
 forming the $L_2$ norm) fails to eliminate vector loss on Fogo
 ($\mathrm{TV}=\ConvBCostTV$: SAW/vec $\ConvBCostSawVecGrd\%$/$\ConvBCostSawVecOpt\%$,
-TOPSIS/vec $\ConvBCostTopVecGrd\%$/$\ConvBCostTopVecOpt\%$) and leaves
-Santiago~S-T similarly impaired ($\mathrm{TV}=\SantSTConvBTV$: SAW/vec
+TOPSIS/vec $\ConvBCostTopVecGrd\%$/$\ConvBCostTopVecOpt\%$).
+Convention~B also leaves Santiago~S-T similarly impaired ($\mathrm{TV}=\SantSTConvBTV$: SAW/vec
 $\SantSTConvBSawVecGrd\%$/$\SantSTConvBSawVecOpt\%$, TOPSIS/vec
-$\SantSTConvBTopVecGrd\%$/$\SantSTConvBTopVecOpt\%$), while S-N remains
-near ceiling only under optimal assembly ($\SantSNConvBSawVecOpt\%$ optimal
+$\SantSTConvBTopVecGrd\%$/$\SantSTConvBTopVecOpt\%$).
+Santiago~S-N remains near ceiling only under optimal assembly ($\SantSNConvBSawVecOpt\%$ optimal
 vs.\ $\SantSNConvBSawVecGrd\%$ greedy; $\mathrm{TV}=\SantSNConvBTV$).
 In a separate post hoc amplitude-flattening diagnostic
 (Supplementary Table~\ref{tab:orient_conv}), complementing all $G_1\cup G_2$
@@ -1673,8 +1673,8 @@ First, the pooled aggregation contrast (SAW$-$TOPSIS) declines monotonically
 from $\AggKtwentyfive$~pp ($\kappa=25$), $\AggContrastKfifty$~pp ($\kappa=50$),
 and $\AggKonehundred$~pp ($\kappa=100$), through TOST equivalence at
 $\kappa=200$ ($\AggContrast$~pp, $p=\TOSTp$), to $\AggKfourhundred$~pp
-($\kappa=400$) and $\AggKthousand$~pp ($\kappa=1000$; $5/6$ CIs exclude zero),
-returning to $0.0$~pp at nominal $\kappa\to\infty$ as SAW drops from
+($\kappa=400$) and $\AggKthousand$~pp ($\kappa=1000$; $5/6$ CIs exclude zero).
+The contrast returns to $0.0$~pp at nominal $\kappa\to\infty$, as SAW drops from
 $\SAWmeanKtwentyfive\%$ to $\SAWmeanKfourhundred\%$ ($\kappa=400$; $\SAWmeanKthousand\%$ at $\kappa=1000$) while TOPSIS rises from
 $\TOPmeanKtwentyfive\%$ to $\TOPmeanKthousand\%$ ($\TOPmeanKfifty\%$ at $\kappa=50$).
 Fixed-effects slopes on $N_{\mathrm{eff}}=1/\sum_j w_j^2$ within $\kappa$
@@ -1691,8 +1691,8 @@ $\kappa\to\infty$ ties at $0.0$~pp.
 Third, vector assembly (opt$-$grd) shifts from $+\AsmVecSAWKtwentyfiveMag$~pp
 (SAW at $\kappa=25$, CI $[\AsmVecSAWKtwentyfiveLo,\,\AsmVecSAWKtwentyfiveHi]$)
 to $-\AsmVecSAW$~pp / $-\AsmVecTOPSIS$~pp ($\kappa=200$) and
-$-\AsmVecSAWKthousandMag$~pp / $-\AsmVecTOPKthousandMag$~pp ($\kappa=1000$),
-persisting at nominal $\kappa\to\infty$ ($\QtwoInfSVeOpt\%$ and $\QtwoInfTVeOpt\%$).
+$-\AsmVecSAWKthousandMag$~pp / $-\AsmVecTOPKthousandMag$~pp ($\kappa=1000$).
+The loss persists at nominal $\kappa\to\infty$ ($\QtwoInfSVeOpt\%$ and $\QtwoInfTVeOpt\%$).
 Across all $36$ exploratory intervals ($6\times 6$), $\ESevenUnadjSigCount/36$
 exclude zero, $\ESevenGlobalHolmSigCount/36$ survive global step-down Holm
 control ($M_{\mathrm{Holm}}=36$), and $\ESevenHolmSigCount/36$ survive per-contrast Holm
