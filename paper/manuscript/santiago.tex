@@ -77,24 +77,7 @@ Table~\ref{tab:santiago-descriptors} summarises all three instances.
 \begin{table*}[!t]
 \centering
 \caption{Instance descriptors for Fogo (reference), S-T (Santiago
-  whole island; Fogo model), and S-N (southern Santiago; model of \citealp{Cabral2012}).
-  $N_\text{cand}$: grid points at spacing $d_{\mathrm{grid}}$, centroid on land.
-  $N_\text{adm}$: sites after exclusion-zone removal.
-  $N_\text{trios}$: feasible three-site portfolios satisfying $d_{\min}$.
-  $\mathrm{TV}$, $\mathrm{TV}_B$, $\mathrm{TV}_W$: total, between-group and within-group
-  distortion (Section~\ref{sec:groupconst}), computed under Convention~A.
-  $m$: criteria in the value model.
-  $m_\text{eff}$: effective number of distorting criteria,
-  $\lVert\delta\rVert_1^2/\lVert\delta\rVert_2^2$,
-  $\delta_j=w_j^\mathrm{eff}-w_j$ (Eq.~\eqref{eq:meff}; upper bound $m$ for even $m$ and $m-1/m$ for odd $m\ge 3$).
-  $p_{\max}^c$: largest point-mass share among continuous criteria
-  (binary and categorical excluded), with the attaining criterion in
-  parentheses (C2: aspect in S-N); determines S5 testability
-  (threshold $\SantSfiveThresh$).
-  $d_{\mathrm{grid}}$: grid spacing; $d_{\min}$: portfolio separation
-  (\S\ref{sec:problem}).
-  Area: area of the polygon used to clip the candidate grid (GIS, UTM zone
-  of each grid); published figures differ by at most \AreaMaxDevPct\%.}
+  whole island; Fogo model), and S-N (southern Santiago; model of \citealp{Cabral2012}). $N_\text{cand}$: grid points at spacing $d_{\mathrm{grid}}$, centroid on land. $N_\text{adm}$: sites after exclusion-zone removal.}
 \label{tab:santiago-descriptors}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr}
 \toprule
@@ -114,6 +97,16 @@ $d_{\min}$ (km)               & \dmin               & \SantMCDmin               
 Area (km\textsuperscript{2})      & ${\approx}\FogoAreaGIS$ & ${\approx}\SantSTAreaGIS$ & $\SantSNAreaGIS$ \\
 \bottomrule
 \end{tabular*}
+\par\smallskip{\footnotesize $N_\text{trios}$: feasible three-site portfolios satisfying $d_{\min}$. $\mathrm{TV}$, $\mathrm{TV}_B$, $\mathrm{TV}_W$: total, between-group and within-group
+  distortion (Section~\ref{sec:groupconst}), computed under Convention~A.
+  $m$: criteria in the value model. $m_\text{eff}$: effective number of distorting criteria,
+  $\lVert\delta\rVert_1^2/\lVert\delta\rVert_2^2$,
+  $\delta_j=w_j^\mathrm{eff}-w_j$ (Eq.~\eqref{eq:meff}; upper bound $m$ for even $m$ and $m-1/m$ for odd $m\ge 3$). $p_{\max}^c$: largest point-mass share among continuous criteria
+  (binary and categorical excluded), with the attaining criterion in
+  parentheses (C2: aspect in S-N); determines S5 testability
+  (threshold $\SantSfiveThresh$). $d_{\mathrm{grid}}$: grid spacing; $d_{\min}$: portfolio separation
+  (\S\ref{sec:problem}). Area: area of the polygon used to clip the candidate grid (GIS, UTM zone
+  of each grid); published figures differ by at most \AreaMaxDevPct\%.}
 \end{table*}
 
 Both Santiago branches distort weights less than Fogo
