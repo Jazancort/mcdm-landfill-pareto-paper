@@ -521,9 +521,9 @@ reused from \citet{AzancortNeto2026}; the dataset serves as a methodological
 testbed rather than an operational permitting study. The released
 \texttt{slope\_aspect} column stores a reflected azimuth
 $\theta_{\text{pub}}=(270^\circ-\theta)\bmod 360^\circ$, verified against
-bearings from the Advanced Spaceborne Thermal Emission and Reflection Radiometer Global Digital Elevation Model (ASTER GDEM~v3) summit to each site (mean cosine $0.805$ for true descent
-azimuth~$\theta$ vs.\ $-0.102$ for $\theta_{\text{pub}}$; Supplementary
-Material). Because $135^\circ$ is the midpoint of $[90^\circ,180^\circ]$
+bearings from the Advanced Spaceborne Thermal Emission and Reflection Radiometer Global Digital Elevation Model (ASTER GDEM~v3) summit to each site
+(the true descent azimuth~$\theta$ agrees with these bearings, whereas
+$\theta_{\text{pub}}$ does not; Supplementary Material). Because $135^\circ$ is the midpoint of $[90^\circ,180^\circ]$
 \citep[wind-driven southeast-facing suitability from][]{Andrade2015}, the $n_1=94$
 southeast-facing indicators and all factorial outputs are invariant; Section~\ref{sec:coding}
 uses geographic~$\theta$. Three missing entries (sites~41 on
@@ -548,10 +548,8 @@ sites (Figure~\ref{fig:map}).
 \end{figure*}
 
 Figure~\ref{fig:map} maps the $\Nvia$ admissible sites around Fogo's
-central protected reserve alongside the nominal best-compromise portfolio
-$\{184,\,430,\,460\}$, showing how the $\dmin$~km separation circles force
-the selected sites onto well-spaced southern, southeastern, and eastern flanks
-outside the volcanic caldera buffer.
+central protected reserve; the nominal best-compromise portfolio it marks is
+reported in Section~\ref{sec:base}.
 
 % Criterion weights combined cleanly with §4.1; Stage 2 below.
 Stage~2 uses the column-normalised AHP priority vector from
@@ -567,7 +565,7 @@ Three normalisations are compared, spanning the standard taxonomies of
 \citet{Jahan2015} and \citet{Aytekin2021}:
 \begin{align}
   \text{min--max:} \quad &
-    u_j(i) = \frac{x_{ij}-\min_j}{\max_j-\min_j}, \label{eq:mm} \\
+    u_j(i) = \tilde{x}_{ij}, \label{eq:mm} \\
   \text{vector:} \quad &
     u_j(i) = \frac{\tilde{x}_{ij}}{\lVert\tilde{\mathbf{x}}_j\rVert_2},
     \label{eq:vec}\\
@@ -1142,7 +1140,9 @@ normalisation constants (stochastic vector SAW, optimal score-plus-ILP VIKOR,
 and parametric PROMETHEE~II cells are evaluated in~$\Aspace'$ in
 Section~\ref{sec:factorial}). Min--max optimal SAW reproduces
 $\{184,430,460\}$ from \citet{AzancortNeto2026} (Case~1) to $10^{-16}$,
-verifying the pipeline. Tested against the space-$\Aspace$ Pareto
+verifying the pipeline; in Figure~\ref{fig:map}, the $\dmin$~km separation
+circles place this portfolio on well-spaced southern, southeastern, and eastern
+flanks outside the volcanic caldera buffer. Tested against the space-$\Aspace$ Pareto
 frontier~$\Fset$, four of the seven portfolios are dominated (SAW greedy,
 both vector TOPSIS runs, and VIKOR), whereas testing those same fixed
 space-$\Aspace$ portfolios against the space-$\Aspace'$ ($\Nvia$-site)
