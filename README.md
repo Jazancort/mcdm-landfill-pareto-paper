@@ -26,7 +26,7 @@ This repository contains the manuscript source, supplementary material, pre-spec
 
 **Central question:** How much Pareto efficiency does normalisation choice cost in multi-criteria portfolio siting, and why?
 
-The study enumerates all **1,944,653 feasible three-site portfolios** ($d_{\min} = 10\,\mathrm{km}$) from **389 admissible candidate sites** on Fogo Island, Cabo Verde, computes the exact three-objective Pareto frontier, and evaluates a balanced $2^3$ factorial design (SAW vs. TOPSIS; min-max vs. vector normalisation; greedy top-down assembly vs. exact 0-1 integer linear programming over maximal cliques) across Dirichlet concentration $\kappa \in \{25, 50, 100, 200, 400, 1000\}$. The evaluation is extended with VIKOR and PROMETHEE II stochastic runs, high-cardinality MILP benchmarks ($k \in \{5, 10\}$, Experiment E8), symmetric Convention B orientation diagnostics, and two internal replication branches on Santiago Island (S-T, $N = 601$; S-N, $N = 178$).
+The study enumerates all **1,944,653 feasible three-site portfolios** ($d_{\min} = 10\,\mathrm{km}$) from **389 admissible candidate sites** on Fogo Island, Cabo Verde, computes the exact three-objective Pareto frontier, and evaluates a balanced $2^3$ factorial design (SAW vs. TOPSIS; min-max vs. vector normalisation; greedy top-down assembly vs. exact 0-1 integer linear programming over maximal cliques) across Dirichlet concentration $\kappa \in \{25, 50, 100, 200, 400, 1000\}$. The evaluation is extended with VIKOR and PROMETHEE II stochastic runs, high-cardinality MILP benchmarks ($k \in \{5, 10\}$, Experiment E8), post hoc diagnostics of the Fogo contrasts (Experiment E9), symmetric Convention B orientation diagnostics, and two internal replication branches on Santiago Island (S-T, $N = 601$; S-N, $N = 178$).
 
 **Main finding:** Under Convention A against $\mathcal{F}_{\mathrm{mm}}$ on Fogo, pooled greedy min-max normalisation outperforms vector normalisation by **+25.4 pp** at $\kappa = 200$ (95% CI `[+21.2, +29.7]`) and across all detectable regimes ($\kappa \le 400$ and S-T). Analytically, under additive aggregation and fixed affine normalisation maps, effective weights satisfy $w_j^{\mathrm{eff}} \propto w_j A_j$, and exact portfolio assembly is Pareto-efficient on every $r$-separated instance if and only if column amplitudes are constant within each objective group (Theorem 1).
 
@@ -109,7 +109,14 @@ Full paths and hashes are checked by `scripts/check_inputs.py`.
 | E8 high-cardinality MILP ($k \in \{5, 10\}$) | `scripts/run_milp_benchmark.py` | 2026 | 50 | ... |
 | Santiago MC | `scripts/run_santiago_mc.py` | per spec | 500 | 2,000 |
 | Santiago prediction evaluation | `scripts/evaluate_santiago_predictions.py` | 20261104 | ... | 2,000 |
+| E9 precision and kappa sweep ($\kappa \in \{50, 100, 200, 500, 1000\}$) | `scripts/r3_run.py x1` | 42 to 45 (per-block `SeedSequence`) | 20,000 to 40,000 | ... |
+| E9 nominal weight vectors (100) | `scripts/r3_run.py x2` | 42 + vector index | 500 each | ... |
+| E9 site subsamples (200 x 250 sites) | `scripts/r3_run.py x4` | 42 + replicate | 500 each | ... |
+| E9 referee frontiers | `scripts/r3_run.py x5` | 42 | 2,000 per kappa | ... |
+| E9 permeability removed / shuffled | `scripts/r3_run.py x6 --variant noperm\|permrand` | 1 to 3 | 6,000 per variant | ... |
+| E9 random-portfolio baseline | `scripts/r3_rand_base.py 7 100` | 7 | 100 x 100 portfolios | ... |
 
+E9 runs are CPU-only (NumPy/SciPy; about 0.5 s per draw) and resumable: each block is written to `outputs/r3/<exp>/` and skipped if present. Consolidated results are in `outputs/r3/consolidated/`; `scripts/r3_analyze.py` writes `outputs/r3/analysis/`, and `scripts/make_r3_macros.py` and `scripts/make_r3_tables.py` regenerate `macros/macros_r3*.tex` and `results/r3/*.tex`, the only source of E9 numbers in the manuscript.
 All configured seeds are checked automatically by `scripts/check_seeds.py`.
 
 ---
