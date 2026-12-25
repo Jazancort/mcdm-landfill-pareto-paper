@@ -91,7 +91,7 @@ def task_x4(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["validate", "x1", "x2", "x4", "x5"])
+    ap.add_argument("mode", choices=["validate", "x1", "x2", "x4", "x5", "x6"])
     ap.add_argument("--kappa", type=float, default=200.0)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--draws", type=int, default=500)
@@ -100,6 +100,7 @@ def main():
     ap.add_argument("--vectors", type=int, default=50)
     ap.add_argument("--reps", type=int, default=100)
     ap.add_argument("--subn", type=int, default=250)
+    ap.add_argument("--variant", choices=["noperm", "permrand"], default="noperm")
     ap.add_argument("--limit", type=int, default=0, help="limita unidades (teste de fumaca)")
     a = ap.parse_args()
 
@@ -169,6 +170,43 @@ def main():
             Path(str(f) + ".tmp").replace(f)
             print(f"[{c+1}/{n_chunks}] {f.name} {time.time()-t0:.0f}s", flush=True)
         print(f"CONCLUIDO x5 kappa={a.kappa} seed={a.seed}", flush=True)
+        return
+    if a.mode == "x6":
+        outdir = OUTROOT / "x6"
+        outdir.mkdir(parents=True, exist_ok=True)
+        df = rc.load_df_via()
+        pcol = rc.COL["perm"]
+        w_nom = rc.W_AHP.copy()
+        ip = rc.COL_NAMES.index("perm")
+        if a.variant == "permrand":
+            rng0 = np.random.default_rng(777)
+            df = df.copy()
+            df[pcol] = rng0.permutation(df[pcol].values)
+        inst = rc.Instance(df)
+        n_chunks = a.draws // a.chunk
+        for c in range(n_chunks):
+            f = outdir / f"x6_{a.variant}_k{int(a.kappa)}_s{a.seed}_c{c:03d}.csv"
+            if f.exists() and f.stat().st_size > 0:
+                print(f"[skip] {f.name}", flush=True)
+                continue
+            t0 = time.time()
+            seed_c = int(np.random.SeedSequence([a.seed, int(a.kappa), c, 6]).generate_state(1)[0])
+            if a.variant == "noperm":
+                keep = [j for j in range(len(w_nom)) if j != ip]
+                wk = w_nom[keep] / w_nom[keep].sum()
+                Wk = rc.dirichlet_weights(wk, a.kappa, a.chunk, seed_c)
+                W = np.zeros((a.chunk, len(w_nom)))
+                W[:, keep] = Wk
+            else:
+                W = rc.dirichlet_weights(w_nom, a.kappa, a.chunk, seed_c)
+            out = []
+            for d in range(a.chunk):
+                for agg, norm, mont, q2, gap in inst.evaluate_draw(W[d]):
+                    out.append((c * a.chunk + d, agg, norm, mont, q2, gap))
+            pd.DataFrame(out, columns=["draw", "agg", "norm", "mont", "q2", "gap"]).to_csv(str(f) + ".tmp", index=False)
+            Path(str(f) + ".tmp").replace(f)
+            print(f"[{c+1}/{n_chunks}] {f.name} {time.time()-t0:.0f}s", flush=True)
+        print(f"CONCLUIDO x6 {a.variant} kappa={a.kappa} seed={a.seed}", flush=True)
         return
     if a.mode == "x4":
         outdir = OUTROOT / "x4"
