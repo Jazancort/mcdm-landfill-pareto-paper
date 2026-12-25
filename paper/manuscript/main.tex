@@ -137,34 +137,32 @@
 % -----------------------------------------------------------------------
 \begin{abstract}
 Multi-site facility siting is a portfolio problem under a minimum separation
-rule, yet applied studies rank sites top-down and methodological comparisons
-measure rank agreement rather than Pareto efficiency. Under additive
+rule, yet comparisons measure rank agreement, not Pareto efficiency. Under additive
 aggregation and fixed affine normalisation, the effective weight of a criterion
 equals its nominal weight times the amplitude of its normalised values, and
 exact portfolio assembly is Pareto-efficient on all instances if and only if
 amplitudes are constant within each objective group. On Fogo Island, Cape Verde,
-enumerating all $\Ntrios$ feasible three-site portfolios gives the exact Pareto
+enumerating all $\Ntrios$ three-site portfolios gives the exact Pareto
 frontier over siting cost, environmental impact, and social safety. Pooled across
-aggregation rules, greedy assembly under min--max normalisation attains
-$\NormSigMin$ to $\NormSigMax$ percentage points (pp) more of the min--max
-frontier than under vector normalisation wherever detectable, at Dirichlet
-concentration $\kappa\le400$; at $\kappa=1000$ SAW reverses. The advantage is
-positive for $\RIIIXtwoCsixFracPos\%$ of \RIIIXtwoN nominal weight vectors and
-$\RIIIXfourCsixFracPos\%$ of site subsamples, but its size varies widely across
-subsamples (SD \RIIIXfourCsixSD~pp) and it vanishes against frontiers built
-with vector or $z$-score values, so it measures fidelity to the elicited min--max
-value model. An amplitude intervention, with three pre-specified predictions (the
-theorem check held, one was not confirmed, one was falsified), isolates
-within-group distortion as the source of frontier loss ($\EoneWloss$~pp). Two
-Santiago models reproduce the advantage on the transferred model only. Exact
-extensions to $k\in\{5,10\}$ show that the loss persists in larger portfolios.
-\end{abstract}
+simple additive weighting (SAW) and TOPSIS, greedy assembly under min--max
+normalisation attains $\NormSigMin$ to $\NormSigMax$ percentage points (pp) more
+of the min--max frontier than under vector normalisation at Dirichlet
+concentrations $\kappa\le400$ (500 draws); a \RIIIDrawsKthousand{}-draw rerun puts it at
+\RIIICsixKthousandMean{}~pp at $\kappa=1000$. The advantage is positive for $\RIIIXtwoCsixFracPos\%$ of
+\RIIIXtwoN{} nominal weight vectors and $\RIIIXfourCsixFracPos\%$ of site
+subsamples, but its size varies widely across subsamples (SD
+\RIIIXfourCsixSD{}~pp), and it vanishes against frontiers built with vector or
+$z$-score values, so it measures fidelity to the elicited min--max value model,
+not absolute efficiency. The equivalence of SAW and TOPSIS and the reversal of
+vector assembly hold for the AHP weight vector only. An amplitude intervention
+with three predictions (one held, one unconfirmed, one falsified) links within-group distortion to frontier loss ($\EoneWloss$~pp). Santiago
+reproduces the advantage on the transferred model only. Extensions to $k\in\{5,10\}$ show that the loss persists in larger portfolios.\end{abstract}
 
 \begin{keywords}
   Multi-criteria decision making \sep Normalisation \sep
   Effective weights \sep Portfolio decision analysis \sep
   Pareto frontier \sep Landfill site selection \sep
-  \Prereg{} predictions
+  Sensitivity analysis
 \end{keywords}
 
 \maketitle
@@ -1690,10 +1688,11 @@ Fixed-effects slopes on $N_{\mathrm{eff}}=1/\sum_j w_j^2$ within $\kappa$
 ($\NeffWithinSlope$~pp, CI $[\NeffWithinLo,\,\NeffWithinHi]$) oppose the
 between-$\kappa$ trend ($\approx -14$~pp), showing draw concentration alone
 does not drive the crossing.
-Second, greedy normalisation (mm$-$vec) stays positive whenever
-distinguishable from zero: $\NormKtwentyfive$~pp ($\kappa=25$),
-$+\NormGreedyContrastKfifty$~pp ($\kappa=50$), $\NormKfourhundred$~pp ($\kappa=400$),
-and non-significant $\NormKthousand$~pp at $\kappa=1000$. At $\kappa=1000$,
+Second, greedy normalisation (mm$-$vec) is positive from $\kappa=25$ to $\kappa=400$:
+$\NormKtwentyfive$~pp ($\kappa=25$),
+$+\NormGreedyContrastKfifty$~pp ($\kappa=50$), $\NormKfourhundred$~pp ($\kappa=400$);
+at $\kappa=1000$ the 500-draw estimate is $\NormKthousand$~pp with an interval that includes zero,
+and the larger rerun of Section~\ref{sec:robust} finds it significantly negative. At $\kappa=1000$,
 SAW favours vector by $\NormSAWKthousandAbs$~pp ($\mathrm{SE}=\NormSAWKthousandSE$~pp),
 whereas TOPSIS still favours min--max by $\unsigned{\NormTOPKthousand}$~pp; nominal
 $\kappa\to\infty$ ties at $0.0$~pp.
@@ -1760,38 +1759,53 @@ $\EeightSTfiveTopsisMinmaxOptimalQtwo\%$).
 \subsection{Robustness of the Fogo contrasts}
 \label{sec:robust}
 
-Four post hoc checks (Experiment~E9; Supplementary Section~\ref{sec:e9}) ask whether the greedy
+Five post hoc checks (Experiment~E9; Supplementary Section~\ref{sec:e9}) ask whether the greedy
 normalisation contrast of Table~\ref{tab:contrasts} depends on the Monte Carlo sample, the weight
-vector, the site set, or the frontier that defines $Q_2$ (Table~\ref{tab:robust}).
+vector, the site set, the criteria, or the frontier that defines $Q_2$ (Table~\ref{tab:robust}).
+The pre-specified 500-draw analysis stays the primary estimate; the larger samples below verify it.
 
-A rerun of the factorial with \RIIIDrawsKtwohundred{} draws at $\kappa=200$ (\RIIISeedsKtwohundred{} seeds)
-gives a pooled greedy contrast of \RIIICsixKtwohundredMean~pp (SE \RIIICsixKtwohundredSE~pp; seeds
-\RIIICsixSeedMin{} to \RIIICsixSeedMax~pp), within sampling error of the 500-draw estimate. The SAW--TOPSIS
-contrast is \RIIIAggKtwohundredMean~pp (SE \RIIIAggKtwohundredSE~pp), so the $\AggContrast$~pp reported
-above reflects Monte Carlo noise; equivalence holds within $2.5$~pp, but not within one percentage point. At $\kappa=1000$ the greedy contrast is
-\RIIICsixKthousandMean~pp (SE \RIIICsixKthousandSE~pp), significantly negative where the
-500-draw interval included zero.
+Rerunning the factorial with \RIIIDrawsKtwohundred{} draws at $\kappa=200$ (\RIIISeedsKtwohundred{} seeds)
+gives a pooled greedy contrast of \RIIICsixKtwohundredMean{}~pp (SE \RIIICsixKtwohundredSE{}~pp; seeds
+\RIIICsixSeedMin{} to \RIIICsixSeedMax{}~pp), within sampling error of the 500-draw estimate. With
+\RIIIDrawsKfifty{} draws per value, the contrast is \RIIICsixKfiftyMean{}~pp at $\kappa=50$,
+\RIIICsixKhundredMean{}~pp at $\kappa=100$, \RIIICsixKfivehundredMean{}~pp at $\kappa=500$, and
+\RIIICsixKthousandMean{}~pp at $\kappa=1000$ (SE \RIIICsixKthousandSE{}~pp), so it falls monotonically with
+$\kappa$ and is significantly negative at $\kappa=1000$, where the 500-draw interval included zero. The
+SAW--TOPSIS contrast is more precise than the 500-draw estimate suggested: it is \RIIIAggKtwohundredMean{}~pp
+(SE \RIIIAggKtwohundredSE{}~pp) at $\kappa=200$, outside the 500-draw interval, and changes sign with $\kappa$
+(\RIIIAggKfiftyMean{}~pp at $\kappa=50$, \RIIIAggKfivehundredMean{}~pp at $\kappa=500$). Equivalence of the two
+aggregations therefore holds within $2.5$~pp at $\kappa=200$ but not within one percentage point, and it is
+specific to $\kappa$ and to the AHP vector.
 
-Replacing the AHP vector by \RIIIXtwoN nominal vectors (AHP, equal, rank-order centroid, rank-sum, and
-symmetric Dirichlet draws; \RIIIXtwoDraws draws each at $\kappa=200$) leaves the greedy contrast positive for
+Replacing the AHP vector by \RIIIXtwoN{} nominal vectors (AHP, equal, rank-order centroid, rank-sum, and
+symmetric Dirichlet draws; \RIIIXtwoDraws{} draws each at $\kappa=200$) leaves the greedy contrast positive for
 $\RIIIXtwoCsixFracPos\%$ of vectors, significantly so for $\RIIIXtwoCsixFracSigPos\%$ and significantly negative for
-$\RIIIXtwoCsixFracSigNeg\%$ (median \RIIIXtwoCsixMedian~pp; 5th to 95th percentile \RIIIXtwoCsixQlo to
-\RIIIXtwoCsixQhi~pp). Its rank correlation with $\mathrm{TV}$ across vectors is \RIIIXtwoSpearmanTV, so
-$\mathrm{TV}$ does not predict the size of the effect.
+$\RIIIXtwoCsixFracSigNeg\%$ (median \RIIIXtwoCsixMedian{}~pp; 5th to 95th percentile \RIIIXtwoCsixQlo{} to
+\RIIIXtwoCsixQhi{}~pp). Its rank correlation with $\mathrm{TV}$ across vectors is \RIIIXtwoSpearmanTV{}, so
+$\mathrm{TV}$ does not predict the size of the effect. The AHP vector is atypical on the other contrasts: its
+SAW--TOPSIS contrast is \RIIIXtwoAhpAgg{}~pp against a median of \RIIIXtwoMedAgg{}~pp across vectors, and its
+SAW/vector assembly contrast is \RIIIXtwoAhpAsmSaw{}~pp against \RIIIXtwoMedAsmSaw{}~pp. The aggregation
+equivalence and the assembly reversal reported above are thus properties of this weight vector, not general results.
 
-Resampling \RIIIXfourSub of the $\Nvia$ sites \RIIIXfourReps times, with a new frontier each time, gives a
-mean contrast of \RIIIXfourCsixMean~pp with standard deviation \RIIIXfourCsixSD~pp (central $95\%$ interval
-\RIIIXfourCsixQlo{} to \RIIIXfourCsixQhi~pp), positive in $\RIIIXfourCsixFracPos\%$ of subsamples. Variation across
-site sets is nearly two orders of magnitude above the Monte Carlo standard error, so every interval above is conditional on the site set.
+Resampling \RIIIXfourSub{} of the $\Nvia$ sites \RIIIXfourReps{} times, with a new frontier each time, gives a
+mean contrast of \RIIIXfourCsixMean{}~pp with standard deviation \RIIIXfourCsixSD{}~pp (central $95\%$ interval
+\RIIIXfourCsixQlo{} to \RIIIXfourCsixQhi{}~pp), positive in $\RIIIXfourCsixFracPos\%$ of subsamples. The subsamples
+overlap heavily, so this deviation understates the true variation across site sets, and it is far above the
+Monte Carlo error within a subsample. Every interval above is conditional on the site set.
+
+Removing the permeability criterion, which carries the largest nominal weight and $350$ zero values, leaves the
+contrast at \RIIIXsixNoPermMean{}~pp (SE \RIIIXsixNoPermSE{}~pp, \RIIIXsixNoPermDraws{} draws; remaining weights renormalised),
+and shuffling its values across sites gives \RIIIXsixPermRandMean{}~pp (SE \RIIIXsixPermRandSE{}~pp). The effect
+does not depend on that criterion.
 
 The contrast is also relative to the frontier that defines $Q_2$. Evaluating the same selections against
-frontiers built with other normalisers at $\kappa=200$ (\RIIIXfiveDraws draws), the greedy contrast is
-\RIIIXfiveKtwohundredMmMean~pp for min--max, \RIIIXfiveKtwohundredRankMean~pp for rank,
-\RIIIXfiveKtwohundredVecMean~pp for vector, and \RIIIXfiveKtwohundredZMean~pp for $z$-score values
+frontiers built with other normalisers at $\kappa=200$ (\RIIIXfiveDraws{} draws), the greedy contrast is
+\RIIIXfiveKtwohundredMmMean{}~pp for min--max, \RIIIXfiveKtwohundredRankMean{}~pp for rank,
+\RIIIXfiveKtwohundredVecMean{}~pp for vector, and \RIIIXfiveKtwohundredZMean{}~pp for $z$-score values
 (Supplementary Table~\ref{tab:referee}). The advantage of min--max therefore holds against the elicited value model and, more weakly, against rank
 values, and disappears against vector and $z$-score frontiers, where every cell attains at least
-$\RIIIXfiveVecZMinQ\%$ of $Q_2$.
-
+$\RIIIXfiveVecZMinQ\%$ of $Q_2$. This is not a ceiling effect of a large frontier: a randomly chosen
+portfolio lies on any of these frontiers in at most \RIIIXfiveRandMax{}\% of draws.
 \begin{table*}[!t]
 \caption{Greedy normalisation contrast (min--max minus vector, pp) under four post hoc diagnostics,
 $\kappa=200$ unless stated. Estimates are means; brackets give the standard error or spread.}
@@ -1801,14 +1815,16 @@ $\kappa=200$ unless stated. Estimates are means; brackets give the standard erro
 \toprule
 \textbf{Check} & \textbf{Design} & \textbf{Contrast (pp)} \\
 \midrule
-Monte Carlo precision & \RIIIDrawsKtwohundred draws, \RIIISeedsKtwohundred seeds & \RIIICsixKtwohundredMean (SE \RIIICsixKtwohundredSE) \\
- & \RIIIDrawsKthousand{} draws, $\kappa=1000$ & \RIIICsixKthousandMean (SE \RIIICsixKthousandSE) \\
-Nominal weights & \RIIIXtwoN vectors, \RIIIXtwoDraws draws each & median \RIIIXtwoCsixMedian ($\RIIIXtwoCsixFracPos\%$ positive) \\
-Site resampling & \RIIIXfourReps subsamples of \RIIIXfourSub sites & \RIIIXfourCsixMean (SD \RIIIXfourCsixSD) \\
-Referee frontier & min--max values & \RIIIXfiveKtwohundredMmMean (SE \RIIIXfiveKtwohundredMmSE) \\
- & rank values & \RIIIXfiveKtwohundredRankMean (SE \RIIIXfiveKtwohundredRankSE) \\
- & vector values & \RIIIXfiveKtwohundredVecMean (SE \RIIIXfiveKtwohundredVecSE) \\
- & $z$-score values & \RIIIXfiveKtwohundredZMean (SE \RIIIXfiveKtwohundredZSE) \\
+Monte Carlo precision & \RIIIDrawsKtwohundred{} draws, $\kappa=200$ & \RIIICsixKtwohundredMean{} (SE \RIIICsixKtwohundredSE) \\
+ & \RIIIDrawsKthousand{} draws, $\kappa=1000$ & \RIIICsixKthousandMean{} (SE \RIIICsixKthousandSE) \\
+Nominal weights & \RIIIXtwoN{} vectors, \RIIIXtwoDraws{} draws each & median \RIIIXtwoCsixMedian{} ($\RIIIXtwoCsixFracPos\%$ positive) \\
+Site resampling & \RIIIXfourReps{} subsamples of \RIIIXfourSub{} sites & \RIIIXfourCsixMean{} (SD \RIIIXfourCsixSD) \\
+Criteria & permeability removed & \RIIIXsixNoPermMean{} (SE \RIIIXsixNoPermSE) \\
+ & permeability shuffled & \RIIIXsixPermRandMean{} (SE \RIIIXsixPermRandSE) \\
+Referee frontier & min--max values & \RIIIXfiveKtwohundredMmMean{} (SE \RIIIXfiveKtwohundredMmSE) \\
+ & rank values & \RIIIXfiveKtwohundredRankMean{} (SE \RIIIXfiveKtwohundredRankSE) \\
+ & vector values & \RIIIXfiveKtwohundredVecMean{} (SE \RIIIXfiveKtwohundredVecSE) \\
+ & $z$-score values & \RIIIXfiveKtwohundredZMean{} (SE \RIIIXfiveKtwohundredZSE) \\
 \bottomrule
 \end{tabular*}
 \end{table*}
@@ -1914,7 +1930,7 @@ Analytic laws (Identity~\eqref{eq:weff}, Remark~\ref{rem:p1:stmt},
 Theorem~\ref{thm:groupconst}) hold on any instance, and deterministic checks
 S0/K1 and K2 pass across both Santiago branches. Empirically
 (Section~\ref{sec:santiago}), under Convention~A against $\mathcal{F}(\mathrm{mm})$,
-pooled greedy normalisation favours min--max whenever detectable on Fogo
+pooled greedy normalisation favours min--max on Fogo
 ($\kappa\le400$) and on Santiago~S-T at every $\kappa$ (while S-N has
 $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$ after restoring exclusions),
 within-group distortion degrades optimal attainment (S3a: $\SantSTSthreeaWloss$
@@ -1923,9 +1939,10 @@ $\SantSNSthreeaVloss$~pp exploratory on S-N), and between-group regret
 replicates (S7a, S7b).
 
 Conversely, the assembly reversal (S2) is absent on S-T and reversed in exploratory S-N, and the SAW--TOPSIS sign flip with
-$\kappa$ recurs on S-N but not S-T (K6). Fogo's magnitude is driven by
+$\kappa$ recurs on S-N but not S-T (K6). Fogo's $\mathrm{TV}_W$ is inflated by
 \textit{perm}'s $350$ zeros ($\PermInflation\times$), whereas S-N lacks
-comparable point mass.
+comparable point mass; the greedy normalisation contrast itself survives removing or shuffling
+\textit{perm} (Section~\ref{sec:robust}).
 
 \subsection{Limitations}
 \label{sec:limitations}
@@ -2006,41 +2023,33 @@ optimal--greedy $Q_3$ pair (Supplementary Section~\ref{sec:ideal-nadir}).
 \label{sec:conclusion}
 % =======================================================================
 
-Evaluating multi-site landfill selection against exact Pareto frontiers
-reveals why normalisation governs downstream efficiency. Under additive
-aggregation and fixed affine maps, effective weights satisfy
-$w_j^{\mathrm{eff}}\propto w_j A_j$ and min--max uniquely preserves elicited
-weights ($A_j\equiv 1$). Exact assembly is Pareto-efficient on all instances if
-and only if amplitudes are constant within each objective group
+Under additive aggregation and fixed affine maps, effective weights satisfy
+$w_j^{\mathrm{eff}}\propto w_j A_j$, so min--max uniquely preserves elicited
+weights ($A_j\equiv 1$), and exact assembly is Pareto-efficient on all instances
+if and only if amplitudes are constant within each objective group
 (Theorem~\ref{thm:groupconst}).
 
-In the Fogo intervention, within-group distortion drove a $\EoneWloss$~pp
-frontier loss, whereas between-group distortion kept $Q_2[\cdot]=100\%$ at
-$\RegretEoneB$~pp value regret; of the three pre-specified predictions, the check of the theorem held,
-one was not confirmed, and one was falsified. Across exploratory weight
-dispersions ($\kappa=25$--$1000$) and higher cardinalities ($k\in\{5,10\}$ via
-Benson and minimax-gap MILPs), pooled greedy normalisation under Convention~A
-against $\mathcal{F}(\mathrm{mm})$ favoured min--max whenever detectable
-($\NormSigMin$--$\NormSigMax$~pp on Fogo for $\kappa\le400$ and on Santiago~S-T).
-At $\kappa=1000$, SAW flipped toward vector by $\NormSAWKthousandAbs$~pp, while
-TOPSIS still favoured min--max by $\unsigned{\NormTOPKthousand}$~pp.
+On Fogo, greedy assembly under min--max normalisation attains
+$\NormSigMin$--$\NormSigMax$~pp more of the min--max frontier than under vector
+normalisation for $\kappa\le400$, and a larger rerun puts the contrast at
+\RIIICsixKthousandMean{}~pp at $\kappa=1000$. The advantage is conditional. It
+varies with the weight vector (positive for $\RIIIXtwoCsixFracPos\%$ of
+\RIIIXtwoN{} vectors), with the site set (SD \RIIIXfourCsixSD{}~pp across
+overlapping subsamples), and with the frontier that defines efficiency, and it
+vanishes against vector and $z$-score frontiers. It does not depend on the
+permeability criterion. It therefore measures fidelity to the elicited min--max
+value model. The equivalence of SAW and TOPSIS at $\kappa=200$ and the reversal of
+vector assembly are properties of the AHP vector. In the amplitude intervention, within-group distortion
+produced a $\EoneWloss$~pp frontier loss, while between-group distortion kept
+$Q_2[\cdot]=100\%$ at $\RegretEoneB$~pp value regret.
 
-The SAW--TOPSIS ordering reversed with $\kappa$, and optimal-versus-greedy
-reversals depended on instance geometry. Non-monotone criterion coding caused a
-$\RaspLoss$~pp drop independently of Theorem~\ref{thm:groupconst}. Consistent
-$\Ncand$-site normalisation attains $\RVstarOptimal\%$ optimal and
-$\RVstarGreedy\%$ greedy, against $\QtwommGreedy\%$ at baseline
-($+\RefSetGreedyGain$~pp), an instance-specific tie-breaking artefact on Fogo
-rather than a transferable rule.
-
-These magnitudes rest on one weight vector and one primary instance, and the
-Santiago~S-T model reuses the Fogo weights and pipeline, so they do not transfer
-without replication. Practitioners should align score and objective encodings, verify
-$\mathrm{TV}_W=0$ before integer programming, and report
+The Santiago~S-T model reuses the Fogo weights and pipeline, so these magnitudes do not
+transfer without replication. Practitioners should align score and objective encodings,
+verify $\mathrm{TV}_W=0$ before integer programming, and report
 $(\mathrm{TV},m_{\mathrm{eff}})$ and $(\mathrm{TV}_B,\mathrm{TV}_W)$ alongside
-the orientation order. Under additive MAVT weights over the admissible set,
-min--max normalisation with exact 0--1 ILP assembly preserves the elicited weights, and
-vector-normalised rankings then serve as diagnostics.
+the orientation order. Where weights are MAVT weights over the admissible set,
+min--max normalisation with exact 0--1 ILP assembly preserves them, and
+vector-normalised rankings serve as diagnostics.
 
 % -----------------------------------------------------------------------
 \section*{CRediT authorship contribution statement}

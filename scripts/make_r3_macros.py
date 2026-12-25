@@ -15,7 +15,7 @@ import r3_analyze as ra  # noqa: E402
 
 ROOT = ra.ROOT
 OUT = ROOT / "macros" / "macros_r3.tex"
-KTAG = {50: "Kfifty", 200: "Ktwohundred", 1000: "Kthousand"}
+KTAG = {50: "Kfifty", 100: "Khundred", 200: "Ktwohundred", 500: "Kfivehundred", 1000: "Kthousand"}
 CTAG = {"C6_norm_greedy": "Csix", "C1_norm_all4": "Cone", "agg_3cell": "Agg",
         "saw_norm_greedy": "Saw", "top_norm_greedy": "Top",
         "asm_saw_vec": "AsmSawVec", "asm_top_vec": "AsmTopVec"}
@@ -104,6 +104,9 @@ for c, tag in (("C6_norm_greedy", "Csix"), ("C1_norm_all4", "Cone"), ("agg_3cell
     m(f"RIIIXtwo{tag}FracSigPos", 100 * ((x - 1.96 * se) > 0).mean(), "{:.0f}")
     m(f"RIIIXtwo{tag}FracSigNeg", 100 * ((x + 1.96 * se) < 0).mean(), "{:.0f}")
 m("RIIIXtwoSpearmanTV", spearman(R2["C6_norm_greedy"], R2["TV"]), "{:+.2f}")
+_ahp = R2[R2["vec"] == "ahp"].iloc[0]
+m("RIIIXtwoAhpAgg", _ahp["agg_3cell"], "{:+.1f}"); m("RIIIXtwoMedAgg", R2["agg_3cell"].median(), "{:+.1f}")
+m("RIIIXtwoAhpAsmSaw", _ahp["asm_saw_vec"], "{:+.1f}"); m("RIIIXtwoMedAsmSaw", R2["asm_saw_vec"].median(), "{:+.1f}")
 m("RIIIXtwoSpearmanMeff", spearman(R2["C6_norm_greedy"], R2["m_eff"]), "{:+.2f}")
 for nm, tag in (("ahp", "Ahp"), ("equal", "Equal"), ("roc", "Roc"), ("rs", "Rs")):
     m(f"RIIIXtwoCsix{tag}", R2.loc[R2.vec == nm, "C6_norm_greedy"].iloc[0], "{:+.1f}")
@@ -151,6 +154,20 @@ for kappa, gk in d.groupby("kappa"):
 g200 = d[d.kappa == 200]
 vz = g200[g200.ref.isin(["vec", "z"])].groupby(["ref", "agg", "norm", "mont"]).q2.mean() * 100
 m("RIIIXfiveVecZMinQ", vz.min(), "{:.1f}", note="min Q2 over vector and z referees, kappa=200")
+
+# ---- X6: sem perm / perm embaralhado (kappa=200, greedy, media SAW e TOPSIS)
+x6 = pd.read_csv(ra.DATA / "x6_all.csv.gz")
+for var, vt in (("noperm", "NoPerm"), ("permrand", "PermRand")):
+    g = x6[x6.variant == var].copy()
+    g["draw"] = g["draw"] + g["seed"] * 1_000_000
+    p = g.pivot_table(index="draw", columns=["agg", "norm", "mont"], values="q2")
+    v = 100 * ((p[("saw", "minmax", "greedy")] - p[("saw", "vector", "greedy")]) +
+               (p[("topsis", "minmax", "greedy")] - p[("topsis", "vector", "greedy")])) / 2
+    m(f"RIIIXsix{vt}Mean", v.mean(), "{:+.1f}")
+    m(f"RIIIXsix{vt}SE", v.std(ddof=1) / np.sqrt(len(v)), "{:.2f}")
+    m(f"RIIIXsix{vt}Draws", f"{len(v):,}".replace(",", "{,}"))
+rb = pd.read_csv(ra.DATA / "x5_random_base_s7.csv")
+m("RIIIXfiveRandMax", 100 * rb.groupby("ref").rand_q2.mean().max(), "{:.2f}", note="max over referees of random-trio Q2 rate (percent)")
 
 import re
 used_text = "".join(f.read_text(encoding="utf-8") for f in (ROOT / "paper" / "manuscript").glob("*.tex"))

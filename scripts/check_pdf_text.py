@@ -96,7 +96,7 @@ def check_pdf_must_fail() -> None:
         else:
             print(f"  [OK  ] absent in main.pdf: {pat}")
 
-    m_abs = re.search(r"Pre-specified predictions\s+(.*?)\s+1\.\s+Introduction", norm_main)
+    m_abs = re.search(r"Sensitivity analysis\s+(.*?)\s+1\.\s+Introduction", norm_main)
     if not m_abs:
         msg = "R15-P1-3: Could not locate Abstract text in main.pdf for word count"
         FAILS.append(msg)

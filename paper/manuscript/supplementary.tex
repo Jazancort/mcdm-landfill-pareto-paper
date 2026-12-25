@@ -1870,12 +1870,19 @@ $\SantSTConvBGoneGtwoTopVecGrd\%$/$\SantSTConvBGoneGtwoTopVecOpt\%$).
 
 \subsection{Robustness checks (E9)}
 \label{sec:e9}
-Experiment~E9 reruns the Fogo factorial ($k=3$, $d_{\min}=\dmin$~km, Convention~A) under four post hoc variations.
-Table~\ref{tab:precision} reports the greedy and assembly contrasts with \RIIIDrawsKtwohundred draws at $\kappa=200$
-and \RIIIDrawsKfifty at $\kappa=50$ and $\kappa=1000$, with standard errors across draws; the three seeds at $\kappa=200$ differ by at
-most $\RIIICsixSeedMax-\RIIICsixSeedMin$~pp for the greedy contrast. Table~\ref{tab:weights_sites} summarises the
-\RIIIXtwoN nominal weight vectors and the \RIIIXfourReps site subsamples of \RIIIXfourSub sites. Table~\ref{tab:referee} gives
-$Q_2$ per cell against the frontier of each referee normaliser.
+Experiment~E9 reruns the Fogo factorial ($k=3$, $d_{\min}=\dmin$~km, Convention~A) under five post hoc variations.
+All draws use $w\sim\mathrm{Dir}(\kappa\,\mathbf{w}_0)$ with the AHP vector $\mathbf{w}_0$ unless stated, independent
+seeds per block, and the same exhaustive frontier as the main factorial; the code is in the replication package (scripts
+\texttt{r3\_run}, \texttt{r3\_analyze}, \texttt{r3\_rand\_base}).
+Table~\ref{tab:precision} reports the greedy and assembly contrasts with \RIIIDrawsKtwohundred{} draws at $\kappa=200$
+and \RIIIDrawsKfifty{} at each of $\kappa\in\{50,100,500,1000\}$, with standard errors across draws; the three seeds at $\kappa=200$ span
+\RIIICsixSeedMin{} to \RIIICsixSeedMax~pp for the greedy contrast. Table~\ref{tab:weights_sites} summarises the
+\RIIIXtwoN{} nominal weight vectors and the \RIIIXfourReps{} site subsamples of \RIIIXfourSub{} sites. Table~\ref{tab:referee} gives
+$Q_2$ per cell against the frontier of each referee normaliser. A fifth variation removes the permeability
+criterion (its weight set to zero and the other nine renormalised) or shuffles its values across sites
+(\RIIIXsixNoPermDraws{} draws each, $\kappa=200$). To check that attainment of a referee frontier is not trivial, a sample of $100$ draws,
+each with $100$ randomly chosen portfolios, gives the share of random portfolios on each frontier
+($\le\RIIIXfiveRandMax\%$ for every referee).
 
 \begin{table*}[!t]
 \caption{Contrasts in pp (SE in parentheses) with large Monte Carlo samples; seeds pooled.}
@@ -1885,7 +1892,7 @@ $Q_2$ per cell against the frontier of each referee normaliser.
 \end{table*}
 
 \begin{table*}[!t]
-\caption{Contrasts across \RIIIXtwoN nominal weight vectors ($\kappa=200$) and \RIIIXfourReps site subsamples.}
+\caption{Contrasts across \RIIIXtwoN{} nominal weight vectors ($\kappa=200$) and \RIIIXfourReps{} site subsamples.}
 \label{tab:weights_sites}
 \centering\small
 \input{results/r3/tab_weights_sites}
@@ -1893,7 +1900,7 @@ $Q_2$ per cell against the frontier of each referee normaliser.
 
 \begin{table*}[!t]
 \caption{$Q_2$ (\%, SE in parentheses) of the eight cells against the Pareto frontier built with each referee
-normaliser ($\kappa=200$, \RIIIXfiveDraws draws).}
+normaliser ($\kappa=200$, \RIIIXfiveDraws{} draws).}
 \label{tab:referee}
 \centering\small
 \input{results/r3/tab_referee}
