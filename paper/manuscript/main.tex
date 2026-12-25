@@ -206,9 +206,9 @@ is Pareto-efficient across all instances under fixed affine maps if and only
 if amplitudes are constant within each objective group
 (Theorem~\ref{thm:groupconst}). Vector normalisation can therefore drive exact
 assembly off the frontier, and on Fogo it falls even below greedy assembly at
-moderate to high weight dispersion. An intervention with pre-specified predictions
-(the check of the theorem held, one prediction was not confirmed, and one was falsified) indicates that within-group
-distortion, not between-group distortion, is the source of frontier loss; the latter
+moderate to high weight dispersion. An intervention with three predictions
+(the check of the theorem held, one prediction was not confirmed, and one was falsified) links frontier loss to within-group
+distortion, whereas between-group distortion
 produces value regret instead (Section~\ref{sec:e1}). A separate source of loss is a mismatch between how one
 criterion is scored and how it is defined in the objectives, which sharply
 reduces the frontier attainment of exact assembly regardless of whether the
@@ -222,16 +222,16 @@ The contributions are four:
     parametrisation (Sections~\ref{sec:amplitude}, \ref{sec:three_norms},
     and~\ref{sec:coding}), together with a result on the order in which cost
     orientation and normalisation are applied (Section~\ref{sec:exponent}).
-  \item An exact Pareto-efficiency evaluation on Fogo showing that greedy
-    vector normalisation loses frontier attainment relative to min--max, that
-    the SAW--TOPSIS contrast changes sign with weight dispersion, and that
-    exact assembly reverses with the normalisation rule
-    (Section~\ref{sec:results}).
+  \item An exact evaluation on Fogo against the frontier of the elicited min--max value
+    model, showing that greedy vector normalisation attains less of that frontier than
+    min--max, that the contrast depends on weight dispersion, weight vector, and site set,
+    and that it vanishes against frontiers built with other normalisers
+    (Sections~\ref{sec:results} and~\ref{sec:robust}).
   \item A theorem and two indices that separate frontier loss from value
-    regret, tested in a pre-specified intervention
+    regret, tested in an intervention with stated predictions
     (Section~\ref{sec:e1}).
   \item An internal replication on two Santiago Island instances, one
-    transferred from Fogo and one native, under pre-specified predictions
+    transferred from Fogo and one native, with predictions stated in advance
     (Section~\ref{sec:santiago}), and exact extensions to larger portfolios
     (Section~\ref{sec:e8}).
 \end{enumerate}
@@ -272,9 +272,8 @@ spaces, including Robust Portfolio Modelling \citep{Liesio2007,Liesio2008,Mild20
 stochastic multicriteria acceptability analysis for portfolio optimisation
 (SMAA-PO; \citealp{Yang2015SMAAPO}), multi-objective integer programming
 \citep{Carazo2010,Barbati2018,Barra2026}, and recent Choquet or fuzzy
-portfolio frameworks \citep{Brunelli2024,Banerjee2024,Souza2022}. Reviews by
-\citet{Liesio2021} and \citet{Salo2024} document the dominance of scalar
-value aggregation; none integrates pairwise spatial dispersion across
+portfolio frameworks \citep{Brunelli2024,Banerjee2024,Souza2022}, reviewed by
+\citet{Liesio2021} and \citet{Salo2024}; none integrates pairwise spatial dispersion across
 multi-objective MCDM method comparisons. Stochastic multicriteria acceptability
 analysis samples the weight space instead of fixing it
 \citep{Lahdelma1998,LahdelmaSalminen2001,TervonenFigueira2007} and has been coupled with
@@ -304,10 +303,17 @@ an exhaustive multi-objective portfolio benchmark under $r$-separation.
 \label{sec:lit_norm}
 
 \citet{Choo1999} established that nominal weights diverge from effective
-weights whenever normalised criterion ranges differ, echoing behavioural
+weights whenever normalised criterion ranges differ. In value measurement, weights are
+scale constants tied to the ranges of the partial-value scales, which swing and SMARTS
+elicitation make explicit \citep{vonWinterfeldtEdwards1986,EdwardsBarron1994}, and
+elicited weights are biased by attribute ranges and hierarchy structure
+\citep{WeberBorcherding1993,HamalainenAlaja2008}, echoing behavioural
 range-insensitivity findings \citep{vonNitzsch1993,Fischer1995} and the value
-trade-off errors catalogued by \citet{Keeney2002} and
-goal-programming scaling tensions \citep{Kettani2004}. Yet normalisation
+trade-off errors catalogued by \citet{Keeney2002}. The AHP weights used here are
+ratio judgements whose link to such scale constants is itself contested \citep{Dyer1990}.
+In multi-objective optimisation, the weighted sum is known to depend on how objectives are
+transformed and scaled \citep{MarlerArora2005,MarlerArora2010}, a tension also present in
+goal programming \citep{Kettani2004}. Yet normalisation
 comparisons overwhelmingly measure internal rank consistency rather than
 value-model optimality: \citet{Chakraborty2009} and \citet{Vafaei2018}
 favoured vector normalisation for TOPSIS RCI, whereas \citet{Vafaei2022}
@@ -332,9 +338,9 @@ hierarchy process \citep{BeltonGear1983} and later for ELECTRE \citep{WangTriant
 procedure that avoids it. Broader MCDM benchmarks
 similarly rely on Spearman or ranking agreement
 \citep{Salabun2020Sym,Mulliner2016}, on rank aggregation \citep{Mohammadi2020},
-or on an external scalar proxy such as stock return \citep{Baydas2024b}. Simulation and
-experimental comparisons of methods \citep{Zanakis1998,IshizakaSiraj2018}, including one for
-equity portfolio selection \citep{Patari2018}, likewise compare methods with one another rather
+or on an external scalar proxy such as stock return \citep{Baydas2024b,Patari2018}. Simulation
+comparisons of methods \citep{Zanakis1998} compare them with one another, and experiments
+compare them with decision makers' own choices \citep{IshizakaSiraj2018}, rather
 than with an exact frontier. Method-selection frameworks
 and reviews catalogue methods and weighting schemes
 \citep{Cinelli2020,Watrobski2019,Ayan2023,Sahoo2023}, and sensitivity
@@ -763,11 +769,11 @@ Experiment & Objective & Status & Section \\
 Main factorial & Aggregation $\times$ normalisation $\times$ assembly on Fogo ($\Aspace'$, $\kappa=200$, $\ndraws$ draws), plus nominal and stochastic parametric VIKOR and PROMETHEE~II & \Prereg{} (TOST); wider and parametric checks descriptive & \S\ref{sec:factorial} \\
 E1 & Isolate within-group ($\mathrm{TV}_W$) vs between-group ($\mathrm{TV}_B$) distortion relative to min--max and vector & \Prereg{} & \S\ref{sec:e1} \\
 F8 & Cross-model alignment between $\mathcal{F}(\mathrm{mm})$/$\mathcal{F}(\mathrm{vec})$ and scoring normalisation ($\kappa=200$) & Post hoc exploratory & \S\ref{sec:alignment} \\
-R-$*$ & Reference-set ($\Aspace$ vs $\Aspace'$) and aspect-encoding cells (R-M, R-V, R-V$^*$, R-asp) & Post hoc diagnostic & \S\ref{sec:coding} \\
+R-$*$ & Reference-set ($\Aspace$ vs $\Aspace'$) and aspect-encoding cells (R-M, R-V, R-V$^*$, R-asp; reference-set design in Suppl.~\S\ref{sec:prespec_e4}) & Post hoc diagnostic & \S\ref{sec:coding} \\
 E6 & Synthetic test of $\mathrm{TV}_W$ monotonicity and P4 across $\EsixNinst$ instances ($\EsixNfam$ families) & Post hoc (committed after first results; Suppl.) & \S\ref{sec:e6main} \\
 E7 & Sensitivity sweep of factorial contrasts over weight concentration~$\kappa$ & Post hoc exploratory & \S\ref{sec:kappa} \\
 E8 & High-cardinality extension ($k\in\{5,10\}$) via clique 0--1 ILP, Benson efficiency, and minimax-gap MILPs ($\kappa=200$) & Exploratory extension; plan committed prior to run & \S\ref{sec:e8} / Suppl. \\
-E9 & Robustness of the greedy contrast: precision, nominal weights, site resampling, referee frontiers & Post hoc diagnostic & \S\ref{sec:robust} \\
+E9 & Robustness of the greedy contrast: precision, nominal weights, site resampling, permeability removal, referee frontiers & Post hoc diagnostic & \S\ref{sec:robust} \\
 Conv.~B & Pre-normalisation cost orientation diagnostic on Fogo, S-T, and S-N ($\kappa=200$) & Post hoc exploratory & \S\ref{sec:alignment} \\
 Ideal/Nadir & Sensitivity of $Q_3$ and $R$ to Pareto-frontier range $\mathcal{F}(w)$ at $k=3$ ($\kappa=200$) & Post hoc sensitivity & Suppl.\ \S\ref{sec:ideal-nadir} \\
 E5 & Synthetic regression of greedy shortfall across $405$ instances & Post hoc (declared deviations; Suppl.) & Suppl.\ \S\ref{sec:e5} \\
@@ -776,7 +782,7 @@ Santiago & Internal replication (16 labels: 3 deterministic labels for 2 unique 
 \end{tabular}
 \end{table*}
 
-Table~\ref{tab:experiments} thus pairs pre-specified hypothesis tests (main factorial TOST, E1, and Santiago) with post hoc diagnostics mapping boundary mechanisms (F8, Convention~B, E5--E8, and ideal--nadir range scaling).
+Table~\ref{tab:experiments} thus pairs pre-specified hypothesis tests (main factorial TOST, E1, and Santiago) with post hoc diagnostics mapping boundary mechanisms (F8, Convention~B, E5--E9, and ideal--nadir range scaling).
 
 
 
@@ -1168,7 +1174,7 @@ non-additive aggregation ($\topsisexp=2$), and reference-set/coding shifts
 \section{Results}
 \label{sec:results}
 
-Results move from the base portfolios under nominal weights (Section~\ref{sec:base}) through the factorial contrasts (Section~\ref{sec:factorial}) and the alignment and coding diagnostics (Sections~\ref{sec:alignment} and~\ref{sec:coding}) to the within-group intervention and synthetic tests (Section~\ref{sec:e1}) and the dispersion and cardinality sweeps (Section~\ref{sec:kappa}).
+Results move from the base portfolios under nominal weights (Section~\ref{sec:base}) through the factorial contrasts (Section~\ref{sec:factorial}) and the alignment and coding diagnostics (Sections~\ref{sec:alignment} and~\ref{sec:coding}) to the within-group intervention and synthetic tests (Section~\ref{sec:e1}), the dispersion and cardinality sweeps (Section~\ref{sec:kappa}), and post hoc diagnostics of the Fogo contrasts (Section~\ref{sec:robust}).
 
 \subsection{Base portfolios under nominal weights}
 \label{sec:base}
@@ -1840,16 +1846,16 @@ Referee frontier & min--max values & \RIIIXfiveKtwohundredMmMean{} (SE \RIIIXfiv
 \section{Discussion}
 \label{sec:discussion}
 
-The discussion separates the two channels of efficiency loss, places the findings against the normalisation literature (Section~\ref{sec:normliterature}), draws operational safeguards (Section~\ref{sec:practice}), delimits what generalises beyond Fogo (Section~\ref{sec:generalises}), and closes with the limitations (Section~\ref{sec:limitations}).
+The discussion separates the two channels of frontier loss, places the findings against the normalisation literature (Section~\ref{sec:normliterature}), draws operational safeguards (Section~\ref{sec:practice}), delimits what generalises beyond Fogo (Section~\ref{sec:generalises}), and closes with the limitations (Section~\ref{sec:limitations}).
 
 \subsection{Implicit re-weighting vs.\ coding mismatch}
 
-Normalisation degrades portfolio efficiency through two distinct channels.
+Normalisation reduces attainment of the min--max frontier through two distinct channels.
 First, \emph{implicit re-weighting}~\eqref{eq:weff} alters effective weights
 to $w^{\mathrm{eff}}\neq w$ via unequal column amplitudes (monotone in
 $\mathrm{TV}$ on Fogo, Table~\ref{tab:tvorder}), separating into a zero-$Q_2$
 relocation along the frontier from $\mathrm{TV}_B$ ($\RegretEoneB$~pp regret)
-and an efficiency loss from $\mathrm{TV}_W$ ($\EoneWloss$~pp under optimal
+and a frontier loss from $\mathrm{TV}_W$ ($\EoneWloss$~pp under optimal
 assembly at $\kappa=200$, invisible in standard reports).
 
 Second, a non-monotone \emph{score--evaluator coding mismatch} falls outside
