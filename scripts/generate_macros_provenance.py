@@ -44,6 +44,8 @@ MACRO_FILES = [
     ROOT / "macros" / "macros_milp.tex",
     ROOT / "macros" / "macros_vikor_prom.tex",
     ROOT / "macros" / "macros_ideal_nadir.tex",
+    ROOT / "macros" / "macros_r3.tex",
+    ROOT / "macros" / "macros_r3_tables.tex",
     ROOT / "results" / "regret" / "regret_macros.tex",
     ROOT / "results" / "santiago" / "macros_santiago.tex",
     ROOT / "results" / "santiago" / "macros_descriptive.tex",

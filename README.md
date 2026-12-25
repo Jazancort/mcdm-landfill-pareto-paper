@@ -3,7 +3,7 @@
   <p align="center">
     Source code, data, and manuscript for<br>
     <strong>Normalisation as implicit re-weighting in multi-criteria portfolio selection:<br>
-    closed form and efficiency cost against an exact Pareto frontier</strong><br>
+    closed form and cost against an exact Pareto frontier</strong><br>
     <em>Omega: The International Journal of Management Science</em><br>
     <em>(submitted)</em>
   </p>
@@ -194,7 +194,7 @@ Documents in `corpus/PRESPEC*.md` were committed with local Git timestamps prior
 @article{AzancortNeto2026omega,
   author  = {Azancort Neto, Julio L.},
   title   = {Normalisation as implicit re-weighting in multi-criteria portfolio
-             selection: closed form and efficiency cost against an exact Pareto frontier},
+             selection: closed form and cost against an exact Pareto frontier},
   journal = {Omega},
   year    = {2026},
   doi     = {10.5281/zenodo.23676428},

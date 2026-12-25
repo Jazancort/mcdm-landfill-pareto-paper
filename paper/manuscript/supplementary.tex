@@ -1866,3 +1866,35 @@ symmetric $G_1\cup G_2$ pre-normalisation complementation on S-T (mirroring Fogo
 Table~\ref{tab:orient_conv}), SAW/vec attains $\SantSTConvBGoneGtwoSawVecGrd\%$/$\SantSTConvBGoneGtwoSawVecOpt\%$
 ($\mathrm{TV}=\SantSTConvBGoneGtwoTV$, $\mathrm{TV}_B=\SantSTConvBGoneGtwoTVB$, $\mathrm{TV}_W=\SantSTConvBGoneGtwoTVW$; TOPSIS/vec
 $\SantSTConvBGoneGtwoTopVecGrd\%$/$\SantSTConvBGoneGtwoTopVecOpt\%$).
+
+
+\subsection{Robustness checks (E9)}
+\label{sec:e9}
+Experiment~E9 reruns the Fogo factorial ($k=3$, $d_{\min}=\dmin$~km, Convention~A) under four post hoc variations.
+Table~\ref{tab:precision} reports the greedy and assembly contrasts with $\RIIIDrawsKtwohundred$ draws at $\kappa=200$
+and $\RIIIDrawsKfifty$ at $\kappa=50$ and $\kappa=1000$, with standard errors across draws; the three seeds at $\kappa=200$ differ by at
+most $\RIIICsixSeedMax-\RIIICsixSeedMin$~pp for the greedy contrast. Table~\ref{tab:weights_sites} summarises the
+$\RIIIXtwoN$ nominal weight vectors and the $\RIIIXfourReps$ site subsamples of $\RIIIXfourSub$ sites. Table~\ref{tab:referee} gives
+$Q_2$ per cell against the frontier of each referee normaliser.
+
+\begin{table*}[!t]
+\caption{Contrasts in pp (SE in parentheses) with large Monte Carlo samples; seeds pooled.}
+\label{tab:precision}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\input{results/r3/tab_precision}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Contrasts across $\RIIIXtwoN$ nominal weight vectors ($\kappa=200$) and $\RIIIXfourReps$ site subsamples.}
+\label{tab:weights_sites}
+\centering\small
+\input{results/r3/tab_weights_sites}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{$Q_2$ (\%, SE in parentheses) of the eight cells against the Pareto frontier built with each referee
+normaliser ($\kappa=200$, $\RIIIXfiveDraws$ draws).}
+\label{tab:referee}
+\centering\small
+\input{results/r3/tab_referee}
+\end{table*}
