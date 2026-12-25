@@ -149,9 +149,9 @@ aggregation rules, greedy assembly under min--max normalisation attains
 $\NormSigMin$ to $\NormSigMax$ percentage points (pp) more of the min--max
 frontier than under vector normalisation wherever detectable, at Dirichlet
 concentration $\kappa\le400$; at $\kappa=1000$ SAW reverses. The advantage is
-positive for $\RIIIXtwoCsixFracPos\%$ of $\RIIIXtwoN$ nominal weight vectors and
+positive for $\RIIIXtwoCsixFracPos\%$ of \RIIIXtwoN nominal weight vectors and
 $\RIIIXfourCsixFracPos\%$ of site subsamples, but its size varies widely across
-subsamples (SD $\RIIIXfourCsixSD$~pp) and it vanishes against frontiers built
+subsamples (SD \RIIIXfourCsixSD~pp) and it vanishes against frontiers built
 with vector or $z$-score values, so it measures fidelity to the elicited min--max
 value model. An amplitude intervention, with three pre-specified predictions (the
 theorem check held, one was not confirmed, one was falsified), isolates
@@ -1372,7 +1372,7 @@ $\eqmargin=2.5$~pp).
 The pooled SAW--TOPSIS contrast is $\AggContrast$~pp at $\kappa=200$ ($95\%$ CI
 $[\AggLo,\,\AggHi]$; TOST $p=\TOSTp$ within $\eqmargin=2.5$~pp) and
 $\AggContrastKfifty$~pp at $\kappa=50$ (CI $[+\AggLoKfifty,\,+\AggHiKfifty]$); a rerun with \RIIIDrawsKtwohundred{} draws
-places it at $\RIIIAggKtwohundredMean$~pp (Section~\ref{sec:robust}). It
+places it at \RIIIAggKtwohundredMean~pp (Section~\ref{sec:robust}). It
 masks a strong interaction: the contrast spans $\AggStratumMMgrd$~pp
 ($[\AggMMgrdCIlo,\,\AggMMgrdCIhi]$) under min--max$\times$greedy and
 $+\AggStratumVecopt$~pp ($[\AggVecoptCIlo,\,\AggVecoptCIhi]$) under
@@ -1765,29 +1765,29 @@ normalisation contrast of Table~\ref{tab:contrasts} depends on the Monte Carlo s
 vector, the site set, or the frontier that defines $Q_2$ (Table~\ref{tab:robust}).
 
 A rerun of the factorial with \RIIIDrawsKtwohundred{} draws at $\kappa=200$ (\RIIISeedsKtwohundred{} seeds)
-gives a pooled greedy contrast of $\RIIICsixKtwohundredMean$~pp (SE $\RIIICsixKtwohundredSE$~pp; seeds
-$\RIIICsixSeedMin$ to $\RIIICsixSeedMax$~pp), within sampling error of the 500-draw estimate. The SAW--TOPSIS
-contrast is $\RIIIAggKtwohundredMean$~pp (SE $\RIIIAggKtwohundredSE$~pp), so the $\AggContrast$~pp reported
+gives a pooled greedy contrast of \RIIICsixKtwohundredMean~pp (SE \RIIICsixKtwohundredSE~pp; seeds
+\RIIICsixSeedMin to \RIIICsixSeedMax~pp), within sampling error of the 500-draw estimate. The SAW--TOPSIS
+contrast is \RIIIAggKtwohundredMean~pp (SE \RIIIAggKtwohundredSE~pp), so the $\AggContrast$~pp reported
 above reflects Monte Carlo noise; equivalence holds within $2.5$~pp, but not within one percentage point. At $\kappa=1000$ the greedy contrast is
-$\RIIICsixKthousandMean$~pp (SE $\RIIICsixKthousandSE$~pp), significantly negative where the
+\RIIICsixKthousandMean~pp (SE \RIIICsixKthousandSE~pp), significantly negative where the
 500-draw interval included zero.
 
-Replacing the AHP vector by $\RIIIXtwoN$ nominal vectors (AHP, equal, rank-order centroid, rank-sum, and
-symmetric Dirichlet draws; $\RIIIXtwoDraws$ draws each at $\kappa=200$) leaves the greedy contrast positive for
+Replacing the AHP vector by \RIIIXtwoN nominal vectors (AHP, equal, rank-order centroid, rank-sum, and
+symmetric Dirichlet draws; \RIIIXtwoDraws draws each at $\kappa=200$) leaves the greedy contrast positive for
 $\RIIIXtwoCsixFracPos\%$ of vectors, significantly so for $\RIIIXtwoCsixFracSigPos\%$ and significantly negative for
-$\RIIIXtwoCsixFracSigNeg\%$ (median $\RIIIXtwoCsixMedian$~pp; 5th to 95th percentile $\RIIIXtwoCsixQlo$ to
-$\RIIIXtwoCsixQhi$~pp). Its rank correlation with $\mathrm{TV}$ across vectors is $\RIIIXtwoSpearmanTV$, so
+$\RIIIXtwoCsixFracSigNeg\%$ (median \RIIIXtwoCsixMedian~pp; 5th to 95th percentile \RIIIXtwoCsixQlo to
+\RIIIXtwoCsixQhi~pp). Its rank correlation with $\mathrm{TV}$ across vectors is \RIIIXtwoSpearmanTV, so
 $\mathrm{TV}$ does not predict the size of the effect.
 
-Resampling $\RIIIXfourSub$ of the $\Nvia$ sites $\RIIIXfourReps$ times, with a new frontier each time, gives a
-mean contrast of $\RIIIXfourCsixMean$~pp with standard deviation $\RIIIXfourCsixSD$~pp (central $95\%$ interval
-$\RIIIXfourCsixQlo$ to $\RIIIXfourCsixQhi$~pp), positive in $\RIIIXfourCsixFracPos\%$ of subsamples. Variation across
+Resampling \RIIIXfourSub of the $\Nvia$ sites \RIIIXfourReps times, with a new frontier each time, gives a
+mean contrast of \RIIIXfourCsixMean~pp with standard deviation \RIIIXfourCsixSD~pp (central $95\%$ interval
+\RIIIXfourCsixQlo to \RIIIXfourCsixQhi~pp), positive in $\RIIIXfourCsixFracPos\%$ of subsamples. Variation across
 site sets is nearly two orders of magnitude above the Monte Carlo standard error, so every interval above is conditional on the site set.
 
 The contrast is also relative to the frontier that defines $Q_2$. Evaluating the same selections against
-frontiers built with other normalisers at $\kappa=200$ ($\RIIIXfiveDraws$ draws), the greedy contrast is
-$\RIIIXfiveKtwohundredMmMean$~pp for min--max, $\RIIIXfiveKtwohundredRankMean$~pp for rank,
-$\RIIIXfiveKtwohundredVecMean$~pp for vector, and $\RIIIXfiveKtwohundredZMean$~pp for $z$-score values
+frontiers built with other normalisers at $\kappa=200$ (\RIIIXfiveDraws draws), the greedy contrast is
+\RIIIXfiveKtwohundredMmMean~pp for min--max, \RIIIXfiveKtwohundredRankMean~pp for rank,
+\RIIIXfiveKtwohundredVecMean~pp for vector, and \RIIIXfiveKtwohundredZMean~pp for $z$-score values
 (Supplementary Table~\ref{tab:referee}). The advantage of min--max therefore holds against the elicited value model and, more weakly, against rank
 values, and disappears against vector and $z$-score frontiers, where every cell attains at least
 $\RIIIXfiveVecZMinQ\%$ of $Q_2$.
@@ -1801,14 +1801,14 @@ $\kappa=200$ unless stated. Estimates are means; brackets give the standard erro
 \toprule
 \textbf{Check} & \textbf{Design} & \textbf{Contrast (pp)} \\
 \midrule
-Monte Carlo precision & $\RIIIDrawsKtwohundred$ draws, $\RIIISeedsKtwohundred$ seeds & $\RIIICsixKtwohundredMean$ (SE $\RIIICsixKtwohundredSE$) \\
- & $\RIIIDrawsKthousand$ draws, $\kappa=1000$ & $\RIIICsixKthousandMean$ (SE $\RIIICsixKthousandSE$) \\
-Nominal weights & $\RIIIXtwoN$ vectors, $\RIIIXtwoDraws$ draws each & median $\RIIIXtwoCsixMedian$ ($\RIIIXtwoCsixFracPos\%$ positive) \\
-Site resampling & $\RIIIXfourReps$ subsamples of $\RIIIXfourSub$ sites & $\RIIIXfourCsixMean$ (SD $\RIIIXfourCsixSD$) \\
-Referee frontier & min--max values & $\RIIIXfiveKtwohundredMmMean$ (SE $\RIIIXfiveKtwohundredMmSE$) \\
- & rank values & $\RIIIXfiveKtwohundredRankMean$ (SE $\RIIIXfiveKtwohundredRankSE$) \\
- & vector values & $\RIIIXfiveKtwohundredVecMean$ (SE $\RIIIXfiveKtwohundredVecSE$) \\
- & $z$-score values & $\RIIIXfiveKtwohundredZMean$ (SE $\RIIIXfiveKtwohundredZSE$) \\
+Monte Carlo precision & \RIIIDrawsKtwohundred draws, \RIIISeedsKtwohundred seeds & \RIIICsixKtwohundredMean (SE \RIIICsixKtwohundredSE) \\
+ & \RIIIDrawsKthousand draws, $\kappa=1000$ & \RIIICsixKthousandMean (SE \RIIICsixKthousandSE) \\
+Nominal weights & \RIIIXtwoN vectors, \RIIIXtwoDraws draws each & median \RIIIXtwoCsixMedian ($\RIIIXtwoCsixFracPos\%$ positive) \\
+Site resampling & \RIIIXfourReps subsamples of \RIIIXfourSub sites & \RIIIXfourCsixMean (SD \RIIIXfourCsixSD) \\
+Referee frontier & min--max values & \RIIIXfiveKtwohundredMmMean (SE \RIIIXfiveKtwohundredMmSE) \\
+ & rank values & \RIIIXfiveKtwohundredRankMean (SE \RIIIXfiveKtwohundredRankSE) \\
+ & vector values & \RIIIXfiveKtwohundredVecMean (SE \RIIIXfiveKtwohundredVecSE) \\
+ & $z$-score values & \RIIIXfiveKtwohundredZMean (SE \RIIIXfiveKtwohundredZSE) \\
 \bottomrule
 \end{tabular*}
 \end{table*}
