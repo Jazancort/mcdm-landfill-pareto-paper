@@ -1,5 +1,13 @@
 % macros.tex — manually maintained macros NOT covered by auto-generated files.
 %
+% Terminology macros (Ronda 8, commit 0b: "pre-specified" replaces "pre-registered")
+% See §8.1 for rationale: repository created 2 days before Stage 4 runs;
+% git timestamps are author-set; documents are called "pre-specified" not "pre-registered".
+\newcommand{\prereg}{pre-specified}
+\newcommand{\Prereg}{Pre-specified}
+\newcommand{\preregdoc}{pre-specification}
+\newcommand{\Preregdoc}{Pre-specification}
+%
 % Auto-generated macro files (DO NOT edit by hand):
 %   macros_amplitudes.tex  <- generate_macros_amplitudes.py  (TV*, rho*, slopeOpt, PermInflation)
 %   macros_e6.tex          <- generate_macros_e6.py           (Esix* macros)
@@ -12,47 +20,48 @@
 % For orphan macros (no computable source), see comment above each entry.
 
 % ── Contrastes principais (mc_unified.py, seed=42, B=10000, N=500) ────────────
-\newcommand{\NormMainEffect}{34.6}       % C1 all4 (34.55 rounds to 34.6)
 \newcommand{\NormGreedyContrast}{25.4}   % C6 greedy-only
 \newcommand{\AsmMain}{-1.1}              % C2 all4 (-1.05 rounds to -1.1)
+\newcommand{\AsmMMSAWContrast}{14.0}     % QtwommOptimal - QtwommGreedy = 100.0 - 86.0
 \newcommand{\AsmMM}{8.1}                 % C4 within mm
 
 % Kappa=200 informative cells defined in macros_structural.tex — not duplicating here
 
-% ── Contrastes κ=50 (robustez; bootstrap emparelhado, B=2000, seed=43) ────────
-% Source: results/bootstrap_k50_k200.csv (2026-10-28)
+% ── Contrastes κ=50 (robustez; e7_contrasts.csv, B=2000, seed=150) ────────────
+% Source: results/e7/e7_contrasts.csv (reconciled with E7 Holm seed=150, B=2000)
 \newcommand{\NormGreedyContrastKfifty}{29.2}     % Norm greedy κ=50
 \newcommand{\NormGreedyContrastKfiftyLo}{25.7}
-\newcommand{\NormGreedyContrastKfiftyHi}{33.0}
-\newcommand{\NormInfoEffectKfifty}{33.2}          % Norm informative κ=50
+\newcommand{\NormGreedyContrastKfiftyHi}{32.8}
+\newcommand{\NormInfoEffectKfifty}{33.2}          % Norm informative κ=50 (bootstrap_k50_k200.csv seed=43)
 \newcommand{\NormInfoEffectKfiftyLo}{29.4}
 \newcommand{\NormInfoEffectKfiftyHi}{36.7}
-\newcommand{\AggContrastKfifty}{+20.4}            % Agg pooled κ=50 (SAW-TOPSIS, SIG, 3 informative cells†) [verified 2026-10-30 B=2000 seed=43]
+\newcommand{\AggContrastKfifty}{+20.4}            % Agg pooled κ=50 (SAW-TOPSIS, SIG, 3 informative cells†)
 \newcommand{\AggLoKfifty}{17.7}
-\newcommand{\AggHiKfifty}{23.2}  % E7 official run
+\newcommand{\AggHiKfifty}{23.2}
 \newcommand{\AsmMMtopsisKfifty}{2.4}              % Asm mm TOPSIS κ=50 (n.s.)
 \newcommand{\AsmMMtopsisKfiftyLo}{-0.4}
-\newcommand{\AsmMMtopsisKfiftyHi}{5.2}
-\newcommand{\AsmVecKfifty}{0.7}                   % Asm vec mean κ=50 (n.s.)
+\newcommand{\AsmMMtopsisKfiftyHi}{5.0}
+\newcommand{\AsmVecKfifty}{0.7}                   % Asm vec mean κ=50 (n.s., bootstrap_k50_k200.csv)
 \newcommand{\AsmVecKfiftyLo}{-1.5}
 \newcommand{\AsmVecKfiftyHi}{3.0}
-\newcommand{\InteractionTOPSISKfifty}{3.4}        % Interaction TOPSIS κ=50 (n.s.)
+\newcommand{\InteractionTOPSISKfifty}{3.4}        % Interaction TOPSIS κ=50 (n.s., bootstrap_k50_k200.csv)
 \newcommand{\InteractionTOPSISKfiftyLo}{-0.4}
 \newcommand{\InteractionTOPSISKfiftyHi}{7.4}
 \newcommand{\AggContrast}{-0.4}
-\newcommand{\AggLo}{-2.2}  % E7 official run
+\newcommand{\AggLo}{-2.1}  % mc_unified.py (seed=42, B=10000: [-2.13, +1.33])
 \newcommand{\AggHi}{+1.3}
 \newcommand{\TOSTp}{0.010}               % TOST p, delta=2.5pp, 3-cell
 
-% Assembly por sub-celula
+% Assembly por sub-celula (mc_unified.py, seed=42, B=10000)
+% Magnitudes positive here because main.tex writes $-\AsmVecSAW$~pp $[-\AsmVecSAWLo,\,-\AsmVecSAWHi]$
 \newcommand{\AsmMMtopsis}{2.2}
 \newcommand{\AsmMMtopsisLo}{0.2}
 \newcommand{\AsmMMtopsisHi}{4.2}
 \newcommand{\AsmVecSAW}{9.4}
-\newcommand{\AsmVecSAWLo}{12.4}          % magnitude; sinal negativo no texto
+\newcommand{\AsmVecSAWLo}{12.4}          % magnitude; minus applied in main.tex prose [-12.4, -6.4]
 \newcommand{\AsmVecSAWHi}{6.4}
 \newcommand{\AsmVecTOPSIS}{11.0}
-\newcommand{\AsmVecTOPSISLo}{14.2}
+\newcommand{\AsmVecTOPSISLo}{14.2}       % magnitude; minus applied in main.tex prose [-14.2, -7.8]
 \newcommand{\AsmVecTOPSISHi}{7.8}
 \newcommand{\AsmVec}{10.2}               % media SAW/vec e TOP/vec (magnitude)
 \newcommand{\AsmVecLo}{13.6}             % CI media (de all_contrasts.py C5)
@@ -99,10 +108,6 @@
 % That result was an artefact of inconsistent aspect coding in build_score_473.
 % Audit: DEV-E4-007 (corpus/PRESPEC_E4.md). These macros are now prohibited
 % in check_consistency.py (see rule: forbidden_macros_e4).
-%\newcommand{\MechOnePredAdmiss}{14.7}
-%\newcommand{\MechOneShare}{18}
-%\newcommand{\MismatchRatioHi}{5.4}
-%\newcommand{\MismatchRatioLo}{0.34}
 
 % ── Marco A: tab:tvorder values ─────────────────────────────────────────
 \newcommand{\QtwommGreedy}{86.0}
@@ -152,53 +157,42 @@
 % \TVvecNumerical is PROHIBITED (check_consistency): same as \TVvec now.
 
 % ── LossTabTVorder (used in supplementary) ──────────────────────────────
-\newcommand{\LossTabTVorder}{19.8}       % mm_greedy - vec_greedy = 86.0 - 66.2
 
 % ── SAWgreedyContrast (used in supplementary) ───────────────────────────
-\newcommand{\SAWgreedyContrast}{19.8}    % 86.0 - 66.2
 
 % ── §8.6: WP3 five-level regression (moved to supplementary) ────────────
 \newcommand{\slopeFive}{93.0}
-\newcommand{\SEfive}{6.8}
-\newcommand{\dffive}{3}
-\newcommand{\SxxPctVecFive}{73}
-\newcommand{\RsqDropFrom}{0.984}
-\newcommand{\RsqDropTo}{0.397}
 \newcommand{\slopeDropSum}{30.9}
-\newcommand{\pDropSum}{0.18}
 
 
-% ── Marco B: E4 preparation values (from tvw_e4.py, commit d4e970b) ─────
+% ── E1-B post hoc diagnostics (run_e1_v3.py post hoc analysis) ─────────────
+% Source: post hoc analysis of E1-B draws; not in log file.
+% These values appear in Sec. 7.7 (E1 section) as post hoc observations.
+\newcommand{\EoneBGrdOptCoincide}{62.8}  % % of draws where E1-B greedy==optimal
+\newcommand{\EoneBGrdFonePercentile}{0.8}  % median greedy portfolio F1 percentile
+
+% ── E5 slope (run_e5_grid.py, Limitations section) ───────────────────────────
+% Source: E5 grid regression; reported in Limitations as exploratory.
+\newcommand{\EfiveSlope}{-1.3}           % slope of Q2_grd on TV_W (pp per 0.1 TV_W)
+\newcommand{\EfiveSlopeCIlo}{-5.1}       % 95% CI lower
+\newcommand{\EfiveSlopeCIhi}{2.4}        % 95% CI upper
+
+
 % [MOVED to macros_amplitudes.tex] IntraGperm
-\newcommand{\TVWrw}{0.082}       % TV_W for E4 R-W cell (0.0815 rounded to 3 s.f.)
 
 % ── Marco B/E2: TV_W for directional patterns (computed 2026-10-01) ─────
-\newcommand{\TVWrj}{0.082}       % TV_W(r_j pattern = R-W): 0.0815 rounded
-\newcommand{\TVWinvrj}{0.085}    % TV_W(1/r_j pattern = R-V'): 0.0852 rounded
 % Cost of r_j pattern: 0 pp (R-V* opt = 100%); cost of 1/r_j: 11.6 pp (R-V' opt = 88.4%)
 \newcommand{\RVstarOptimal}{100.0}   % R-V* kappa=200 optimal (consistent coding)
 \newcommand{\RVstarGreedy}{97.8}     % R-V* kappa=200 greedy  (consistent coding)
 \newcommand{\RVoptimal}{6.2}         % R-V  kappa=200 optimal (continuous aspect, 473-base) [corrected 2026-10-28]
 \newcommand{\RVgreedy}{6.4}          % R-V  kappa=200 greedy  (continuous aspect, 473-base) [corrected 2026-10-28]
-\newcommand{\RVprimeOptimal}{88.4}   % R-V' kappa=200 optimal (1/r_j pattern vs A')
 \newcommand{\RefSetGreedyGain}{11.8} % R1-2: greedy improvement with consistent coding (pp)
 
 % ── Marco B/E3: aspect non-monotonicity (recomputed 2026-10-26 with correct geographic formula)
 \newcommand{\AspSpearman}{-0.445}    % Spearman(normalised azimuth, leeward indicator)
-\newcommand{\AspSpearmanP}{0.000}    % p-value (strongly anti-correlated, p<0.001)
-\newcommand{\AspTopQuartile}{100}    % sites in top 25% continuous aspect
-\newcommand{\AspTopQuartileNonLee}{100} % of which indicator=0 (non-leeward), %
-\newcommand{\AspLeewardCount}{94}    % indicator=1 (leeward [90-180]) sites (invariant)
-\newcommand{\AspLeewardPct}{24.2}    % % of 389 viable sites that are leeward
 
 % ── F1: SAW-TOPSIS contrast by stratum (aggregation_strata.py, 2026-10-02) ──
-\newcommand{\AggContrastPooled}{-0.4}  % 3-cell pooled: -0.4 pp (excl Prop 1 cell)
-\newcommand{\AggContrastPooledLo}{-2.0} % 95% CI lower
-\newcommand{\AggContrastPooledHi}{1.2}  % 95% CI upper
 \newcommand{\AggStratumMMgrd}{-8.4}    % minmax/greedy: SAW-TOPSIS pp (SIG)
-\newcommand{\AggStratumMMgrdAbs}{8.4}  % |AggStratumMMgrd|; TOPSIS exceeds SAW by this in mm/grd
-\newcommand{\AggStratumVecgrd}{2.8}    % vector/greedy: SAW-TOPSIS pp (SIG)
-\newcommand{\AggStratumMMopt}{3.4}     % minmax/optimal: SAW-TOPSIS pp (SIG)
 \newcommand{\AggStratumVecopt}{4.4}    % vector/optimal: SAW-TOPSIS pp (SIG)
 
 % ── Fase D / R1 results (from results/r1/macros_r1.tex) ──────────────────────
@@ -245,6 +239,9 @@
 \newcommand{\QthreeTOPSISmmOptPct}{0.05}
 \newcommand{\QthreeTOPSISvecGrdPct}{1.14}
 \newcommand{\QthreeTOPSISvecOptPct}{1.11}
+% Derived: min/max Q3 in vector cells (for text: "between X% and Y%")
+\newcommand{\QthreeVecMin}{0.86}   % = QthreeSAWvecGrdPct (minimum across 4 vector cells)
+\newcommand{\QthreeVecMax}{1.14}   % = QthreeTOPSISvecGrdPct (maximum across 4 vector cells)
 
 % Conditional gap = Q3 / (1-Q2), mean shortfall when portfolio misses frontier (%)
 \newcommand{\CondGapSAWmmGrd}{1.29}
@@ -263,10 +260,6 @@
 % ── F1 per-cell aggregation contrasts (SAW-TOPSIS, aggregation_strata.csv) ───
 \newcommand{\AggMMgrdCIlo}{-11.6}
 \newcommand{\AggMMgrdCIhi}{-5.2}
-\newcommand{\AggVecgrdCIlo}{0.4}
-\newcommand{\AggVecgrdCIhi}{5.2}
-\newcommand{\AggMMoptCIlo}{1.8}
-\newcommand{\AggMMoptCIhi}{5.0}
 \newcommand{\AggVecoptCIlo}{2.0}
 \newcommand{\AggVecoptCIhi}{6.8}
 

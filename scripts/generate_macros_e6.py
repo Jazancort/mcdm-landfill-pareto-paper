@@ -126,7 +126,6 @@ def write_macros(S, sha, commit, target_tvw=None):
     lines.append("% ── Design ───────────────────────────────────────────────────────────")
     m("EsixNinst",    "120",           "total instances (4 families x 30 reps)")
     m("EsixNfam",     "4",             "number of marginal families")
-    m("EsixNdraws",   fmt_int(24000),  "total draws (120 inst x 200 draws)")
     m("EsixPiZinf",   "0.90",          "zero-inflation rate for zero_inflated family")
     lines.append("")
 
@@ -306,16 +305,37 @@ def main():
         print(f"  target_tvw: {target_tvw:.4f} (3dp: {round(target_tvw,3):.3f})")
     write_macros(S, sha, commit, target_tvw=target_tvw)
 
-    # Append Q2 loss macros derived from the principal run CSV
-    # (EsixLossZinfWinfF: Q2 loss for zero-inflated family at W_inf_F condition)
-    zinf_winf = df[(df["family"] == "zero_inflated") & (df["cell"] == "W_inf_F")]
-    assert len(zinf_winf) > 0, "No rows for family=zero_inflated, cell=W_inf_F"
-    loss_zinf = round(100 * (1 - zinf_winf["q2"].mean()), 1)
+    # Append Q2 loss and unconditional P2 macros derived from the principal run CSV
+    winf_losses = {}
+    for fam in FAMILIES:
+        sub_f = df[(df["family"] == fam) & (df["cell"] == "W_inf_F")]
+        assert len(sub_f) > 0, f"No rows for family={fam}, cell=W_inf_F"
+        winf_losses[fam] = 100.0 * (1.0 - float(sub_f["q2"].mean()))
+    loss_zinf = round(winf_losses["zero_inflated"], 1)
+    loss_logn = round(winf_losses["lognormal"], 1)
+    loss_beta = round(winf_losses["beta13"], 1)
+    loss_unif = round(winf_losses["uniform"], 1)
+    ratio_logn = round(winf_losses["zero_inflated"] / winf_losses["lognormal"], 1)
+    ratio_beta = round(winf_losses["zero_inflated"] / winf_losses["beta13"], 1)
+
     with open(OUT_TEX, "a", encoding="utf-8") as f:
         f.write("\n% E6 Q2 loss by family at \\EsixTargetTVW (condition W_inf_F, from principal CSV)\n")
-        f.write(f"% zero_inflated: q2_mean={zinf_winf['q2'].mean():.4f} => loss={loss_zinf} pp\n")
-        f.write(f"\\newcommand{{\\EsixLossZinfWinfF}}{{{loss_zinf}}}  % Q2 loss Zinf at W_inf_F (approx)\n")
-    print(f"  EsixLossZinfWinfF={loss_zinf} pp  (zinf/W_inf_F rows={len(zinf_winf)})")
+        f.write(f"% zero_inflated: loss={loss_zinf:.1f} pp; lognormal: {loss_logn:.1f} pp; "
+                f"uniform: {loss_unif:.1f} pp; beta13: {loss_beta:.1f} pp\n")
+        f.write(f"\\newcommand{{\\EsixLossZinfWinfF}}{{{loss_zinf:.1f}}}  % Q2 loss Zinf at W_inf_F\n")
+        f.write(f"\\newcommand{{\\EsixLossLognWinfF}}{{{loss_logn:.1f}}}  % Q2 loss Logn at W_inf_F\n")
+        f.write(f"\\newcommand{{\\EsixLossBetaWinfF}}{{{loss_beta:.1f}}}  % Q2 loss Beta at W_inf_F\n")
+        f.write(f"\\newcommand{{\\EsixLossUnifWinfF}}{{{loss_unif:.1f}}}  % Q2 loss Unif at W_inf_F\n")
+        f.write(f"\\newcommand{{\\EsixLossLognRatio}}{{{ratio_logn:.1f}}}  % Zinf/Logn W_inf_F loss ratio\n")
+        f.write(f"\\newcommand{{\\EsixLossBetaRatio}}{{{ratio_beta:.1f}}}  % Zinf/Beta W_inf_F loss ratio\n")
+        f.write("% Unconditional P2 Spearman r_s < 0 percentages across all 30 instances per family\n")
+        for fam in FAMILIES:
+            suf = FAM_SUFFIX[fam]
+            p2f = S[suf]["P2"]
+            pct = round(100.0 * float(p2f["LossyN"]) / float(N_REP))
+            f.write(f"\\newcommand{{\\EsixPtwoPreregPct{suf}}}{{{pct}}}  % unconditional P2 pct {suf}\n")
+        f.write(f"\\newcommand{{\\EsixPtwoDenomFam}}{{{N_REP}}}  % instances per family\n")
+    print(f"  EsixLossZinfWinfF={loss_zinf:.1f}, Logn={loss_logn:.1f}, Beta={loss_beta:.1f}, Unif={loss_unif:.1f}")
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     json.dump({"sha256": sha, "commit": commit,

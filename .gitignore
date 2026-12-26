@@ -19,9 +19,9 @@ Normalisation*.pdf
 *.bcf
 *.run.xml
 
-# Figures and scripts use PDFs — do NOT exclude
-# figures/**/*.pdf  <-- intentionally kept
-# scripts/**/*.pdf  <-- intentionally kept
+# Figures and scripts use PDFs -- do NOT exclude
+# figures/**/*.pdf
+# scripts/**/*.pdf
 
 # Temporary / diagnostic scripts and outputs
 scripts/results/*.csv
@@ -37,6 +37,7 @@ __pycache__/
 *.pyo
 .venv/
 .uv/
+.pytest_cache/
 
 # Root-level duplicate CSV files (canonical versions are in results/subdirs/)
 results/all_contrasts.csv
@@ -50,21 +51,29 @@ new_refs_draft.bib
 # Grid results: D_km.npy is reproducible from candidates.csv
 results/grid/**/*.npy
 
-notes/session-log.md
-notes/estado-atual.md
 .DS_Store
 Thumbs.db
 .vscode/
 *.swp
 
-# Stage 4 Monte Carlo outputs (large; committed manually after run is complete)
-results/santiago/mc_*_k*.npz     # per-κ checkpoint files (can be regenerated)
-results/santiago/mc_full_*.log   # tee log from launch command (not scientific data)
-results/santiago/timing_*.txt    # timing logs
-results/santiago/_stage4_run_meta.json  # run metadata (git hash + SHAs); not scientific data
-# Note: mc_ST_raw.csv, mc_SN_raw.csv, mc_*_e1.csv and macros_santiago.tex
-# are NOT gitignored — they must be committed after Stage 4 completes.
-
+# Stage 4 Monte Carlo checkpoint/metadata outputs (regenerable)
+results/santiago/mc_*_k*.npz
+results/santiago/mc_full_*.log
+results/santiago/timing_*.txt
+results/santiago/_stage4_run_meta.json
 
 data/santiago/*.pbf
 data/santiago/*.tif
+
+# Local OA paper library (~243 MB; excluded from submission package)
+corpus/artigos_base/
+
+build/
+
+# Archived drafts, diagnostics, notes, internal review plans, and assistant UI metadata
+archive/
+diagnostics/
+notes/
+run_eval_v2.sh
+.impeccable/
+corpus/RONDA*.md

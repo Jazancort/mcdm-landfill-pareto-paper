@@ -57,9 +57,9 @@ highlight = {
 norms_order = ["mm", "vec", "rank"]
 norms_label = ["Min\u2013max", "Vector", "Ranks"]
 x = [0, 1, 2]
-y_max = we["vec"]["perm"] * 1.08
+y_max = we["vec"]["perm"] * 1.14
 
-fig, ax = plt.subplots(figsize=(COL2 * 0.82, COL2 * 0.44))
+fig, ax = plt.subplots(figsize=(COL2 * 0.82, COL2 * 0.40))
 
 # Grey background lines
 for c in criteria:
@@ -75,16 +75,23 @@ for c, (color, label) in highlight.items():
             marker="o", markersize=6)
     vec_y  = we["vec"][c]
     rank_y = we["rank"][c]
-    ratio  = rank_y / (w_nom[c] * 100)
-    ax.text(2.06, rank_y, f"{label}  ({ratio:.2f}\u00d7)",
+    vec_ratio  = vec_y / (w_nom[c] * 100)
+    rank_ratio = rank_y / (w_nom[c] * 100)
+    ax.text(2.06, rank_y, f"{label}  ({rank_ratio:.2f}\u00d7)",
             fontsize=11, color=color, va="center")
+    vec_dy = 3.2 if c == "perm" else (2.7 if c == "urban" else -2.6)
+    ax.text(1.0, vec_y + vec_dy, f"{vec_ratio:.2f}\u00d7",
+            fontsize=10, fontweight="bold", color=color, ha="center", va="center",
+            bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.6))
 
-# Nominal dots at x=0
+# Nominal dots at x=0 (white halo for clean separation of perm vs urban)
 for c in criteria:
     color = highlight[c][0] if c in highlight else C_GRAY
     alpha = 1.0 if c in highlight else 0.30
+    sz = 36 if c in highlight else 18
+    ec = "white" if c in highlight else "none"
     ax.scatter([0], [w_nom[c] * 100], color=color, alpha=alpha,
-               s=18, zorder=4, linewidths=0)
+               s=sz, zorder=4, edgecolors=ec, linewidths=0.8)
 
 # Dashed reference at nominal level
 for c, (color, _) in highlight.items():
@@ -104,9 +111,9 @@ perm_line  = mlines.Line2D([], [], color=C_TREATMENT, lw=2.5, label="perm")
 urban_line = mlines.Line2D([], [], color=C_BASELINE,  lw=2.5, label="urban")
 asp_line   = mlines.Line2D([], [], color=C_GREEN,     lw=2.5, label="aspect")
 ax.legend(handles=[perm_line, urban_line, asp_line, grey_line],
-          loc="upper center", bbox_to_anchor=(0.5, -0.11),
+          loc="upper center", bbox_to_anchor=(0.5, -0.15),
           ncol=4, frameon=False)
 
 plt.tight_layout(pad=0.5)
-plt.subplots_adjust(bottom=0.16)
+plt.subplots_adjust(bottom=0.20)
 savefig(fig, "fig_F1_slope_weights")

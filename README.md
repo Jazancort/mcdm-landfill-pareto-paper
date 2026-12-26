@@ -2,10 +2,10 @@
   <h1 align="center">MCDM Landfill Pareto</h1>
   <p align="center">
     Source code, data, and manuscript for<br>
-    <strong>Normalisation as implicit re-weighting in MCDM portfolio selection:<br>
-    a factorial comparison on Fogo Island landfill siting</strong><br>
-    <em>Omega – The International Journal of Management Science</em><br>
-    <em>(under review)</em>
+    <strong>Normalisation as implicit re-weighting in multi-criteria portfolio selection:<br>
+    closed form and frontier loss under the elicited value model</strong><br>
+    <em>Omega: The International Journal of Management Science</em><br>
+    <em>(submitted)</em>
   </p>
 </p>
 
@@ -14,7 +14,7 @@
   <a href="https://numpy.org/"><img src="https://img.shields.io/badge/numpy-1.24+-013243?logo=numpy&logoColor=white" alt="numpy"></a>
   <a href="https://pandas.pydata.org/"><img src="https://img.shields.io/badge/pandas-2.0+-150458?logo=pandas&logoColor=white" alt="pandas"></a>
   <a href="https://scipy.org/"><img src="https://img.shields.io/badge/scipy-1.10+-8CAAE6?logo=scipy&logoColor=white" alt="scipy"></a>
-  <a href="https://creativecommons.org/licenses/by/4.0/"><img src="https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey" alt="License"></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-lightgrey" alt="License"></a>
   <a href="https://doi.org/10.5281/zenodo.23676428"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23676428.svg" alt="DOI"></a>
 </p>
 
@@ -22,24 +22,24 @@
 
 ## Overview
 
-This repository contains the full manuscript source and replication code for an article studying how the choice of normalisation method implicitly re-weights criteria in MCDM portfolio selection.
+This repository contains the manuscript source, supplementary material, pre-specification documents, and replication pipeline for a study examining how score normalisation implicitly re-weights criteria in multi-criteria portfolio selection.
 
-**Central question:** how much Pareto efficiency does normalisation choice cost in multi-criteria portfolio siting, and why?
+**Central question:** How much Pareto efficiency does normalisation choice cost in multi-criteria portfolio siting, and why?
 
-We evaluate SAW and TOPSIS under min-max and vector normalisation across **1 944 653 feasible three-site portfolios** on Fogo Island, Cabo Verde. The Pareto frontier is computed exactly. Each cell's efficiency is measured as $Q_2$: the fraction of Monte Carlo draws in which the method's portfolio lies on the frontier.
+The study enumerates all **1,944,653 feasible three-site portfolios** ($d_{\min} = 10\,\mathrm{km}$) from **389 admissible candidate sites** on Fogo Island, Cabo Verde, computes the exact three-objective Pareto frontier, and evaluates a balanced $2^3$ factorial design (SAW vs. TOPSIS; min-max vs. vector normalisation; greedy top-down assembly vs. exact 0-1 integer linear programming over maximal cliques) across Dirichlet concentration $\kappa \in \{25, 50, 100, 200, 400, 1000\}$. The evaluation is extended with VIKOR and PROMETHEE II stochastic runs, high-cardinality MILP benchmarks ($k \in \{5, 10\}$, Experiment E8), post hoc diagnostics of the Fogo contrasts (Experiment E9), symmetric Convention B orientation diagnostics, and two internal replication branches on Santiago Island (S-T, $N = 601$; S-N, $N = 178$).
 
-**Main finding:** min-max normalisation recovers **+25.4 pp** more of the frontier than vector normalisation under greedy assembly. The difference is traced analytically to within-group amplitude distortion via the effective-weight identity $w_j^{\mathrm{eff}} \propto w_j A_j$.
+**Main finding:** Under Convention A against $\mathcal{F}_{\mathrm{mm}}$ on Fogo, pooled greedy min-max normalisation outperforms vector normalisation by **+25.4 pp** at $\kappa = 200$ (95% CI `[+21.2, +29.7]`) and across all detectable regimes ($\kappa \le 400$ and S-T). Analytically, under additive aggregation and fixed affine normalisation maps, effective weights satisfy $w_j^{\mathrm{eff}} \propto w_j A_j$, and exact portfolio assembly is Pareto-efficient on every $r$-separated instance if and only if column amplitudes are constant within each objective group (Theorem 1).
 
 ---
 
-## Key Results
+## Key Results ($\kappa = 200$, 500 draws, Fogo Island)
 
-### $Q_2$ by cell ($\kappa = 200$, 500 draws)
+### Frontier Attainment $Q_2$ (%) and Expected Shortfall $Q_3$ (%)
 
 | Aggregation | Normalisation | Assembly | $Q_2$ (%) | $Q_3$ (%) | Cond. gap (%) |
 |:-----------:|:-------------:|:--------:|----------:|----------:|--------------:|
 | SAW | min-max | greedy | 86.0 | 0.18 | 1.3 |
-| SAW | min-max | **optimal** | **100.0** | 0.00 | — |
+| SAW | min-max | **optimal** | **100.0** | 0.00 | ... |
 | SAW | vector | greedy | 66.2 | 0.86 | 2.5 |
 | SAW | vector | optimal | 56.8 | 0.87 | 2.0 |
 | TOPSIS | min-max | greedy | 94.4 | 0.09 | 1.6 |
@@ -47,35 +47,79 @@ We evaluate SAW and TOPSIS under min-max and vector normalisation across **1 944
 | TOPSIS | vector | greedy | 63.4 | 1.14 | 3.1 |
 | TOPSIS | vector | optimal | 52.4 | 1.11 | 2.3 |
 
-SAW/min-max/optimal = 100% holds by Proposition 1 for any instance.  
-$Q_3$ = expected gap as % of attainable range; conditional gap = $Q_3 / (1 - Q_2)$.
+SAW/min-max/optimal = 100.0% holds by Theorem 1 for any instance with group-constant amplitudes. $Q_3$ measures expected gap as a percentage of attainable range; conditional gap is $Q_3 / (1 - Q_2)$.
 
-### Main contrasts (all from a single run, `seed=42`, `B=10 000`)
+### Main Paired Bootstrap Contrasts (`seed=42`, $B = 10{,}000$)
 
 | Contrast | Effect (pp) | 95% CI |
 |:---------|------------:|:------:|
 | Normalisation, greedy | +25.4 | [+21.2, +29.7] |
 | Normalisation, informative cells | +31.7 | [+27.7, +35.7] |
-| Aggregation SAW − TOPSIS | −0.4 | [−2.1, +1.3] |
-| Assembly × normalisation (TOPSIS) | +13.2 | [+9.6, +17.0] |
-| Assembly, SAW/vector | −9.4 | [−12.4, −6.4] |
-| Assembly, TOPSIS/vector | −11.0 | [−14.2, −7.8] |
+| Aggregation SAW minus TOPSIS | -0.4 | [-2.1, +1.3] |
+| Assembly x normalisation (TOPSIS) | +13.2 | [+9.6, +17.0] |
+| Assembly, SAW/vector | -9.4 | [-12.4, -6.4] |
+| Assembly, TOPSIS/vector | -11.0 | [-14.2, -7.8] |
 
-Aggregation equivalence: TOST $p = 0.010$, $\delta = 2.5$ pp.
+TOST aggregation equivalence at $\kappa = 200$ ($\Delta = 2.5\,\mathrm{pp}$): $p = 0.010$ (raw exact value reported in `main.tex`).
 
 ---
 
 ## Reproduction Pipeline
 
-```mermaid
-graph LR
-    A["MCDM data\n(GIS, 389 sites)"] --> B["mc_unified.py\nseed=42, B=10000"]
-    B --> C["mc_unified_raw.csv\n4000 rows"]
-    C --> D["Bootstrap CIs\nTOST, Q3, gap"]
-    D --> E["mc_unified_macros.tex"]
-    E --> F["verify_macros_permanent.py\nALL CHECKS PASSED"]
-    F --> G["main.tex → main.pdf"]
+### Full Replication
+
+Execute the end-to-end build and verification pipeline (inputs, macros, PDF compilation, and 17 audit checks):
+
+```bash
+export MCDM_DATA_DIR=/path/to/mcdm_data   # Linux/macOS
+# $env:MCDM_DATA_DIR = "C:\path\to\mcdm_data"  # Windows
+make reproduce
 ```
+
+`make reproduce` executes four stages in order matching `Makefile`:
+1. `scripts/check_inputs.py`: verifies SHA-256 checksums of non-versioned Fogo GIS inputs.
+2. `scripts/make_santiago_macros.py`: regenerates Santiago LaTeX macro definitions from pre-computed results.
+3. `scripts/build_paper.py`: compiles `paper/manuscript/main.pdf` and `paper/manuscript/suppl_wrapper.pdf` with `pdflatex` and `bibtex`.
+4. `scripts/run_checks.py`: executes all 17 verification scripts, including `check_pdf_text.py` over the newly built PDFs.
+
+Useful targets:
+- `make figures`: regenerates all 6 publication figures and `fig_graphical_abstract.png`.
+- `make paper`: compiles both PDFs into `paper/manuscript/`.
+- `make check`: updates Santiago macros and runs `scripts/run_checks.py`.
+- `make clean`: removes `build/paper/`.
+
+#### Non-versioned Fogo GIS inputs (SHA-256)
+
+Three external spatial CSV files live outside the repository under `MCDM_DATA_DIR` (derived from [Azancort Neto 2026](https://zenodo.org/records/17704387)):
+
+| File | SHA-256 (first 16 hex) |
+|:-----|:-----------------------|
+| `results_cache/df_real_data_cached.csv` | `234f6e1c2697ea54` |
+| `.../exhaustive_search_pareto.csv` | `ae4efe96d02ee50c` |
+| `.../best_compromise_sites.csv` | `b736c0e46486abae` |
+
+Full paths and hashes are checked by `scripts/check_inputs.py`.
+
+#### Seeds and Replicates
+
+| Experiment | Script | `SEED` | Draws | Bootstrap `B` |
+|:-----------|:-------|-------:|------:|--------------:|
+| Fogo factorial (canonical) | `scripts/mc_unified.py` | 42 | 500 | 10,000 |
+| E7 kappa sweep ($\kappa \in [25, 1000]$) | `scripts/run_e7_kappa_sweep.py` | 100 | 500 | 2,000 |
+| E8 high-cardinality MILP ($k \in \{5, 10\}$) | `scripts/run_milp_benchmark.py` | 2026 | 50 | ... |
+| Santiago MC | `scripts/run_santiago_mc.py` | per spec | 500 | 2,000 |
+| Santiago prediction evaluation | `scripts/evaluate_santiago_predictions.py` | 20261104 | ... | 2,000 |
+| E9 precision and kappa sweep ($\kappa \in \{50, 100, 200, 500, 1000\}$) | `scripts/r3_run.py x1` | 42 to 45 (per-block `SeedSequence`) | 20,000 to 40,000 | ... |
+| E9 nominal weight vectors (100) | `scripts/r3_run.py x2` | 42 + vector index | 500 each | ... |
+| E9 site subsamples (200 x 250 sites) | `scripts/r3_run.py x4` | 42 + replicate | 500 each | ... |
+| E9 referee frontiers | `scripts/r3_run.py x5` | 42 | 2,000 per kappa | ... |
+| E9 permeability removed / shuffled | `scripts/r3_run.py x6 --variant noperm\|permrand` | 1 to 3 | 6,000 per variant | ... |
+| E9 objective grouping (P2, P3, P4) | `scripts/r3_partition.py P2\|P3\|P4` | 1 to 2 | 4,000 per grouping | ... |
+| E9 physical description | `scripts/r3_physical.py` | 2027 | 500 | ... |
+| E9 random-portfolio baseline | `scripts/r3_rand_base.py 7 100` | 7 | 100 x 100 portfolios | ... |
+
+E9 runs are CPU-only (NumPy/SciPy; about 0.5 s per draw) and resumable: each block is written to `outputs/r3/<exp>/` and skipped if present. Consolidated results are in `outputs/r3/consolidated/`; `scripts/r3_analyze.py` writes `outputs/r3/analysis/`, and `scripts/make_r3_macros.py` and `scripts/make_r3_tables.py` regenerate `macros/macros_r3*.tex` and `results/r3/*.tex`, the only source of E9 numbers in the manuscript.
+All configured seeds are checked automatically by `scripts/check_seeds.py`.
 
 ---
 
@@ -83,145 +127,73 @@ graph LR
 
 ### Requirements
 
-- Python 3.12 with [uv](https://docs.astral.sh/uv/): `pip install uv`
-- XeLaTeX (TeX Live 2023+ or MiKTeX)
-- MCDM data (set `MCDM_DATA_DIR`; see below)
+- Python 3.12+ managed with [uv](https://docs.astral.sh/uv/)
+- `pdflatex` and `bibtex` (TeX Live 2023+ or MiKTeX)
+- Playwright + Chromium (optional, only for regenerating `figures/fig_workflow.pdf/.png` via `scripts/capture_workflow.py`)
 
-### Clone and run
-
-```bash
-git clone https://github.com/Jazancort/mcdm-landfill-pareto.git
-cd mcdm-landfill-pareto
-```
-
-Set the data path (spatial dataset from [Azancort Neto 2026](https://zenodo.org/records/17704387)):
+### Clone and verify
 
 ```bash
-# Linux / macOS
-export MCDM_DATA_DIR=/path/to/mcdm_data
-
-# Windows
-$env:MCDM_DATA_DIR = "C:\path\to\mcdm_data"
+git clone https://github.com/Jazancort/mcdm-landfill-pareto-paper.git
+cd mcdm-landfill-pareto-paper
+uv sync
+uv run python -X utf8 scripts/run_checks.py
 ```
 
-Run the unified experiment (all results from one script, one seed):
+### Build manuscript locally or in Overleaf
 
-```bash
-uv run python scripts/mc_unified.py
-```
-
-Expected output:
-
-```
-Assertao frac_gap0>=Q2: PASSOU em todas as 8 celulas.
-TOST: mean=-0.40pp  90%CI=[-1.9,+1.1]  p=0.010
-CONCLUIDO.
-```
-
-Runtime: ~4 min on GPU, ~9 min on CPU.
-
-Verify all manuscript macros:
-
-```bash
-uv run python scripts/verify_macros_permanent.py
-```
-
-Expected: `ALL CHECKS PASSED`
-
----
-
-## Import into Overleaf
-
-1. On GitHub, click **Code → Download ZIP**
-2. In Overleaf: **New Project → Upload Project** → select the ZIP
-3. Set compiler to **XeLaTeX** and main file to `main.tex`
-4. Click **Recompile**
-
-All figure files (`figures/*.pdf`), class files (`cas-dc.cls`), and bibliography (`refs.bib`) are included in the repository.
-
----
-
-## What Gets Verified
-
-`verify_macros_permanent.py` recomputes every value from the raw data and asserts exact agreement (half-up rounding, 1 decimal place):
-
-| Macro | Value | Source |
-|:------|------:|:-------|
-| `NormMainEffect` | 34.6 pp | C1: mean(minmax − vector), 4 cells |
-| `NormGreedyContrast` | 25.4 pp | C6: greedy-only norm contrast |
-| `QtwommGreedy` | 86.0% | SAW/minmax/greedy cell mean |
-| `QtwommOptimal` | 100.0% | SAW/minmax/optimal (Prop. 1) |
-| `QtwovecGreedy` | 66.2% | SAW/vector/greedy cell mean |
-| `QtwovecOptimal` | 56.8% | SAW/vector/optimal cell mean |
-| `EoneWloss` | 35.8 pp | 100 − Q₂(E1-W/optimal) |
-| `EoneVloss` | 43.2 pp | 100 − Q₂(E1-V/optimal) |
-
----
-
-## Key Assertions (enforced at runtime)
-
-```python
-# In mc_unified.py and q3_perdraw.py:
-assert not (q2 == 1 and gap > 1e-9)        # efficient => gap = 0
-assert frac_gap0[cell] >= Q2[cell]           # per cell
-
-# In scoring.py:
-# TOPSIS orientation test: dominant alternative scores 1.0 under both norms
-```
+- **Local:** run `uv run python -X utf8 scripts/build_paper.py`. Outputs are written to `paper/manuscript/main.pdf` and `paper/manuscript/suppl_wrapper.pdf`.
+- **Overleaf:** upload the repository archive, set compiler to **pdfLaTeX**, and set main document to `paper/manuscript/main.tex`.
 
 ---
 
 ## Repository Structure
 
-```
-mcdm-landfill-pareto/
-├── main.tex                        XeLaTeX article (Elsevier CAS double-column)
-├── macros.tex                      All numeric macros (auto-generated)
-├── refs.bib                        Bibliography
-├── supplementary.tex               Supplementary material
-├── cas-dc.cls, cas-common.sty      Elsevier class files
+```text
+mcdm-landfill-pareto-paper/
+├── .zenodo.json                      Zenodo release metadata (v2.0)
+├── CITATION.cff                      Citation file format metadata
+├── CHANGELOG.md                      Version history
+├── LICENSE                           MIT licence
+├── Makefile                          Reproducible build and check targets
+├── README.md                         Package documentation
 │
-├── figures/                        All figures (PDF + PNG)
-│   ├── fig_F1_slope_weights.pdf
-│   ├── fig_F2_interaction.pdf
-│   ├── fig_F3_pareto.pdf
-│   ├── fig_F4_map.pdf
-│   ├── fig_F5_binary_amplitude.pdf
-│   ├── fig_E5_synthetic.pdf
-│   └── fig_workflow.png
+├── paper/
+│   ├── manuscript/
+│   │   ├── main.tex                  Main Omega manuscript (pdfLaTeX, cas-dc)
+│   │   ├── santiago.tex              Section 8 (Santiago Island replication)
+│   │   ├── suppl_wrapper.tex         Standalone Supplementary wrapper
+│   │   ├── supplementary.tex         Supplementary appendices S1-S18
+│   │   ├── refs.bib                  BibTeX database (93 entries)
+│   │   ├── cas-dc.cls, cas-common.sty Elsevier class files
+│   │   ├── main.pdf                  Compiled main manuscript
+│   │   └── suppl_wrapper.pdf         Compiled supplementary PDF
+│   ├── figs/src/                     Workflow HTML & graphical abstract source
+│   └── submission/                   Omega cover letter and submission checklist
 │
-├── scripts/
-│   ├── mc_unified.py               Canonical: factorial + Q3 + bootstrap + macros
-│   ├── scoring.py                  Single source of truth for SAW/TOPSIS scores
-│   ├── q3_perdraw.py               Q3 per draw with assertions
-│   ├── mcdm_experiment.py          Core MCDM module
-│   ├── pareto_utils.py             Pareto dominance utilities
-│   ├── verify_macros_permanent.py  CI: all macros vs raw data
-│   └── compute_f8_circularity.py   F8 benchmark robustness
+├── macros/                           Auto-generated and canonical LaTeX macros
+├── figures/                          Active PDF + 300 dpi PNG figures
+│   ├── fig_workflow.{pdf,png}
+│   ├── fig_F1_slope_weights.{pdf,png}
+│   ├── fig_F3_pareto.{pdf,png}
+│   ├── fig_F4_map.{pdf,png}
+│   ├── fig_F5_binary_amplitude.{pdf,png}
+│   ├── fig_kappa_santiago.{pdf,png}
+│   └── fig_graphical_abstract.png
 │
-├── results/
-│   ├── unified/                    Canonical results (mc_unified.py, seed=42)
-│   │   ├── mc_unified_raw.csv      4000 rows: 8 cells × 500 draws
-│   │   ├── mc_unified_contrasts.csv  Bootstrap CIs for 11 contrasts
-│   │   ├── mc_unified_q3.csv       Q3, frac_gap0, conditional gap
-│   │   └── mc_unified_macros.tex   Generated macros
-│   ├── e1/                         E1 per-draw data
-│   └── f8/                         F8 benchmark results
-│
-├── data/
-│   ├── fogo_trios.npy              Pre-built trio index (1 944 653 trios)
-│   └── ok_matrix.npy               Spatial feasibility matrix
-│
-└── corpus/
-    ├── PRESPEC.md                  Pre-registered analysis plan
-    └── PRESPEC_E1.md               E1 pre-specification
+├── scripts/                          Simulation, figure, PDF build, and 17 checks
+├── results/                          Pre-computed CSV/JSON outputs and provenance
+├── data/                             Spatial grids, feasibility masks, DEM crop
+├── corpus/                           Pre-specified analysis plans (PRESPEC*.md)
+├── checks/                           Number audit baseline and regression suite
+└── src/                              Shared core modules
 ```
 
 ---
 
-## Pre-Registration
+## Pre-Specification Note
 
-`corpus/PRESPEC.md` and `corpus/PRESPEC_E1.md` were committed before the experiments ran. They record the estimand, rounding policy, assertion chain, and expected file hash.
+Documents in `corpus/PRESPEC*.md` were committed with local Git timestamps prior to Stage 4 execution runs. As documented in manuscript Section 8.1, these serve as locally timestamped pre-specified analysis protocols rather than an independent third-party registry deposit.
 
 ---
 
@@ -230,12 +202,12 @@ mcdm-landfill-pareto/
 ```bibtex
 @article{AzancortNeto2026omega,
   author  = {Azancort Neto, Julio L.},
-  title   = {Normalisation as implicit re-weighting in {MCDM} portfolio selection:
-             a factorial comparison on {F}ogo {I}sland landfill siting},
+  title   = {Normalisation as implicit re-weighting in multi-criteria portfolio
+             selection: closed form and frontier loss under the elicited value model},
   journal = {Omega},
   year    = {2026},
   doi     = {10.5281/zenodo.23676428},
-  note    = {Under review}
+  note    = {Submitted}
 }
 ```
 
@@ -243,4 +215,4 @@ mcdm-landfill-pareto/
 
 ## License
 
-Code and data are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Source code, pre-specification plans, and author-computed derivative tables are released under the [MIT License](LICENSE). OpenStreetMap vector derivatives included in the Santiago replication layers remain subject to ODbL v1.0.

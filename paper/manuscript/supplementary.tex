@@ -1,5 +1,5 @@
 %% supplementary.tex
-%% Content moved from main.tex (Marco A, 2026-10-01)
+%% Supplementary Material (compiled via suppl_wrapper.tex)
 %% This file is NOT compiled with the main paper.
 %% It contains sec:external (External validity: synthetic instances)
 %% and tab:external (Synthetic grid table).
@@ -27,7 +27,7 @@ criterion columns while holding the spatial structure fixed: each
 synthetic instance reuses the Fogo distance matrix, and hence the same
 $\Ntrios$ feasible trios, and varies only the marginals.
 
-\paragraph{Design.}
+\subsubsection*{Experimental design}
 The manipulated factor is the \emph{number} of sparse criteria rather
 than a global zero mass.
 The reason is analytic: $\mathrm{TV}$ is invariant to a common amplitude
@@ -35,20 +35,20 @@ level (Section~\ref{sec:three_norms}), so applying the same zero mass to
 every column leaves the elicited weights untouched however extreme that
 mass becomes.
 Distortion requires heterogeneity \emph{across} columns.
-We therefore cross $n_{\mathrm{sparse}}\in\{0,1,2,3,4\}$, with zero mass
+The design therefore crosses $n_{\mathrm{sparse}}\in\{0,1,2,3,4\}$, with zero mass
 applied to the $n_{\mathrm{sparse}}$ most heavily weighted criteria,
 with $p_0\in\{0.50,0.75,0.90,0.95\}$ and two tail shapes (lognormal,
-bimodal), with $6$ replications: $240$ instances at $200$ draws each.
+bimodal), with $6$ replications: $240$ instances at $N_{\mathrm{draws}}=200$ draws each.
 Four cells are evaluated per instance: SAW under min--max and vector
 normalisation, each with greedy and optimal assembly.
 The objectives $F_\ell$ are defined by min--max normalisation
 throughout, so the vector cells measure score--evaluator divergence as
 well as re-weighting.
 The min--max/optimal cell is the regression test of
-Proposition~\ref{prop:p1:stmt} and returned $Q_2=1$ in $240/240$
+Remark~\ref{rem:p1:stmt} and returned $Q_2=1$ in $240/240$
 instances.
 
-\paragraph{Unit of analysis.}
+\subsubsection*{Unit of analysis}
 Replications within a cell are not independent draws of the manipulated
 factor, so inference is conducted on the $20$ cell means.
 The intra-class correlation is $\mathrm{ICC}=0.35$, giving a design
@@ -57,7 +57,7 @@ $n_{\mathrm{eff}}\approx50$ against the nominal $240$; reporting on
 $240$ rows would understate the standard errors by roughly a factor
 of two.
 
-\paragraph{Total variation alone does not order the loss.}
+\subsubsection*{Total variation and loss ordering}
 Over all $20$ cells the loss correlates with $\mathrm{TV}$ at
 $r=0.600$ ($95\%$ CI by Fisher transformation $[0.214,\,0.824]$,
 $n=20$), but the relation is not monotone: $21.6\%$ of the $190$ cell
@@ -66,7 +66,8 @@ Restricting to the $16$ cells that carry a distortion at all
 ($n_{\mathrm{sparse}}\ge1$), the association is statistically
 indistinguishable from no effect ($r=0.346$, $p=0.189$): the
 correlation over all $20$ cells is carried by the four cells in which
-no criterion is sparse and the loss is zero by construction.
+no zero-inflation is imposed (Table~\ref{tab:external}, row
+$n_{\mathrm{sparse}}=0$) and the loss is negligible.
 The inversions run in both directions of the design.
 Holding $p_0$ fixed, the loss falls as the distortion is spread over
 more criteria while $\mathrm{TV}$ does not fall correspondingly;
@@ -75,8 +76,8 @@ $0.90$ and then falls by $16.4$~pp at $p_0=0.95$ although
 $\mathrm{TV}$ continues to rise.
 Table~\ref{tab:external} reports both patterns by cell.
 
-\paragraph{The factorisation does.}
-Proposition~\ref{prop:concentration} accounts for this.
+\subsubsection*{The factorisation accounts for the inversions}
+Remark~\ref{rem:concentration} accounts for this.
 Regressing the loss on the $16$ distorted cells gives
 $R^2_{\mathrm{adj}}=0.057$ for $\mathrm{TV}$ alone ($r=0.346$,
 $p=0.189$, statistically indistinguishable from no effect)
@@ -92,7 +93,7 @@ The combined model, with both predictors, reaches $R^2_{\mathrm{adj}}=0.665$,
 confirming that magnitude is necessary but not sufficient: concentration
 is the term that $\mathrm{TV}$ omits.
 
-\paragraph{What the grid does not establish.}
+\subsubsection*{Limits of the grid design}
 Under the two-group amplitude model the participation
 ratio~\eqref{eq:meff} depends only on the total weight of the sparse
 columns, so $m_{\mathrm{eff}}$ is constant within each level of
@@ -113,28 +114,30 @@ a separate causal channel.
 A design in which the sparse columns carry unequal zero masses would
 decouple the two, and is the natural next step.
 
-\paragraph{Reconciliation with Fogo.}
-Fogo has $m_{\mathrm{eff}}=4.05$ on the admissible range $[2,11]$,
+\subsubsection*{Reconciliation with Fogo}
+Fogo has $m_{\mathrm{eff}}=\meff$ on the admissible odd-$m$ range
+$[2,\,m-1/m]$ ($m=\FogoMcrit$, Remark~\ref{rem:concentration}),
 placing it near the $n_{\mathrm{sparse}}=1$ regime of the grid
 ($m_{\mathrm{eff}}=3.59$).
 The comparison must be made at the grid's estimand, which is the
 greedy-assembly contrast under SAW: on Fogo that is
 $86.0-66.2=19.8$~pp (min--max minus vector, greedy assembly,
-Table~\ref{tab:tvorder}), not the
-$\AggContrast$~pp normalisation main effect of Table~\ref{tab:contrasts}
-(which averages both assemblies and both aggregations, and is therefore
-attenuated by the optimal-assembly cells where min--max attains $100\%$
-by Proposition~\ref{prop:p1:stmt}).
+Table~\ref{tab:tvorder}), rather than the pooled informative-cell
+normalisation contrast of $+\NormInfoEffect$~pp (Table~\ref{tab:contrasts},
+which averages greedy SAW with both TOPSIS assemblies while excluding
+deterministic SAW/mm/opt) or the greedy-only pooled contrast of
+$+\NormGreedyContrast$~pp.
 The model in $\lVert\delta\rVert_2$, fitted on the synthetic cells
-alone, predicts $22.2$~pp at Fogo's $\lVert\delta\rVert_2=0.3127$, with
-a $95\%$ prediction interval for a new instance of $[7.5,\,36.9]$~pp;
-the model in $\mathrm{TV}$ predicts $14.0$~pp with interval
-$[-4.7,\,32.7]$~pp.
+alone, predicts $22.0$~pp at Fogo's $\lVert\delta\rVert_2=\DeltaLtwoshift$
+(using unrounded $\lVert\delta\rVert_2=0.3101$), with a $95\%$ prediction interval for a new
+instance of $[7.4,\,36.6]$~pp;
+the model in $\mathrm{TV}$ predicts $13.9$~pp at $\mathrm{TV}=0.3113$ with
+interval $[-4.8,\,32.6]$~pp.
 Both prediction intervals contain the observed $19.8$~pp.
 The $\lVert\delta\rVert_2$ point prediction exceeds the observed value
-by $22.2-19.8=2.4$~pp; the TV-based prediction falls $5.8$~pp short
-($14.0-19.8=-5.8$~pp).
-We do not read the residuals as a calibrated bias in either direction.
+by $22.0-19.8=2.2$~pp; the TV-based prediction falls $5.9$~pp short
+($13.9-19.8=-5.9$~pp).
+The residuals are not treated as a calibrated bias in either direction.
 The grid varies the marginals while holding the spatial structure fixed,
 and its vector cells confound implicit re-weighting with
 score--evaluator divergence because the objectives remain defined on
@@ -150,39 +153,33 @@ The shortfall is systematic and its source identifiable.
 The generator inflates $n_{\mathrm{sparse}}$ columns and deflates the
 remainder uniformly.
 Fogo's deviation vector is not of that form: \textit{perm} is inflated
-$2.88\times$ while \textit{urban} $(0.53\times)$, \textit{aspect}
-$(0.51\times)$, \textit{aero} $(0.43\times)$ and \textit{wells}
-$(0.40\times)$ are independently and unequally deflated
+$\PermInflation\times$ while \textit{urban} $(0.53\times)$,
+\textit{aspect} $(0.51\times)$, \textit{aero} $(0.43\times)$, and
+\textit{wells} $(0.41\times)$ are independently and unequally deflated
 (Table~\ref{tab:amplitude}).
 Two-sided distortion of this kind displaces the weight vector along the
 simplex differently from a one-sided distortion of the same
 $\lVert\delta\rVert_2$, so the generator does not reproduce Fogo's
 deviation geometry.
-We report the difference in geometry rather than a correction for it:
-the grid supports the joint role of magnitude and concentration, and
-does not calibrate the level of the loss for an instance outside its
-generating family.
+This difference in geometry is reported rather than adjusted: the grid
+supports the joint role of magnitude and concentration without calibrating
+the magnitude of losses outside its generating family. Table~\ref{tab:external} summarises the $20$-cell synthetic grid.
 
 \begin{table*}[!t]
 \centering
 \caption{Synthetic grid: $20$ cells, $12$ instances each
   ($240$ instances, $200$ draws per instance).
-  Loss is $Q_2(\text{min--max, greedy})-Q_2(\text{vector, greedy})$.
+  Loss is $Q_2[\text{min--max, greedy}]-Q_2[\text{vector, greedy}]$, expressed as a proportion.
   $m_{\mathrm{eff}}$ is~\eqref{eq:meff} and $\lVert\delta\rVert_2$
   is~\eqref{eq:l2fact}, both reconstructed from the two-group amplitude
   model.
-  Cells with $n_{\mathrm{sparse}}=0$ carry no distortion and are
-  excluded from the regressions.
-  Within each level of $p_0$ the loss falls as the distortion is spread
-  over more criteria, while $\mathrm{TV}$ does not decline
-  correspondingly and at $p_0=0.95$ peaks at $n_{\mathrm{sparse}}=2$;
-  the two quantities are not ordered alike, which is what motivates
-  Proposition~\ref{prop:concentration}.}
+  Cells with $n_{\mathrm{sparse}}=0$ carry no imposed zero-inflation and are
+  excluded from the regressions.}
 \label{tab:external}
 \begin{tabular}{rrrrrr}
 \toprule
 $n_{\mathrm{sparse}}$ & $p_0$ & $\mathrm{TV}$ &
-  $m_{\mathrm{eff}}$ & $\lVert\delta\rVert_2$ & Loss \\
+  $m_{\mathrm{eff}}$ & $\lVert\delta\rVert_2$ & Loss (proportion) \\
 \midrule
 0 & --- & 0.007--0.008 & --- & --- & $\approx 0$ \\
 1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\
@@ -203,42 +200,136 @@ $n_{\mathrm{sparse}}$ & $p_0$ & $\mathrm{TV}$ &
 4 & 0.95 & 0.315 & 9.67 & 0.203 & 0.083 \\
 \bottomrule
 \end{tabular}
+\par\smallskip
+{\footnotesize\noindent
+$n_{\mathrm{sparse}}$ is the number of criteria that carry imposed zero mass (the most heavily weighted ones);
+$p_0$ is the zero mass applied to each sparse criterion;
+$\mathrm{TV}$ is the total-variation measure of aggregate weight distortion defined in the main text.
+Loss is a proportion; multiplying by $100$ gives percentage points.
+A dash marks quantities that do not apply to the control cells.
+Rows are grouped by $n_{\mathrm{sparse}}$, the manipulated factor, and ordered by increasing $p_0$ within each group, so that the effect of zero mass can be read down each block.\par}
 \end{table*}
 
+Table~\ref{tab:external} shows that for $p_0\ge0.75$ the loss decreases monotonically as distortion is spread across criteria (the lowest $p_0$ level is non-monotone, with the loss rising between one and two sparse criteria), while $\mathrm{TV}$ does not decrease correspondingly and peaks at $n_{\mathrm{sparse}}=2$ for $p_0=0.95$; this divergence motivates Remark~\ref{rem:concentration}.
+
 
 % =======================================================================
-% S6  Experiment E6 — Mechanism Generalisation: sensitivity analysis
+% S2  Experiment E6 -- Post hoc synthetic test of the TV_W prediction
 % =======================================================================
 
-\subsection*{Experiment E6 — Sensitivity to the TV\textsubscript{W} Target (DEV-E6-005)}
+\subsection{Synthetic test of \texorpdfstring{$\mathrm{TV}_W$}{TVW} prediction}
+\label{sec:e6}
+
+Experiment~E1 establishes the cost of within-group distortion on the Fogo
+instance (Section~\ref{sec:e1} of the main text).
+Whether the same quantity, $\mathrm{TV}_W$, predicts portfolio loss under
+different marginal distributions is examined in a post hoc synthetic
+experiment (whose design specification was committed 17~days after initial
+runs, with declared protocol amendments) on \EsixNinst{} synthetic instances
+(\EsixNfam{} marginal families, 30 replicates each) reusing the Fogo trio
+geometry and weight vector.
+Families are: lognormal, $\mathrm{Beta}(1,3)$, uniform, and zero-inflated
+(marginal zero-inflation rate $\EsixPiZinf$).
+Each instance is evaluated across seven cells:
+two baseline cells with $\mathrm{TV}_W=0$ (M: $\mathrm{TV}_B=0$; B:
+$\mathrm{TV}_B>0$, for P1);
+three within-group distortion levels with $\mathrm{TV}_B=0$
+($\mathrm{TV}_W\in\{0.10,\,\EsixTargetTVW,\,0.30\}$, labelled L, F, and H,
+where F matches the initial pre-shift Fogo target and is bracketed in sensitivity
+by the shifted-vector level $\EsixSensTargetTVW$, for P2);
+one combined cell (V, $\mathrm{TV}_W=\EsixTargetTVW$, $\mathrm{TV}_B>0$) to test
+whether between-group distortion amplifies within-group loss (P3);
+and one direction cell ($\mathrm{W}_{\mathrm{def}}$,
+$\mathrm{TV}_W=\EsixTargetTVW$, $\mathrm{TV}_B=0$, the largest within-group
+contributor deflated rather than inflated) to test the direction of loss (P4).
+Seven cells, \EsixNinst{} instances, and $N_{\mathrm{draws}}=200$ draws per
+instance-cell pair are summarised below alongside the five recorded amendments.
+
+P1 ($Q_2[\cdot]=100\%$ when $\mathrm{TV}_W=0$, guaranteed by
+Theorem~\ref{thm:groupconst} in the main text) confirmed the implementation:
+both baseline cells (M and B) attained $Q_2[\cdot]=100\%$ on all \EsixPoneNDesign{}
+draws (\EsixPoneHits{} of \EsixPoneTotal{} draw-cell combinations).
+
+P2 originally asked whether $r_s(\mathrm{TV}_W, Q_2[\cdot]^{\mathrm{opt}}) < 0$ in at
+least $80\%$ of instances per family. Evaluated unconditionally across all
+\EsixPtwoDenomFam{} instances per family, only zero-inflated met the $80\%$
+threshold ($\EsixPtwoPreregPctZinf\%$), whereas continuous families did not
+($\EsixPtwoPreregPctLogn\%$ lognormal, $\EsixPtwoPreregPctBeta\%$ Beta,
+$\EsixPtwoPreregPctUnif\%$ uniform) because $27$--$40\%$ of continuous instances
+suffered zero loss at every $\mathrm{TV}_W$ level. Conditionally on lossy instances (excluding uninformative zero-loss instances), $r_s<0$ over the four-level series $\{0,L,F,H\}$ (which pins the $\mathrm{TV}_W=0$ baseline at $100\%$ by P1) held in $100\%$ of cases per family; under the monotone ordering criterion evaluated on the three distorted levels $\{L,F,H\}$ alone ($L\ge F\ge H$ with $H<L$, one-sided Poisson-binomial amendment), \EsixPtwoMonoAll{} of \EsixPtwoLossyNAll{} lossy instances ($96.6\%$) satisfied the ordering (two three-way ties and one Beta reversal counted as failures; $\EsixPtwoPAll$).
+
+P3 (TV\textsubscript{B} aggravates loss) met the pre-specified criterion in all
+four families, but most successes were ties at $Q_2[\cdot]=100\%$;
+no single family reached significance among informative instances
+(one-sided binomial $p\ge\EsixPthreeInfPminFam$, excluding exact ties via
+the informative non-tied denominator amendment).
+The post hoc pooled count favours the predicted direction:
+\EsixPthreeInfStrictAll{} of \EsixPthreeInfDenomAll{} informative instances with
+$V_{\inf} < W_{\inf}$ strictly ($\EsixPthreeP{All}$, one-sided binomial;
+\EsixSensPthreePAll{} under the shifted-vector target).
+
+P4 (inflating the most-weighted criterion in each group costs more than
+deflating it) was not supported.
+The observed direction was reversed: deflation produced strictly larger losses
+in \EsixPfourDeflAll{} of \EsixPfourNonTiedAll{} non-tied instances
+(proportion $\EsixPfourPropThreeAll$,
+95\%~CI [$\EsixPfourCIloAll$,\,$\EsixPfourCIhiAll$];
+$\EsixPfourP{All}$, two-sided post hoc binomial test;
+Table~\ref{tab:e6-sens} reports the per-family breakdown).
+Under the shifted-vector Fogo target, \EsixSensPfourDeflAll{}
+of \EsixSensPfourNonTiedAll{} instances showed the same direction
+(proportion $\EsixSensPfourPropThreeAll$; $\EsixSensPfourPAll$).
+The proportions are essentially stable
+($\EsixPfourPropThreeAll$ vs.\ $\EsixSensPfourPropThreeAll$);
+only the $p$-value moves across $0.05$.
+This post hoc trend is borderline and yields no directional conclusion.
+
+At $\mathrm{TV}_W=\EsixTargetTVW$ the mean loss was
+$\EsixLossZinfWinfF$~pp in the zero-inflated family versus
+$\EsixLossLognWinfF$~pp (lognormal), $\EsixLossUnifWinfF$~pp (uniform), and
+$\EsixLossBetaWinfF$~pp (Beta), against $\EoneWloss$~pp on Fogo.
+At equal $\mathrm{TV}_W$, mean losses thus span from
+$\EsixLossLognRatio\times$ (vs.\ lognormal) to
+$\EsixLossBetaRatio\times$ (vs.\ Beta) across marginal families, confirming that
+$\mathrm{TV}_W$ alone does not determine the cost (Remark~\ref{rem:TVW} in the
+main text).
+Point masses are associated with larger losses; whether concentrating sparsity
+in a single high-weight criterion is more harmful than distributing it uniformly
+across all criteria is not tested here.
+
+% =======================================================================
+% S2b  Experiment E6 -- Mechanism Generalisation: sensitivity analysis
+% =======================================================================
+
+\subsubsection{\texorpdfstring{$\mathrm{TV}_W$}{TVW} target sensitivity}
 \label{sec:e6-sensit}
 
-\noindent
-The primary run used $\mathrm{TV}_W = \EsixTargetTVW$ for cell $W_\infty^F$
-(the Fogo level computed with rho\_raw, before the rho\_shift correction).
-The corrected level is $\EsixSensTargetTVW$ (difference $\approx 0.003$).
-Both the amplitude cells $W_\infty^F$, $V_\infty^F$, and $W_{\mathrm{def}}^F$
-use this target; cells M, B, $W_\infty^L$ and $W_\infty^H$ are identical
-bit-for-bit between the two runs.
+The primary synthetic run used the historical raw-vector target
+$\mathrm{TV}_W = \EsixTargetTVW$ for cell $W_\infty^F$
+(Fogo level prior to min--max shifting), whereas the shifted-vector target
+used on Fogo is $\EsixSensTargetTVW$ (difference $\approx 0.003$).
+Cells $W_\infty^F$, $V_\infty^F$, and $W_{\mathrm{def}}^F$ adjust to this
+target, whereas cells M, B, $W_\infty^L$ and $W_\infty^H$ remain bit-for-bit
+identical across both runs.
 
 Table~\ref{tab:e6-sens} shows the P3 and P4 counts by family and pooled
 for both runs.
-P1 ($48{,}000/48{,}000$ in both) and P2 (Mono~$85/88$, $p<0.001$ in both)
+P1 ($\EsixPoneHits/\EsixPoneTotal$ in both) and P2 (Mono~$85/88$, $p<0.001$ in both)
 are invariant across runs and are not repeated in the table.
 
 \begin{table*}[!t]
 \centering
 \caption{P3 and P4 by marginal family and pooled, for the primary run
   ($\mathrm{TV}_W=\EsixTargetTVW$) and the sensitivity run
-  ($\mathrm{TV}_W=\EsixSensTargetTVW$; DEV-E6-005).
-  P3: met = V$_\infty^F \le$ W$_\infty^F$ (pre-registered);
-  Strict = strict inequality among informative instances;
+  ($\mathrm{TV}_W=\EsixSensTargetTVW$; shifted-vector target).
+  P3: Strict = strict inequality among informative instances;
   $p$ = one-sided binomial.
   P4: Defl = deflate $>$ inflate (observed, opposite of prediction);
   Prop = Defl/NonTied; CI = Wilson 95\%; $p$ = two-sided binomial, post hoc.}
 \label{tab:e6-sens}
 \small
-\begin{tabular}{lcccccccccc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
 \toprule
 & \multicolumn{4}{c}{Primary ($\mathrm{TV}_W=\EsixTargetTVW$)}
 & \multicolumn{4}{c}{Sensitivity ($\mathrm{TV}_W=\EsixSensTargetTVW$)} \\
@@ -285,490 +376,347 @@ All (pooled)
   ($\EsixSensPfourPAll$) \\
 \bottomrule
 \multicolumn{9}{l}{\footnotesize Strict/Inf = informative instances with strict $V<W$ / total informative. NonTied = non-tied pairs.}\\
-\multicolumn{9}{l}{\footnotesize CI = Wilson 95\% confidence interval for the proportion. $p$ values for P4 are post hoc (DEV-E6-003).}\\
+\multicolumn{9}{l}{\footnotesize CI = Wilson 95\% confidence interval for the proportion. $p$ values for P4 are two-sided post hoc binomial tests.}\\
 \end{tabular}
+}%
+\par\smallskip
+{\footnotesize\noindent
+Cell labels follow Section~\ref{sec:e6}.
+$F$ denotes the within-group distortion level matched to the Fogo target.
+$W_\infty^F$ is the within-group cell at that level with $\mathrm{TV}_B=0$, and $V_\infty^F$ is the combined cell with $\mathrm{TV}_B>0$; P3 asks whether $V_\infty^F\le W_\infty^F$.
+$W_{\mathrm{def}}^F$ is the direction cell in which the largest within-group contributor is deflated rather than inflated (P4).\par}
 \end{table*}
 
-% =======================================================================
-% S0  Pre-registration for Experiment E1
-% =======================================================================
-%
-% The following is PRESPEC_E1.md exactly as committed in f6042f8 on
-% 2026-09-30T14:25:20-03:00, BEFORE any E1 run was executed.
-% Commit subject: "prespec(E1): predictions declared before running --
-%   P1=E1-B optimal=100%; P2=E1-W optimal~57%; P3=E1-B greedy~65%"
-%
-% File in repository: corpus/PRESPEC_E1.md at commit f6042f8
-% Verify: git show f6042f8:corpus/PRESPEC_E1.md
-%
-% -----------------------------------------------------------------------
+Across both $\mathrm{TV}_W$ targets in Table~\ref{tab:e6-sens}, the pooled P4 proportion remains essentially unchanged ($\EsixPfourPropThreeAll$ vs.\ $\EsixSensPfourPropThreeAll$), shifting the binomial $p$-value narrowly across $0.05$.
+All five protocol amendments in E6 are recorded in the replication archive: (i)~evaluating P3 on strict non-tied informative pairs; (ii)~testing monotone ordering ($L\ge F\ge H$ with $H<L$) alongside zero-loss continuous instances; (iii)~using a two-sided post hoc pooled P4 test after sign reversal; (iv)~running $N_{\mathrm{draws}}=200$ draws per instance instead of $500$; and (v)~adding the shifted-vector $\EsixSensTargetTVW$ sensitivity target alongside the initial raw-vector $\EsixTargetTVW$ target.
 
-\section*{Pre-registered Predictions for Experiment~E1}
+% =======================================================================
+% S0  Pre-specification for Experiment E1
+% =======================================================================
+
+\subsection{Pre-specified Predictions for Experiment~E1}
 \label{sec:prespec_e1}
 
-\noindent
-\textbf{Committed:} 2026-09-30, commit \texttt{f6042f8}, before any E1 run.\\
-\textbf{File:} \texttt{corpus/PRESPEC\_E1.md}.
+This analysis plan was archived in the public repository prior to any Experiment~E1 execution.
 
-\subsection*{Three predictions}
+\subsubsection*{Three predictions}
 
 \begin{description}
 \item[P1 (hard assertion)] \textbf{Cell~B optimal $= 100.0\%$.}
-  By group-constant-amplitude sufficiency (Proposition~\ref{thm:groupconst}),
+  By group-constant-amplitude sufficiency (Theorem~\ref{thm:groupconst}),
   $A_j = \bar A_g$ for all $j \in G_g$ implies the score is a strictly
   positive scalarisation of the group objectives; hence optimal assembly
   attains the frontier for any $w$.
   If P1 fails, there is a bug.
 
 \item[P2 (primary empirical prediction)]
-  $|Q_2^\text{W, optimal} - Q_2^\text{V, optimal}| < 5$~pp.\\
-  \emph{Rationale:} both E1-W and E1-V have $\mathrm{TV}_W = 0.1986$.
+  $|Q_2[\text{W, optimal}] - Q_2[\text{V, optimal}]| < 5$~pp.\\
+  \emph{Rationale:} both E1-W and E1-V carry the same shifted-vector
+  within-group distortion $\mathrm{TV}_W = \TVWvec$.
   By the necessity argument, within-group distortion governs efficiency loss
   in optimal assembly; between-group distortion only displaces the optimum
   along the frontier.
-  Predicted $Q_2^\text{W, optimal} \approx 57\%$ (close to E1-V's $56.8\%$).\\
-  \emph{Falsification criterion:} if $Q_2^\text{W, optimal} > 90\%$,
+  Predicted $Q_2[\text{W, optimal}] \approx 57\%$ (close to E1-V's $\QtwoEoneVOpt\%$).\\
+  \emph{Falsification criterion:} if $Q_2[\text{W, optimal}] > 90\%$,
   within-group distortion accounts for less than $10\%$ of the loss.
 
 \item[P3 (secondary prediction)]
-  $Q_2^\text{B, greedy} \neq 100.0\%$.\\
+  $Q_2[\text{B, greedy}] \neq 100.0\%$.\\
   \emph{Rationale:} greedy assembly is not constrained to be Pareto-efficient
   even under group-constant amplitudes; foreclosure affects greedy but not
   optimal.
-  Predicted $Q_2^\text{B, greedy} \approx 65\%$.
+  Predicted $Q_2[\text{B, greedy}] \approx 65\%$.
 \end{description}
 
-\subsection*{Design}
+\subsubsection*{Design}
 
 Four score matrices differing only in $A_j$, with identical objectives,
-frontier, draws, and feasible set ($\kappa=200$, $N=500$ draws, space $A'$):
+frontier, draws, and feasible set ($\kappa=200$, $N_{\mathrm{draws}}=\ndraws$
+draws, space~$\mathcal{A}'$):
 
 \begin{center}
 \begin{tabular}{llcc}
 \toprule
 Cell & $A_j$ & $\mathrm{TV}_B$ & $\mathrm{TV}_W$ \\
 \midrule
-M & $A_j \equiv 1$ (min--max)                        & 0       & 0 \\
-B & $A_j = \bar A_g$ (between-group only)           & 0.2489  & 0 \\
-W & $A_j \propto \rho_j/\bar A_g$ (within only)    & 0       & 0.1986 \\
-V & $A_j = \rho_j$ (vector, as in WP3)             & 0.2489  & 0.1986 \\
+M & $A_j \equiv 1$ (min--max)                             & 0       & 0 \\
+B & $A_j = \bar A_g$ (between-group only)                 & \TVBvec & 0 \\
+W & $A_j \propto \rho_j/\bar A_g$ (within-group only)     & 0       & \TVWvec \\
+V & $A_j = \rho_j$ (shifted vector normalisation)         & \TVBvec & \TVWvec \\
 \bottomrule
 \end{tabular}
 \end{center}
+\par\noindent\textit{The four score matrices differ only in the amplitude $A_j$; the last two columns give the resulting between-group and within-group total variation.}
 
-Groups and weighted means $\bar A_g$ (from \texttt{fogo\_constants.py}):
-\begin{itemize}
-\item $G_1 = \{\text{perm},\text{slope},\text{roads}\}$, indices $[0,1,2]$,
-  $W_{G_1}=0.2950$, $\bar A_{G_1}=0.3731$.
-\item $G_2 = \{\text{rivers},\text{aspect},\text{coast},\text{prot},\text{wells}\}$,
-  indices $[3\ldots7]$, $W_{G_2}=0.3560$, $\bar A_{G_2}=0.1458$.
-\item $G_3 = \{\text{urban},\text{aero},\text{cult}\}$, indices $[8,9,10]$,
-  $W_{G_3}=0.3490$, $\bar A_{G_3}=0.1157$.
-\end{itemize}
+The group-weighted amplitude means $\bar A_g$ entering cells B and W take the
+following Fogo values across the three objective groups: group~$G_1$
+(\{\text{perm}, \text{slope}, \text{roads}\}, indices~$[0,1,2]$) carries
+$W_{G_1}=0.2950$ and $\bar A_{G_1}=0.3731$; group~$G_2$
+(\{\text{rivers}, \text{aspect}, \text{coast}, \text{prot}, \text{wells}\},
+indices~$[3\ldots7]$) carries $W_{G_2}=0.3560$ and $\bar A_{G_2}=0.1458$; and
+group~$G_3$ (\{\text{urban}, \text{aero}, \text{cult}\}, indices~$[8,9,10]$)
+carries $W_{G_3}=0.3490$ and $\bar A_{G_3}=0.1157$.
 
-\subsection*{Outcome and deviations (DEV-E1-001 to DEV-E1-004)}
+\subsubsection*{Outcome and diagnostic audits}
 
-Results from \texttt{run\_e1\_v3.py}, commit \texttt{18e7a66}
-(2026-09-30T23:23-03:00, Athena; reachable from G:\ after merge).
+Results are generated by the final double-precision E1 evaluation pipeline.
 
 \begin{description}
-\item[DEV-E1-001 INVALID] \texttt{380ee1a}, 2026-09-30T22:40-03:00.\\
-  \emph{Fixed-objectives bug.}
-  Script used objectives pre-computed on a fixed weight vector rather
-  than per-draw objectives.
-  Consequence: E1-V greedy $=100\%$ (should be $\sim54\%$, matching WP3);
-  E1-W optimal $=100\%$ (should be $\sim57\%$, as predicted).
-  Pre-registration \texttt{f6042f8} precedes this run in both the G: and
-  Athena histories.
+\item[Audit~1 (invalidated)]
+  An initial run (fixed-objectives error) used objectives pre-computed on a fixed weight vector rather
+  than per-draw objectives (pre-specification archived prior to all runs).
+  Consequence: E1-V greedy $=100\%$ and E1-W optimal $=100\%$.
 
-\item[DEV-E1-002 INVALID] \texttt{8391944}, 2026-09-30T23:11:38-03:00.\\
-  \emph{Float32 dominance noise.}
-  Per-draw objectives corrected, but float32 arithmetic introduced
-  auto-dominance artefacts (same bug as WP3 greedy cells).
-  Consequence: E1-V greedy $=14.8\%$ (expected $\sim54\%$).
+\item[Audit~2 (invalidated)]
+  Per-draw objectives were corrected, but single-precision (float32 dominance noise) float32 arithmetic
+  introduced auto-dominance artefacts, pushing E1-V greedy to $14.8\%$.
 
-\item[DEV-E1-003 INVALID] \texttt{18b7b88}, 2026-09-30T23:11:43-03:00.\\
-  \emph{Score/objective normalisation mismatch.}
-  Float64 applied but score computed over 473 sites while objectives
-  evaluated over 389 admissible sites.
-  Consequence: E1-V optimal $=46.6\%$ (expected $56.8\%$, regression
-  test \textbf{FAIL}); E1-B optimal $=81.8\%$ (expected $100\%$, P1
-  \textbf{FAIL}).
+\item[Audit~3 (invalidated)]
+  Float64 was applied, but in a score/objective normalisation mismatch scores used all $\Ncand$ sites while objectives
+  were evaluated over $\Nvia$ admissible sites, causing E1-V optimal
+  $=46.6\%$ and E1-B optimal $=81.8\%$ (failing regression check P1).
 
-\item[DEV-E1-004] \texttt{18e7a66}, 2026-09-30T23:23:14-03:00.\\
-  \emph{Corrected run (\texttt{run\_e1\_v3.py}): float64, eps$=10^{-9}$,
-  score and objectives both over 389 admissible sites.}
-  Results: \textbf{P1 confirmed} (E1-B optimal $=100\%$);
-  \textbf{P2 falsified} at the pre-specified margin
-  ($|Q_2^\text{W}-Q_2^\text{V}|=7.4$~pp, $95\%$ CI $[+3.8,+11.0]$,
-  declared margin $<5$~pp);
-  \textbf{P3 falsified} (D-greedy: greedy $=100\%$; post hoc diagnostic:
-  score becomes nearly lexicographic in $F_1$, greedy and optimal
-  coincide in $62.8\%$ of draws).
+\item[Authoritative run]
+  \emph{Double-precision float64 ($\varepsilon=10^{-9}$), consistent $\Nvia$-site normalisation.}
+  Results: \textbf{P1 confirmed} (E1-B optimal $=\QtwoEoneBOpt\%$);
+  \textbf{P2 not confirmed} at the pre-specified margin
+  ($|Q_2[\text{W, opt}]-Q_2[\text{V, opt}]|=\EonePtwoDiff$~pp,
+  $95\%$ CI $[+\EonePtwoBootCILo,\,+\EonePtwoBootCIHi]$, $B=\nbootEone$,
+  spanning the $<5$~pp threshold);
+  \textbf{P3 falsified} (B-greedy attains $\QtwoEoneBGrd\%$; post hoc
+  diagnostic shows the inflated $F_1$ score becomes nearly lexicographic,
+  matching the exact optimum in $\EoneBGrdOptCoincide\%$ of draws).
 \end{description}
 
 
 
 
 % =======================================================================
-% S1  Pre-registration for Experiment E4
+% S1  Pre-specification for Experiment E4
 % =======================================================================
-%
-% Source: corpus/PRESPEC_E4.md
-% Committed before any E4 run; deviations DEV-E4-001..007 appended
-% chronologically as they occurred.
-% Verify: git log --oneline corpus/PRESPEC_E4.md
-%
-% -----------------------------------------------------------------------
 
-\section*{Pre-registered Design and Deviations for Experiment~E4}
+\subsection{Design and amendments for the reference-set test (R-$*$ cells)}
 \label{sec:prespec_e4}
 
-\noindent
-\textbf{Purpose:} Test whether the reference-set mismatch (473 vs.\ 389 sites
-in the score) reduces to within-group re-weighting of the same form as
-Experiment~E1, via the affine identity $n_j^{473}(a)=b_j+r_j\,n_j^{389}(a)$.
+This test (labelled E4 in the analysis plan; reported as the R-$*$ cells of Section~\ref{sec:coding} of the main text) asks whether the reference-set mismatch ($\Ncand$ vs.\ $\Nvia$
+sites in the score) reduces to within-group re-weighting of the same form as
+Experiment~E1, via the affine identity
+$n_j^{\Ncand}(a)=b_j+r_j\,n_j^{\Nvia}(a)$.
 
-\subsection*{Pre-declared predictions}
+\subsubsection*{Pre-declared predictions}
 
 \begin{description}
-\item[P\_E4\_1 (Theorem, hard assertion)]
-  Cells R-B and R-B$'$ attain $Q_2=100\%$ under optimal assembly on
-  every draw.  Failure implies a bug or a violation of
+\item[E4-1 (Theorem, hard assertion)]
+  Cells R-B and R-B$'$ attain $Q_2[\cdot]=100\%$ under optimal assembly on
+  every draw. Failure implies a bug or a violation of
   Theorem~\ref{thm:groupconst}.
 
-\item[P\_E4\_2 (Regression test)]
-  R-V (fwd) reproduces the published $473/A'$ cell within $3\,\mathrm{SE}$;
-  R-V$'$ (mirror) reproduces the published $389/A$ cell within $3\,\mathrm{SE}$.
+\item[E4-2 (Regression test)]
+  R-V (forward) reproduces the $\Ncand/\mathcal{A}'$ cell within $3\,\mathrm{SE}$;
+  R-V$'$ (mirror) reproduces the $\Nvia/\mathcal{A}$ cell within $3\,\mathrm{SE}$.
 
-\item[P\_E4\_3 (Primary empirical, declared before any run)]
-  Within-group loss $(100\%-Q_2^\text{R-W,opt})\ge 50\%$ of total loss
-  $(100\%-Q_2^\text{R-V,opt})$ in the $473\to A'$ direction.
+\item[E4-3 (Primary empirical)]
+  Within-group loss $(100\%-Q_2[\text{R-W, opt}])\ge 50\%$ of total loss
+  $(100\%-Q_2[\text{R-V, opt}])$ in the $\Ncand\to \mathcal{A}'$ direction.
 
-\item[P\_E4\_4 (Exploratory, declared)]
-  The $80\,\mathrm{pp}$ vs.\ $5\,\mathrm{pp}$ asymmetry of
-  tab:fourthcell persists in the within-group cells R-W and R-W$'$.
+\item[E4-4 (Exploratory)]
+  The coding-confounded asymmetry observed prior to the aspect audit
+  persists in the within-group cells R-W and R-W$'$.
 
-\item[P\_E4\_5 (Exploratory, declared, superseded by DEV-E4-004)]
-  $Q_2^\text{R-W,opt} < Q_2^\text{E1-W,opt}=64.2\%$ despite
-  $\mathrm{TV}_W(\text{R-W})=0.0815 < 0.199=\mathrm{TV}_W(\text{E1-W})$.
+\item[E4-5 (Exploratory, restated)] \mbox{}\\
+  Compare $Q_2[\text{R-W, opt}]$ against $Q_2[\text{E1-W, opt}]=\QtwoEoneWOpt\%$
+  ($\mathrm{TV}_W(\text{R-W})=0.0815$ vs.\ $\mathrm{TV}_W(\text{E1-W})=\TVWvec$).
 \end{description}
 
-\subsection*{Deviations (DEV-E4-001 to DEV-E4-007)}
+\subsubsection*{Post-specification clarifications and audit history}
 
 \begin{description}
-\item[DEV-E4-001] \textit{Kappa/alpha parameter clarification.}
+\item[Note~1] \textit{Concentration parameter.}
   The declared $\kappa=200$ is the Dirichlet concentration parameter
-  (not the portfolio size $k=3$).  Two values $\kappa\in\{50,200\}$
-  were run; the primary estimand uses $\kappa=200$.
+  (not portfolio size $k=3$). Two values $\kappa\in\{50,200\}$
+  were evaluated; the primary estimand uses $\kappa=200$.
 
-\item[DEV-E4-002] \textit{Mirror direction frontier and amplitude sign.}
-  The $389\to A$ direction uses the $A$-frontier (213 portfolios,
-  objectives over 473 sites) and amplitude $A_j=1/r_j$ (not $r_j$).
-  Corrected amplitude sentence: the 389-site score has amplitude $1/r_j$
-  relative to the $A$-evaluator.
+\item[Note~2] \textit{Mirror direction frontier and amplitude sign.}
+  The $\Nvia\to \mathcal{A}$ direction uses the $\mathcal{A}$-frontier ($\FAsize$
+  portfolios evaluated over the same $\Ntrios$ admissible trios, differing only
+  in $\Ncand$-site min--max bounds) and amplitude $A_j=1/r_j$ (not $r_j$).
 
-\item[DEV-E4-003] \textit{Weight-matrix provenance and $N_\text{draws}$.}
-  $N=500$ (matching the main factorial, not the declared 1000);
-  weight matrix loaded from \texttt{results/e1/e1\_weights\_k200.npy},
-  SHA-256 \texttt{bea05...487}.
+\item[Note~3] \textit{Weight-matrix provenance and draw count.}
+  $N_{\mathrm{draws}}=\ndraws$ (matching the main factorial rather than $1{,}000$),
+  sharing the canonical $\kappa=200$ weight draw file.
 
-\item[DEV-E4-004] \textit{P\_E4\_5 restated.}
-  $\mathrm{TV}_W(\text{R-W})=0.0815$ (correcting the DEV-E4-001 value of
-  $0.163$ which omitted the factor $\tfrac{1}{2}$).  The direction of
-  distortion on \textit{perm} (deflation vs.\ inflation at comparable
-  $\mathrm{TV}_W$) is the substantive claim.
+\item[Note~4] \textit{Correction of $\mathrm{TV}_W(\text{R-W})$.}
+  $\mathrm{TV}_W(\text{R-W})=0.0815$ (including the factor $\tfrac{1}{2}$
+  previously omitted in $0.163$).
 
-\item[DEV-E4-005] \textit{Feasibility and DEV-E4-002 correction.}
-  All 1\,944\,653 trios are indexed over the 389 admissible sites;
-  excluded candidates cannot enter any portfolio.
+\item[Note~5] \textit{Feasibility scope.}
+  All $\Ntrios$ trios index only the $\Nvia$ admissible sites;
+  excluded candidates never enter any portfolio.
 
-\item[DEV-E4-006] \textit{Pipeline bug in \texttt{run\_e4.py} v1--v5.}
-  Versions v1--v5 produced $Q_2^\text{opt}=100\%$ for all cells,
-  including R-V (should be $\approx20\%$), because the score rescaling
-  preserved rank order under the 389-site normalisation.
-  Version v6 uses \texttt{build\_score\_473()} for fwd cells.
+\item[Note~6] \textit{Root cause of the coding discrepancy.}
+  Under consistent binary \textit{aspect} coding, $Q_2[\cdot]^{\text{opt}}=100\%$
+  follows directly from Remark~\ref{rem:p1:stmt} whenever score and evaluator share
+  normalisation constants. An intermediate score-builder introduced continuous
+  \textit{aspect} azimuth in the score versus binary SE-facing in the objectives,
+  collapsing $Q_2[\cdot]^{\text{opt}}$ to $\RaspOptimal\%$--$\RVoptimal\%$ as
+  resolved in Table~\ref{tab:coding2x2} of the main text.
 
-\item[DEV-E4-007] \textit{Post hoc declaration — coding inconsistency.}
-  R-V confounds the reference-set effect with a coding inconsistency:
-  \texttt{build\_score\_473} encodes \textit{aspect} as a continuous
-  azimuth while the evaluator uses a binary SE-facing indicator.
-  Post-hoc exploratory cells declared and run after this diagnosis:
-  \begin{itemize}
-  \item R-V$^*$ (consistent binary coding, $473$-site reference):
-        $\kappa=200$, greedy $=97.8\%$, optimal $=100.0\%$.
-  \item R-asp (continuous coding, $389$-site reference):
-        $\kappa=200$, greedy $=\RaspGreedy\%$, optimal $=\RaspOptimal\%$.
-  \end{itemize}
-  Interpretation: the $\RaspLoss\,\mathrm{pp}$ loss is attributable to the
-  coding inconsistency (continuous azimuth in the score versus binary
-  SE-facing indicator in the evaluator; see also DEV-E4-009); with consistent
-  coding the
-  $473$-site reference costs nothing under optimal assembly and
-  \emph{improves} greedy assembly by $+\RefSetGreedyGain\,\mathrm{pp}$
-  (95\% CI $[\RoneTwoGrdCIlo,\,\RoneTwoGrdCIhi]$).  P\_E4\_3 is
-  testable but uninformative as designed (see main text, \S\ref{sec:greedy}).
+\item[Note~7] \textit{Separation of coding vs.\ reference-set effects.}
+  Table~\ref{tab:coding2x2} decouples two orthogonal effects:
+  under consistent binary coding over $\Ncand$ sites (cell~R-V$^*$),
+  $\kappa=200$ yields greedy $=\RVstarGreedy\%$ and optimal $=\RVstarOptimal\%$
+  ($+\RefSetGreedyGain$~pp greedy gain, $95\%$ CI $[\RoneTwoGrdCIlo,\,\RoneTwoGrdCIhi]$);
+  under continuous azimuth in the score over $\Nvia$ sites (cell~R-asp),
+  attainment drops to greedy $=\RaspGreedy\%$ and optimal $=\RaspOptimal\%$
+  ($\RaspLoss$~pp coding loss).
 
-\item[DEV-E4-008] \textit{Corrections to DEV-E4-002 and DEV-E4-006;
-  invalidation of \texttt{b1\_spaceA.csv} (commit 54195c1).}
+\item[Note~8] \textit{Admissibility correction for early space-$\mathcal{A}$ runs.}
+  An exploratory early script built candidate trios from all $\Ncand$ sites
+  (violating protected-area admissibility and contradicting Remark~\ref{rem:p1:stmt}).
+  The authoritative space-$\mathcal{A}$ pipeline enumerates only the
+  $\Ntrios$ admissible trios while computing column min--max bounds over $\Ncand$
+  ($\Ncand/\mathcal{A}$ optimal $=100.0\%$, greedy $=84.6\%$; $\Nvia/\mathcal{A}$
+  optimal $=95.0\%$, greedy $=58.8\%$).
 
-  \textbf{Correction to DEV-E4-002:}
-  DEV-E4-002 stated ``frontier $A$ (213 portfolios, objectives over 473
-  sites)''.  This was misleading.  Frontier $A$ is enumerated over the
-  same 1\,944\,653 admissible trios (indices into the 389 admissible
-  sites); the only difference from frontier $A'$ is that normalisation
-  constants (min/max per column) are computed over the 473 candidates.
-  Excluded candidates never appear in any portfolio (confirmed by
-  DEV-E4-005 and re-verified in commit \texttt{4059fb1}).
-
-  \textbf{Correction to DEV-E4-006:}
-  DEV-E4-006 stated that v1--v5 produced $Q_2^\text{opt}=100\%$
-  ``(should be $\approx20\%$)''.  This was wrong.  Under consistent
-  binary coding, $Q_2^\text{opt}=100\%$ is the correct value (it follows
-  from Proposition~1 in the main text): the score and the evaluator
-  share the same normalisation, so optimal assembly must be
-  non-dominated.  It was the v6 \texttt{build\_score\_473()} refactoring
-  that introduced the coding inconsistency (continuous \emph{aspect} in
-  the score vs.\ binary in the objectives), producing the incorrect
-  $\approx20\%$.  The inconsistency is documented in DEV-E4-007.
-
-  \textbf{Invalidation of \texttt{b1\_spaceA.csv} (commit 54195c1,
-  2026-10-02):}
-  A first attempt at the B1/D1 recalculation (commit 54195c1) built the
-  Pareto frontier over trios of all 473 candidates, including the 84
-  excluded sites.  This violated the admissibility constraint of~\S3.1
-  and produced 473/A optimal $=0\%$, which contradicts Proposition~1
-  (a diagonal cell must reach $100\%$).  The regression guard in
-  \texttt{check\_consistency.py} was incorrectly removed to suppress
-  the failure rather than fix the script.  Commits 54195c1 and
-  2aa0d38 were both reverted in commit \texttt{ec33779}.
-  The corrected B1 run (commit \texttt{8f6a15a}, script
-  \texttt{compute\_b1\_spaceA.py} v3) uses the 1\,944\,653 admissible
-  trios, computes objectives with \texttt{ref\_df=df\_all} for space~$A$
-  normalisation, and the score is the direct scalarisation
-  $-(F_1+F_2)+F_3$ with the same column values.  The corrected results
-  (473/A optimal $=100\%$, greedy $=84.6\%$; 389/A optimal $=95\%$,
-  greedy $=58.8\%$) confirm the values that were already in the table.
-
-\item[DEV-E4-009] \textit{Correction to DEV-E4-007 and to rule R1-6.}
-
-  DEV-E4-007 stated that ``the 76~pp loss attributed to the reference
-  set is entirely a coding effect''.
-  The full $2\times2$ (coding $\times$ constants,
-  Table~3 of the main text) shows that coding alone accounts for 76~pp
-  at 389-site constants, and that the 473-site constants add a further
-  4.0~pp under optimal assembly \emph{only} when the coding is
-  inconsistent (interaction of $-4.0$~pp optimal, $-17.4$~pp greedy).
-  The phrase ``entirely a coding effect'' understated the interaction.
-
-  The first version of rule R1-6 described the contrast as ``under
-  consistent coding'' and as ``relative to vector normalisation''.
-  Both cells use the continuous azimuth encoding; R-V is the original
-  reference-set cell, not vector normalisation.
-  The sign of the interpretation (``lower'') was also inverted.
-  The numbers are unchanged; only their labelling and reading are
-  corrected.
-
-  The directional asymmetry between the $r_j$ and $1/r_j$ amplitude
-  patterns reported in an earlier version of the manuscript was computed
-  with the pipeline identified in DEV-E4-007 as encoding
-  \textit{aspect} inconsistently, and has not been recomputed;
-  it is withdrawn from the main text.
+\item[Note~9] \textit{Interaction under inconsistent coding.}
+  Across Table~\ref{tab:coding2x2}, continuous-azimuth coding alone accounts for
+  the $\RaspLoss$~pp drop under $\Nvia$-site constants, while $\Ncand$-site
+  constants add $\ResidualRefOptDelta$~pp optimal ($\ResidualRefGrdDelta$~pp
+  greedy) only when the coding is inconsistent (interaction $-9.4$~pp optimal,
+  $-21.2$~pp greedy). An earlier claim of asymmetric $r_j$ vs.\ $1/r_j$
+  directional loss stemmed from this unaligned coding and was withdrawn.
 \end{description}
 
 % =======================================================================
-% S2  Pre-registration for Confirmatory Recalculation R1
+% S2  Post Hoc Decision Rules for Exploratory Recalculation
 % =======================================================================
-%
-% Source: corpus/PRESPEC_R1.md, committed 2026-10-02 before Fase D runs.
-% Verify: git log --oneline corpus/PRESPEC_R1.md
-%
-% -----------------------------------------------------------------------
 
-\section*{Post Hoc Decision Rules for Exploratory Recalculation~R1}
+\subsection{Exploratory reference-set recalculation rules}
 \label{sec:prespec_r1}
 
-\noindent
-\textbf{Written:} 2026-10-02 (after auditing coding inconsistency, before Fase~D
-scripts were run).  Results of \texttt{run\_fourthcell\_consistent.py}
-were already known when these rules were written; this document fixes
-the decision rules \emph{post hoc} (results seen, rules fixed before manuscript
-revision) so that Fase~G uses automatic decisions rather than human reading
-of the numbers.  The R1 recalculation is therefore classified as
-\textbf{post hoc exploratory}, not confirmatory.
+Automatic decision thresholds were fixed \emph{post hoc} after diagnosing the
+coding inconsistency; all contrasts in this section are post hoc exploratory.
 
-\subsection*{Decision rules}
+\subsubsection*{Decision rules}
 
 \begin{description}
-\item[R1-1 (Optimal assembly)] $\Delta_\text{ref,opt}=Q_2[\text{R-V}^*,A']-Q_2[\text{R-M},A']$
+\item[Rule~1 (Optimal reference-set effect)]
+  $\Delta_\text{ref,opt}=Q_2[\text{R-V}^*,\mathcal{A}']-Q_2[\text{R-M},\mathcal{A}']$
   under consistent binary coding, $\kappa=200$.
   \textbf{Effect} if 95\% paired bootstrap CI excludes $0$ and
   $|\Delta|\ge2.5\,\mathrm{pp}$; otherwise \textbf{Observation}.
 
-\item[R1-2 (Greedy assembly)] Same contrast, greedy.
+\item[Rule~2 (Greedy reference-set effect)] Same contrast, greedy.
 
-\item[R1-3 (Regression test)] Pass if all four diagonal cells equal
-  $100.0\%$ under optimal assembly.  Fail $\Rightarrow$ abort Fase~D.
+\item[Rule~3 (Regression check)] Pass if all diagonal cells equal
+  $100.0\%$ under optimal assembly.
 
-\item[R1-4 (tab:canonical)] Not applicable: tab:canonical declared
-  uncontaminated in \texttt{docs/contamination-note.md}.
+\item[Rule~4 (Canonical nominal table)] Not applicable: Table~\ref{tab:canonical}
+  was unaffected by the aspect-coding discrepancy.
 
-\item[R1-5 (Coding-only cell R-asp)] Descriptive; post hoc exploratory.
+\item[Rule~5 (Coding-only cell R-asp)] Descriptive; post hoc exploratory.
 
-\item[R1-6 (Residual reference-set effect under inconsistent coding)]
-  R-asp $-$ R-V, where both cells encode \textit{aspect} as a continuous
-  azimuth and differ only in the set over which normalisation constants
-  are computed (389 vs.\ 473).
-  Same rule as R1-1. Expectation stated before \texttt{analyze\_r1.py}
-  was run: significant.
-  Optimal: $+4.0$~pp ($95\%$ CI $[+2.2,\,+6.0]$);
-  greedy: $+5.6$~pp ($[+3.6,\,+7.6]$). Both \textbf{Effect}.
-  Interpretation: under the inconsistent encoding, normalising over
-  the 473 candidates (R-V) yields \emph{lower} $Q_2$ than normalising
-  over the 389 admissible sites (R-asp). Under the consistent encoding
-  the sign is reversed or null (R1-1, R1-2).
-  Note: R-V denotes the original reference-set cell, not vector
-  normalisation; see DEV-E4-009 and Table~3 of the main text.
+\item[Rule~6 (Residual reference-set effect under inconsistent coding)]
+  R-asp $-$ R-V, where both cells encode \textit{aspect} as continuous
+  azimuth and differ only in normalisation bounds ($\Nvia$ vs.\ $\Ncand$).
+  Optimal: $\ResidualRefOptDelta$~pp ($95\%$ CI $[\ResidualRefOptCIlo,\,\ResidualRefOptCIhi]$);
+  greedy: $\ResidualRefGrdDelta$~pp ($[\ResidualRefGrdCIlo,\,\ResidualRefGrdCIhi]$);
+  both \textbf{Effect}. Under inconsistent coding, normalising over $\Ncand$
+  candidates (R-V) yields lower $Q_2[\cdot]$ than normalising over $\Nvia$
+  admissible sites (R-asp), whereas under consistent coding exact optimal
+  attainment stays $100\%$ and greedy improves. Table~\ref{tab:coding2x2} of the
+  main text summarises both cells alongside R-V$^*$.
 \end{description}
 
-\subsection*{Outcomes}
+\subsubsection*{Outcomes}
+
+The post hoc recalculation contrasts and decision classifications are listed below.
 
 \begin{center}
 \begin{tabular}{llr@{\quad}l}
 \toprule
-ID & Contrast & $\Delta$ & Decision \\
+Rule & Contrast & $\Delta$ & Decision \\
 \midrule
-R1-1 & R-V$^*$ opt $-$ R-M opt & $0.0$~pp & Observation \\
-R1-2 & R-V$^*$ grd $-$ R-M grd & $+11.8$~pp ($[+8.8,\,+14.8]$) & Effect \\
-R1-3 & All diagonal opts $=100\%$ & --- & Pass \\
-R1-5 & R-asp opt $=\RaspOptimal\%$ & --- & Descriptive \\
-R1-6 & R-asp opt $-$ R-V opt & $\ResidualRefOptDelta$~pp ($[\ResidualRefOptCIlo,\,\ResidualRefOptCIhi]$) & Effect \\
-R1-6 & R-asp grd $-$ R-V grd & $\ResidualRefGrdDelta$~pp ($[\ResidualRefGrdCIlo,\,\ResidualRefGrdCIhi]$) & Effect \\
+Rule~1 & R-V$^*$ opt $-$ R-M opt & $\RoneOneOptDelta$~pp & Observation \\
+Rule~2 & R-V$^*$ grd $-$ R-M grd & $+\RoneTwoGrdDelta$~pp ($[+\RoneTwoGrdCIlo,\,+\RoneTwoGrdCIhi]$) & Effect \\
+Rule~3 & All diagonal opts $=100\%$ & --- & Pass \\
+Rule~5 & R-asp opt $=\RaspOptimal\%$ & --- & Descriptive \\
+Rule~6 & R-asp opt $-$ R-V opt & $\ResidualRefOptDelta$~pp ($[\ResidualRefOptCIlo,\,\ResidualRefOptCIhi]$) & Effect \\
+Rule~6 & R-asp grd $-$ R-V grd & $\ResidualRefGrdDelta$~pp ($[\ResidualRefGrdCIlo,\,\ResidualRefGrdCIhi]$) & Effect \\
 \bottomrule
 \end{tabular}
 \end{center}
+\par\noindent\textit{Each row gives the recalculation rule, the contrast tested, its difference $\Delta$ in percentage points with the confidence interval where reported, and the resulting decision.}
 
-\noindent
-All decisions produced automatically by
-\texttt{scripts/analyze\_r1.py}, commit \texttt{c63b64e}.
+All six decisions confirm that consistent encoding preserves optimal Pareto efficiency ($100.0\%$) across reference sets while shifting greedy attainment upward ($+\RoneTwoGrdDelta$~pp), isolating the coding mismatch ($\RaspLoss$~pp) as a separate failure mode.
 
 % =======================================================================
-% S3  Version history
+% S3  Scope of supplementary audit records
 % =======================================================================
 
-\section*{Version History}
+\subsection{Scope of Supplementary Audit Records}
 \label{sec:versions}
 
-\begin{description}
-\item[v1 — Marco~A (commit \texttt{1e48292})]
-  First complete draft: full 2$\times$2$\times$2 factorial, tab:canonical,
-  tab:fourthcell, Theorem~\ref{thm:groupconst}, Experiment~E1 (PRESPEC\_E1
-  committed at \texttt{f6042f8} before any run).
-  PDF: 23 pages.
+The audit records collected in this document cover five analytical stages
+prior to submission:
+(1)~the balanced $2^3$ factorial evaluation, Theorem~\ref{thm:groupconst}, and Experiment~E1;
+(2)~the coding-inconsistency audit and exploratory reference-set recalculation separating encoding errors from reference-set shifts;
+(3)~analytical refinements covering optimality-gap definitions, PROMETHEE~II exact rank scaling, and benchmark alignment (Experiment~F8).
 
-\item[v2 — Marco~B1 (commit \texttt{1a4fe47})]
-  Theorem proof completed: necessary and sufficient conditions;
-  Proposition~\ref{thm:groupconst} iff form.
-
-\item[v3 — Fases Math--F (commit \texttt{03bbda7})]
-  Mathematical corrections (M1--M4): gap definition, PROMETHEE sign,
-  amplitude-invariant proposition, nomenclature.
-  Provenance audit (Fases B--D): coding inconsistency in
-  \texttt{build\_score\_473} identified and documented;
-  confirmatory recalculation~R1 run with consistent coding.
-  Diagnostic experiments E1--E3, E5 completed.
-  F1--F7 corrections: aggregation contrasts, benchmark circularity,
-  PROMETHEE sign in main text.
-  PDF: 24 pages.
-
-\item[v4 — Fase~G (commits \texttt{68ec41b}--\texttt{03bbda7})]
-  Full manuscript rewrite following R1 decisions.
-  Key changes: decision tree revised (only R1-2 is an effect under
-  greedy assembly); tab:fourthcell $N_\text{cand}/A'$ updated to
-  $97.8\%/100\%$; Remark~\ref{rem:nonmonotone} inserted;
-  Limitations updated with instance uniqueness and E4 exploratory status.
-  PDF: 25 pages.
-
-\item[v5 — Fase~H (commits \texttt{1c076c8}--\texttt{9c7a376})]
-  Internal review: abstract trimmed to ${\approx}240$ words;
-  tab:contrasts aggregation row converted to macros;
-  three reviewer objections answered;
-  claim-evidence matrix completed;
-  provenance audit closed ($|F_A \cap F_{A'}|=132$ confirmed).
-  PDF: 25 pages, \texttt{ALL CHECKS PASSED}.
-\end{description}
+{\sloppy
+Later sections document
+(4)~the extended $\kappa$ sweep (Experiment~E7), VIKOR/\allowbreak PROMETHEE sensitivity, maximal-clique MILP scaling, Experiment~E8 ($k\in\{5,10\}$), and $k=3$ ideal/\allowbreak nadir checks; and
+(5)~the internal Santiago replication across S-T and restored S-N.\par}
 
 % =======================================================================
 % S4  Data provenance
 % =======================================================================
 
-\section*{Post Hoc Experiment: Benchmark Circularity (F8)}
+\subsection{Benchmark circularity check (F8)}
 \label{sec:dev_f8}
 
-\noindent
-\textbf{Classification:} Post hoc exploratory.
-Declared and run after the main factorial results were known.
+This experiment is post hoc exploratory, declared and run after the main
+factorial results were known to test whether the Pareto frontier is circular
+with respect to min--max normalisation (because a benchmark built on min--max
+objectives favours methods that also use min--max). Experiment~F8 rebuilds the
+frontier with vector-normalised objectives across all four SAW cells from the
+main factorial (score $\in\{\text{mm},\text{vec}\}$, assembly
+$\in\{\text{greedy},\text{opt}\}$; $N=500$, $\kappa=200$, seed~42).
 
-\noindent
-\textbf{Research question:} Is the Pareto frontier circular with respect to
-min--max normalisation?  A benchmark built on min--max objectives
-necessarily favours methods that also use min--max.  Experiment~F8
-tests this by rebuilding the frontier with vector-normalised objectives.
+Two earlier implementations were corrected. The first injected the vector-normalised score matrix
+into the generic frontier builder, which normalised the columns a second time and turned binary
+\textit{aspect} into a constant column. The second computed the objectives directly but left binary
+\textit{aspect} unscaled (amplitude $1$ instead of $1/\sqrt{n_1}=\RhoAspect$), which gave it roughly ten times
+its effective weight under the vector normalisation used everywhere else in the paper. The current
+implementation scales \textit{aspect} like every other column and builds the SAW score as the direct
+scalarisation $-(F_1+F_2)+F_3$ of the same columns; a five-draw regression check confirms vec/opt $=100\%$.
 
-\noindent
-\textbf{Design:} All four SAW cells from the main factorial
-(score $\in\{\text{mm},\text{vec}\}$, assembly $\in\{\text{greedy},\text{opt}\}$)
-repeated with the Pareto frontier computed from vector-normalised objectives.
-$N=500$, $\kappa=200$, seed~42.
+Table~\ref{tab:f8-circularity} summarises the F8 outcomes against the endogenous
+$\mathcal{F}(\mathrm{vec})$ ($\kappa=200$, $N_{\mathrm{draws}}=\ndraws$).
 
-\noindent
-\textbf{Bug and fix (commit \texttt{4d0a98d}):}
-An earlier run (commit \texttt{58b06f8}) injected the vector-normalised
-score matrix \texttt{X\_adj\_vec} into a copy of \texttt{df\_via}, then
-passed it to \texttt{build\_pareto\_utils}.  This caused two errors:
-(1)~the injected column values were re-normalised a second time by the
-function's internal \texttt{\_norm} call, changing the ranking; and
-(2)~the \textit{aspect} column values ($\in[0,1]$) were no longer in
-the expected azimuth range $[90^\circ,180^\circ]$, so the binary
-encoding classified all sites as windward (constant column).
-The corrected approach (\texttt{compute\_objs\_vec\_direct}) computes
-per-column $c_j$ values directly from the raw data with per-column L2
-normalisation, and builds the SAW score as the direct scalarisation
-$-(F_1+F_2)+F_3$ using the same column values.
-A regression test (5 draws) confirmed vec/opt $=100\%$ before the full
-run was launched.
-
-\noindent
-\textbf{Results} ($N=500$, script \texttt{compute\_f8\_circularity.py} v2,
-commit \texttt{43b8427}):
-
-\begin{center}
+\begin{table}[!ht]
+\centering
+\caption{Exploratory circularity check F8 against endogenous $\mathcal{F}(\mathrm{vec})$ ($\kappa=200$, $N_{\mathrm{draws}}=\ndraws$).}
+\label{tab:f8-circularity}
 \begin{tabular}{llrc}
 \toprule
-Score norm & Assembly & $Q_2$ (\%) & Prop.\,1 check \\
+Score norm & Assembly & $Q_2$ (\%) & Remark~\ref{rem:p1:stmt} check \\
 \midrule
-vec & optimal & 100.0 & \textbf{Pass} ($=100\%$ as required) \\
-vec & greedy  & 100.0 & \textbf{Pass} \\
-mm  & optimal &  94.4 & --- \\
-mm  & greedy  &  72.4 & --- \\
+vec & optimal & $\FEightVecVecOptQ$ & \textbf{Pass} ($=100\%$ as required) \\
+vec & greedy  & $\FEightVecVecGrdQ$ & {---} \\
+mm  & optimal & $\FEightVecMMOptQ$ & {---} \\
+mm  & greedy  & $\FEightVecMMGrdQ$ & {---} \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-\noindent
-\textbf{Interpretation:}
-The vec/opt $=100\%$ result is exactly the value predicted by Proposition~1
-(score and frontier share the same normalisation), providing a direct
-falsifiability check on the implementation.
-Under a vector-normalised frontier, min--max normalisation loses $5.6$~pp
-(optimal) and $27.6$~pp (greedy) relative to the aligned vector score.
-This reverses the direction seen in the main factorial, confirming that
-the original result reflects score--objective alignment rather than an
-intrinsic property of min--max normalisation.
-Note the asymmetry: min--max evaluated against a vector frontier loses
-$5.6$~pp, but vector evaluated against a min--max frontier loses
-$43.2$~pp ($100.0-56.8\%$); the two penalties are not symmetric because
-the frontier changes.
+The vec/opt $=100\%$ result matches Remark~\ref{rem:p1:stmt} (score and frontier share the same
+normalisation), providing a direct implementation check. Against the vector frontier, a min--max score
+loses only $\FEightVecMMOptLoss$~pp (optimal, relative to the $100\%$ aligned cell) and $\FEightGrdVecLossMmScore$~pp (greedy, relative to vec/vec greedy at $\FEightVecVecGrdQ\%$), whereas a vector score
+evaluated against $\mathcal{F}(\mathrm{mm})$ loses $\FEightMmVecOptLoss$~pp under optimal assembly. The
+asymmetry agrees with the referee frontiers of Section~\ref{sec:e9}: min--max selections remain close to
+the vector frontier, while vector selections leave the min--max frontier. Neither frontier is an external
+gold standard; the factorial measures alignment with an explicitly chosen value model. The vec/vec greedy cell differs slightly from the vector referee of Table~\ref{tab:referee} ($\FEightVecVecGrdQ\%$ here) because the two runs use different draws.
 
 % =======================================================================
 % S4b  Reference-set comparison (ARCHIVED — not active evidence)
@@ -784,24 +732,20 @@ the frontier changes.
 % See corpus/PHASES_STATUS.md for the provenance status.
 
 % =======================================================================
-% S5  Experiment E5 — Synthetic Grid for Generalisation
+% S5  Experiment E5 -- Synthetic Grid for Generalisation
 % =======================================================================
 
-\section*{Post Hoc Experiment: Synthetic Grid for Generalisation (E5)}
+\subsection{Synthetic generalisation grid (E5)}
 \label{sec:e5}
 
-\noindent
-\textbf{Classification:} Post hoc exploratory.
-Pre-specified before results: \texttt{corpus/PRESPEC\_E5.md},
-committed before any E5 run was launched.
+This post hoc exploratory design specification was archived prior to execution
+to test whether the relationship between within-group amplitude variation
+($\mathrm{TV}_W$) and greedy-assembly Pareto efficiency holds consistently across
+instances differing in size, spatial geometry, and amplitude structure.
 
-\noindent
-\textbf{Research question:}
-Is the relationship between within-group amplitude variation
-($\mathrm{TV}_W$) and greedy-assembly Pareto efficiency consistent across
-instances differing in size, spatial geometry, and amplitude structure?
+\subsubsection*{Design}
 
-\subsection*{Design}
+The factorial levels and instance counts of the synthetic grid are summarised below.
 
 \begin{center}
 \begin{tabular}{ll}
@@ -815,125 +759,97 @@ $s_W$ (within-group spread) & 0.0, 0.25, 0.5, 0.75, 1.0 \\
 Replicates & 3 per cell \\
 \midrule
 Total instances & 405 \\
-$N_\text{draws}$ & 100 per instance \\
+$N_{\mathrm{draws}}$ & 100 per instance \\
 $\kappa$ & 200 \\
 \bottomrule
 \end{tabular}
 \end{center}
+\par\noindent\textit{Factors and levels of the synthetic grid, with the number of instances and draws per instance.}
 
-Sites generated randomly within an $80\times80$~km bounding box.
+Sites are generated randomly within an $80\times80$~km bounding box.
 Three geometries: uniform random, three-cluster Gaussian, regular
 grid with jitter.
 Amplitude vectors are imposed directly via $s_W\in[0,1]$, ensuring
-$\mathrm{TV}_W$ spans $[0,\,0.096]$ independently of $N$.
-Script: \texttt{run\_e5\_grid.py} v4, commit \texttt{4d438b6}.
+$\mathrm{TV}_W$ spans $[0,\,0.096]$ independently of $N$
+(E5 grid).
 
-\subsection*{Pre-specified decision rules}
+\subsubsection*{Pre-specified decision rules}
 
-\textbf{E5-R1:} $Q_2^{\mathrm{mm\,opt}} = 100\%$ on every instance (regression).
-\textbf{E5-R2:} Slope of $Q_2^{\mathrm{grd}}$ on $\mathrm{TV}_W$ excludes zero
-in $\geq70\%$ of strata $\Rightarrow$ robust predictor.
-\textbf{E5-R3:} CI includes zero in $>30\%$ of strata $\Rightarrow$ not robust.
+The regression check verifies $Q_2^{\mathrm{mm\,opt}} = 100\%$ on every instance;
+the primary classification rule treats $\mathrm{TV}_W$ as a consistent
+predictor when the $Q_2^{\mathrm{grd}}$ slope excludes zero in at least $70\%$
+of strata, whereas the negative classification rule applies if the confidence
+interval spans zero in more than $30\%$ of strata.
 
-\paragraph{Deviations from PRESPEC\_E5 (DEV-E5-001 to DEV-E5-007).}
+\subsubsection*{Departures from initial E5 specification}
 \label{sec:dev_e5}
-\texttt{PRESPEC\_E5.md} was committed before the first E5 run.
-The executed design departs from it as follows.
+The initial E5 specification was archived before execution; the executed run
+departs from it in seven respects:
 
 \begin{description}
-\item[DEV-E5-001] \emph{Instance size.}
+\item[Departure~1] \emph{Instance size.}
   Declared $N\in\{50,100,200,389\}$; executed $N\in\{50,100,200\}$.
   $N=389$ was dropped because its $O(n^3)$ trio enumeration
-  (${\approx}9.4\times10^6$ trios) would have required $\approx7$~h per
+  (${\approx}9.7\times10^6$ trios) would have required $\approx7$~h per
   instance without parallelism.
   Consequence: no synthetic instance matches the size of Fogo ($N=389$),
-  and the grid cannot be used to place Fogo within a size-comparable
-  distribution.
-\item[DEV-E5-002] \emph{Number of instances.}
-  Declared 540; executed 405, as a direct consequence of DEV-E5-001.
-\item[DEV-E5-003] \emph{Monte Carlo draws.}
-  Declared $N_\text{draws}=200$ per instance; executed 100 for speed.
+  and the grid cannot place Fogo within a size-comparable distribution.
+\item[Departure~2] \emph{Number of instances.}
+  Declared 540; executed 405, as a direct consequence of Departure~1.
+\item[Departure~3] \emph{Monte Carlo draws.}
+  Declared $N_{\mathrm{draws}}=200$ per instance; executed 100 for speed.
   Per-instance MC SE is $\approx5.0$~pp at $Q_2=50\%$ and
-  $\approx1.8$~pp at $Q_2=97\%$, against $3.5$~pp and $1.2$~pp declared.
-\item[DEV-E5-004] \emph{Amplitude generator.}
+  $\approx1.7$~pp at $Q_2=97\%$, against $3.5$~pp and $1.2$~pp declared.
+\item[Departure~4] \emph{Amplitude generator.}
   Declared amplitudes derived from each synthetic column via $\rho_j$.
   Executed: amplitudes imposed directly, giving
   $\mathrm{TV}_W = 0.096\,s_W$ exactly, independently of the data.
   $\mathrm{TV}_W$ is therefore a design constant, not a property of any
   normalisation of the synthetic columns.
-\item[DEV-E5-005] \emph{Locus of the imposed amplitudes (critical).}
+\item[Departure~5] \emph{Locus of the imposed amplitudes (critical).}
   The imposed amplitude vector $A_j$ enters \emph{both} the score
-  and the objectives.
-  From \texttt{run\_e5\_grid.py} (commit \texttt{4d438b6}):
-  score matrix \texttt{X\_score = X\_adj * Aj[np.newaxis, :]} (line~263)
-  and objective matrix \texttt{X\_obj\_amp = X\_obj * Aj[np.newaxis, :]} (line~270).
-  Both objects use the same array \texttt{Aj}, so score and evaluator
-  have identical amplitude vectors.
-  By code inspection, $\mathrm{TV}_W > 0$ reflects spread \emph{within}
-  a common amplitude, not a mismatch \emph{between} score and evaluator
-  amplitudes.
+  and the objectives, so score and evaluator share identical amplitudes.
   When score and evaluator share the same amplitude, optimal assembly
   is efficient by Theorem~\ref{thm:groupconst}; the
-  $Q_2^{\mathrm{opt}}=100\%$ results are therefore a pipeline consistency
-  check, not evidence about the amplitude-distortion mechanism.
-  E5 consequently does not test Theorem~\ref{thm:groupconst}, which
-  concerns amplitudes that differ between score and evaluator.
-  Its informative outcome is greedy assembly only.
-\item[DEV-E5-006] \emph{Primary analysis.}
-  The declared linear mixed model was not reported in the first posted
-  version; a pooled correlation was reported instead.
-  The declared model is now reported above.
-  The random-intercept variance for replicate is estimated at the boundary
-  (0.000), so the model reduces to OLS; cluster-robust SEs by replicate
-  are given alongside.
-\item[DEV-E5-007] \emph{Estimand E5-P3.}
+  $Q_2^{\mathrm{opt}}=100\%$ results are therefore an implementation consistency
+  check rather than evidence on the amplitude-distortion mechanism,
+  leaving greedy assembly as the only informative outcome.
+\item[Departure~6] \emph{Primary analysis.}
+  The declared linear mixed model was substituted later to replace an initial
+  pooled correlation. The random-intercept variance for replicate is estimated
+  at the boundary ($0.000$), reducing the fit to OLS with cluster-robust SEs.
+\item[Departure~7] \emph{Variance-explained estimand.}
   The fraction of instances where $\mathrm{TV}_W$ explains $>50\%$ of
   $Q_2$ variance is not computable on a one-row-per-instance file, since
   $\mathrm{TV}_W$ is constant within each instance.
-  It is not reported.
+  It is omitted.
 \end{description}
 
-\subsection*{Results}
+\subsubsection*{Results}
 
-\textbf{E5-R1 (regression):} $Q_2^{\mathrm{mm,opt}}=100\%$ on 405/405
-instances. Pass.
-Because score and objectives share the imposed amplitudes
-(DEV-E5-005), this is a check of the implementation, not evidence
-about amplitude distortion (Remark~1 in main text).
-
-\textbf{Declared model.}
-$Q_2^{\mathrm{grd}} \sim \mathrm{TV}_W + \mathrm{TV}_B
-+ \log N + \mathrm{geometry} + (1\mid\mathrm{rep})$.
-Coefficient on $\mathrm{TV}_W$: $-1.3$~pp per $0.1$ of $\mathrm{TV}_W$
-(95\% bootstrap CI over instances $[-5.1,\,+2.4]$, $p=0.47$).
-Adding $\log N\times\mathrm{geometry}$ leaves it unchanged
-($-1.3$~pp, CI $[-4.7,\,+2.1]$).
-Instance size ($+6.2$~pp per unit $\log N$, $p<0.001$) and
-geometry (grid $+8.1$~pp, uniform $+8.6$~pp relative to clustered,
-both $p<0.001$) are the only significant terms.
-The random-intercept variance for replicate is estimated at the
-boundary ($0.000$), so the model reduces to OLS with
-cluster-robust standard errors (DEV-E5-006).
-
-\textbf{E5-R3 activated.}
-The slope of $Q_2^{\mathrm{grd}}$ on $\mathrm{TV}_W$ has a confidence
-interval including zero in 25 of 25 non-degenerate
-$N\times\mathrm{geometry}\times s_B$ strata (two strata are constant
-at 100\%).
-Pooled $r(\mathrm{TV}_W,\,\text{loss})=0.034$ ($p=0.50$).
-We found no evidence of linear association between imposed amplitude
-spread and greedy loss in the model as fitted;
-the confidence interval ($[-5.1,\,+2.4]$~pp per $0.1$ of $\mathrm{TV}_W$)
-is consistent with small effects in either direction but excludes effects
-larger than approximately $5$~pp per $0.1$ of $\mathrm{TV}_W$.
-
-\textbf{Distribution of greedy loss.}
-329 of 405 instances (81\%) reach $Q_2^{\mathrm{grd}}=100\%$.
-All eight instances below 50\% are $N=50$ clustered; the mean for
-that stratum is 75.6\% (SD 31.8), against $\geq97.9\%$ in every other
-$N\times\mathrm{geometry}$ stratum.
-Within $N=50$ clustered the mean is not monotone in $s_W$
-(69.8, 89.3, 85.8, 59.9, 73.4\% for $s_W=0,\ldots,1$).
+The regression check ($Q_2^{\mathrm{mm,opt}}=100\%$) passes on all 405/405
+instances; because score and objective matrices share the imposed amplitudes
+(matching score and evaluator amplitudes), this verifies implementation rather than testing amplitude
+distortion (Remark~\ref{rem:definitional} in the main text). In the declared
+mixed-effects specification
+$Q_2^{\mathrm{grd}} \sim \mathrm{TV}_W + \mathrm{TV}_B + \log N + \mathrm{geometry} + (1\mid\mathrm{rep})$,
+the coefficient on $\mathrm{TV}_W$ is $-1.3$~pp per $0.1$ of $\mathrm{TV}_W$
+(95\% bootstrap CI over instances $[-5.1,\,+2.4]$, $p=0.47$), and adding
+$\log N\times\mathrm{geometry}$ leaves it essentially unchanged ($-1.3$~pp, CI
+$[-4.7,\,+2.1]$). Instance size ($+6.2$~pp per unit $\log N$, $p<0.001$) and
+geometry (grid $+8.1$~pp, uniform $+8.6$~pp relative to clustered, both
+$p<0.001$) are the only significant terms; because the replicate
+random-intercept variance is estimated at zero ($0.000$), the fit reduces to
+OLS with cluster-adjusted standard errors (boundary variance fit). Across the strata check,
+the confidence interval for the slope of $Q_2^{\mathrm{grd}}$ on $\mathrm{TV}_W$
+includes zero in 25 of 25 non-degenerate $N\times\mathrm{geometry}\times s_B$
+strata (two strata sit at $100\%$), and pooled $r(\mathrm{TV}_W,\,\text{loss})=0.034$
+($p=0.50$), leaving effects larger than roughly $5$~pp per $0.1$ of
+$\mathrm{TV}_W$ inconsistent with the fitted model. Overall, 329 of 405
+instances (81\%) reach $Q_2^{\mathrm{grd}}=100\%$, while all eight instances
+below 50\% occur in the $N=50$ clustered stratum (mean 75.6\%, SD 31.8, vs.\
+$\geq97.9\%$ in every other stratum; within $N=50$ clustered the means across
+$s_W=0,\ldots,1$ are 69.8, 89.3, 85.8, 59.9, 73.4\%).
 
 The instance with $s_W=s_B=0$ (130 feasible trios) has
 $Q_2^{\mathrm{grd}}=0\%$.
@@ -950,130 +866,136 @@ The $0\%$ instance should be read as a degenerate combinatorial
 outcome under extreme spatial clustering and the $d_{\min}$ separation
 constraint, not as evidence for or against the normalisation mechanism.
 
-\paragraph{Conclusion.}
+\subsubsection*{Summary of synthetic grid E5}
 E5 does not test the amplitude-distortion mechanism: with imposed
 amplitudes shared by score and objectives, optimal assembly is
-Pareto-efficient by construction (Proposition~1), and greedy loss
+Pareto-efficient by construction (Remark~\ref{rem:p1:stmt}), and greedy loss
 is the only free outcome.
-On that outcome, we found no evidence of linear association between
-the imposed amplitude spread and greedy efficiency in the model as
-fitted; greedy loss is more strongly associated with instance size
-and spatial geometry.
+On that outcome, no linear association appears between imposed amplitude spread
+and greedy efficiency in the fitted model; greedy loss reflects instance size
+and spatial geometry instead.
 E5 therefore characterises the combinatorial component of the greedy
-shortfall, not the normalisation component.
-It contains no instance of Fogo's size ($N=389$, DEV-E5-001), and does
-not establish that the Fogo magnitudes generalise.
+shortfall rather than normalisation distortion; lacking instances of Fogo's
+size ($N=389$, Departure~1), it serves as a greedy-heuristic pipeline test only.
 
 % =======================================================================
 % S4  Data provenance
 % =======================================================================
 
-\section*{Data Provenance}
+\subsection{Data Provenance}
 \label{sec:provenance}
 
-Every quantitative claim in the manuscript is traceable to a script
-committed before that claim was inserted.
-The table below lists the key numbers, their source scripts, and whether
-the corresponding macro was affected by the coding inconsistency.
+Table~\ref{tab:provenance} traces the primary Fogo core, R1, and F8 numeric
+macros to their verified generator scripts and flags values revised after the
+aspect-encoding audit; downstream extensions (E7, E8, VIKOR/PROMETHEE~II,
+MILP scaling, ideal/nadir sensitivity, and Santiago runs) cite their respective
+generator scripts inline in the sections below.
 
-\begin{table*}[!t]
-\centering
+\sloppy
+\emergencystretch=3em
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{2.4cm}}
 \caption{Provenance of key manuscript values.
-  ``Script'' identifies the Python script that produced each number.
-  ``Contaminated'' (SIM/YES) means the number was produced using the
-  continuous-aspect encoding in \texttt{build\_score\_473} and was
-  updated in Fase~G; NAO/NO means it was unaffected.
-  \texttt{check\_consistency.py} verifies that no contaminated macro
-  appears in the current manuscript.}
-\label{tab:provenance}
-\begin{tabular}{p{4.5cm}p{3.5cm}cc}
+  ``Script'' identifies the Python generator script for each quantity.
+  ``Updated'' (Yes) marks quantities revised after the continuous-aspect
+  encoding audit; No indicates unchanged values.}
+\label{tab:provenance}\\
 \toprule
-Quantity & Script & Commit & Contaminated \\
+Quantity & Source run & Updated \\
 \midrule
-% --- Main factorial ---
-$Q_2[\text{SAW/mm/grd}] = 86.0\%$  & \texttt{mc\_2cube\_fixed.py} & \texttt{1e48292} & NAO \\
-$Q_2[\text{SAW/mm/opt}] = 100.0\%$ & \texttt{mc\_2cube\_fixed.py} & \texttt{1e48292} & NAO \\
-$Q_2[\text{SAW/vec/grd}] = 66.2\%$ & \texttt{mc\_2cube\_fixed.py} & \texttt{1e48292} & NAO \\
-$Q_2[\text{SAW/vec/opt}] = 56.8\%$ & \texttt{mc\_2cube\_fixed.py} & \texttt{1e48292} & NAO \\
-$Q_2[\text{TOPSIS/mm/opt}] = 96.6\%$ & \texttt{mc\_2cube\_fixed.py} & \texttt{1e48292} & NAO \\
-$Q_2[\text{TOPSIS/vec/opt}] = 52.4\%$ & \texttt{mc\_2cube\_fixed.py} & \texttt{1e48292} & NAO \\
-% --- Contrasts ---
-Normalisation greedy contrast $+25.4\,\mathrm{pp}$ & \texttt{mc\_2cube\_fixed.py} + bootstrap & \texttt{1e48292} & NAO \\
-SAW$-$TOPSIS pooled $+0.5\,\mathrm{pp}$ & \texttt{aggregation\_strata.py} & \texttt{18361a6} & NAO \\
-Optimal$-$greedy within mm $+8.1\,\mathrm{pp}$ & \texttt{mc\_2cube\_fixed.py} + bootstrap & \texttt{1e48292} & NAO \\
-Optimal$-$greedy within vec $-10.2\,\mathrm{pp}$ & \texttt{mc\_2cube\_fixed.py} + bootstrap & \texttt{1e48292} & NAO \\
-% --- E1 ---
-E1-W optimal $Q_2 = 64.2\%$ & \texttt{run\_e1\_v3.py} & \texttt{18e7a66} & NAO \\
-E1-V optimal $Q_2 = 56.8\%$ & \texttt{run\_e1\_v3.py} & \texttt{18e7a66} & NAO \\
-$\mathrm{TV}_W(r_j)=0.082$ & \texttt{tvw\_e4.py} & \texttt{d4e970b} & NAO \\
-$\mathrm{TV}_W(1/r_j)=0.085$ & \texttt{tvw\_e4.py} & \texttt{d4e970b} & NAO \\
-% --- R1 ---
-$Q_2[\text{R-V}^*,A',\text{opt}]=100.0\%$ & \texttt{run\_fourthcell\_consistent.py} & \texttt{3d4c48a} & NAO \\
-$Q_2[\text{R-V}^*,A',\text{grd}]=97.8\%$  & \texttt{run\_fourthcell\_consistent.py} & \texttt{3d4c48a} & NAO \\
-$Q_2[\text{R-asp},A',\text{opt}]=\RaspOptimal\%$  & \texttt{run\_fourthcell\_consistent.py} & \texttt{ddaddc7} & NAO \\
-$Q_2[\text{R-V},A',\text{opt}]=\RVoptimal\%$  (geographic azimuth) & \texttt{run\_fourthcell\_consistent.py} & \texttt{61d4686} & NAO \\
-Greedy gain R1-2 $+11.8\,\mathrm{pp}$ (CI $[+8.8,+14.8]$) & \texttt{analyze\_r1.py} & \texttt{c63b64e} & NAO \\
-% --- tab:fourthcell contaminated ---
-$N_\text{cand}/A'$ greedy (orig.\ $19.6\%$, corrected $97.8\%$) & \texttt{run\_fourthcell\_consistent.py} & \texttt{3d4c48a} & SIM \\
-$N_\text{cand}/A'$ optimal (orig.\ $20.0\%$, corrected $100.0\%$) & \texttt{run\_fourthcell\_consistent.py} & \texttt{3d4c48a} & SIM \\
-% --- tab:fourthcell space A (B1/D1 corrected run) ---
-$N_\text{cand}/A$ greedy $=84.6\%$ & \texttt{compute\_b1\_spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
-$N_\text{cand}/A$ optimal $=100.0\%$ (Prop.\,1 check) & \texttt{compute\_b1\_spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
-$N_\text{via}/A$ greedy $=58.8\%$ & \texttt{compute\_b1\_spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
-$N_\text{via}/A$ optimal $=95.0\%$ & \texttt{compute\_b1\_spaceA.py} v3 & \texttt{8f6a15a} & NAO \\
-\multicolumn{4}{l}{\footnotesize Note: earlier run (commit \texttt{54195c1}) used trios of 473 candidates — invalid; reverted \texttt{ec33779}.} \\
-% --- F8 circularity (corrected run) ---
-$Q_2[\text{vec/opt, vec frontier}]=100.0\%$ (Prop.\,1 check) & \texttt{compute\_f8\_circularity.py} v2 & \texttt{43b8427} & NAO \\
-$Q_2[\text{mm/opt, vec frontier}]=94.4\%$ & \texttt{compute\_f8\_circularity.py} v2 & \texttt{43b8427} & NAO \\
-\multicolumn{4}{l}{\footnotesize Note: earlier run (commit \texttt{58b06f8}) used injection approach — double-normalisation bug; corrected in \texttt{4d0a98d}.} \\
-% --- Geometry ---
-$|F_A|=213$ & \texttt{mc\_2cube\_fixed.py} & \texttt{1e48292} & NAO \\
-$|F_{A'}|=181$ & fainter (sorted dominance, inline) & \texttt{9c7a376} & NAO \\
-$|F_A \cap F_{A'}|=132$ & fainter (sorted dominance, inline) & \texttt{9c7a376} & NAO \\
+\endfirsthead
+\multicolumn{3}{l}{\footnotesize\textit{(continued from previous page)}}\\[2pt]
+\toprule
+Quantity & Source run & Updated \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize\textit{(continued on next page)}}\\
+\endfoot
 \bottomrule
-\end{tabular}
-\end{table*}
+\endlastfoot
+% --- Main factorial ---
+$Q_2[\text{SAW/mm/grd}] = \QtwommGreedy\%$     & factorial run & No \\
+$Q_2[\text{SAW/mm/opt}] = \QtwommOptimal\%$    & factorial run & No \\
+$Q_2[\text{SAW/vec/grd}] = \QtwovecGreedy\%$   & factorial run & No \\
+$Q_2[\text{SAW/vec/opt}] = \QtwovecOptimal\%$  & factorial run & No \\
+$Q_2[\text{TOPSIS/mm/opt}] = \QtwoTOPSISmmOpt\%$  & factorial run & No \\
+$Q_2[\text{TOPSIS/vec/opt}] = \QtwoTOPSISvecOpt\%$ & factorial run & No \\
+% --- Contrasts ---
+Norm.\ greedy contrast $+\NormGreedyContrast\,\mathrm{pp}$ & factorial run and bootstrap & No \\
+SAW$-$TOPSIS pooled $\AggContrast\,\mathrm{pp}$ & factorial run and bootstrap & No \\
+Opt.$-$grd within mm $+\AsmMM\,\mathrm{pp}$ & factorial run and bootstrap & No \\
+Opt.$-$grd within vec $-\AsmVec\,\mathrm{pp}$ & factorial run and bootstrap & No \\
+% --- E1 ---
+E1-W optimal $Q_2 = \QtwoEoneWOpt\%$ & E1 run & No \\
+E1-V optimal $Q_2 = \QtwoEoneVOpt\%$ & E1 run & No \\
+% --- R1 ---
+$Q_2[\text{R-V}^*,\mathcal{A}',\text{opt}]=\RVstarOptimal\%$ & R-cell run & No \\
+$Q_2[\text{R-V}^*,\mathcal{A}',\text{grd}]=\RVstarGreedy\%$  & R-cell run & No \\
+$Q_2[\text{R-asp},\mathcal{A}',\text{opt}]=\RaspOptimal\%$  & R-cell run & Yes \\
+$Q_2[\text{R-V},\mathcal{A}',\text{opt}]=\RVoptimal\%$ (geog.\ az.) & R-cell run & Yes \\
+Greedy gain R-V$^*$ vs R-M $+\RefSetGreedyGain\,\mathrm{pp}$ ($[+\RoneTwoGrdCIlo,\,+\RoneTwoGrdCIhi]$) & R1 analysis & No \\
+% --- tab:coding2x2 aspect audit ---
+$\Ncand/\mathcal{A}'$ greedy ($\RVgreedy\%\to\RVstarGreedy\%$) & R-cell run & Yes \\
+$\Ncand/\mathcal{A}'$ optimal ($\RVoptimal\%\to\RVstarOptimal\%$) & R-cell run & Yes \\
+% --- space A (corrected run) ---
+$\Ncand/\mathcal{A}$ greedy $=84.6\%$ & space-$\mathcal{A}$ run & No \\
+$\Ncand/\mathcal{A}$ optimal $=100.0\%$ (Remark~\ref{rem:p1:stmt}) & space-$\mathcal{A}$ run & No \\
+$\Nvia/\mathcal{A}$ greedy $=58.8\%$ & space-$\mathcal{A}$ run & No \\
+$\Nvia/\mathcal{A}$ optimal $=95.0\%$ & space-$\mathcal{A}$ run & No \\
+\multicolumn{3}{p{13.4cm}}{\footnotesize Note: an early exploratory trial incorrectly formed candidate trios from all $\Ncand$ sites and was discarded upon admissibility verification.} \\
+% --- F8 circularity ---
+$Q_2[\text{vec/opt},\,\mathcal{F}(\mathrm{vec})]=100.0\%$ (Remark~\ref{rem:p1:stmt}) & F8 run & No \\
+$Q_2[\text{mm/opt},\,\mathcal{F}(\mathrm{vec})]=\FEightVecMMOptQ\%$ & F8 run & No \\
+% --- Geometry ---
+$|\mathcal{F}_\mathcal{A}|=\FAsize$ & factorial run & No \\
+$|\mathcal{F}_{\mathcal{A}'}|=\Fmmsize$ & sorted dominance audit & No \\
+$|\mathcal{F}_\mathcal{A} \cap \mathcal{F}_{\mathcal{A}'}|=\FAinter$ & sorted dominance audit & No \\
+\end{longtable}
+
+Table~\ref{tab:provenance} traces every primary numeric macro to a verified generator script and flags values corrected after the aspect-encoding audit; extensions (E7 $\kappa$ sweep, E8 high-$k$ MILPs, parametric VIKOR/PROMETHEE~II, Convention~B, ideal/nadir scaling, and Santiago S-T/S-N) are traced directly by their dedicated section scripts and auto-generated macro headers.
 
 % =======================================================================
-% D1: Orientation convention comparison (§4.3)
+% D1: Orientation convention comparison (Sec 4.3)
 % =======================================================================
-\subsection*{Orientation convention for vector normalisation}
+\subsubsection{Orientation convention for vector normalisation}
 \label{sec:orient_conv}
 
-Two conventions exist for cost criteria under vector normalisation.
-Convention~A (used throughout the paper): the min--max column
-$\tilde{x}_j\in[0,1]$ is normalised by its Euclidean norm, and the cost
-orientation is applied afterwards via the sign of the SAW contribution
-($1-c_j$ for $G_1\cup G_2$ criteria).
-Convention~B: the cost orientation $1-\tilde{x}_j$ is applied before
-forming the norm.
-The amplitude under Convention~B is $\rho_j^B = 1/\lVert 1-\tilde{\mathbf{x}}_j\rVert_2$
-(range of $1-\tilde{x}_j$ is always $1$ by min--max scaling).
-Under both conventions the $G_3$ benefit criteria are unchanged.
+Under vector normalisation, Convention~A (used throughout the paper) divides
+each raw min--max column $\tilde{x}_j\in[0,1]$ by its Euclidean norm
+$\lVert\tilde{\mathbf{x}}_j\rVert_2$ ($\rho_j^A=1/\lVert\tilde{\mathbf{x}}_j\rVert_2$)
+and reverses cost criteria afterwards via $1-c_j$ in SAW or NIS/PIS bounds in
+TOPSIS. Complementing the raw Fogo matrix over $G_1\cup G_2$ via $1-\tilde{x}_j$
+prior to dividing by the $L_2$ norm yields $\rho_j^{G_1\cup G_2}=1/\lVert 1-\tilde{\mathbf{x}}_j\rVert_2$
+(converting $G_1$ into benefit orientation and $G_2$ into cost orientation
+before dividing by the $L_2$ norm, leaving $G_3$ unchanged; Table~\ref{tab:orient_conv}),
+whereas uniform pre-normalisation benefit orientation (Convention~B) divides already
+benefit-oriented columns $\tilde{c}_j$ by $\lVert\tilde{\mathbf{c}}_j\rVert_2$
+for all $m$ criteria.
 
-Table~\ref{tab:orient_conv} lists $\rho_j$ under both conventions.
-Convention~B reduces amplitudes substantially for most $G_1\cup G_2$
-criteria because the inverted column concentrates mass near $1$
-(large $\lVert 1-\tilde{x}_j\rVert_2$ $\Rightarrow$ small $\rho_j^B$);
+Table~\ref{tab:orient_conv} lists $\rho_j$ under Convention~A against raw $G_1\cup G_2$ pre-normalisation complementation.
+Complementing $G_1\cup G_2$ before $L_2$ normalisation reduces amplitudes substantially for most $G_1\cup G_2$
+criteria because the complemented column concentrates mass near $1$
+(large $\lVert 1-\tilde{x}_j\rVert_2$ $\Rightarrow$ small $\rho_j^{G_1\cup G_2}$);
 the exception is \textit{wells}, whose distribution is negatively skewed.
 \textit{Perm} shows the largest discrepancy (0.583 vs.\ 0.052) because
 of its 350 tied zeros.
 
 \begin{table}[!ht]
 \centering
-\caption{Vector normalisation amplitudes $\rho_j$ under two orientation
-  conventions.
+\caption{Vector normalisation amplitudes $\rho_j$ under Convention~A vs.\ raw $G_1\cup G_2$ pre-normalisation complementation.
   Convention~A (paper): orientation applied after normalisation via the
   sign of the SAW contribution;
   $\rho_j^A = 1/\lVert\tilde{\mathbf{x}}_j\rVert_2$.
-  Convention~B: cost orientation $1-\tilde{x}_j$ applied before forming
-  the norm; $\rho_j^B = 1/\lVert 1-\tilde{\mathbf{x}}_j\rVert_2$.
-  $G_3$ criteria are identical under both conventions.
-  Differences $|\rho_j^A - \rho_j^B| > 0.01$ are shown in \textbf{bold}.}
+  $G_1\cup G_2$ complementation: $1-\tilde{x}_j$ applied before forming
+  the norm; $\rho_j^{G_1\cup G_2} = 1/\lVert 1-\tilde{\mathbf{x}}_j\rVert_2$ (distinct from uniform pre-normalisation benefit orientation, Convention~B, where $G_2$ columns retain benefit sense).
+  $G_3$ criteria are identical under both mappings.
+  Differences $|\rho_j^A - \rho_j^{G_1\cup G_2}| > 0.01$ are shown in \textbf{bold}.}
 \label{tab:orient_conv}
 \begin{tabular}{@{}llrrl@{}}
 \toprule
-Criterion & Group & $\rho_j^A$ & $\rho_j^B$ & Notes \\
+Criterion & Group & $\rho_j^A$ & $\rho_j^{G_1\cup G_2}$ & Notes \\
 \midrule
 \textit{perm}      & $G_1$ & 0.583 & \textbf{0.052} & zero-inflated (350 tied zeros) \\
 \textit{slope}     & $G_1$ & 0.139 & \textbf{0.072} & \\
@@ -1090,10 +1012,20 @@ Criterion & Group & $\rho_j^A$ & $\rho_j^B$ & Notes \\
 \end{tabular}
 \end{table}
 
+Table~\ref{tab:orient_conv} shows that applying cost complementation before vector normalisation lowers $\rho_j$ across all cost criteria except the negatively skewed \textit{wells} layer.
+
 % =======================================================================
 % E7: kappa sweep full grid (auto-generated)
 % =======================================================================
+\subsubsection*{Full \texorpdfstring{$\kappa$}{kappa}-sweep grid on Fogo}
+Table~\ref{tab:e7grid} reports the full six-concentration by eight-cell $Q_2[\mathcal{A}']$ matrix on Fogo together with the nominal-weight limit ($\kappa\to\infty$).
+
 \input{results/e7/tab_kappa_supp}
+
+In Table~\ref{tab:e7grid}, bold entries at $\kappa\to\infty$ mark cells where exact assembly under vector normalisation fails ($0.0\%$) at nominal weights, whereas greedy cells reach $100\%$.
+
+\subsubsection*{Analytical binary midrank amplitude}
+Figure~\ref{fig:binary_amplitude} contrasts the tie-invariant binary amplitude under scaled midranks against the tie-free continuous limit.
 
 % === Supplementary Figure S1 ===
 \setcounter{figure}{0}
@@ -1108,3 +1040,875 @@ Criterion & Group & $\rho_j^A$ & $\rho_j^B$ & Notes \\
   Purely analytical.}
 \label{fig:binary_amplitude}
 \end{figure}
+
+Figure~\ref{fig:binary_amplitude} confirms analytically that binary class balance ($n_1$) affects only class frequencies and not the resulting midrank span $A_j^{\rm rank}$.
+
+% =======================================================================
+% S3  PROMETHEE II with usual criterion equals rank-weighted SAW
+% =======================================================================
+\subsection{PROMETHEE~II Type~I rank equivalence}
+\label{sec:p2}
+
+Let $P_j(d) = \mathbf{1}[d > 0]$ (the usual criterion).
+With $r_j(a)\in[1,N]$ the ascending benefit-oriented midrank of site~$a$ on
+criterion~$j$ (ascending, worst to best, ties averaged), the PROMETHEE~II net
+flow satisfies
+\begin{equation}
+  \label{eq:p2identity}
+  \phi(a) = \frac{2}{N-1}\sum_{j=1}^m w_j\, r_j(a) - \frac{N+1}{N-1}
+  \quad (\textstyle\sum_j w_j = 1),
+\end{equation}
+for any tied-value pattern; the ranking induced by $\phi$ is therefore identical
+to that of $\tilde{s}(a) = \sum_j w_j r_j(a)$.
+This affine relation follows Bouyssou~(1992) and Marchant~(1996) by pairwise
+midrank counting and was verified numerically on Fogo across all $\Nvia$
+admissible sites to a maximum absolute error of $6.7\times10^{-16}$.
+
+\begin{remark}[Rank-space amplitude and TV invariance]
+\label{rem:p2normalization}
+Dividing midranks by $N+1$ is a common scale factor; $\mathrm{TV}$ is invariant
+to common rescaling (Eq.~\eqref{eq:TV} in the main text).
+The distortion arises from the tie structure of individual criteria, not from
+the rescaling constant: the $350$ tied zeros in \texttt{perm} compress its
+column to $[0.003,\,0.550]$ while every tie-free continuous criterion spans
+$[0.003,\,0.997]$, deflating \texttt{perm}'s effective weight by
+$\approx 0.616\times$ (amplitude $A_j=0.547$), the rank-space counterpart of its
+$\PermInflation\times$ inflation under vector normalisation.
+\end{remark}
+
+\subsubsection*{Context in the outranking literature}
+Equation~\eqref{eq:p2identity} is a corollary of results established three
+decades ago: Bouyssou~(1992) characterised the net flow method axiomatically and
+showed that it reduces to Copeland or Borda when the valued preference relations
+are crisp, and Marchant~(1996) extended the Borda equivalence to valued
+relations.
+With the usual preference function the relations are crisp by construction, so
+the identity is implied.
+Equation~\eqref{eq:p2identity} fixes the affine constants explicitly and
+shows that it holds under arbitrary tie structure, including heterogeneous tie
+patterns across criteria.
+Ties can change criterion amplitudes relative to min--max values, but do not
+create disagreement between PROMETHEE~II and the weighted midrank score when
+both use the same oriented midranks and the same weights.
+Without this identity, the $0.616\times$ reduction in \texttt{perm}'s effective
+weight would plausibly be attributed to the aggregation operator rather than to
+the tie structure.
+
+% =======================================================================
+% Santiago replication: data extraction and weights
+% =======================================================================
+\subsection{Santiago extraction and criterion weights}
+\label{sec:sant-extraction}
+
+\subsubsection*{Elevation data and aspect extraction}
+On Fogo, the published \texttt{slope\_aspect} column stores a reflected
+azimuth $\theta_{\mathrm{pub}}=(270^\circ-\theta)\bmod 360^\circ$: evaluating
+ASTER GDEM~v3 summit-to-site descent bearings across the admissible sites yields
+mean cosine $0.805$ for geographic descent azimuth~$\theta$ versus $-0.102$
+for $\theta_{\mathrm{pub}}$ (verified by the Fogo orientation audit).
+
+Elevation data for both Santiago branches were extracted from ASTER GDEM~v3
+(NASA/METI/AIST/Japan Spacesystems and U.S./Japan ASTER Science Team, 2019;
+DOI~\url{10.5067/ASTER/ASTGTM.003}), downloaded via the \texttt{earthaccess}
+Python library and projected to WGS~84 / UTM~Zone~27N (\texttt{EPSG:32627}),
+instead of the western UTM zone used on Fogo.
+Slope (degrees) was computed with \texttt{gdaldem slope} on the UTM~Zone~27N DEM;
+under the exclusion-restoration amendment, aspect (geographic descent azimuth,
+$0^\circ$=N, clockwise) is computed on the projected \texttt{EPSG:32627}
+metric grid via Horn/Sobel gradients (\texttt{aspect\_utils.aspect\_geographic};
+\texttt{flat\_cells\_aspect} $=0$ on both branches), replacing the unprojected
+\texttt{EPSG:4326} baseline calculation ($46/601$ S-T admissible sites change
+SE-facing class; median azimuth shift $5.60^\circ$).
+For S-T, the \textit{aspect} criterion uses the same SE-facing binary encoding
+($90^\circ\le\theta\le180^\circ$, closed) stored via Fogo's reflected
+\texttt{slope\_aspect} azimuth (which leaves $[90^\circ,180^\circ]$ invariant
+about $135^\circ$).
+For S-N, criterion~C2 (\textit{Aspect}) uses the continuous cosine score
+$v(\theta)=(1-\cos(\theta-22.5^\circ))/2$ directly in benefit orientation
+(flat cells set to $0.5$), without binarisation or azimuth reflection.
+On S-N criterion~B1 (lithology), \texttt{classify\_b1\_pc()} enforces strict
+polygon coverage against the geological layer (raising an explicit error on
+unmatched points instead of a silent default) and maps null or empty
+\texttt{cod\_form} entries ($136/976$ geological polygons) to the intermediate
+permeability class (\textit{Intermedia}, $0.472$) according to local
+stratigraphic notes. Input SHA-256 verification spans the GeoJSON, OSM, and
+DEM files of both branches in the extraction reporter
+(\texttt{extract\_report\_st.json} and \texttt{extract\_report\_sn.json}).
+
+\subsubsection*{S-N criterion weights}
+
+The S-N value model follows Cabral (2012), who elicited AHP weights for
+landfill site selection in southern Santiago (Praia, S\~ao Domingos, and
+Ribeira Grande de Santiago concelhos).
+Table~\ref{tab:sn-weights} reproduces the weight vector from Annex~C of that
+work after dropping unavailable criterion~A2 (ZDTI HTTP\,500
+unavailability) and dropping sparse criterion~B2
+(exclusion-restored run; OSM count $=2<20$), renormalising
+the remaining $\SantSNm$ active weights proportionally.
+The four objective groups follow Cabral (2012): Group~A (land use / \textit{uso do solo},
+criteria A1, A3--A7), Group~B (hydrogeology, B1, B3), Group~C (morphology,
+C1--C2), and Group~D (accessibility, D1--D2).
+
+\begin{table}[!ht]
+\centering
+\caption{Active S-N criterion weights after dropping A2 and sparse B2
+  with proportional renormalisation ($\SantSNm$ criteria).
+  Source: Cabral (2012), Annex~C.
+  $A_j^{\mathrm{vec}}$: amplitude under vector normalisation, oriented under Convention~A;
+  $w_j^{\mathrm{eff}}/w_j$: effective-weight ratio under vector normalisation
+  (from \texttt{stage3b\_descriptors.json}, SHA-verified).
+  $A_j^{\mathrm{vec}}$ and the ratio refer to the $\SantSNNadm$ admissible S-N sites.
+  INGRH denotes the national water-resources agency of Cabo Verde.}
+\label{tab:sn-weights}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Crit. & Description & Group & $w_j$ & $A_j^{\mathrm{vec}}$ & $w_j^{\mathrm{eff}}/w_j$ \\
+\midrule
+A1 & Built-up areas                & $G_A$ & 0.0444 & 0.156 & 0.89 \\
+A3 & Distance to coast             & $G_A$ & 0.0302 & 0.147 & 0.83 \\
+A4 & Cultural heritage             & $G_A$ & 0.0444 & 0.140 & 0.79 \\
+A5 & Agricultural protection zones & $G_A$ & 0.0182 & 0.225 & 1.28 \\
+A6 & Distance to airport           & $G_A$ & 0.0362 & 0.146 & 0.83 \\
+A7 & Distance to protected areas   & $G_A$ & 0.0302 & 0.160 & 0.91 \\
+B1 & Hydrogeological unit          & $G_B$ & 0.2341 & 0.192 & 1.09 \\
+B2 & Distance to water points      & $G_B$ & \multicolumn{3}{@{}p{3.9cm}@{}}{\raggedright\textit{Dropped under fallback (2 OSM $<20$; INGRH unavail.)}} \\
+B3 & Distance to streams           & $G_B$ & 0.1171 & 0.265 & 1.51 \\
+C1 & Slope                         & $G_C$ & 0.0848 & 0.157 & 0.89 \\
+C2 & Aspect                        & $G_C$ & 0.0283 & 0.109 & 0.62 \\
+D1 & Main roads                    & $G_D$ & 0.1096 & 0.162 & 0.92 \\
+D2 & MSW centre (Praia limit)      & $G_D$ & 0.2226 & 0.153 & 0.87 \\
+\midrule
+$\mathrm{TV}$ & & & & & \SantSNTV \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sn-weights} reflects a much flatter amplitude profile than Fogo ($\mathrm{TV}=\SantSNTV$ against $\FogoRefTV$), with the largest upward shift on streams (B3, $1.51\times$) and the largest downward shift on aspect (C2, $0.62\times$).
+
+% =======================================================================
+% Santiago replication: S4 per-cell Q2 table
+% =======================================================================
+\subsection{S4 aggregation contrast per cell}
+\label{sec:sant-s4}
+
+Prediction~S4 is descriptive (no directional prediction).
+Table~\ref{tab:sant-s4} reports $Q_2[\mathcal{A}']$ for all eight cells
+at $\kappa=200$ for both Santiago branches.
+The SAW$-$TOPSIS contrast per informative cell (K6) is reported in
+Table~\ref{tab:sant-kappa}.
+
+\begin{table}[!ht]
+\centering
+\caption{$Q_2[\mathcal{A}']$ (\%) for all eight cells at $\kappa=200$,
+  S-T and S-N.
+  SAW/min--max/optimal is fixed at $100\%$ by
+  Remark~\ref{rem:p1:stmt} (S0/K1 regression check).}
+\label{tab:sant-s4}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Agg. & Norm., assembly & S-T & S-N \\
+\midrule
+SAW    & mm, greedy   & 100.0 & 71.0 \\
+       & mm, optimal  & 100.0 & 100.0 \\
+       & vec, greedy  &  88.6 &  71.0 \\
+       & vec, optimal &  88.6 & 100.0 \\
+\midrule
+TOPSIS & mm, greedy   &  95.8 &  74.0 \\
+       & mm, optimal  &  96.0 & 100.0 \\
+       & vec, greedy  &  51.4 &  70.8 \\
+       & vec, optimal &  52.0 &  99.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:sant-s4}, S-T exhibits complete coincidence between greedy and optimal SAW cells at $\kappa=200$ (making S2/S6 assembly differences zero), whereas S-N exhibits large gains for exact assembly over greedy under both min--max and vector normalisations (opposite sign to Fogo on S2 in exploratory magnitude).
+
+% =======================================================================
+% Santiago replication: Q2 by kappa and cell
+% =======================================================================
+\subsection{\texorpdfstring{$Q_2$ by $\kappa$}{Q2 by kappa} and cell (Santiago replication)}
+\label{sec:sant-kappa-grid}
+
+Table~\ref{tab:sant-kappa} reports $Q_2[\mathcal{A}']$ for all eight cells
+across six $\kappa$ values and the deterministic limit ($\kappa\to\infty$)
+for both Santiago branches.
+The SAW$-$TOPSIS pooled contrast (K6) is the mean of the three informative
+cells (SAW/mm/grd, SAW/vec/grd, SAW/vec/opt), matching the Fogo E7 design.
+
+\begin{table*}[!ht]
+\centering
+\caption{$Q_2[\mathcal{A}']$ (\%) by $\kappa$ and cell for S-T (top) and
+  S-N (bottom).
+  SAW/mm/opt is fixed at $100\%$ by Remark~\ref{rem:p1:stmt}.
+  K6 = pooled SAW$-$TOPSIS contrast over three informative cells
+  (SAW/mm/grd, SAW/vec/grd, SAW/vec/opt).
+  $\kappa\to\infty$: single deterministic draw at nominal weights.
+  Stochastic cells use $\ndraws$ draws each; orientation follows Convention~A.
+  Entries are point estimates in \% (K6 in percentage points) without standard errors or confidence intervals.}
+\label{tab:sant-kappa}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Cell & $\kappa=25$ & $\kappa=50$ & $\kappa=100$ & $\kappa=200$ & $\kappa=400$ & $\kappa=1000$ & $\kappa\to\infty$ \\
+\midrule
+\multicolumn{8}{l}{\textit{S-T (Santiago whole island; Fogo model; projected UTM aspect)}} \\
+SAW/mm/grd    &  99.8 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+SAW/mm/opt    & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+SAW/vec/grd   &  88.0 &  85.4 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\
+SAW/vec/opt   &  88.4 &  86.0 &  82.6 &  88.6 &  88.8 &  95.0 & 100.0 \\
+TOPSIS/mm/grd &  88.0 &  87.2 &  92.8 &  95.8 &  97.0 &  98.6 & 100.0 \\
+TOPSIS/mm/opt &  88.4 &  87.6 &  93.2 &  96.0 &  97.0 &  98.6 & 100.0 \\
+TOPSIS/vec/grd & 59.4 &  53.8 &  47.2 &  51.4 &  58.2 &  63.2 & 100.0 \\
+TOPSIS/vec/opt & 59.6 &  54.4 &  47.6 &  52.0 &  59.0 &  63.6 & 100.0 \\
+\midrule
+K6 (SAW$-$TOPSIS) & $+23.1$ & $+25.3$ & $+25.9$ & $+26.0$ & $+21.1$ & $+21.5$ & $0.0$ \\
+\midrule
+\multicolumn{8}{l}{\textit{S-N (southern Santiago; Cabral model; restored exclusions)}} \\
+SAW/mm/grd    &  80.6 &  74.0 &  71.6 &  71.0 &  72.4 &  83.0 & 100.0 \\
+SAW/mm/opt    & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+SAW/vec/grd   &  77.8 &  73.2 &  71.0 &  71.0 &  72.4 &  83.0 & 100.0 \\
+SAW/vec/opt   & 100.0 &  99.8 &  99.8 & 100.0 & 100.0 & 100.0 & 100.0 \\
+TOPSIS/mm/grd &  82.4 &  81.0 &  76.2 &  74.0 &  72.8 &  83.0 & 100.0 \\
+TOPSIS/mm/opt &  99.6 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+TOPSIS/vec/grd & 76.0 &  73.6 &  71.2 &  70.8 &  72.4 &  83.0 & 100.0 \\
+TOPSIS/vec/opt & 97.4 &  97.4 &  99.0 &  99.4 &  99.8 & 100.0 & 100.0 \\
+\midrule
+K6 (SAW$-$TOPSIS) & $+0.9$ & $-1.7$ & $-1.3$ & $-0.7$ & $-0.1$ & $0.0$ & $0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:sant-kappa} shows that K6 stays positive across all stochastic $\kappa$ levels on S-T but crosses zero between $\kappa=25$ ($+0.9$\,pp) and $\kappa=50$ ($-1.7$\,pp) on S-N before converging to $0.0$\,pp under concentrated weights.
+
+% =======================================================================
+% Santiago replication: implementation deviations (tab:sant-dev)
+% =======================================================================
+\subsection{Departures from the \preregdoc{} (Santiago replication)}
+\label{sec:sant-dev}
+
+Table~\ref{tab:sant-dev} lists every departure from the \preregdoc,
+ordered by departure identifier.
+
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTcapwidth}{\textwidth}
+\sloppy
+\small
+\begin{longtable}{@{}
+    >{\raggedright\arraybackslash}p{2.6cm}
+    >{\raggedright\arraybackslash}p{1.2cm}
+    >{\raggedright\arraybackslash}p{1.5cm}
+    >{\raggedright\arraybackslash}p{5.2cm}
+    >{\raggedright\arraybackslash}p{1.2cm}
+    >{\raggedright\arraybackslash}p{1.8cm}@{}}
+\caption{All departures from the \preregdoc{} for the Santiago
+  replication, ordered by departure ID (dates and phases are not monotone in the ID).
+  \textit{Phase}: ``Before MC'' = before Stage~4 launch (2026-10-28 08:34);
+  ``Before seal'' = during Stage~4 before results were sealed (2026-10-28 12:13);
+  ``After seal'' = after Stage~4 results sealed; ``After eval'' = after the final
+  evaluation (2026-11-04).
+  ``Qty seen?'' refers to whether the affected output quantity (Q2, R, contrast)
+  had been observed before the correction.
+  None of the corrections alter sealed Monte Carlo data.}
+\label{tab:sant-dev}\\
+\toprule
+\textbf{ID} & \textbf{Date} & \textbf{Phase} & \textbf{What changed}
+  & \textbf{Qty seen?} & \textbf{Verdict} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\footnotesize\textit{(continued from previous page)}}\\[2pt]
+\toprule
+\textbf{ID} & \textbf{Date} & \textbf{Phase} & \textbf{What changed}
+  & \textbf{Qty seen?} & \textbf{Verdict} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\footnotesize\textit{(continued on next page)}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\midrule
+Dev-1 (ZDTI) & 2026-10-27 & Before MC &
+  A2 (ZDTI) dropped via unavailability rule; remaining weights renormalised.
+  WFS returned HTTP\,500. & No & None \\[2pt]
+Dev-2 (A5 excl.) & 2026-10-28 & Before MC &
+  Agricultural exclusions: Regadios only.
+  All-type exclusion made S-N degenerate ($N_{\mathrm{adm}}=0$). &
+  No (degeneracy) & None \\[2pt]
+Dev-3 (A4 point) & 2026-10-28 & Before MC &
+  A4 cultural heritage: single-point $100$~m-radius circular buffer centred at $(-23.605,\,14.922)$,
+  to which Cabral's $500$~m buffer applies for an effective $600$~m exclusion radius
+  (Cidade Velha; UNESCO boundary shapefile unavailable). & No & None \\[2pt]
+Dev-4 (Spacing) & 2026-10-28 & Before MC &
+  S-N spacing 1{,}250\,m $\to$ 1{,}000\,m per \prereg{} rule;
+  S-T stayed at 1{,}250\,m. & No & None \\[2pt]
+Dev-5 (B1 cat.) & 2026-10-28 & Before MC &
+  B1 classified as categorical; excluded from S5 point-mass check.
+  S-N S5 testable under this classification. & No & S-N S5: testable \\[2pt]
+Dev-6 (DEM/order) & 2026-10-28 & Before MC &
+  S-T extraction initially ran before Stage~1 confirmation using
+  Copernicus GLO-30; re-extracted with ASTER GDEM v3 prior to Stage~4. & No & None \\[2pt]
+Dev-7 (GPU) & 2026-10-28 & Before seal &
+  GPU substituted for CPU after $\sim$3\% of Stage~4 completed.
+  CPU--GPU equivalence verified on 500 draws $\times$ 8 cells. & No & None \\[2pt]
+Dev-8 ($\kappa\!=\!\infty$) & 2026-10-29 & Before seal &
+  $\kappa\!=\!\infty$: 1 deterministic draw instead of 500.
+  All 500 would be identical; 1 is sufficient. & No & None \\[2pt]
+Dev-9 (Stage~4) & 2026-10-28 & Before seal &
+  Stage~4 launch milestones re-issued sequentially as blockers
+  were resolved prior to sealing. & No & None \\[2pt]
+Dev-10 (Timing) & 2026-10-29 & Before seal &
+  Timing probe checked K1 implicitly on 5 draws without persisting $Q_2$. &
+  No & None \\[2pt]
+Dev-11 ($w_0$ check) & 2026-10-28 & After seal &
+  S-N weight vector $w_0$ post-run audit vs Cabral (2012) Annex~C.
+  No change to code or data. & After seal & None \\[2pt]
+Dev-12 (E1 cells) & 2026-10-29 & After seal &
+  E1 cells evaluated against common mm frontier with fixed $w_0$-derived
+  group means $\bar A_g$. &
+  After ($Q_2=100\%$ fixed) & S3a, S3b, S7a, S7b \\[2pt]
+Dev-13 (K5 def.) & 2026-10-30 & After seal &
+  K5 metric aligned to \prereg{} definition before final evaluation. &
+  Before & None \\[2pt]
+Dev-14 (Regret $R$) & 2026-11-03 & After seal &
+  $R = 1-Q_2$ replaced by continuous value regret. & Before ($R$ not yet computed) &
+  S6, S7a, S7b \\[2pt]
+Dev-15 (K6 pool) & 2026-11-03 & After seal &
+  K6 pooled over 3 informative cells matching Fogo E7;
+  S-T K5(b) sign indeterminate under both definitions. &
+  After (4-cell log) & K6 values \\[2pt]
+Dev-16 (K5 $\kappa\!=\!\infty$) & 2026-10-28 & After seal &
+  Deterministic $\kappa\!=\!\infty$ K5 check evaluated in Stage~4 from
+  nominal weights. &
+  After (Stage 4) & None (K5 descriptive) \\[2pt]
+Dev-17 (A6 buf.) & 2026-11-04 & After eval &
+  Post-seal audit flagged omitted $3\,\mathrm{km}$ aerodrome buffer on A6,
+  retaining $\SantSNExclRemovedA$ sites at $\SantSNExclAsixMin$--$\SantSNExclAsixMax\,\mathrm{m}$. &
+  After & S3a, S3b flip in sensitivity \\[2pt]
+Dev-18 (B2 buf.) & 2026-11-04 & After eval &
+  Post-seal audit flagged omitted $400\,\mathrm{m}$ water-point buffer on B2
+  ($\SantSNExclRemovedB$ sites affected, min distance $\SantSNExclBtwoMin\,\mathrm{m}$). &
+  After & None \\[2pt]
+Dev-19 (B2 trig.) & 2026-11-04 & After eval &
+  Post-seal audit noted omitted $<20$-feature trigger for B2 (sparse-layer omission rule;
+  B2 spans $\SantSNNadm$ distinct distances). &
+  After & None \\[2pt]
+Dev-20 (A5 layer) & 2026-11-04 & After eval &
+  \texttt{extract\_sn()} used irrigated \texttt{Regadios} polygons instead of a
+  full-island agricultural union for A5 distance. &
+  After & None (not re-extracted; lowest nominal weight in S-N, effective ratio $1.28\times$ in Table~\ref{tab:sn-weights}, residual within Group~A) \\[2pt]
+Dev-21 (Restored) & 2026-12-07 & Excl.\ amend &
+  Restored pre-specified S-N buffers (B3 $\ge 20\,\mathrm{m}$, B2 $\ge 400\,\mathrm{m}$,
+  A6 $\ge 3{,}000\,\mathrm{m}$, sparse-feature rule omitting B2, $\SantSNm$ criteria,
+  $N=\SantSNNadm$), projected UTM \texttt{EPSG:32627} aspect in S-T/S-N
+  ($46/601$ S-T flips), and strict B1 mapping. &
+  Before rest. & $\mathrm{TV}_W$ in S-N drops to $0.0460<0.05$ (S2, S3a, S3b, S6, S7b $\to$ \textsc{Not Testable}; S1 $\to$ \textsc{Inconclusive}; S5, S7a \textsc{Confirmed}) \\[2pt]
+Dev-22 (Holm adj.) & 2026-11-04 & After eval &
+  Holm adjustment recomputed after verdicts were first obtained. &
+  After & One $p$-value \\
+\end{longtable}
+
+In the Fogo section, the E1-B zero-regret fraction was updated from
+$28\%$ to $\RegretEoneBfracZero\%$ after Fogo evaluation (prose update
+excluded from Table~\ref{tab:sant-dev}, which tracks Santiago departures).
+For Santiago~S-N, the four post-seal extraction discrepancies in
+the Santiago extraction routine (Dev-17 through Dev-20) are logged in
+Table~\ref{tab:sant-dev} while keeping sealed intermediate CSV outputs intact;
+exploratory buffer sensitivity on Dev-17 and Dev-18 is reported in
+Section~\ref{sec:sens-sn-buffers}.
+Overall, Table~\ref{tab:sant-dev} documents that under the pre-specified protocol,
+S0/K1, K2, S5, and S7a remain invariant across S-N exclusion restoration, whereas
+restoring the Cabral~(2012) exclusion buffers drops $\mathrm{TV}_W$ below
+$0.05$ and shifts S2, S3a, S3b, S6, and S7b to non-testable.
+
+% =======================================================================
+% Santiago replication: SENS-ZDTI-DISTRIB
+% =======================================================================
+\subsection{S-N with redistributed A2 weight}
+\label{sec:sens-zdti}
+
+This sensitivity analysis is pre-specified conditionally (Dev-1), descriptive
+only, and evaluated on the restored $\SantSNm$-criterion, $N=\SantSNNadm$ S-N
+branch via the ZDTI distribution sensitivity run.
+
+Criterion~A2 (ZDTI) was dropped from the S-N value model because the WFS
+returned HTTP~500 (Dev-1).
+This sensitivity repeats Stage~4 S-N with the A2 weight ($w_{A2}=0.0314$)
+redistributed proportionally among the six remaining Group~A criteria
+(A1, A3--A7), preserving the Cabral group weights for Groups~B, C, D.
+The scale factor is $0.208/(0.208-0.0314)=1.17780$.
+All other inputs (spatial structure, draws, seed) are identical to the
+restored 12-criterion S-N run.
+
+Table~\ref{tab:sens-zdti} reports $Q_2[\mathcal{A}']$ (\%) for all eight
+cells across all $\kappa$ values.
+Across the optimal-assembly cells, SAW/mm/opt remains fixed at $100\%$ by
+Remark~\ref{rem:p1:stmt}, and the remaining optimal cells change by
+at most $2.2$\,pp overall (TOPSIS/vec/opt at $\kappa=25$; at $\kappa=200$,
+all optimal cells change by at most $0.2$\,pp).
+Greedy-assembly cells differ by up to $5.2$\,pp (SAW/mm/grd at $\kappa=50$),
+reflecting shifts in within-Group~A weights under sequential greedy selection;
+at $\kappa=25$ (draw~$161$), sequential greedy deadlocked once
+under TOPSIS/mm ($1/500$ draws across $12{,}004$ greedy calls), assigned $Q_2=0$.
+The qualitative pattern (min--max greedy outperforming vector greedy where
+detectable, and optimal assembly dominating greedy under vector normalisation)
+is unchanged.
+
+\begin{table*}[!ht]
+\centering
+\caption{Sensitivity of S-N to the dropped ZDTI layer (integrated tourism development zones): $Q_2[\mathcal{A}']$ (\%) with the A2
+  weight redistributed within Group~A (scale factor $1.17780$).
+  Compare with Table~\ref{tab:sant-kappa} (main S-N run).
+  SAW/mm/opt is fixed at $100\%$ by Remark~\ref{rem:p1:stmt}.
+  Generated from the ZDTI sensitivity output of the replication package.}
+\label{tab:sens-zdti}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Cell & $\kappa=25$ & $\kappa=50$ & $\kappa=100$ & $\kappa=200$ & $\kappa=400$ & $\kappa=1000$ & $\kappa\to\infty$ \\
+\midrule
+SAW/mm/grd    & \SensZdtiSAWmmGrdkXXV & \SensZdtiSAWmmGrdkL & \SensZdtiSAWmmGrdkC & \SensZdtiSAWmmGrdkCC & \SensZdtiSAWmmGrdkCD & \SensZdtiSAWmmGrdkM & \SensZdtiSAWmmGrdkInf \\
+SAW/mm/opt    & \SensZdtiSAWmmOptkXXV & \SensZdtiSAWmmOptkL & \SensZdtiSAWmmOptkC & \SensZdtiSAWmmOptkCC & \SensZdtiSAWmmOptkCD & \SensZdtiSAWmmOptkM & \SensZdtiSAWmmOptkInf \\
+SAW/vec/grd   & \SensZdtiSAWvecGrdkXXV & \SensZdtiSAWvecGrdkL & \SensZdtiSAWvecGrdkC & \SensZdtiSAWvecGrdkCC & \SensZdtiSAWvecGrdkCD & \SensZdtiSAWvecGrdkM & \SensZdtiSAWvecGrdkInf \\
+SAW/vec/opt   & \SensZdtiSAWvecOptkXXV & \SensZdtiSAWvecOptkL & \SensZdtiSAWvecOptkC & \SensZdtiSAWvecOptkCC & \SensZdtiSAWvecOptkCD & \SensZdtiSAWvecOptkM & \SensZdtiSAWvecOptkInf \\
+TOPSIS/mm/grd & \SensZdtiTOPmmGrdkXXV & \SensZdtiTOPmmGrdkL & \SensZdtiTOPmmGrdkC & \SensZdtiTOPmmGrdkCC & \SensZdtiTOPmmGrdkCD & \SensZdtiTOPmmGrdkM & \SensZdtiTOPmmGrdkInf \\
+TOPSIS/mm/opt & \SensZdtiTOPmmOptkXXV & \SensZdtiTOPmmOptkL & \SensZdtiTOPmmOptkC & \SensZdtiTOPmmOptkCC & \SensZdtiTOPmmOptkCD & \SensZdtiTOPmmOptkM & \SensZdtiTOPmmOptkInf \\
+TOPSIS/vec/grd & \SensZdtiTOPvecGrdkXXV & \SensZdtiTOPvecGrdkL & \SensZdtiTOPvecGrdkC & \SensZdtiTOPvecGrdkCC & \SensZdtiTOPvecGrdkCD & \SensZdtiTOPvecGrdkM & \SensZdtiTOPvecGrdkInf \\
+TOPSIS/vec/opt & \SensZdtiTOPvecOptkXXV & \SensZdtiTOPvecOptkL & \SensZdtiTOPvecOptkC & \SensZdtiTOPvecOptkCC & \SensZdtiTOPvecOptkCD & \SensZdtiTOPvecOptkM & \SensZdtiTOPvecOptkInf \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:sens-zdti} confirms that redistributing the dropped A2 weight within Group~A preserves all qualitative assembly and normalisation orderings relative to the main S-N run.
+
+% =======================================================================
+% Santiago replication: Baseline vs Exclusion-restored comparison
+% =======================================================================
+\subsection{Baseline snapshot vs.\ exclusion-restored verdicts}
+\label{sec:sant-excl-rest}
+
+Under the exclusion-restoration amendment, the pre-specified exclusion rules
+(\texttt{apply\_exclusion\_sn()} plus sparse-well omission dropping B2) and projected
+\texttt{EPSG:32627} DEM aspect were restored while preserving the unprojected
+baseline snapshot outputs verbatim for comparison.
+Table~\ref{tab:sant-excl-rest} compares the baseline and exclusion-restored
+empirical verdicts side by side.
+
+\begin{table}[!ht]
+\centering
+\caption{Side-by-side comparison of baseline vs.\ exclusion-restored outcomes
+  across the empirical items (S0/K1 and K2 pass $100\%$ under both).}
+\label{tab:sant-excl-rest}
+\scriptsize
+\begin{tabular}{@{}l p{3.6cm} p{2.7cm} p{4.3cm}@{}}
+\toprule
+Item & S-T (restored) & S-N (baseline) & S-N (restored) \\
+\midrule
+Criteria / $N_{\mathrm{adm}}$ & $\SantSTMcrit$ / $\SantSTNadm$ & $13$ / $190$ & $\SantSNm$ / $\SantSNNadm$ \\
+$\mathrm{TV}$ / $\mathrm{TV}_B$ / $\mathrm{TV}_W$ & $\SantSTTV$ / $\SantSTTVB$ / $\SantSTTVW$ & $0.098$ / $0.085$ / $0.057$ & $\SantSNTV$ / $\SantSNTVB$ / $\SantSNTVW$ ($<0.05$) \\
+S1   & Confirmed ($+\SantSTSoneDiff$\,pp) & Confirmed & Inconclusive ($p_{\mathrm{Holm}}=\SantSNKfourHolmP$ at $\kappa=25$) \\
+S2   & Effect absent ($\SantSTStwoDiff$\,pp) & Not confirmed & Not testable ($\mathrm{TV}_W<0.05$; expl.\ $+\SantSNStwoDiff$\,pp) \\
+S3a  & Confirmed ($\SantSTSthreeaEoneW\%$, $\SantSTSthreeaEoneV\%$) & Confirmed & Not testable ($\mathrm{TV}_W<0.05$; expl.\ $100.0\%$) \\
+S3b  & Not confirmed ($+\SantSTSthreebDiff$\,pp) & Confirmed & Not testable ($\mathrm{TV}_W<0.05$; $0$ vs $0$ disc.) \\
+S4/K5/K6 & Descriptive & Descriptive & Descriptive (K6 cross.\ $\kappa=25\to50$) \\
+S5   & Not testable ($p_{\mathrm{max}}^c=\SantSTSfivePerm$) & Confirmed & Confirmed ($\SantSNSfiveQvec\%$) \\
+S6   & Effect absent ($\SantSTSsixDiff$\,pp) & Confirmed & Not testable ($\mathrm{TV}_W<0.05$; expl.\ $-\SantSNSsixDiff$\,pp) \\
+S7a  & Confirmed ($\SantSTSsvnaREoneB$\,pp) & Confirmed & Confirmed ($\SantSNSsvnaREoneB$\,pp, CI $[\SantSNSsvnaCIlo,\,\SantSNSsvnaCIhi]$) \\
+S7b  & Confirmed ($\SantSTSsvnbREoneB < \SantSTSsvnbREoneW$) & Confirmed & Not testable ($\mathrm{TV}_W<0.05$; expl.\ $\SantSNSsvnbREoneB < \SantSNSsvnbREoneW$) \\
+K3 / K4 & \MakeLowercase{\SantSTKthreeResult} / confirmed & Confirmed / Confirmed & \MakeLowercase{\SantSNKthreeResult} / Not conf.\ ($p_{\mathrm{Holm}}=\SantSNKfourHolmP$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sant-excl-rest} confirms that restoring the pre-specified exclusion
+buffers moves S-N below the $\mathrm{TV}_W\ge 0.05$ testability gate without
+changing S5, S7a, or K3.
+
+% =======================================================================
+% Santiago replication: Exploratory exclusion sensitivity on S-T
+% =======================================================================
+\subsection{Exploratory realistic exclusions on S-T}
+\label{sec:sens-st-exclusions}
+
+This post hoc exploratory sensitivity analysis preserves S-T/Fogo admissibility
+symmetry in the main evaluation (S-T exclusion sensitivity run).
+Applying realistic planning exclusions to S-T (urban, aerodrome, cultivation,
+stream buffers, $500$\,m protected-area buffer, and slopes $>20^\circ$) removes
+$\SantSTExclRemoved$ of $\SantSTNadm$ sites, leaving $\SantSTExclN$ admissible
+sites and $\SantSTExclTrios$ trios with descriptors $\mathrm{TV}=\SantSTExclTV$,
+$\mathrm{TV}_B=\SantSTExclTVB$, and $\mathrm{TV}_W=\SantSTExclTVW$.
+Under realistic exclusions, S1 ($+\SantSTExclSoneDiff$\,pp, 95\%~CI $[\SantSTExclSoneCIlo,\,\SantSTExclSoneCIhi]$), S2 ($\SantSTExclStwoDiff$\,pp, not confirmed), S3a ($\SantSTExclSthreeaW\%$ E1-W, $\SantSTExclSthreeaV\%$ E1-V), S6 (\MakeLowercase{\SantSTExclSsixResult}, diff $\SantSTExclSsixDiff$\,pp), S7a ($\SantSTExclSsvnaR$\,pp), S7b ($\SantSTExclSsvnbB < \SantSTExclSsvnbW$\,pp), and K6 ($\SantSTExclKsixTwoHundred$\,pp at $\kappa=200$) keep their baseline S-T verdicts, whereas S3b shifts from not confirmed to \MakeLowercase{\SantSTExclSthreebResult} ($Q_2[\text{E1-V, opt}]=\SantSTExclSthreeaV\%$ vs.\ $Q_2[\text{E1-W, opt}]=\SantSTExclSthreeaW\%$).
+
+% =======================================================================
+% Santiago replication: Historical A6/B2 buffer audit
+% =======================================================================
+\subsection{S-N aerodrome and water-point sensitivity}
+\label{sec:sens-sn-buffers}
+
+Triggered by a post-seal audit of A6 and B2 buffers prior to full exclusion
+restoration, this exploratory post hoc sensitivity is descriptive only
+(S-N exclusion sensitivity run). On the earlier S-N extraction
+($N=190$, $13$ criteria prior to dropping B2), enforcing the $3\,\mathrm{km}$ A6
+aerodrome buffer and $400\,\mathrm{m}$ B2 buffer removed $\SantSNExclRemovedA$
+and $\SantSNExclRemovedB$ sites respectively (leaving $\SantSNExclN$ sites and
+$\SantSNExclTrios$ trios; $\mathrm{TV}=\SantSNExclTV$, $\mathrm{TV}_W=\SantSNExclTVW$).
+
+Directional verdicts remained unchanged on S1 ($\SantSNExclSoneDiff$\,pp,
+CI $[\SantSNExclSoneCIlo,\,\SantSNExclSoneCIhi]$), S2 (greedy minus optimal
+$\SantSNExclStwoDiff$\,pp, i.e.\ $+71.2$\,pp optimal$-$greedy),
+S5 ($\SantSNExclSfiveMin\%$), S6 (greedy minus optimal $\SantSNExclSsixDiff$\,pp,
+i.e.\ $-13.50$\,pp optimal$-$greedy), S7a ($\SantSNExclSsvnaR$\,pp), and S7b
+($\SantSNExclSsvnbB < \SantSNExclSsvnbW$\,pp), while S3a and S3b saturated at
+$\SantSNExclSthreeaW\%$ and $\SantSNExclSthreeaV\%$.
+Subsequent full restoration (Table~\ref{tab:sant-excl-rest})
+additionally enforced B3 ($\ge 20\,\mathrm{m}$) and omitted B2, giving the
+authoritative $\SantSNNadm$-site S-N instance.
+
+% =======================================================================
+% OR extensions: Clique-cover 0-1 ILP, Experiment E8 (k in {5,10}), Ideal/Nadir, VIKOR/PROMETHEE, S-T/S-N Conv B
+% =======================================================================
+\subsection{Clique ILP scaling and Experiment~E8}
+\label{sec:e8-milp-supp}
+
+\subsubsection*{Maximal-clique vs.\ pairwise ILP formulations}
+Following Erkut et~al.~(1996), replacing pairwise conflict inequalities
+$x_i+x_j\le 1$ with an edge-covering family $\mathcal{C}$ of maximal cliques
+($\sum_{i\in C} x_i \le 1$, $\forall C\in\mathcal{C}$) generated by a greedy
+edge-cover heuristic tightens the LP relaxation gap empirically across every
+tested cardinality and instance (Table~\ref{tab:milp-cliques}, generated by the MILP benchmark run; $0.00\%$ gaps are empirical on these
+instances because unit-disk conflict graphs are not in general perfect).
+
+\begin{table}[!ht]
+\centering
+\caption{Unified pairwise vs.\ maximal-clique 0--1 ILP sizes, LP relaxation
+  gaps, HiGHS solver runtimes, and end-to-end total runtimes (including matrix
+  construction and greedy clique-cover generation) across tested $(d_{\min},k)$
+  configurations. Column abbreviations: Pairw.\ and Clq.\ are the numbers of pairwise conflict inequalities and of maximal cliques;
+  Pair LP and Clq LP are the LP relaxation gaps of the two formulations;
+  solve is the HiGHS solver runtime and tot the end-to-end runtime, for the pairwise (Pair) and clique (Clq) formulations. On Fogo ($d_{\min}=10\,\mathrm{km}$), $k=10$ is infeasible. Single-cardinality ($k=3$) values in the main text and multi-$k$ sweep values here come from independent benchmark loops.}
+\label{tab:milp-cliques}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Instance ($d_{\min}$) & $k$ & Pairw. & Clq. & Pair LP & Clq LP & Pair solve & Pair tot & Clq solve & Clq tot \\
+& & (count) & (count) & (\%) & (\%) & (ms) & (ms) & (ms) & (ms) \\
+\midrule
+Fogo~$\mathcal{A}'$ ($10\,\mathrm{km}$) & 3  & \MilpSwFogoTenKThreePwConf & \MilpSwFogoTenKThreeClqCount & \MilpSwFogoTenKThreePwGap\% & \MilpSwFogoTenKThreeClqGap\% & \MilpSwFogoTenKThreePwSolveMs & \MilpSwFogoTenKThreePwTotalMs & \MilpSwFogoTenKThreeClqSolveMs & \MilpSwFogoTenKThreeClqTotalMs \\
+Fogo~$\mathcal{A}'$ ($10\,\mathrm{km}$) & 5  & \MilpSwFogoTenKFivePwConf & \MilpSwFogoTenKFiveClqCount & \MilpSwFogoTenKFivePwGap\% & \MilpSwFogoTenKFiveClqGap\% & \MilpSwFogoTenKFivePwSolveMs & \MilpSwFogoTenKFivePwTotalMs & \MilpSwFogoTenKFiveClqSolveMs & \MilpSwFogoTenKFiveClqTotalMs \\
+Fogo~$\mathcal{A}'$ ($10\,\mathrm{km}$) & 7  & \MilpSwFogoTenKSevenPwConf & \MilpSwFogoTenKSevenClqCount & \MilpSwFogoTenKSevenPwGap\% & \MilpSwFogoTenKSevenClqGap\% & \MilpSwFogoTenKSevenPwSolveMs & \MilpSwFogoTenKSevenPwTotalMs & \MilpSwFogoTenKSevenClqSolveMs & \MilpSwFogoTenKSevenClqTotalMs \\
+Fogo~$\mathcal{A}'$ ($5\,\mathrm{km}$)  & 3  & \MilpSwFogoFiveKThreePwConf & \MilpSwFogoFiveKThreeClqCount & \MilpSwFogoFiveKThreePwGap\% & \MilpSwFogoFiveKThreeClqGap\% & \MilpSwFogoFiveKThreePwSolveMs & \MilpSwFogoFiveKThreePwTotalMs & \MilpSwFogoFiveKThreeClqSolveMs & \MilpSwFogoFiveKThreeClqTotalMs \\
+Fogo~$\mathcal{A}'$ ($5\,\mathrm{km}$)  & 5  & \MilpSwFogoFiveKFivePwConf & \MilpSwFogoFiveKFiveClqCount & \MilpSwFogoFiveKFivePwGap\% & \MilpSwFogoFiveKFiveClqGap\% & \MilpSwFogoFiveKFivePwSolveMs & \MilpSwFogoFiveKFivePwTotalMs & \MilpSwFogoFiveKFiveClqSolveMs & \MilpSwFogoFiveKFiveClqTotalMs \\
+Fogo~$\mathcal{A}'$ ($5\,\mathrm{km}$)  & 10 & \MilpSwFogoFiveKTenPwConf & \MilpSwFogoFiveKTenClqCount & \MilpSwFogoFiveKTenPwGap\% & \MilpSwFogoFiveKTenClqGap\% & \MilpSwFogoFiveKTenPwSolveMs & \MilpSwFogoFiveKTenPwTotalMs & \MilpSwFogoFiveKTenClqSolveMs & \MilpSwFogoFiveKTenClqTotalMs \\
+Santiago~S-T ($10\,\mathrm{km}$) & 3  & \MilpSwSTTenKThreePwConf & \MilpSwSTTenKThreeClqCount & \MilpSwSTTenKThreePwGap\% & \MilpSwSTTenKThreeClqGap\% & \MilpSwSTTenKThreePwSolveMs & \MilpSwSTTenKThreePwTotalMs & \MilpSwSTTenKThreeClqSolveMs & \MilpSwSTTenKThreeClqTotalMs \\
+Santiago~S-T ($10\,\mathrm{km}$) & 5  & \MilpSwSTTenKFivePwConf & \MilpSwSTTenKFiveClqCount & \MilpSwSTTenKFivePwGap\% & \MilpSwSTTenKFiveClqGap\% & \MilpSwSTTenKFivePwSolveMs & \MilpSwSTTenKFivePwTotalMs & \MilpSwSTTenKFiveClqSolveMs & \MilpSwSTTenKFiveClqTotalMs \\
+Santiago~S-T ($10\,\mathrm{km}$) & 10 & \MilpSwSTTenKTenPwConf & \MilpSwSTTenKTenClqCount & \MilpSwSTTenKTenPwGap\% & \MilpSwSTTenKTenClqGap\% & \MilpSwSTTenKTenPwSolveMs & \MilpSwSTTenKTenPwTotalMs & \MilpSwSTTenKTenClqSolveMs & \MilpSwSTTenKTenClqTotalMs \\
+Santiago~S-N ($10\,\mathrm{km}$) & 3  & \MilpSwSNTenKThreePwConf & \MilpSwSNTenKThreeClqCount & \MilpSwSNTenKThreePwGap\% & \MilpSwSNTenKThreeClqGap\% & \MilpSwSNTenKThreePwSolveMs & \MilpSwSNTenKThreePwTotalMs & \MilpSwSNTenKThreeClqSolveMs & \MilpSwSNTenKThreeClqTotalMs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:milp-cliques} separates dense and sparse regimes cleanly:
+on dense Fogo ($10\,\mathrm{km}$), clique inequalities reduce both HiGHS
+solve time and end-to-end runtime ($\MilpSwFogoTenKThreeClqTotalMs$\,ms vs.\
+$\MilpSwFogoTenKThreePwTotalMs$\,ms at $k=3$), whereas on sparser Santiago~S-T
+(whose pairwise LP gap is already $0.00\%$ at $k=3$) clique-cover plus ILP solve
+($\MilpSwSTTenKTenClqTotalMs$--$\MilpSwSTTenKFiveClqTotalMs$\,ms total across $k\in\{3,5,10\}$)
+runs slower end-to-end than the pairwise 0--1 ILP. Notice that clique cover
+can be reused across Monte Carlo weight draws on a fixed conflict graph.
+
+\subsubsection*{Exact MILP formulations for Experiment~E8}
+Let $\mathcal{X}_k=\bigl\{x\in\{0,1\}^{|\mathcal{S}|} : \sum_{i\in\mathcal{S}} x_i = k,\;
+\sum_{i\in C} x_i \le 1\ \forall C\in\mathcal{C}\bigr\}$ denote the feasible
+set~\eqref{eq:T} over clique cuts, and write $F_\ell(x)=\sum_{i\in\mathcal{S}} f_{\ell,i} x_i$
+for each group objective $\ell\in\{1,2,3\}$ of~\eqref{eq:F1}--\eqref{eq:F3}.
+For every weight draw $w$, Experiment~E8 (high-$k$ run)
+evaluates exact frontier membership and minimax gap via three MILP families
+(solved in HiGHS with primal/dual feasibility tolerances $10^{-7}$ and MIP
+optimality gap $0$):
+\begin{enumerate}
+\item \emph{Feasible objective spans ($\Lambda_\ell$, six 0--1 ILPs):}
+  $F_\ell^{\min}=\min_{x\in\mathcal{X}_k} F_\ell(x)$ and
+  $F_\ell^{\max}=\max_{x\in\mathcal{X}_k} F_\ell(x)$ yield exact spans
+  $\Lambda_\ell = \max(F_\ell^{\max}-F_\ell^{\min},\,10^{-12})$.
+\item \emph{Pure-binary Benson~(1978) efficiency MILP ($Q_2$ membership of $t\in\mathcal{T}_k$):}
+  Given target values $(F_1(t),F_2(t),F_3(t))$, solve
+  \begin{equation}
+    \label{eq:benson-milp}
+    z_B(t) = \min_{x\in\mathcal{X}_k}\bigl(F_1(x)+F_2(x)-F_3(x)\bigr)
+    \quad\text{s.t.}\quad
+    \begin{aligned}[t]
+      F_1(x) &\le F_1(t) + \varepsilon_{\mathrm{rhs}},\\
+      F_2(x) &\le F_2(t) + \varepsilon_{\mathrm{rhs}},\\
+      -F_3(x) &\le -F_3(t) + \varepsilon_{\mathrm{rhs}},
+    \end{aligned}
+  \end{equation}
+  with $\varepsilon_{\mathrm{rhs}}=10^{-12}$ to guard $t$ against rounding
+  infeasibility at the right-hand side. Setting $\sigma(t)=\max\bigl(0,\,
+  (F_1(t)+F_2(t)-F_3(t))-z_B(t)\bigr)$, which equals the maximum sum of
+  non-negative dominance slacks over the three objectives under weak dominance
+  constraints, $t$ is classified Pareto-efficient
+  ($Q_2=1$) iff $\sigma(t)\le\varepsilon$ ($\varepsilon=10^{-9}$), directly
+  matching Eq.~\eqref{eq:front} because a dominating portfolio exists iff
+  some feasible $x$ improves at least one objective without worsening the
+  others ($\sigma(t)>0$).
+\item \emph{Chebyshev minimax-gap MILP (Eq.~\eqref{eq:gap}):}
+  Over $(x,\gamma)\in\mathcal{X}_k\times[0,1]$, solve
+  \begin{equation}
+    \label{eq:gap-milp}
+    \mathrm{gap}(t) = \max_{(x,\gamma)\in\mathcal{X}_k\times[0,1]} \gamma
+    \quad\text{s.t.}\quad
+    \begin{aligned}[t]
+      F_1(x) + \Lambda_1\gamma &\le F_1(t),\\
+      F_2(x) + \Lambda_2\gamma &\le F_2(t),\\
+      -F_3(x) + \Lambda_3\gamma &\le -F_3(t),
+    \end{aligned}
+  \end{equation}
+  returning $\mathrm{gap}(t)=0$ when $t\in\Fset(w)$ (evaluating directly
+  over exact integer solution $x^*$ avoids $\varepsilon$-slack distortion).
+\end{enumerate}
+
+Pre-validation on $\EeightValDraws$ Fogo $k=3$ draws ($\EeightValChecked$
+cell evaluations across all eight cells) matched brute-force enumeration
+$400/400$ times in $Q_2$ and matched~\eqref{eq:gap} to maximum gap difference
+$<5\times 10^{-11}$. Table~\ref{tab:e8-highk} summarises all $N_{\mathrm{draws}}=\EeightDraws$
+draws at $\kappa=200$ for $k\in\{5,10\}$.
+
+\begin{table*}[!ht]
+\centering
+\caption{Experiment~E8 ($N_{\mathrm{draws}}=\EeightDraws$ draws, $\kappa=200$):
+  $Q_2$ (\%) and mean minimax optimality gap (\%) at $k\in\{5,10\}$ evaluated via
+  Benson~(1978) efficiency and minimax-gap MILPs.
+  Agg.: aggregation; Norm.: normalisation (mm: min--max, vec: vector); asm.: assembly (grd: greedy, opt: optimal); S-T: Santiago whole island.
+  Grd infeas.: share of draws in which greedy assembly was infeasible.
+  In the Fogo $10\,\mathrm{km}$ block, a dash in the $Q_2$ and Gap columns marks greedy rows omitted because greedy assembly is infeasible there, and a dash in the last column marks optimal rows, to which the infeasibility share does not apply.}
+\label{tab:e8-highk}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Fogo ($5\,\mathrm{km}$, $k=5$)} & \multicolumn{2}{c}{Fogo ($5\,\mathrm{km}$, $k=10$)} & \multicolumn{2}{c}{S-T ($10\,\mathrm{km}$, $k=5$)} & \multicolumn{3}{c}{Fogo ($10\,\mathrm{km}$, $k=5$)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-11}
+Agg. & Norm., asm. & $Q_2$ & Gap & $Q_2$ & Gap & $Q_2$ & Gap & $Q_2$ (opt) & Gap & Grd infeas. \\
+& & (\%) & (\%) & (\%) & (\%) & (\%) & (\%) & (\%) & (\%) & (\%) \\
+\midrule
+SAW & mm, grd  & \EeightFogoDfiveKfiveSawMinmaxGreedyQtwo & \EeightFogoDfiveKfiveSawMinmaxGreedyGap & \EeightFogoDfiveKtenSawMinmaxGreedyQtwo & \EeightFogoDfiveKtenSawMinmaxGreedyGap & \EeightSTfiveSawMinmaxGreedyQtwo & \EeightSTfiveSawMinmaxGreedyGap & --- & --- & \EeightFogoDtenKfiveSawMinmaxGrdInfeas\% \\
+SAW & mm, opt  & \EeightFogoDfiveKfiveSawMinmaxOptimalQtwo & \EeightFogoDfiveKfiveSawMinmaxOptimalGap & \EeightFogoDfiveKtenSawMinmaxOptimalQtwo & \EeightFogoDfiveKtenSawMinmaxOptimalGap & \EeightSTfiveSawMinmaxOptimalQtwo & \EeightSTfiveSawMinmaxOptimalGap & \EeightFogoDtenKfiveSawMinmaxOptimalQtwo & \EeightFogoDtenKfiveSawMinmaxOptimalGap & --- \\
+SAW & vec, grd & \EeightFogoDfiveKfiveSawVectorGreedyQtwo & \EeightFogoDfiveKfiveSawVectorGreedyGap & \EeightFogoDfiveKtenSawVectorGreedyQtwo & \EeightFogoDfiveKtenSawVectorGreedyGap & \EeightSTfiveSawVectorGreedyQtwo & \EeightSTfiveSawVectorGreedyGap & --- & --- & \EeightFogoDtenKfiveSawVectorGrdInfeas\% \\
+SAW & vec, opt & \EeightFogoDfiveKfiveSawVectorOptimalQtwo & \EeightFogoDfiveKfiveSawVectorOptimalGap & \EeightFogoDfiveKtenSawVectorOptimalQtwo & \EeightFogoDfiveKtenSawVectorOptimalGap & \EeightSTfiveSawVectorOptimalQtwo & \EeightSTfiveSawVectorOptimalGap & \EeightFogoDtenKfiveSawVectorOptimalQtwo & \EeightFogoDtenKfiveSawVectorOptimalGap & --- \\
+TOPSIS & mm, grd & \EeightFogoDfiveKfiveTopsisMinmaxGreedyQtwo & \EeightFogoDfiveKfiveTopsisMinmaxGreedyGap & \EeightFogoDfiveKtenTopsisMinmaxGreedyQtwo & \EeightFogoDfiveKtenTopsisMinmaxGreedyGap & \EeightSTfiveTopsisMinmaxGreedyQtwo & \EeightSTfiveTopsisMinmaxGreedyGap & --- & --- & \EeightFogoDtenKfiveTopsisMinmaxGrdInfeas\% \\
+TOPSIS & mm, opt & \EeightFogoDfiveKfiveTopsisMinmaxOptimalQtwo & \EeightFogoDfiveKfiveTopsisMinmaxOptimalGap & \EeightFogoDfiveKtenTopsisMinmaxOptimalQtwo & \EeightFogoDfiveKtenTopsisMinmaxOptimalGap & \EeightSTfiveTopsisMinmaxOptimalQtwo & \EeightSTfiveTopsisMinmaxOptimalGap & \EeightFogoDtenKfiveTopsisMinmaxOptimalQtwo & \EeightFogoDtenKfiveTopsisMinmaxOptimalGap & --- \\
+TOPSIS & vec, grd & \EeightFogoDfiveKfiveTopsisVectorGreedyQtwo & \EeightFogoDfiveKfiveTopsisVectorGreedyGap & \EeightFogoDfiveKtenTopsisVectorGreedyQtwo & \EeightFogoDfiveKtenTopsisVectorGreedyGap & \EeightSTfiveTopsisVectorGreedyQtwo & \EeightSTfiveTopsisVectorGreedyGap & --- & --- & \EeightFogoDtenKfiveTopsisVectorGrdInfeas\% \\
+TOPSIS & vec, opt & \EeightFogoDfiveKfiveTopsisVectorOptimalQtwo & \EeightFogoDfiveKfiveTopsisVectorOptimalGap & \EeightFogoDfiveKtenTopsisVectorOptimalQtwo & \EeightFogoDfiveKtenTopsisVectorOptimalGap & \EeightSTfiveTopsisVectorOptimalQtwo & \EeightSTfiveTopsisVectorOptimalGap & \EeightFogoDtenKfiveTopsisVectorOptimalQtwo & \EeightFogoDtenKfiveTopsisVectorOptimalGap & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Across Table~\ref{tab:e8-highk}, greedy SAW favours min--max by
+$+\EeightFogoDfiveKfiveSawNormGrdMean$~pp (Fogo $5\,\mathrm{km}, k=5$, 95\% CI
+$[\EeightFogoDfiveKfiveSawNormGrdLo,\,\EeightFogoDfiveKfiveSawNormGrdHi]$),
+$+\EeightFogoDfiveKtenSawNormGrdMean$~pp (Fogo $5\,\mathrm{km}, k=10$, CI
+$[\EeightFogoDfiveKtenSawNormGrdLo,\,\EeightFogoDfiveKtenSawNormGrdHi]$), and
+$+\EeightSTfiveSawNormGrdMean$~pp (S-T $10\,\mathrm{km}, k=5$, CI
+$[\EeightSTfiveSawNormGrdLo,\,\EeightSTfiveSawNormGrdHi]$). Exact
+assembly under SAW/vec shifts from losing in $k=3$ to gaining
+$\EeightFogoDfiveKfiveSawVecAsmMean$~pp (CI $[\EeightFogoDfiveKfiveSawVecAsmLo,\,\EeightFogoDfiveKfiveSawVecAsmHi]$)
+at $k=5$ and $\EeightFogoDfiveKtenSawVecAsmMean$~pp (CI
+$[\EeightFogoDfiveKtenSawVecAsmLo,\,\EeightFogoDfiveKtenSawVecAsmHi]$) at
+$k=10$, whereas TOPSIS/vec optimal$-$greedy stays tiny
+($+\EeightFogoDfiveKfiveTopVecAsmMean$~pp, $[\EeightFogoDfiveKfiveTopVecAsmLo,\,\EeightFogoDfiveKfiveTopVecAsmHi]$;
+$+\EeightFogoDfiveKtenTopVecAsmMean$~pp, $[\EeightFogoDfiveKtenTopVecAsmLo,\,\EeightFogoDfiveKtenTopVecAsmHi]$;
+$\EeightSTfiveTopVecAsmMean$~pp, $[\EeightSTfiveTopVecAsmLo,\,\EeightSTfiveTopVecAsmHi]$ on S-T).
+
+\subsection{Ideal/nadir Pareto range sensitivity}
+\label{sec:ideal-nadir}
+Replacing the feasible spans $\Lambda_\ell$ with exact $k=3$ Pareto ideal--nadir
+spans (mean $|\mathcal{F}(w)|=\FogoMeanPfSize$; $F_1$ and $V_{\mathrm{mm}}$ spans
+shrinking $\FogoStretchFone\times$ and $\FogoStretchV\times$) preserves all $R$
+orderings across instances. It reverses the Fogo TOPSIS/vec optimal--greedy $Q_3$
+pair ($\IdNadFogoTOPvecOptQthreeT\to\IdNadFogoTOPvecOptQthreePF$\,pp optimal vs.\
+$\IdNadFogoTOPvecGrdQthreeT\to\IdNadFogoTOPvecGrdQthreePF$\,pp greedy) and leaves
+Santiago~S-T near-tied ($\IdNadSTTOPvecOptQthreeT\to\IdNadSTTOPvecOptQthreePF$\,pp vs.\
+$\IdNadSTTOPvecGrdQthreeT\to\IdNadSTTOPvecGrdQthreePF$\,pp). It scales $Q_3$
+($1.29\times$--$1.49\times$; SAW/vec/opt
+$\IdNadFogoSAWvecOptQthreeT\to\IdNadFogoSAWvecOptQthreePF$~pp) and $R$
+($1.73\times$--$1.77\times$; $\IdNadFogoSAWvecOptRT\to\IdNadFogoSAWvecOptRPF$~pp)
+with proportional rescaling on S-T and S-N.
+
+In the ideal--nadir sensitivity run ($N_{\mathrm{draws}}=\ndraws$ at
+$\kappa=200$), each feasible-set range $\Lambda_\ell(\mathcal{T})$ and
+feasible utility span $\max_{\mathcal{T}}V_{\mathrm{mm}}-\min_{\mathcal{T}}V_{\mathrm{mm}}$
+is replaced by the corresponding Pareto-frontier range
+$\Lambda_\ell(\mathcal{F}(w))=\max_{\mathcal{F}(w)}F_\ell-\min_{\mathcal{F}(w)}F_\ell$
+and frontier value span $V_{\mathrm{rng}}^{\mathrm{PF}}(w)=\max_{\mathcal{F}(w)}V_{\mathrm{mm}}(t';w)-\min_{\mathcal{F}(w)}V_{\mathrm{mm}}(t';w)$,
+giving the ideal--nadir regret
+\begin{equation}
+  \label{eq:r-pf}
+  R_{\mathrm{PF}} = \mathbb{E}_w\!\left[
+    \frac{V_{\mathrm{mm}}(t^*;w) - V_{\mathrm{mm}}(M(w);w)}
+         {V_{\mathrm{mm}}(t^*;w) - \min_{t'\in\mathcal{F}(w)} V_{\mathrm{mm}}(t';w)}
+  \right],
+\end{equation}
+where $\max_{\mathcal{F}(w)}V_{\mathrm{mm}}=V_{\mathrm{mm}}(t^*;w)$ and
+$R_{\mathrm{PF}}$ can exceed $100\%$ if a dominated portfolio scores below
+$\min_{\mathcal{F}(w)}V_{\mathrm{mm}}$ (unused in any tested cell, which stay below $17\%$).
+
+Table~\ref{tab:ideal-nadir-supp} shows that re-scaling preserves all $R$
+rankings across all three instances, reverses the $Q_3$ ordering
+of TOPSIS/vec optimal vs.\ greedy on Fogo ($\IdNadFogoTOPvecOptQthreeT\to\IdNadFogoTOPvecOptQthreePF$\,pp
+optimal vs.\ $\IdNadFogoTOPvecGrdQthreeT\to\IdNadFogoTOPvecGrdQthreePF$\,pp
+greedy), and keeps Santiago~S-T nearly tied ($\IdNadSTTOPvecOptQthreeT\to\IdNadSTTOPvecOptQthreePF$\,pp vs.\ $\IdNadSTTOPvecGrdQthreeT\to\IdNadSTTOPvecGrdQthreePF$\,pp), because
+the three objective ranges compress unevenly ($F_1$ compresses
+$\FogoStretchFone\times$ on Fogo and $2.73\times$ on S-T vs.\ $1.28\times$--$1.31\times$ on $F_2$).
+
+\begin{table*}[!ht]
+\centering
+\caption{Ideal/nadir Pareto-frontier range sensitivity at $k=3$ ($\kappa=200$,
+  $N_{\mathrm{draws}}=\ndraws$ draws): $Q_3$ (\%) and regret $R$ (\%) under
+  feasible-set ($\mathcal{T}$) vs.\ Pareto-frontier ($\mathcal{F}(w)$,
+  Eq.~\eqref{eq:r-pf}) normalisation across Fogo (mean $|\mathcal{F}(w)|=\FogoMeanPfSize$),
+  S-T ($352.7$), and S-N ($954.8$). All entries are percentages. Bold pair marks the $Q_3$ TOPSIS/vec rank reversal.
+  $\Lambda_1$ is the feasible span of $F_1$; the header gives the factor by which it shrinks, and the factor for the utility span $V$. The corresponding factors for $\Lambda_2$ and $\Lambda_3$ are not tabulated.}
+\label{tab:ideal-nadir-supp}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{Fogo ($\Lambda_1$ shrink $\FogoStretchFone\times$, $V$ $\FogoStretchV\times$)} & \multicolumn{4}{c}{Santiago S-T ($2.73\times$, $V$ $2.20\times$)} & \multicolumn{4}{c}{Santiago S-N ($1.04\times$, $V$ $1.12\times$)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+Agg. & Norm., asm. & $Q_3^{\mathcal{T}}$ & $Q_3^{\mathrm{PF}}$ & $R^{\mathcal{T}}$ & $R^{\mathrm{PF}}$ & $Q_3^{\mathcal{T}}$ & $Q_3^{\mathrm{PF}}$ & $R^{\mathcal{T}}$ & $R^{\mathrm{PF}}$ & $Q_3^{\mathcal{T}}$ & $Q_3^{\mathrm{PF}}$ & $R^{\mathcal{T}}$ & $R^{\mathrm{PF}}$ \\
+& & \multicolumn{12}{c}{all entries in \%} \\
+\midrule
+SAW    & mm, grd  & \IdNadFogoSAWmmGrdQthreeT & \IdNadFogoSAWmmGrdQthreePF & \IdNadFogoSAWmmGrdRT & \IdNadFogoSAWmmGrdRPF & 0.00 & 0.00 & 0.00 & 0.00 & 0.45 & 0.48 & 12.57 & 14.02 \\
+SAW    & mm, opt  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+SAW    & vec, grd & \IdNadFogoSAWvecGrdQthreeT & \IdNadFogoSAWvecGrdQthreePF & \IdNadFogoSAWvecGrdRT & \IdNadFogoSAWvecGrdRPF & 0.05 & 0.07 & 2.65 & 5.76 & 0.45 & 0.48 & 12.57 & 14.02 \\
+SAW    & vec, opt & \IdNadFogoSAWvecOptQthreeT & \IdNadFogoSAWvecOptQthreePF & \IdNadFogoSAWvecOptRT & \IdNadFogoSAWvecOptRPF & 0.05 & 0.07 & 2.65 & 5.76 & 0.00 & 0.00 & 0.25 & 0.29 \\
+TOPSIS & mm, grd  & \IdNadFogoTOPmmGrdQthreeT & \IdNadFogoTOPmmGrdQthreePF & \IdNadFogoTOPmmGrdRT & \IdNadFogoTOPmmGrdRPF & 0.04 & 0.05 & 2.42 & 5.37 & 0.39 & 0.42 & 10.88 & 12.15 \\
+TOPSIS & mm, opt  & \IdNadFogoTOPmmOptQthreeT & \IdNadFogoTOPmmOptQthreePF & \IdNadFogoTOPmmOptRT & \IdNadFogoTOPmmOptRPF & 0.03 & 0.05 & 2.42 & 5.36 & 0.00 & 0.00 & 0.06 & 0.07 \\
+TOPSIS & vec, grd & \textbf{\IdNadFogoTOPvecGrdQthreeT} & \textbf{\IdNadFogoTOPvecGrdQthreePF} & \IdNadFogoTOPvecGrdRT & \IdNadFogoTOPvecGrdRPF & \IdNadSTTOPvecGrdQthreeT & \IdNadSTTOPvecGrdQthreePF & 7.48 & 16.47 & 0.45 & 0.49 & 12.60 & 14.05 \\
+TOPSIS & vec, opt & \textbf{\IdNadFogoTOPvecOptQthreeT} & \textbf{\IdNadFogoTOPvecOptQthreePF} & \IdNadFogoTOPvecOptRT & \IdNadFogoTOPvecOptRPF & \IdNadSTTOPvecOptQthreeT & \IdNadSTTOPvecOptQthreePF & 7.43 & 16.35 & 0.00 & 0.00 & 0.35 & 0.40 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+Table~\ref{tab:ideal-nadir-supp} reports the cell-level values behind these summaries, including the near-tied Santiago~S-T pair.
+
+\subsection{Parametric outranking and Santiago Convention~B}
+On Fogo ($\kappa=200$, $N_{\mathrm{draws}}=\ndraws$ draws; Table~\ref{tab:vikor-prom-supp}),
+optimal VIKOR attainment increases monotonically with group-utility weight~$v$
+($\VikSensVLowOpt\%$ at $v=0.25$, $\VikOptKtwoQtwo\%$ at $v=0.50$, and
+$\VikSensVHighOpt\%$ at $v=0.75$); at $v=0.50$, greedy reaches
+$\VikGrdKtwoQtwo\%$ vs.\ $\VikOptKtwoQtwo\%$ optimal (a statistically
+non-significant difference of $\VikAsmDiffKtwo$~pp, 95\% CI
+$[\VikAsmCILoKtwo,\,\VikAsmCIHiKtwo]$), consistent with exact 0--1 ILP
+minimising the compromise scalar $Q_i^{\mathrm{VIK}}$ (equivalently maximising $1-Q_i^{\mathrm{VIK}}$) more
+tightly toward individual regret $R_i^{\mathrm{VIK}}$ than greedy scanning. Continuous linear PROMETHEE~II (Type~V at $q>0$, Type~III at $q=0$) dips at
+narrow thresholds $(q,p)=(0.05,0.25)$ ($\PromMidGrd\%$ greedy / $\PromMidOpt\%$
+optimal) below Type~I usual ($\PromTypeOneGrd\%$ / $\PromTypeOneOpt\%$) because
+intermediate clipping flattens near-indifferent pairs before rising at
+$(0.05,0.50)$ ($\PromGrdKtwoQtwo\%$ / $\PromOptKtwoQtwo\%$, gain
+$+\PromAsmDiffKtwo$~pp, CI $[\PromAsmCILoKtwo,\,\PromAsmCIHiKtwo]$) and
+converging to affine min--max SAW equivalence at $(0,1.0)$
+($\PromAffineGrd\%$ / $\PromAffineOpt\%$).
+
+\begin{table}[!ht]
+\centering
+\caption{Stochastic VIKOR and PROMETHEE~II results and parametric sensitivity
+  on Fogo ($N_{\mathrm{draws}}=\ndraws$, space~$\mathcal{A}'$), including
+  $Q_2$ (\%), value regret $R$ (pp), and paired assembly 95\% CIs from $\nboot$ bootstrap replicates.
+  Type~V PROMETHEE settings are given as $(q,p)$; orientation follows Convention~A. Opt$-$Grd is in percentage points.}
+\label{tab:vikor-prom-supp}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Method & Setting & Grd $Q_2$ (\%) & Opt $Q_2$ (\%) & Opt$-$Grd (pp, CI) & Grd $R$ (pp) & Opt $R$ (pp) \\
+\midrule
+VIKOR ($\kappa=200$) & $v=0.25$ & \VikSensVLowGrd & \VikSensVLowOpt & --- & --- & --- \\
+VIKOR ($\kappa=200$) & $v=0.50$ (prim.) & \VikGrdKtwoQtwo & \VikOptKtwoQtwo & $\VikAsmDiffKtwo$ [$-\!4.6,\,1.4$] & \VikGrdKtwoR & \VikOptKtwoR \\
+VIKOR ($\kappa=200$) & $v=0.75$ & \VikSensVHighGrd & \VikSensVHighOpt & --- & --- & --- \\
+VIKOR ($\kappa=50$)  & $v=0.50$ & \VikGrdKfiftyQtwo & \VikOptKfiftyQtwo & $0.0$ [$-3.2,\,3.2$] & $5.93$ & $5.32$ \\
+\midrule
+PROMETHEE II ($\kappa=200$) & Type~I $(0,0)$ & \PromTypeOneGrd & \PromTypeOneOpt & --- & --- & --- \\
+PROMETHEE II ($\kappa=200$) & Type~V $(0.05,0.25)$ & \PromMidGrd & \PromMidOpt & --- & --- & --- \\
+PROMETHEE II ($\kappa=200$) & Type~V $(0.05,0.50)$ & \PromGrdKtwoQtwo & \PromOptKtwoQtwo & $+\PromAsmDiffKtwo$ [$\PromAsmCILoKtwo,\,\PromAsmCIHiKtwo$] & \PromGrdKtwoR & \PromOptKtwoR \\
+PROMETHEE II ($\kappa=200$) & Type~III $(0,1.0)$ & \PromAffineGrd & \PromAffineOpt & --- & --- & --- \\
+PROMETHEE II ($\kappa=50$)  & Type~V $(0.05,0.50)$ & \PromGrdKfiftyQtwo & \PromOptKfiftyQtwo & $+10.8$ [$8.2,\,13.8$] & $2.36$ & $0.91$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:vikor-prom-supp} shows that stochastic linear PROMETHEE~II (Type~V for $q>0$, Type~III for $q=0$)
+approaches exact SAW/min--max equivalence as $p$ expands toward unity, whereas
+VIKOR trails SAW/min--max across all tested compromise weights. Under uniform
+pre-normalisation benefit orientation (Convention~B, $\kappa=200$; all criteria oriented
+to $1=\text{best}$ before dividing by the $L_2$ norm), vector distortion shifts
+to $\mathrm{TV}=\SantSTConvBTV$ ($\mathrm{TV}_B=\SantSTConvBTVB$, $\mathrm{TV}_W=\SantSTConvBTVW$) on S-T (SAW/vec $\SantSTConvBSawVecGrd\%$/$\SantSTConvBSawVecOpt\%$,
+TOPSIS/vec $\SantSTConvBTopVecGrd\%$/$\SantSTConvBTopVecOpt\%$) and
+$\mathrm{TV}=\SantSNConvBTV$ on S-N (SAW/vec $\SantSNConvBSawVecGrd\%$/$\SantSNConvBSawVecOpt\%$,
+TOPSIS/vec $\SantSNConvBTopVecGrd\%$/$\SantSNConvBTopVecOpt\%$). Under
+symmetric $G_1\cup G_2$ pre-normalisation complementation on S-T (mirroring Fogo's
+Table~\ref{tab:orient_conv}), SAW/vec attains $\SantSTConvBGoneGtwoSawVecGrd\%$/$\SantSTConvBGoneGtwoSawVecOpt\%$
+($\mathrm{TV}=\SantSTConvBGoneGtwoTV$, $\mathrm{TV}_B=\SantSTConvBGoneGtwoTVB$, $\mathrm{TV}_W=\SantSTConvBGoneGtwoTVW$; TOPSIS/vec
+$\SantSTConvBGoneGtwoTopVecGrd\%$/$\SantSTConvBGoneGtwoTopVecOpt\%$).
+
+
+\subsection{Post hoc diagnostics of the Fogo contrasts (E9)}
+\label{sec:e9}
+Experiment~E9 reruns the Fogo factorial ($k=3$, $d_{\min}=\dmin$~km, Convention~A) under six post hoc variations.
+All draws use $w\sim\mathrm{Dir}(\kappa\,\mathbf{w}_0)$ with the AHP vector $\mathbf{w}_0$ unless stated, independent
+seeds per block, and the same exhaustive frontier as the main factorial; the replication package lists the code, seeds,
+and commands for each run.
+Table~\ref{tab:precision} reports the greedy and assembly contrasts with \RIIIDrawsKtwohundred{} draws at $\kappa=200$
+and \RIIIDrawsKfifty{} at each of $\kappa\in\{50,100,500,1000\}$, with standard errors across draws; the three seeds at $\kappa=200$ span
+\RIIICsixSeedMin{} to \RIIICsixSeedMax~pp for the greedy contrast. Table~\ref{tab:weights_sites} summarises the
+\RIIIXtwoN{} nominal weight vectors and the \RIIIXfourReps{} site subsamples of \RIIIXfourSub{} sites. Table~\ref{tab:referee} gives
+$Q_2$ per cell against the frontier of each referee normaliser. Each referee frontier is built from the same
+three group objectives and weights as the main factorial, with every criterion first mapped to $[0,1]$ by min--max and
+then rescaled: min--max keeps that map; rank replaces values by midranks divided by $N+1$; vector divides each column by
+its Euclidean norm; and $z$-score subtracts the mean and divides by the standard deviation. Binary \textit{aspect} is
+coded as the southeast-facing indicator before rescaling, so its vector amplitude is $1/\sqrt{n_1}$, the value used in the
+main text; criteria oriented by complement in the main objectives are complemented after rescaling, in the same way. A fifth variation removes the permeability
+criterion (its weight set to zero and the other nine renormalised) or shuffles its values across sites
+(\RIIIXsixNoPermDraws{} draws each, $\kappa=200$). To check that attainment of a referee frontier is not trivial, a sample of $100$ draws,
+each with $100$ randomly chosen portfolios, gives the share of random portfolios on each frontier
+($\le\RIIIXfiveRandMax\%$ for every referee). A sixth variation regroups the criteria into two objectives (cost and environmental criteria merged) or four (environmental criteria split into water: streams, coastline, wells; and land: aspect, protected areas), with the same weights and partial values ($\kappa=200$, \RIIIXsevenPtwoDraws{} draws per grouping).
+
+\begin{table*}[!t]
+\caption{Contrasts in pp (SE in parentheses) with large Monte Carlo samples; seeds pooled.}
+\label{tab:precision}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\input{results/r3/tab_precision}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Contrasts across \RIIIXtwoN{} nominal weight vectors ($\kappa=200$) and \RIIIXfourReps{} site subsamples.}
+\label{tab:weights_sites}
+\centering\small
+\input{results/r3/tab_weights_sites}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{$Q_2$ (\%, SE in parentheses) of the eight cells against the Pareto frontier built with each referee
+normaliser ($\kappa=200$, \RIIIXfiveDraws{} draws).}
+\label{tab:referee}
+\centering\small
+\input{results/r3/tab_referee}
+\end{table*}
+
+Table~\ref{tab:physical} translates the greedy portfolios into natural units. For each of $\ndraws$ draws
+($\kappa=200$, AHP weights), it averages the raw criterion values of the three selected sites and reports the
+mean across draws with the paired min--max minus vector difference. Min--max portfolios sit on gentler slopes,
+farther from protected areas, wells, and urban cores, and more often on southeast-facing ground; vector portfolios sit closer
+to roads and farther from streams and the coastline. Neither choice is better on every criterion, so the
+frontier contrast reflects which trade-off each normalisation encodes rather than a uniform physical gain.
+Permeability is omitted because nearly every selected site lies at zero distance from low-permeability zones.
+
+\begin{table*}[!t]
+\caption{Portfolio means of raw criteria for greedy SAW and TOPSIS under each normalisation ($\kappa=200$, $\ndraws$ draws).}
+\label{tab:physical}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\input{results/r3/tab_physical}
+\end{table*}

@@ -1,0 +1,1410 @@
+macro,value,source_tex,generator,sha256_16
+Ncand,473,macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+Nexcl,84,macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+Nvia,389,macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+Ntrios,"1{,}944{,}653",macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+dmin,10,macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+Fmmsize,181,macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+RandomAttainPct,0.0093,macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+FAsize,213,macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+FAinter,132,macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+ndraws,500,macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+nboot,"2{,}000",macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+nbootEone,"10{,}000",macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+Tset,\mathcal{T},macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+Fset,\mathcal{F},macros/macros_structural.tex,manually maintained,84319f833d1c8b70
+TVvec,0.3113,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+TVBvec,0.2479,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+TVWvec,0.1954,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+TVrnk,0.091,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+TValphaTwo,0.673,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+DeltaTValphaTwo,0.362,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+TValphaTwoMM,0.160,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+PermInflation,2.86,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+IntraGperm,1.56,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+UrbanRatioVec,0.53,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+AspectRatioVec,0.51,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+AspectAmplitudeRatio,1.77,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+RnkContinuousGainPct,12.1,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+DeltaLtwoshift,0.3101,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+DeltaLinfshift,0.2835,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+RhoShiftMaxPct,4.3,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+RhoShiftMaxCrit,coast,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+slopeOpt,139.5,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+RhoPerm,0.583,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+RhoPermInverted,0.052,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+RhoAspect,0.103,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+RhoAspectFlipped,0.058,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+meff,4.03,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+PermAbsDevPct,45.5,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,de7b4b381420d690
+prereg,pre-specified,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+Prereg,Pre-specified,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+preregdoc,pre-specification,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+Preregdoc,Pre-specification,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormGreedyContrast,25.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmMain,-1.1,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmMMSAWContrast,14.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmMM,8.1,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormGreedyContrastKfifty,29.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormGreedyContrastKfiftyLo,25.7,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormGreedyContrastKfiftyHi,32.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormInfoEffectKfifty,33.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormInfoEffectKfiftyLo,29.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormInfoEffectKfiftyHi,36.7,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggContrastKfifty,+20.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggLoKfifty,17.7,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggHiKfifty,23.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmMMtopsisKfifty,2.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmMMtopsisKfiftyLo,-0.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmMMtopsisKfiftyHi,5.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVecKfifty,0.7,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVecKfiftyLo,-1.5,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVecKfiftyHi,3.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+InteractionTOPSISKfifty,3.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+InteractionTOPSISKfiftyLo,-0.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+InteractionTOPSISKfiftyHi,7.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggContrast,-0.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggLo,-2.1,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggHi,+1.3,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+TOSTp,0.010,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmMMtopsis,2.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmMMtopsisLo,0.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmMMtopsisHi,4.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVecSAW,9.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVecSAWLo,12.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVecSAWHi,6.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVecTOPSIS,11.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVecTOPSISLo,14.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVecTOPSISHi,7.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVec,10.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVecLo,13.6,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmVecHi,7.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormInfoEffect,31.7,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormInfoLo,27.7,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormInfoHi,35.7,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmThreecell,-6.1,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmThreecellLo,-8.1,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AsmThreecellHi,-4.1,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+InteractionTOPSIS,13.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+InteractionTOPSISLo,9.6,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+InteractionTOPSISHi,17.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+EonePtwoDiff,7.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+EonePtwoBootCILo,4.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+EonePtwoBootCIHi,11.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwommGreedy,86.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwommOptimal,100.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwovecGreedy,66.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwovecOptimal,56.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoRanksGreedy,86.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoRanksOptimal,88.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoTOPSISmmGrd,94.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoTOPSISmmOpt,96.6,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoTOPSISvecGrd,63.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoTOPSISvecOpt,52.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSEmmGreedy,1.6,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSEmmOptimal,0.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSEvecGreedy,2.1,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSEvecOptimal,2.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSETOPSISmmGrd,1.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSETOPSISmmOpt,0.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSETOPSISvecGrd,2.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSETOPSISvecOpt,2.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwommGreedyKfifty,97.6,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSEmmGreedyKfifty,0.7,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwommOptimalKfifty,100.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwovecGreedyKfifty,77.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSEvecGreedyKfifty,1.9,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwovecOptimalKfifty,79.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSEvecOptimalKfifty,1.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoTOPSISmmGrdKfifty,89.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSETOPSISmmGrdKfifty,1.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoTOPSISmmOptKfifty,92.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSETOPSISmmOptKfifty,1.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoTOPSISvecGrdKfifty,52.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSETOPSISvecGrdKfifty,2.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoTOPSISvecOptKfifty,51.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QtwoSETOPSISvecOptKfifty,2.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormGreedyContrastLo,21.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+NormGreedyContrastHi,29.7,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+slopeFive,93.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+slopeDropSum,30.9,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+EoneBGrdOptCoincide,62.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+EoneBGrdFonePercentile,0.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+EfiveSlope,-1.3,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+EfiveSlopeCIlo,-5.1,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+EfiveSlopeCIhi,2.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RVstarOptimal,100.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RVstarGreedy,97.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RVoptimal,6.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RVgreedy,6.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RefSetGreedyGain,11.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AspSpearman,-0.445,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggStratumMMgrd,-8.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggStratumVecopt,4.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RoneOneOptDelta,0.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RoneTwoGrdDelta,11.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RoneTwoGrdCIlo,8.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RoneTwoGrdCIhi,14.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RaspOptimal,15.6,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RaspGreedy,15.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RaspLoss,84.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+ResidualRefOptDelta,9.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+ResidualRefOptCIlo,6.6,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+ResidualRefOptCIhi,12.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+ResidualRefGrdDelta,9.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+ResidualRefGrdCIlo,6.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+ResidualRefGrdCIhi,12.6,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeSAWmmOpt,0.000,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeSAWmmGrd,0.0018,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeSAWvecGrd,0.0086,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeSAWvecOpt,0.0087,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeTOPSISmmGrd,0.0009,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeTOPSISmmOpt,0.0005,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeTOPSISvecGrd,0.0114,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeTOPSISvecOpt,0.0111,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeSAWmmGrdPct,0.18,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeSAWmmOptPct,0.00,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeSAWvecGrdPct,0.86,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeSAWvecOptPct,0.87,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeTOPSISmmGrdPct,0.09,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeTOPSISmmOptPct,0.05,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeTOPSISvecGrdPct,1.14,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeTOPSISvecOptPct,1.11,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeVecMin,0.86,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+QthreeVecMax,1.14,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+CondGapSAWmmGrd,1.29,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+CondGapSAWvecGrd,2.54,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+CondGapSAWvecOpt,2.01,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+CondGapTOPSISmmGrd,1.57,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+CondGapTOPSISmmOpt,1.40,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+CondGapTOPSISvecGrd,3.11,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+CondGapTOPSISvecOpt,2.34,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggMMgrdCIlo,-11.6,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggMMgrdCIhi,-5.2,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggVecoptCIlo,2.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AggVecoptCIhi,6.8,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+FEightVecOptQ,100.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+FEightVecOptSE,0.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+FEightMMOptQ,94.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+FEightMMOptSE,1.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+FEightMMOptLoss,5.6,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AspectTauB,0.92,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+AspectTopKAgree,0.94,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+FEightVecGrdQ,100.0,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+FEightMMGrdQ,72.4,macros/macros.tex,manually maintained,6c8ecafb7fd38bc4
+RawSensSawOptSame,488,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
+RawSensSawGrdSame,489,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
+RawSensSame,488,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
+RawSensTotal,500,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
+RawSensTopsisOptSame,487,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
+RawSensTopsisGrdSame,489,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
+RawSensTopsisOptDiff,13,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
+RawSensTopsisGrdDiff,11,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
+RawSensMaxDeltaQtwo,1.0,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,3104e4472a325e93
+EsixPthreeP,"\ifcsname EsixPthreeP#1\endcsname\csname EsixPthreeP#1\endcsname
+  \else\errmessage{E6 macro EsixPthreeP#1 undefined}\fi",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourP,"\ifcsname EsixPfourP#1\endcsname\csname EsixPfourP#1\endcsname
+  \else\errmessage{E6 macro EsixPfourP#1 undefined}\fi",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixTargetTVW,0.199,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixNinst,120,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixNfam,4,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPiZinf,0.90,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPoneHits,"48{,}000",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPoneTotal,"48{,}000",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPoneNDesign,"24{,}000",macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoLossyNLogn,20,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoMonoLogn,19,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoTiesLogn,1,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoReversalLogn,0,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoStrictOnlyLogn,15,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoPLogn,p<0.001,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoLossyNBeta,18,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoMonoBeta,17,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoTiesBeta,0,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoReversalBeta,1,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoStrictOnlyBeta,6,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoPBeta,p<0.001,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoLossyNUnif,22,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoMonoUnif,22,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoTiesUnif,0,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoReversalUnif,0,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoStrictOnlyUnif,9,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoPUnif,p<0.001,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoLossyNZinf,28,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoMonoZinf,27,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoTiesZinf,1,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoReversalZinf,0,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoStrictOnlyZinf,22,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoPZinf,p<0.001,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoLossyNAll,88,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoMonoAll,85,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoTiesAll,2,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoReversalAll,1,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoStrictOnlyAll,52,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoPAll,p<0.001,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeInfPminFam,0.08,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreePreregNLogn,24,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeDenomLogn,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeInfStrictLogn,13,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeInfDenomLogn,19,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreePLogn,p=0.084,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreePreregNBeta,28,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeDenomBeta,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeInfStrictBeta,7,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeInfDenomBeta,9,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreePBeta,p=0.090,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreePreregNUnif,22,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeDenomUnif,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeInfStrictUnif,8,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeInfDenomUnif,16,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreePUnif,p=0.598,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreePreregNZinf,24,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeDenomZinf,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeInfStrictZinf,8,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeInfDenomZinf,14,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreePZinf,p=0.395,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreePreregNAll,98,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeDenomAll,120,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeInfStrictAll,36,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreeInfDenomAll,58,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPthreePAll,p=0.043,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourDeflLogn,13,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourInflLogn,12,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourNonTiedLogn,25,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourTiedLogn,5,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPLogn,p=1.000,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPropLogn,0.52,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPropThreeLogn,0.520,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourCIloLogn,0.33,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourCIhiLogn,0.70,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourDeflBeta,12,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourInflBeta,4,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourNonTiedBeta,16,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourTiedBeta,14,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPBeta,p=0.077,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPropBeta,0.75,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPropThreeBeta,0.750,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourCIloBeta,0.51,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourCIhiBeta,0.90,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourDeflUnif,10,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourInflUnif,8,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourNonTiedUnif,18,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourTiedUnif,12,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPUnif,p=0.815,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPropUnif,0.56,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPropThreeUnif,0.556,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourCIloUnif,0.34,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourCIhiUnif,0.75,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourDeflZinf,18,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourInflZinf,10,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourNonTiedZinf,28,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourTiedZinf,2,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPZinf,p=0.185,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPropZinf,0.64,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPropThreeZinf,0.643,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourCIloZinf,0.46,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourCIhiZinf,0.79,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourDeflAll,53,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourInflAll,34,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourNonTiedAll,87,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourTiedAll,33,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPAll,p=0.053,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPropAll,0.61,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourPropThreeAll,0.609,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourCIloAll,0.50,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPfourCIhiAll,0.71,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixLossZinfWinfF,10.7,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixLossLognWinfF,2.4,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixLossBetaWinfF,0.3,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixLossUnifWinfF,0.4,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixLossLognRatio,4.5,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixLossBetaRatio,30.5,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoPreregPctLogn,67,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoPreregPctBeta,60,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoPreregPctUnif,73,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoPreregPctZinf,93,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixPtwoDenomFam,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensTargetTVW,0.1954,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourDeflAll,51,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourInflAll,32,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourNonTiedAll,83,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourTiedAll,37,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourPAll,p=0.048,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourPropAll,0.61,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourPropThreeAll,0.614,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourCIloAll,0.51,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourCIhiAll,0.71,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPoneHits,48000,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPoneTotal,48000,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPtwoMonoAll,85,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPtwoLossyNAll,88,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPtwoPAll,p<0.001,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreePreregNAll,99,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeDenomAll,120,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeInfStrictAll,36,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeInfDenomAll,57,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreePAll,p=0.031,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreePreregNLogn,25,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeDenomLogn,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeInfStrictLogn,13,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeInfDenomLogn,18,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreePLogn,p=0.048,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourDeflLogn,13,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourNonTiedLogn,25,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourPropThreeLogn,0.520,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourCIloLogn,0.33,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourCIhiLogn,0.70,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourPLogn,p=1.000,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreePreregNBeta,27,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeDenomBeta,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeInfStrictBeta,6,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeInfDenomBeta,9,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreePBeta,p=0.254,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourDeflBeta,12,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourNonTiedBeta,16,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourPropThreeBeta,0.750,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourCIloBeta,0.51,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourCIhiBeta,0.90,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourPBeta,p=0.077,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreePreregNUnif,23,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeDenomUnif,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeInfStrictUnif,8,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeInfDenomUnif,15,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreePUnif,p=0.500,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourDeflUnif,9,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourNonTiedUnif,15,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourPropThreeUnif,0.600,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourCIloUnif,0.36,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourCIhiUnif,0.80,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourPUnif,p=0.607,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreePreregNZinf,24,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeDenomZinf,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeInfStrictZinf,9,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreeInfDenomZinf,15,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPthreePZinf,p=0.304,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourDeflZinf,17,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourNonTiedZinf,27,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourPropThreeZinf,0.630,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourCIloZinf,0.44,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourCIhiZinf,0.78,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+EsixSensPfourPZinf,p=0.248,macros/macros_e6.tex,scripts/generate_macros_e6.py,10043eb5b7889210
+FEightVecFrontierSize,153,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightVecCoinc,210,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightVecSubopt,290,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMMCoinc,201,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMMSubopt,299,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMMDivGrdOff,2,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMMDivGrdOn,4,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightVecVecOptQ,100.0,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightVecMMOptQ,98.8,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightVecMMOptSE,0.487,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightVecMMOptLoss,1.2,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightVecVecGrdQ,99.8,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightVecVecGrdSE,0.200,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightVecMMGrdQ,99.2,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightVecMMGrdSE,0.398,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightVecMMGrdLoss,0.8,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMmMMOptQ,100.0,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMmVecOptQ,56.8,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMmVecOptSE,2.215,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMmVecOptLoss,43.2,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMmMMGrdQ,86.0,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMmMMGrdSE,1.552,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMmVecGrdQ,66.2,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMmVecGrdSE,2.115,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightMmVecGrdLoss,33.8,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightOptMmLossVecScore,43.2,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightOptMmLossVecScoreLo,38.6,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightOptMmLossVecScoreHi,47.8,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightOptVecLossMmScore,1.2,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightOptVecLossMmScoreLo,0.4,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightOptVecLossMmScoreHi,2.2,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightGrdMmLossVecScore,19.8,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightGrdMmLossVecScoreLo,14.6,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightGrdMmLossVecScoreHi,24.8,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightGrdVecLossMmScore,0.6,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightGrdVecLossMmScoreLo,-0.2,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+FEightGrdVecLossMmScoreHi,1.6,macros/macros_f8.tex,scripts/generate_macros_f8.py,5ee37510b18bfed1
+AggKtwentyfive,+21.1,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AggKtwentyfiveLo,18.5,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AggKtwentyfiveHi,23.9,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AggKonehundred,+9.3,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AggKonehundredLo,7.1,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AggKonehundredHi,11.6,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AggKfourhundred,-5.7,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AggKfourhundredLo,-7.3,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AggKfourhundredHi,-4.1,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AggKthousand,-9.0,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AggKthousandLo,-10.5,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AggKthousandHi,-7.5,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NormKtwentyfive,+21.0,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NormKonehundred,+28.2,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NormKfourhundred,+13.3,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NormKthousand,-3.5,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+SAWmeanKtwentyfive,88.8,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+SAWmeanKfifty,84.7,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+SAWmeanKonehundred,77.4,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+SAWmeanKtwohundred,69.7,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+SAWmeanKfourhundred,69.0,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+SAWmeanKthousand,70.3,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+TOPmeanKtwentyfive,67.7,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+TOPmeanKfifty,64.3,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+TOPmeanKonehundred,68.1,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+TOPmeanKtwohundred,70.1,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+TOPmeanKfourhundred,74.7,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+TOPmeanKthousand,79.3,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecSAWKtwentyfive,+3.4,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecSAWKfifty,+2.4,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecSAWKonehundred,-2.6,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecSAWKfourhundred,-23.6,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecSAWKthousand,-38.4,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecTOPKtwentyfive,-2.0,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecTOPKfifty,-1.0,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecTOPKonehundred,-2.0,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecTOPKfourhundred,-19.6,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecTOPKthousand,-40.8,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecSAWKtwentyfiveMag,3.4,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecSAWKthousandMag,38.4,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecTOPKthousandMag,40.8,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NormSigMin,13.3,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NormSigMax,29.2,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecSAWKtwentyfiveLo,1.2,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+AsmVecSAWKtwentyfiveHi,5.8,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NeffWithinSlope,+1.40,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NeffWithinLo,0.30,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NeffWithinHi,2.50,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NormSAWKthousand,-16.4,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NormSAWKthousandAbs,16.4,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NormSAWKthousandSE,2.46,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+NormTOPKthousand,+9.4,macros/macros_e7.tex,manually maintained,0d3e5d94920f1967
+ESevenUnadjSigCount,26,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+ESevenHolmSigCount,25,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+ESevenGlobalHolmSigCount,24,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+ESevenHolmDroppedCount,1,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+ESevenAggHolmSig,5,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+ESevenNormGrdHolmSig,5,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+ESevenAsmMmTopHolmSig,2,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+ESevenAsmMmTopKtwoPraw,0.037,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+ESevenAsmMmTopKtwoPholm,0.148,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+ESevenAsmMmTopKtwoPglobal,0.407,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+SantGlobalHolmTests,22,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+SantGlobalHolmSig,8,macros/macros_e7_holm.tex,scripts/compute_e7_holm.py,91022fa2a02a0d4d
+QtwoInfSMiGre,100,macros/macros_kappa_inf.tex,manually maintained,9c086c026d584652
+QtwoInfSMiOpt,100,macros/macros_kappa_inf.tex,manually maintained,9c086c026d584652
+QtwoInfSVeGre,100,macros/macros_kappa_inf.tex,manually maintained,9c086c026d584652
+QtwoInfSVeOpt,0,macros/macros_kappa_inf.tex,manually maintained,9c086c026d584652
+QtwoInfTMiGre,100,macros/macros_kappa_inf.tex,manually maintained,9c086c026d584652
+QtwoInfTMiOpt,100,macros/macros_kappa_inf.tex,manually maintained,9c086c026d584652
+QtwoInfTVeGre,100,macros/macros_kappa_inf.tex,manually maintained,9c086c026d584652
+QtwoInfTVeOpt,0,macros/macros_kappa_inf.tex,manually maintained,9c086c026d584652
+ConvBSawVecGrd,99.4,macros/macros_convb.tex,scripts/run_fogo_convb_diag.py,f6b3d1139fecb785
+ConvBSawVecOpt,100.0,macros/macros_convb.tex,scripts/run_fogo_convb_diag.py,f6b3d1139fecb785
+ConvBTopVecGrd,79.4,macros/macros_convb.tex,scripts/run_fogo_convb_diag.py,f6b3d1139fecb785
+ConvBTopVecOpt,92.4,macros/macros_convb.tex,scripts/run_fogo_convb_diag.py,f6b3d1139fecb785
+ConvBTV,0.148,macros/macros_convb.tex,scripts/run_fogo_convb_diag.py,f6b3d1139fecb785
+ConvBCostSawVecGrd,66.6,macros/macros_convb.tex,scripts/run_fogo_convb_diag.py,f6b3d1139fecb785
+ConvBCostSawVecOpt,66.0,macros/macros_convb.tex,scripts/run_fogo_convb_diag.py,f6b3d1139fecb785
+ConvBCostTopVecGrd,66.0,macros/macros_convb.tex,scripts/run_fogo_convb_diag.py,f6b3d1139fecb785
+ConvBCostTopVecOpt,64.4,macros/macros_convb.tex,scripts/run_fogo_convb_diag.py,f6b3d1139fecb785
+ConvBCostTV,0.184,macros/macros_convb.tex,scripts/run_fogo_convb_diag.py,f6b3d1139fecb785
+SantSTConvBTV,0.197,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBTVB,0.159,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBTVW,0.115,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBSawVecGrd,85.4,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBSawVecOpt,85.4,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBTopVecGrd,57.2,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBTopVecOpt,57.4,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBGoneGtwoTV,0.204,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBGoneGtwoTVB,0.204,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBGoneGtwoTVW,0.069,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBGoneGtwoSawVecGrd,99.6,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBGoneGtwoSawVecOpt,99.6,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBGoneGtwoTopVecGrd,89.6,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSTConvBGoneGtwoTopVecOpt,89.6,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSNConvBTV,0.134,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSNConvBSawVecGrd,71.0,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSNConvBSawVecOpt,99.2,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSNConvBTopVecGrd,70.8,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+SantSNConvBTopVecOpt,99.2,macros/macros_sant_convb.tex,scripts/run_santiago_convb_diag.py,acc692d0e482cd9d
+EeightValDraws,50,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightValChecked,400,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightDraws,500,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawMinmaxGreedyQtwo,99.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawMinmaxGreedyGap,0.00,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawMinmaxOptimalQtwo,100.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawMinmaxOptimalGap,0.00,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawVectorGreedyQtwo,73.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawVectorGreedyGap,0.39,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawVectorOptimalQtwo,74.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawVectorOptimalGap,0.38,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveTopsisMinmaxGreedyQtwo,96.2,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveTopsisMinmaxGreedyGap,0.04,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveTopsisMinmaxOptimalQtwo,95.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveTopsisMinmaxOptimalGap,0.04,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveTopsisVectorGreedyQtwo,2.4,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveTopsisVectorGreedyGap,5.56,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveTopsisVectorOptimalQtwo,3.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveTopsisVectorOptimalGap,5.56,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawNormGrdMean,26.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawNormGrdLo,22.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawNormGrdHi,30.4,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveTopVecAsmMean,0.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveTopVecAsmLo,0.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveTopVecAsmHi,1.4,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawMinmaxGreedyQtwo,32.2,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawMinmaxGreedyGap,0.57,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawMinmaxOptimalQtwo,100.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawMinmaxOptimalGap,0.00,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawVectorGreedyQtwo,17.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawVectorGreedyGap,0.87,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawVectorOptimalQtwo,41.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawVectorOptimalGap,0.28,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenTopsisMinmaxGreedyQtwo,55.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenTopsisMinmaxGreedyGap,0.32,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenTopsisMinmaxOptimalQtwo,89.4,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenTopsisMinmaxOptimalGap,0.02,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenTopsisVectorGreedyQtwo,1.2,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenTopsisVectorGreedyGap,1.69,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenTopsisVectorOptimalQtwo,2.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenTopsisVectorOptimalGap,1.69,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawNormGrdMean,15.2,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawNormGrdLo,10.2,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawNormGrdHi,20.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenTopVecAsmMean,1.4,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenTopVecAsmLo,0.4,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenTopVecAsmHi,2.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveSawMinmaxGreedyQtwo,100.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveSawMinmaxGreedyGap,0.00,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveSawMinmaxOptimalQtwo,100.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveSawMinmaxOptimalGap,0.00,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveSawVectorGreedyQtwo,62.2,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveSawVectorGreedyGap,0.30,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveSawVectorOptimalQtwo,63.8,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveSawVectorOptimalGap,0.27,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveTopsisMinmaxGreedyQtwo,91.8,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveTopsisMinmaxGreedyGap,0.04,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveTopsisMinmaxOptimalQtwo,93.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveTopsisMinmaxOptimalGap,0.03,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveTopsisVectorGreedyQtwo,22.2,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveTopsisVectorGreedyGap,2.25,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveTopsisVectorOptimalQtwo,22.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveTopsisVectorOptimalGap,2.15,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveSawNormGrdMean,37.8,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveSawNormGrdLo,33.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveSawNormGrdHi,42.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveTopVecAsmMean,-0.2,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveTopVecAsmLo,-1.2,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightSTfiveTopVecAsmHi,0.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveSawMinmaxOptimalQtwo,100.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveSawMinmaxOptimalGap,0.00,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveSawVectorOptimalQtwo,49.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveSawVectorOptimalGap,0.77,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveTopsisMinmaxOptimalQtwo,89.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveTopsisMinmaxOptimalGap,0.07,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveTopsisVectorOptimalQtwo,8.8,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveTopsisVectorOptimalGap,3.62,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveSawMinmaxGrdInfeas,16.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveSawVectorGrdInfeas,33.4,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveTopsisMinmaxGrdInfeas,14.2,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDtenKfiveTopsisVectorGrdInfeas,12.8,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawVecAsmMean,1.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawVecAsmLo,0.2,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKfiveSawVecAsmHi,2.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawVecAsmMean,24.6,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawVecAsmLo,20.4,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+EeightFogoDfiveKtenSawVecAsmHi,29.0,macros/macros_e8.tex,scripts/run_e8_highk.py,358e878635fbd700
+MilpFogoConf,"29{,}234",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpFogoMs,861.9,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+EnumFogoSec,0.18,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpFogoApMs,861.9,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+EnumFogoApSec,0.18,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpFogoAMs,864.0,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+EnumFogoASec,0.20,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpFogoCliques,591,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpFogoClqSolveMs,146.4,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpFogoClqCoverMs,268.9,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpFogoClqTotalMs,419.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpFogoPwLPGap,2.04,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpFogoClqLPGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTConf,"39{,}289",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTMs,"1{,}668.3",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+EnumSTSec,1.30,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTCliques,"1{,}711",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTClqSolveMs,"1{,}743.8",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTClqTotalMs,"2{,}537.9",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTPwLPGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSTClqLPGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSNConf,"8{,}090",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSNMs,148.4,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+EnumSNSec,0.01,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSNCliques,209,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSNClqTotalMs,120.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKThreePwConf,"29{,}234",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKThreeClqCount,591,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKThreePwGap,2.04,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKThreeClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKThreePwSolveMs,842.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKThreePwTotalMs,845.3,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKThreeClqSolveMs,134.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKThreeClqTotalMs,393.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKFivePwConf,"29{,}234",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKFiveClqCount,591,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKFivePwGap,7.44,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKFiveClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKFivePwSolveMs,"1{,}143.4",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKFivePwTotalMs,"1{,}146.2",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKFiveClqSolveMs,123.6,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKFiveClqTotalMs,382.6,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKSevenPwConf,"29{,}234",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKSevenClqCount,591,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKSevenPwGap,11.90,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKSevenClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKSevenPwSolveMs,811.1,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKSevenPwTotalMs,813.8,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKSevenClqSolveMs,150.8,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoTenKSevenClqTotalMs,409.8,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKThreePwConf,"9{,}840",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKThreeClqCount,634,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKThreePwGap,0.28,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKThreeClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKThreePwSolveMs,147.2,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKThreePwTotalMs,149.0,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKThreeClqSolveMs,121.7,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKThreeClqTotalMs,210.7,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKFivePwConf,"9{,}840",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKFiveClqCount,634,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKFivePwGap,1.56,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKFiveClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKFivePwSolveMs,137.0,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKFivePwTotalMs,138.8,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKFiveClqSolveMs,101.3,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKFiveClqTotalMs,190.3,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKTenPwConf,"9{,}840",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKTenClqCount,634,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKTenPwGap,4.92,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKTenClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKTenPwSolveMs,147.8,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKTenPwTotalMs,149.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKTenClqSolveMs,101.3,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwFogoFiveKTenClqTotalMs,190.3,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreePwConf,"39{,}289",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreeClqCount,"1{,}711",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreePwGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreeClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreePwSolveMs,"1{,}243.0",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreePwTotalMs,"1{,}247.8",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreeClqSolveMs,"1{,}574.3",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKThreeClqTotalMs,"2{,}176.9",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFivePwConf,"39{,}289",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFiveClqCount,"1{,}711",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFivePwGap,1.17,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFiveClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFivePwSolveMs,"1{,}297.4",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFivePwTotalMs,"1{,}302.1",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFiveClqSolveMs,"1{,}908.6",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKFiveClqTotalMs,"2{,}511.2",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenPwConf,"39{,}289",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenClqCount,"1{,}711",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenPwGap,4.70,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenPwSolveMs,"1{,}462.3",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenPwTotalMs,"1{,}467.1",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenClqSolveMs,"1{,}507.1",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSTTenKTenClqTotalMs,"2{,}109.7",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSNTenKThreePwConf,"8{,}090",macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSNTenKThreeClqCount,209,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSNTenKThreePwGap,9.44,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSNTenKThreeClqGap,0.00,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSNTenKThreePwSolveMs,145.6,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSNTenKThreePwTotalMs,146.8,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSNTenKThreeClqSolveMs,44.8,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+MilpSwSNTenKThreeClqTotalMs,112.5,macros/macros_milp.tex,scripts/run_milp_benchmark.py,4e393751cd4cf599
+PromFiveQ,0.05,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromFiveP,0.50,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikGrdKtwoQtwo,80.2,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikOptKtwoQtwo,78.6,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikGrdKtwoR,6.14,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikOptKtwoR,5.61,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromGrdKtwoQtwo,74.0,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromOptKtwoQtwo,96.6,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromGrdKtwoR,3.72,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromOptKtwoR,1.00,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikGrdKfiftyQtwo,71.4,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikOptKfiftyQtwo,71.4,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromGrdKfiftyQtwo,86.0,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromOptKfiftyQtwo,96.8,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikAsmDiffKtwo,-1.6,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikAsmCILoKtwo,-4.6,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikAsmCIHiKtwo,1.4,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromAsmDiffKtwo,22.6,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromAsmCILoKtwo,19.0,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromAsmCIHiKtwo,26.2,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikSensVLowGrd,53.4,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikSensVLowOpt,57.6,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikSensVHighGrd,94.4,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+VikSensVHighOpt,96.6,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromTypeOneGrd,86.0,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromTypeOneOpt,88.2,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromMidGrd,52.6,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromMidOpt,78.2,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromAffineGrd,86.0,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+PromAffineOpt,100.0,macros/macros_vikor_prom.tex,scripts/run_fogo_vikor_promethee.py,b6e5f8c8a902e278
+FogoMeanPfSize,186.8,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+FogoStretchFone,1.75,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+FogoStretchV,1.76,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWmmGrdQthreeT,0.18,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWmmGrdQthreePF,0.23,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWmmGrdRT,2.33,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWmmGrdRPF,4.13,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWvecGrdQthreeT,0.86,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWvecGrdQthreePF,1.14,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWvecGrdRT,6.63,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWvecGrdRPF,11.55,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWvecOptQthreeT,0.87,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWvecOptQthreePF,1.30,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWvecOptRT,5.27,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoSAWvecOptRPF,9.14,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPmmGrdQthreeT,0.09,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPmmGrdQthreePF,0.12,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPmmGrdRT,3.58,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPmmGrdRPF,6.30,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPmmOptQthreeT,0.05,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPmmOptQthreePF,0.06,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPmmOptRT,2.72,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPmmOptRPF,4.78,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPvecGrdQthreeT,1.14,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPvecGrdQthreePF,1.50,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPvecGrdRT,8.51,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPvecGrdRPF,14.82,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPvecOptQthreeT,1.11,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPvecOptQthreePF,1.63,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPvecOptRT,6.35,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadFogoTOPvecOptRPF,10.98,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadSTTOPvecGrdQthreeT,1.17,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadSTTOPvecGrdQthreePF,1.83,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadSTTOPvecOptQthreeT,1.17,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+IdNadSTTOPvecOptQthreePF,1.84,macros/macros_ideal_nadir.tex,scripts/run_k3_ideal_nadir.py,26e1dd5bfc703c7a
+RIIIDrawsKfifty,"20{,}000",macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIICsixKfiftyMean,+26.3,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIAggKfiftyMean,+17.9,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIICsixKhundredMean,+27.8,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIDrawsKtwohundred,"40{,}000",macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIISeedsKtwohundred,3,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIICsixKtwohundredMean,+23.0,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIICsixKtwohundredSE,0.23,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIAggKtwohundredMean,+1.5,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIAggKtwohundredSE,0.10,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIAsmSawVecKtwohundredMean,$-$12.3,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIICsixKfivehundredMean,+10.0,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIAggKfivehundredMean,$-$6.4,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIDrawsKthousand,"20{,}000",macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIICsixKthousandMean,$-$2.0,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIICsixKthousandSE,0.28,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIICsixSeedMin,+22.4,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIICsixSeedMax,+23.5,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoN,100,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoDraws,500,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoCsixMedian,+17.8,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoCsixQlo,$-$10.9,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoCsixQhi,+60.3,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoCsixFracPos,85,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoCsixFracSigPos,76,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoCsixFracSigNeg,9,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoSpearmanTV,$-$0.01,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoAhpAgg,+0.6,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoMedAgg,+19.9,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoAhpAsmSaw,$-$12.4,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoMedAsmSaw,+1.8,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoNearEquivAgg,16,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoNDir,96,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoAhpCsix,+22.8,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoEqualCsix,+31.9,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoRocCsix,+9.0,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXtwoRsCsix,+2.9,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfourReps,200,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfourSub,250,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfourCsixMean,+28.3,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfourCsixSD,19.0,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfourCsixQlo,+1.2,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfourCsixQhi,+70.3,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfourCsixFracPos,98.5,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfiveDraws,2000,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfiveKtwohundredMmMean,+24.4,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfiveKtwohundredMmSE,1.03,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfiveKtwohundredRankMean,+12.7,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfiveKtwohundredRankSE,1.10,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfiveKtwohundredVecMean,$-$0.2,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfiveKtwohundredVecSE,0.25,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfiveKtwohundredZMean,+0.1,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfiveKtwohundredZSE,0.27,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfiveVecZMinQ,97.5,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsixNoPermMean,+21.9,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsixNoPermSE,0.63,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsixNoPermDraws,"6{,}000",macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsixPermRandMean,+23.2,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsixPermRandSE,0.62,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXfiveRandMax,0.02,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsevenPtwoMean,+58.0,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsevenPtwoSE,0.71,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsevenPtwoDraws,"4{,}000",macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsevenPthreeMean,+23.7,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsevenPfourMean,0.0,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsevenPfourSE,0.05,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIIXsevenPfourSawVecOpt,100.0,macros/macros_r3.tex,manually maintained,9c126d20a1b6afaa
+RIIItPrecRaCa,+26.3 (0.29),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRaCb,+28.5 (0.26),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRaCc,+18.3 (0.30),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRaCd,+34.3 (0.38),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRaCe,+17.9 (0.22),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRaCf,+0.8 (0.20),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRaCg,$-$1.9 (0.28),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRaCjj,50,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRbCa,+27.8 (0.31),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRbCb,+32.2 (0.29),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRbCc,+20.2 (0.34),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRbCd,+35.5 (0.37),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRbCe,+9.8 (0.19),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRbCf,$-$4.8 (0.22),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRbCg,$-$4.0 (0.25),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRbCjj,100,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRcCa,+23.0 (0.23),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRcCb,+31.8 (0.21),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRcCc,+16.6 (0.26),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRcCd,+29.4 (0.25),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRcCe,+1.5 (0.10),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRcCf,$-$12.3 (0.18),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRcCg,$-$9.9 (0.17),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRcCjj,200,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRdCa,+10.0 (0.32),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRdCb,+27.9 (0.28),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRdCc,+1.1 (0.40),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRdCd,+18.8 (0.31),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRdCe,$-$6.4 (0.12),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRdCf,$-$25.2 (0.31),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRdCg,$-$25.9 (0.31),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecRdCjj,500,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecReCa,$-$2.0 (0.28),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecReCb,+23.8 (0.25),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecReCc,$-$14.8 (0.39),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecReCd,+10.9 (0.23),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecReCe,$-$9.1 (0.12),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecReCf,$-$37.1 (0.34),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecReCg,$-$38.8 (0.34),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPrecReCjj,1000,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRaCa,89.2 (0.7),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRaCb,68.8 (1.0),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRaCc,98.8 (0.2),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRaCd,98.6 (0.3),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRbCa,100.0 (0.0),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRbCb,99.1 (0.2),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRbCc,98.8 (0.2),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRbCd,100.0 (0.0),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRcCa,70.7 (1.0),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRcCb,72.5 (1.0),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRcCc,100.0 (0.0),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRcCd,99.8 (0.1),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRdCa,60.0 (1.1),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRdCb,70.4 (1.0),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRdCc,100.0 (0.0),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRdCd,99.9 (0.1),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefReCa,94.8 (0.5),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefReCb,94.8 (0.5),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefReCc,98.7 (0.3),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefReCd,99.0 (0.2),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRfCa,96.8 (0.4),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRfCb,98.0 (0.3),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRfCc,99.2 (0.2),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRfCd,99.2 (0.2),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRgCa,64.5 (1.1),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRgCb,65.8 (1.1),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRgCc,97.9 (0.3),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRgCd,97.5 (0.3),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRhCa,55.5 (1.1),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRhCb,69.3 (1.0),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRhCc,99.5 (0.2),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItRefRhCd,98.9 (0.2),macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRaCa,+17.8,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRaCb,$-$10.9 to +60.3,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRaCc,85,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRaCd,76 / 9,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRaCe,+28.3,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRaCf,19.0,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRaCg,98.5,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRbCa,+16.0,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRbCb,$-$3.2 to +59.3,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRbCc,90,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRbCd,88 / 8,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRbCe,+28.7,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRbCf,18.1,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRbCg,99.0,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRcCa,+19.9,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRcCb,$-$1.8 to +51.4,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRcCc,91,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRcCd,87 / 6,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRcCe,+17.5,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRcCf,15.6,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRcCg,95.0,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRdCa,+1.8,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRdCb,$-$0.2 to +36.2,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRdCc,69,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRdCd,58 / 4,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRdCe,+4.4,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRdCf,16.4,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsRdCg,54.0,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsReCa,+2.8,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsReCb,$-$21.6 to +47.7,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsReCc,66,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsReCd,53 / 18,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsReCe,+3.9,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsReCf,14.2,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItWsReCg,58.5,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRaCa,10.7,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRaCb,14.5,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRaCc,"$-$3.8 [$-$4.1, $-$3.5]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRaCd,11.9,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRaCe,14.1,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRaCf,"$-$2.2 [$-$2.4, $-$2.0]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRbCa,1.69,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRbCb,1.45,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRbCc,"+0.24 [+0.22, +0.25]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRbCd,1.62,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRbCe,1.42,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRbCf,"+0.20 [+0.18, +0.22]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRcCa,0.92,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRcCb,1.51,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRcCc,"$-$0.59 [$-$0.63, $-$0.55]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRcCd,0.86,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRcCe,1.59,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRcCf,"$-$0.73 [$-$0.76, $-$0.69]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRdCa,2.73,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRdCb,4.17,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRdCc,"$-$1.44 [$-$1.57, $-$1.30]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRdCd,2.45,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRdCe,4.15,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRdCf,"$-$1.70 [$-$1.80, $-$1.59]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhReCa,4.80,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhReCb,3.43,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhReCc,"+1.37 [+1.24, +1.50]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhReCd,4.32,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhReCe,3.35,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhReCf,"+0.97 [+0.89, +1.06]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRfCa,14.14,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRfCb,12.38,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRfCc,"+1.76 [+1.53, +1.98]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRfCd,12.88,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRfCe,12.70,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRfCf,"+0.18 [+0.02, +0.34]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRgCa,0.81,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRgCb,0.68,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRgCc,"+0.13 [+0.12, +0.14]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRgCd,0.70,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRgCe,0.66,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRgCf,"+0.05 [+0.04, +0.06]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRhCa,4.27,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRhCb,4.02,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRhCc,"+0.25 [+0.21, +0.29]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRhCd,4.86,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRhCe,3.70,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRhCf,"+1.16 [+1.10, +1.22]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRiCa,14.37,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRiCb,14.21,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRiCc,"+0.15 [$-$0.06, +0.36]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRiCd,15.21,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRiCe,14.63,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRiCf,"+0.58 [+0.45, +0.71]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRjCa,2.52,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRjCb,2.53,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRjCc,"$-$0.02 [$-$0.03, +0.00]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRjCd,2.36,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRjCe,2.43,macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RIIItPhRjCf,"$-$0.07 [$-$0.09, $-$0.05]",macros/macros_r3_tables.tex,manually maintained,95081f354ce0052f
+RegrSAWmmGrd,2.33,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrSAWmmGrdSE,0.12,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrSAWmmOpt,0.0,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrSAWmmOptSE,0.0,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrSAWvecGrd,6.63,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrSAWvecGrdSE,0.14,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrSAWvecOpt,5.27,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrSAWvecOptSE,0.14,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrTOPSISmmGrd,3.58,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrTOPSISmmGrdSE,0.12,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrTOPSISmmOpt,2.72,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrTOPSISmmOptSE,0.11,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrTOPSISvecGrd,8.51,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrTOPSISvecGrdSE,0.16,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrTOPSISvecOpt,6.35,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrTOPSISvecOptSE,0.15,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrDiffSAWvec,1.36,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrDiffSAWvecLo,0.95,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrDiffSAWvecHi,1.74,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrDiffTOPSISvec,2.15,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrDiffTOPSISvecLo,1.74,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrDiffTOPSISvecHi,2.58,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrDiffTOPSISmmGrdOpt,0.86,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrDiffTOPSISmmGrdOptLo,0.56,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegrDiffTOPSISmmGrdOptHi,1.17,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegretEoneB,4.53,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegretEoneBSE,0.17,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegretEoneBMed,5.50,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegretEoneBGrd,8.25,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegretEoneW,6.47,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegretEoneBfracZero,35.4,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegretEoneBfracZeroN,177,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RRegretRandom,54,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegretEoneWGrd,6.51,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegretEoneBGrdOptDiff,3.72,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegretEoneBGrdOptDiffLo,3.3,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+RegretEoneBGrdOptDiffHi,4.1,results/regret/regret_macros.tex,scripts/make_regret_macros.py,aba70a33939bce04
+SantSTSzeroResult,PASS,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSzeroN,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSzeroResult,PASS,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSzeroN,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSoneResult,CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSoneDiff,11.4,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSoneCIlo,8.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSoneCIhi,14.2,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSoneResult,INCONCLUSIVE,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSoneDiff,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSoneCIlo,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSoneCIhi,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTStwoResult,NOT CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTStwoDiff,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTStwoCIlo,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTStwoCIhi,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTStwoSoloGrd,0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTStwoSoloOpt,0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNStwoResult,NOT TESTABLE,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNStwoDiff,29.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNStwoCIlo,25.2,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNStwoCIhi,33.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNStwoSoloGrd,0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNStwoSoloOpt,145,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSthreeaResult,CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSthreeaEoneW,87.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSthreeaEoneV,88.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSthreeaWloss,13.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSthreeaVloss,11.4,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSthreeaResult,NOT TESTABLE,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSthreeaEoneW,100.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSthreeaEoneV,100.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSthreeaWloss,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSthreeaVloss,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSthreebResult,NOT CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSthreebDiff,1.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSthreebSoloV,44,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSthreebSoloW,36,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSthreebPval,0.434,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSthreebResult,NOT TESTABLE,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSthreebDiff,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSthreebSoloV,0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSthreebSoloW,0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSthreebPval,1.000,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKfiveaKTwentyFive,0.4,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKfiveaKFifty,0.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKfiveaKHundred,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKfiveaKTwoHundred,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKfiveaKFourHundred,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKfiveaKThousand,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKfiveaInf,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKfiveaSameSign,null,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKTwentyFive,23.1,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKTwentyFiveLo,19.9,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKTwentyFiveHi,26.3,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKFifty,25.3,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKFiftyLo,22.1,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKFiftyHi,28.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKHundred,25.9,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKHundredLo,22.7,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKHundredHi,29.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKTwoHundred,26.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKTwoHundredLo,23.1,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKTwoHundredHi,29.1,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKFourHundred,21.1,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKFourHundredLo,18.4,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKFourHundredHi,23.8,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKThousand,21.5,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKThousandLo,18.8,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixKThousandHi,24.3,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixInf,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKfivebSameSign,null,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKfiveaKTwentyFive,22.2,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKfiveaKFifty,26.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKfiveaKHundred,28.8,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKfiveaKTwoHundred,29.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKfiveaKFourHundred,27.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKfiveaKThousand,17.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKfiveaInf,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKfiveaSameSign,null,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKTwentyFive,0.9,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKTwentyFiveLo,-0.9,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKTwentyFiveHi,2.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKFifty,-1.7,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKFiftyLo,-3.3,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKFiftyHi,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKHundred,-1.3,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKHundredLo,-2.2,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKHundredHi,-0.5,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKTwoHundred,-0.7,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKTwoHundredLo,-1.3,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKTwoHundredHi,-0.2,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKFourHundred,-0.1,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKFourHundredLo,-0.3,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKFourHundredHi,0.1,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKThousand,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKThousandLo,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixKThousandHi,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKsixInf,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKfivebSameSign,null,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSfiveResult,NOT TESTABLE,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSfivePerm,0.62,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSfiveQvec,88.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSfiveResult,CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSfivePerm,0.02,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSfiveQvec,100.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsixResult,NOT CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsixRgrd,2.65,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsixRopt,2.65,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsixDiff,0.00,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsixResult,NOT TESTABLE,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsixRgrd,12.57,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsixRopt,0.25,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsixDiff,12.32,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsixCIlo,12.01,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsixCIhi,12.64,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsvnaResult,CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsvnaREoneB,1.56,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsvnaCIlo,1.44,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsvnaCIhi,1.69,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsvnaFracZero,16.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsvnaNnonzero,417,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsvnaResult,CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsvnaREoneB,0.07,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsvnaCIlo,0.05,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsvnaCIhi,0.09,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsvnaFracZero,82.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsvnaNnonzero,87,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsvnbResult,CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsvnbREoneB,1.56,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsvnbREoneW,2.22,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsvnbCIlo,0.46,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSsvnbCIhi,0.86,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsvnbResult,NOT TESTABLE,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsvnbREoneB,0.07,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsvnbREoneW,0.67,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsvnbCIlo,0.47,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSsvnbCIhi,0.74,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKoneResult,PASS,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKoneN,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKoneResult,PASS,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKoneN,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKtwoResult,PASS,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKtwoN,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKtwoInfResult,PASS,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKtwoResult,PASS,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKtwoN,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKtwoInfResult,PASS,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantKtwoInfN,1,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKthreeResult,CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKthreeMinCIlo,3.2,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKthreeMinCIhi,7.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKthreeResult,CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKthreeMinCIlo,-0.6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKthreeMinCIhi,0.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKfourResult,CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKfourHolmP,0.003,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKfourResult,NOT CONFIRMED,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNKfourHolmP,0.057,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTNcand,650,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTNadm,601,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTNtrios,"16{,}699{,}705",results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTTV,0.232,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTTVB,0.196,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTTVW,0.156,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTMeff,4.49,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTMaxPM,0.617,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTMaxPMKey,perm,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSpacing,1250,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNNcand,387,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNNadm,178,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNNtrios,"64{,}489",results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNTV,0.086,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNTVB,0.081,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNTVW,0.046,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNMeff,5.60,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNMaxPM,0.848,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNMaxPMKey,B1,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSpacing,1000,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+FogoRefTV,0.311,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+FogoRefTVB,0.248,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+FogoRefTVW,0.195,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+FogoRefMeff,4.03,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+FogoRefNadm,389,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+FogoRefNtrios,"1{,}944{,}653",results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTMcrit,10,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSpacingKm,1.25,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNMcrit,12,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSpacingKm,1.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+FogoRefMeffCheck,4.03,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixMin,21.1,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixMinKappa,400,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixMax,26.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTKsixMaxKappa,200,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantKoneTotalRows,3001,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantEoneRows,501,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSzeroRzero,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSzeroEoneB,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSzeroRzero,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNSzeroEoneB,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSameVecKHundred,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSameVecKThousand,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSameVecKTwoHundred,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSameVecKTwentyFive,490,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSameVecKFourHundred,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSameVecKFifty,494,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSTSameVecKInf,1,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantNumPred,16,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantNkappa,6,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantNdraws,500,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSfiveThresh,0.5,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantTVBThresh,0.05,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNmOrig,14,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNm,12,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+FogoMcrit,11,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+FogoGridSpacingKm,1.0,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+FogoRefPermPM,0.90,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+EsevenBootSeed,99,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantMCDmin,10,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantBootSeedCI,20261104,results/santiago/macros_santiago.tex,scripts/make_santiago_macros.py,ea01aa3462d87ede
+SantSNRegadiosPct,3.6,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
+FogoAreaGIS,471,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
+SantSTAreaGIS,1003,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
+SantSNAreaGIS,387,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
+SantSNAreaCabral,395,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
+AreaMaxDevPct,2.1,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
+SantContCTwoThresh,20,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
+FrontFracFogo,0.0093,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
+FrontFracSN,1.47,results/santiago/macros_descriptive.tex,scripts/compute_descriptive.py,64937c8a079c43f8
+SensZdtiSAWmmGrdkXXV,80.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmOptkXXV,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecGrdkXXV,77.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecOptkXXV,99.8,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmGrdkXXV,81.6,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmOptkXXV,99.8,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecGrdkXXV,74.6,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecOptkXXV,95.2,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmGrdkL,79.2,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmOptkL,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecGrdkL,77.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecOptkL,99.6,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmGrdkL,83.2,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmOptkL,99.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecGrdkL,76.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecOptkL,97.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmGrdkC,71.2,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmOptkC,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecGrdkC,70.8,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecOptkC,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmGrdkC,76.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmOptkC,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecGrdkC,71.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecOptkC,99.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmGrdkCC,71.2,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmOptkCC,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecGrdkCC,71.2,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecOptkCC,99.8,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmGrdkCC,73.8,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmOptkCC,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecGrdkCC,71.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecOptkCC,99.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmGrdkCD,73.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmOptkCD,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecGrdkCD,73.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecOptkCD,99.8,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmGrdkCD,74.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmOptkCD,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecGrdkCD,73.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecOptkCD,99.6,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmGrdkM,82.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmOptkM,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecGrdkM,82.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecOptkM,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmGrdkM,82.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmOptkM,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecGrdkM,82.4,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecOptkM,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmGrdkInf,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWmmOptkInf,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecGrdkInf,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiSAWvecOptkInf,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmGrdkInf,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPmmOptkInf,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecGrdkInf,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SensZdtiTOPvecOptkInf,100.0,results/santiago/macros_sens_zdti.tex,scripts/make_sens_zdti_macros.py,53114c11e2b8b586
+SantSNExclN,185,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclRemovedA,5,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclRemovedB,0,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclAsixMin,"1{,}688.4",results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclAsixMax,"2{,}298.5",results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclBtwoMin,468.2,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclTrios,"70{,}090",results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclTV,0.081,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclTVB,0.062,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclTVW,0.053,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSzeroN,500,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSoneDiff,16.6,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSoneCIlo,13.0,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSoneCIhi,20.4,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclStwoDiff,-71.2,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSthreeaW,100.0,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSthreeaV,100.0,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSfiveMin,99.4,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSsixDiff,13.50,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSsixCIlo,13.08,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSsixCIhi,13.90,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSsvnaR,0.06,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSsvnaCIlo,0.04,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSsvnaCIhi,0.08,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSsvnbB,0.06,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNExclSsvnbW,0.45,results/santiago/macros_sn_excl_sens.tex,scripts/run_sn_excl_sensitivity.py,e1383486dd8d4dc6
+SantSNGapSawVecGrd,0.45,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSNGapSawVecOpt,0.00,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSNGapTopVecGrd,0.45,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSNGapTopVecOpt,0.00,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSNGapTopMmGrd,0.40,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSNGapTopMmOpt,0.00,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSNGapAsmDiff,0.45,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSNGapNormDiff,0.03,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSNGapAggDiffTwentyfive,+0.01,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSNGapAggDiffFifty,-0.08,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSNGapAggDiffTwo,-0.01,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSNGapAggDiffThou,0.00,results/santiago/macros_sn_gap.tex,scripts/run_sn_epsilon_gap.py,de12d27e95ff5d5c
+SantSTExclN,362,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclRemoved,239,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclTrios,"3{,}641{,}716",results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclTV,0.263,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclTVB,0.201,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclTVW,0.161,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclSoneDiff,10.2,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclSoneCIlo,7.6,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclSoneCIhi,12.8,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclStwoDiff,0.0,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclSthreeaW,95.4,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclSthreeaV,89.8,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclKsixTwoHundred,16.9,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclSsixDiff,0.00,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclSsvnaR,1.77,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclSsvnbB,1.77,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclSsvnbW,4.65,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclSthreebResult,CONFIRMED,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+SantSTExclSsixResult,NOT CONFIRMED,results/santiago/macros_st_excl_sens.tex,scripts/run_st_excl_sensitivity.py,a5cb4911ae37ebab
+EoneVloss,43.2,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,87303d388b1749ea
+EoneWloss,35.8,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,87303d388b1749ea
+QtwoEoneM,M,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,87303d388b1749ea
+QtwoEoneMGrd,86.0,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,87303d388b1749ea
+QtwoEoneMOpt,100.0,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,87303d388b1749ea
+QtwoEoneBGrd,100.0,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,87303d388b1749ea
+QtwoEoneBOpt,100.0,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,87303d388b1749ea
+QtwoEoneWGrd,64.0,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,87303d388b1749ea
+QtwoEoneWOpt,64.2,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,87303d388b1749ea
+QtwoEoneVGrd,66.2,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,87303d388b1749ea
+QtwoEoneVOpt,56.8,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,87303d388b1749ea

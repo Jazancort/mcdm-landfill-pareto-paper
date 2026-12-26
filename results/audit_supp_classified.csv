@@ -1,0 +1,1199 @@
+file,line,literal,context,category,notes
+main.tex,23,1,d{      }[1]{},,
+main.tex,106,1,[1],,
+main.tex,107,1,[1]{This article has a replication package; see Dat,,
+main.tex,110,1,[1]{Julio L.~Azancort Neto}[,,
+main.tex,111,1,[1],,
+main.tex,116,1,"[1]{organization={Instituto de Tecnologia, Universi",,
+main.tex,120,1,[1]{Corresponding author},,
+main.tex,244,1,Min--max normalisation has $A_j        1$ and is the unique,,
+main.tex,725,0,"Let $c_j(i)   [0,1]$ be the partial value of site~$i$ on criterio",,
+main.tex,725,1,"Let $c_j(i)   [0,1]$ be the partial value of site~$i$ on criterion~",,
+main.tex,727,1,"$G  $ (in $G  $, distance criteria enter as $1-   t{x}_j$",,
+main.tex,747,0,Criteria in $G  $ and $G  $ are costs ($c_j(i)=0$ is most favourable);,,
+main.tex,748,1,the SAW score uses $1-c_j(a)$ to orient them as benefits.,,
+main.tex,751,1,($n  =94$) directly in the score; $F  $ uses $1-b_      m{asp}$.,,
+main.tex,752,1,Criteria in $G  $ are benefits ($c_j(i)=1$ most favourable); score and,,
+main.tex,759,1,t{perm}      & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,760,1,t{slope}     & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,761,1,t{roads}     & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,762,1,t{rivers}    & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,764,1,t{coast}     & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,765,1,t{protected} & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,766,1,t{wells}     & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,775,1,"t}, the decision-matrix encoding ($b_      m{asp}=1$ for",,
+main.tex,776,1,cing) and the objective encoding ($c_      m{asp}=1-b_      m{asp}$),,
+main.tex,785,1,$s(a)=                        w_j(1-c_j(a))+                w_j c_j(a)$;,,
+main.tex,831,0,"where $(x)    =    (0,x)$, so $      m{gap}(t)=0$ if $t        $.",,
+main.tex,831,0,"where $(x)    =    (0,x)$, so $      m{gap}(t)=0$ if $t        $.",,
+main.tex,860,1,that follow correspond to Stages~1--6 in order.,,
+main.tex,867,1,Stage~1: GIS dataset with     a{} viable sites and 11 cr,,
+main.tex,886,1,Stage~1 of Figure~                  . The dataset is use,,
+main.tex,888,1,"fined as centroids of the land-covered portion of 1~km $      $ 1~km grid cells, retaining",,
+main.tex,888,1,"oids of the land-covered portion of 1~km $      $ 1~km grid cells, retaining",,
+main.tex,906,0,"is the geographic descent azimuth (0          e{}=N, clockwise), computed via",,
+main.tex,909,0,"(admissibility filter:                         $>0$), the mean cosine",,
+main.tex,956,0,"pping a protected area (                        $=0$) are removed,",,
+main.tex,996,1,re complemented in~              (subtracted from~1 after,,
+main.tex,1000,1,and $N/[2(N+1)]$ under rank normalisation (Eq.~,,
+main.tex,1009,0,coded as zero: coding SE-facing sites as $0$ instead of $1$ would change,,
+main.tex,1009,1,s zero: coding SE-facing sites as $0$ instead of $1$ would change,,
+main.tex,1011,1,normalising $1-     e{x}$ for       t{perm} would give $,,
+main.tex,1019,1,"$1$ under min--max, and rank amplitudes depend only",,
+main.tex,1022,0,"when $    _j x_j=0$ (true for              ,               ,",,
+main.tex,1143,0,"$[0,1]$ and retains information about how far below",,
+main.tex,1143,1,"$[0,1]$ and retains information about how far below th",,
+main.tex,1145,0,$Q  =0$ if $Q  =1$; the converse does not hold in gener,,
+main.tex,1145,1,$Q  =0$ if $Q  =1$; the converse does not hold in general: a portf,,
+main.tex,1151,1,The cell SAW/min--max/optimal satisfies $Q  =1$ and $Q  =0$ by,,
+main.tex,1151,0,l SAW/min--max/optimal satisfies $Q  =1$ and $Q  =0$ by,,
+main.tex,1170,0,"$R   [0,1]$ by construction; $R=0$ iff $M(w)=t^*$; $R=1$",,
+main.tex,1170,1,"$R   [0,1]$ by construction; $R=0$ iff $M(w)=t^*$; $R=1$ i",,
+main.tex,1170,0,"$R   [0,1]$ by construction; $R=0$ iff $M(w)=t^*$; $R=1$ iff $M(w)$ is",,
+main.tex,1170,1,"[0,1]$ by construction; $R=0$ iff $M(w)=t^*$; $R=1$ iff $M(w)$ is",,
+main.tex,1359,1,"$D =     _j w_j |A_j - 1|$ does not, and is therefore not an",,
+main.tex,1364,1,"$A_j        1$ by construction, so $w              } = w$.",,
+main.tex,1371,1,"the range of $     e{      f{x}}_j$ is always~$1$, so $A_j = 1/  Vert     e{      f{x}}_j  Vert",,
+main.tex,1380,1,t{Midranks scaled by $N+1$.}\\;,,
+main.tex,1381,1,"$A_j = (r_j        - r_j       )/(N+1)$, which approaches~$1$",,
+main.tex,1381,1,"_j        - r_j       )/(N+1)$, which approaches~$1$",,
+main.tex,1384,1,"the midranks of the two groups are $(1+n  )/2$ and $(n  +1+N)/2$,",,
+main.tex,1384,1,"ranks of the two groups are $(1+n  )/2$ and $(n  +1+N)/2$,",,
+main.tex,1407,616,"deflated ($A_j = 0.547$, factor $      f{0.616      }$) because 350",,
+main.tex,1409,1,hile       t{aspect} (binary) gives $A_j = N/[2(N+1)],,
+main.tex,1410,562,$ (factor $      f{0.562      }$) as predicted by,,
+main.tex,1413,1,$) because the mean amplitude $   r{A}<1$,,
+main.tex,1479,0,"handles $             $; when $      m{TV}>0$, the total variation~              is the $",,
+main.tex,1663,1,ity~                is exact for SAW ($          =1$).,,
+main.tex,1697,0,Let $P_j(d) =       f{1}[d > 0]$ (the usual criterion).,,
+main.tex,1745,1,"$     -      = 1$, giving $    _j = 1/          $.      $       $",,
+main.tex,1763,1,Min--max gives $A_j=1$ by construction.,,
+main.tex,1764,1,"Under midranks scaled by $N+1$, a continuous criterion without ties has",,
+main.tex,1765,1,"$A_j=(N-1)/(N+1)=0.995$, while a binary criterion has",,
+main.tex,1765,1,"$A_j=(N-1)/(N+1)=0.995$, while a binary criterion has",,
+main.tex,1766,1,$A_j=N/[2(N+1)]=0.499$ by                        ;,,
+main.tex,1780,51,$G  $ & 0.075 & 1.000 & 0.103 & 0.499 &       f{0.51} &       f{0.56} \\\\,,
+main.tex,1780,56,1.000 & 0.103 & 0.499 &       f{0.51} &       f{0.56} \\\\,,
+main.tex,1784,53,$G  $ & 0.166 & 1.000 & 0.107 & 0.989 &       f{0.53} & 1.11 \\\\,,
+main.tex,1885,1,controlling for items~1 and~2.,,
+main.tex,1923,1,"scalarisation ($S=0.295f  +0.356f  +0.349(1-f  )$, their Table~10,",,
+main.tex,1950,0,"dominated portfolio, though on Fogo gap~$=0$ coincided with",,
+main.tex,1985,0,Blue diamonds: Pareto-efficient portfolios (gap~$=0$);,,
+main.tex,1986,0,orange crosses: dominated portfolios (gap~$>0$).,,
+main.tex,2006,0,rescaling of all amplitudes: a factor $c>0$ applied to every $A_j$,,
+main.tex,2028,1,min--max & $       1$                        & 0.000 & $,,
+main.tex,2029,1,ks & ${            (r_j       {-}r_j       )/(N{+}1)}$ & $      $ & $                $\\% & $,,
+main.tex,2059,0,cells as $Q  $ does: it is below $0.2\\%$ of the attainable range in,,
+main.tex,2063,1,tfolio that misses the frontier falls on average $1$--$3\\%$ of the,,
+main.tex,2081,0,"By construction, $R=0$ only for SAW/min--max/optimal.",,
+main.tex,2105,1,percent of the attainable range; CG $= Q  /(1-Q  )$ is the mean shortfall,,
+main.tex,2315,0,"sites near low-permeability units (             $=0$),",,
+main.tex,2354,0,"$         [0^     ,360^     )$: the site with the highest azi",,
+main.tex,2355,1,receives score~$1$; scores decrease monotonically as $      $ decr,,
+main.tex,2356,0,"reaching~$0$ at the minimum azimuth (NNE, near $0^     $).",,
+main.tex,2356,0,"reaching~$0$ at the minimum azimuth (NNE, near $0^     $).",,
+main.tex,2357,1,at due north: a site at $359^     $ scores near~$1$,,
+main.tex,2358,1,"while a site at $1^     $ scores near~$0$, even though both face ne",,
+main.tex,2358,0,"while a site at $1^     $ scores near~$0$, even though both face nearly",,
+main.tex,2431,1,Cell~M sets $A_j      1$.,,
+main.tex,2461,0,M (min--max)     & 0       & 0       & $             $\\%  & $,,
+main.tex,2461,0,M (min--max)     & 0       & 0       & $             $\\%  & $             $\\% &,,
+main.tex,2461,0,$             $\\%  & $             $\\% & {---} & 0 & $             $ \\\\,,
+main.tex,2462,0,B (between only) &         & 0       & $             $\\% & $             $\\% &,,
+main.tex,2462,0.0,0       & $             $\\% & $             $\\% & 0.0 & $           B{}    $ & $               $ \\\\,,
+main.tex,2463,0,W (within only)  & 0       &         & $             $\\%  & $,,
+main.tex,2466,0,$R$ in percentage of attainable $V$-range; $R=0$ means $t^*_w$ selected exactly.}\\\\,,
+main.tex,2468,0,\\%$ of draws select $t^*$ exactly ($R=0$)).},,
+main.tex,2554,1,"Families are: lognormal, $      m{Beta}(1,3)$, uniform, and zero-inflated",,
+main.tex,2558,0,"B: $      m{TV}_B>0$, for P1);",,
+main.tex,2562,0,"V, $      m{TV}_W=              $, $      m{TV}_B>0$)",,
+main.tex,2578,0,"terion: $r_s(      m{TV}_W, Q                }) < 0$ in $     \\%$ of instances per family; Supplemen",,
+main.tex,2579,0,"among informative instances $r_s < 0$ in $100\\%$ per family, satisfying the pre-speci",,
+main.tex,2679,1,$               _j w_j  ]=    _j w        +(1-    _j w        )/(      +1)$,,
+main.tex,2679,1,]=    _j w        +(1-    _j w        )/(      +1)$,,
+main.tex,2870,1,"), and SAW by analogy with $          =1$.",,
+main.tex,2918,1,Dividing by $N+1$ is a common scale factor and does not alter eff,,
+main.tex,2973,1,$x        1-x$ is affine.,,
+main.tex,2995,1,$          =     (1-              _j     w_j       ),,
+main.tex,2997,1,(individual $          _j=w_j(1-w_j)/       t{      m{Var}}(w_j)-1$,,
+main.tex,3094,1,"$(x       -x)/(x       -x       )=1-(x-x       )/(x       -x       )$),",,
+main.tex,3097,0,"tance along the path $A_j(t)=    _j      $, $t   [0,1]$, which",,
+main.tex,3097,1,"nce along the path $A_j(t)=    _j      $, $t   [0,1]$, which",,
+main.tex,3098,0,interpolates between min--max ($t=0$) and vector normalisation ($t=1$).,,
+main.tex,3098,1,een min--max ($t=0$) and vector normalisation ($t=1$).,,
+main.tex,3195,0,"ive~3, ties elsewhere), yet $      m{gap}(t)=    (0,0,1)=0$.",,
+main.tex,3195,0,"e~3, ties elsewhere), yet $      m{gap}(t)=    (0,0,1)=0$.",,
+main.tex,3195,1,"3, ties elsewhere), yet $      m{gap}(t)=    (0,0,1)=0$.",,
+main.tex,3195,0,"ties elsewhere), yet $      m{gap}(t)=    (0,0,1)=0$.",,
+main.tex,3260,1,"n a portfolio misses the frontier, it does so by $1$--$3\\%$ of the",,
+main.tex,3391,0,"from raw data, and exits~0 on exact agreement with the values",,
+macros_santiago.tex,197,699,"d{             }{16{,}699{,}705}",,
+macros_santiago.tex,197,705,"d{             }{16{,}699{,}705}",,
+macros_santiago.tex,207,995,"d{             }{77{,}995}",,
+macros_santiago.tex,220,944,"d{              }{1{,}944{,}653}",,
+macros_santiago.tex,220,653,"d{              }{1{,}944{,}653}",,
+santiago.tex,65,1,"S-N spacing was corrected from 1{,}250\\,m to 1{,}000\\,m;",,
+santiago.tex,65,1,"S-N spacing was corrected from 1{,}250\\,m to 1{,}000\\,m;",,
+santiago.tex,65,00,"S-N spacing was corrected from 1{,}250\\,m to 1{,}000\\,m;",,
+santiago.tex,124,1,(A5~§1).,,
+santiago.tex,209,0,"S0  & $Q  (    t{SAW,mm,opt})=100\\%$; $R=0$; E1-B opt $Q  =100\\%$",,
+santiago.tex,212,0,$R=0$ in                  /          s{} ($,,
+santiago.tex,215,0,$R=0$ in                  /          s{} ($,,
+santiago.tex,219,0,",mm,grd}) > Q  (    t{SAW,vec,grd})$; CI~$        0$",,
+santiago.tex,226,0,"vec,grd}) > Q  (    t{SAW,vec,opt})$; CI~$        0$",,
+santiago.tex,268,0,"W,vec,grd}) > R(    t{SAW,vec,opt})$; CI~$        0$",,
+santiago.tex,276,0,"S7a & $R(    t{E1-B,opt}) > 0$; CI~$        0$",,
+santiago.tex,276,0,"S7a & $R(    t{E1-B,opt}) > 0$; CI~$        0$",,
+santiago.tex,335,0,"\\{25,      ,1000\\}$ with S1 CI entirely below~0",,
+supplementary.tex,40,0.90,"with $p     \\{0.50,0.75,0.90,0.95\\}$ and two tail shapes (lognormal,",ii,estatistica no texto — E5 external validity
+supplementary.tex,40,0.9,"with $p     \\{0.50,0.75,0.90,0.95\\}$ and two tail shapes (lognormal,",ii,estatistica no texto — E5 external validity
+supplementary.tex,48,1,Proposition~                   and returned $Q  =1$ in $240/240$,ii,estatistica no texto — E5 external validity
+supplementary.tex,48,24,ition~                   and returned $Q  =1$ in $240/240$,ii,estatistica no texto — E5 external validity
+supplementary.tex,55,4.8,effect of $4.8$ and an effective sample size of,ii,estatistica no texto — E5 external validity
+supplementary.tex,62,0.600,$r=0.600$ ($95\\%$ CI by Fisher transformation $[0.214,ii,estatistica no texto — E5 external validity
+supplementary.tex,62,0.214,"$r=0.600$ ($95\\%$ CI by Fisher transformation $[0.214,\\,0.824]$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,62,0.824,"00$ ($95\\%$ CI by Fisher transformation $[0.214,\\,0.824]$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,63,21,"$n=20$), but the relation is not monotone: $21.6\\%$ of the $190$ cell",ii,estatistica no texto — E5 external validity
+supplementary.tex,63,190,ut the relation is not monotone: $21.6\\%$ of the $190$ cell,ii,estatistica no texto — E5 external validity
+supplementary.tex,64,0.550,pairs are inversions (Kendall $    _b=0.550$).,ii,estatistica no texto — E5 external validity
+supplementary.tex,67,0.346,"indistinguishable from no effect ($r=0.346$, $p=0.189$): the",ii,estatistica no texto — E5 external validity
+supplementary.tex,67,0.189,"indistinguishable from no effect ($r=0.346$, $p=0.189$): the",ii,estatistica no texto — E5 external validity
+supplementary.tex,73,1,"holding $n                 }=1$, the loss rises with $p  $ up to",ii,estatistica no texto — E5 external validity
+supplementary.tex,74,0.90,$0.90$ and then falls by $16.4$~pp at $p  =0.95$ al,ii,estatistica no texto — E5 external validity
+supplementary.tex,74,16.4,$0.90$ and then falls by $16.4$~pp at $p  =0.95$ although,ii,estatistica no texto — E5 external validity
+supplementary.tex,74,0.95,$0.90$ and then falls by $16.4$~pp at $p  =0.95$ although,ii,estatistica no texto — E5 external validity
+supplementary.tex,81,0.057,"$R                }=0.057$ for $      m{TV}$ alone ($r=0.346$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,81,0.346,"}=0.057$ for $      m{TV}$ alone ($r=0.346$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,82,0.189,"$p=0.189$, statistically indistinguishable from no ef",ii,estatistica no texto — E5 external validity
+supplementary.tex,83,0.488,against $R                }=0.488$ for $  Vert        Vert  $,ii,estatistica no texto — E5 external validity
+supplementary.tex,84,0.723,"of~                  ($r=0.723$, $p=0.002$).",ii,estatistica no texto — E5 external validity
+supplementary.tex,84,0.002,"of~                  ($r=0.723$, $p=0.002$).",ii,estatistica no texto — E5 external validity
+supplementary.tex,86,0.582,$R                }=0.582$ with a negative coefficient on,ii,estatistica no texto — E5 external validity
+supplementary.tex,87,-0.026,"$m              }$ ($-0.026$ per effective criterion, $p=0.0008$): at",ii,estatistica no texto — E5 external validity
+supplementary.tex,87,0.0008,"}$ ($-0.026$ per effective criterion, $p=0.0008$): at",ii,estatistica no texto — E5 external validity
+supplementary.tex,91,0.665,"with both predictors, reaches $R                }=0.665$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,100,59,"$\\{3.59,\\,6.42,\\,8.38,\\,9.67\\}$ across the grid",ii,estatistica no texto — E5 external validity
+supplementary.tex,100,6.42,"$\\{3.59,\\,6.42,\\,8.38,\\,9.67\\}$ across the grid",ii,estatistica no texto — E5 external validity
+supplementary.tex,100,8.38,"$\\{3.59,\\,6.42,\\,8.38,\\,9.67\\}$ across the grid",ii,estatistica no texto — E5 external validity
+supplementary.tex,100,9.6,"$\\{3.59,\\,6.42,\\,8.38,\\,9.67\\}$ across the grid",ii,estatistica no texto — E5 external validity
+supplementary.tex,101,1,"arman }    (m              },n                 })=1$).",ii,estatistica no texto — E5 external validity
+supplementary.tex,104,0.582,($R                }=0.582$) is a reparameterisation of the model in,ii,estatistica no texto — E5 external validity
+supplementary.tex,105,0.532,"$      m{TV}$ and $n                 }$ ($0.532$), and the",ii,estatistica no texto — E5 external validity
+supplementary.tex,117,4.05,"Fogo has $m              }=4.05$ on the admissible range $[2,11]$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,118,1,placing it near the $n                 }=1$ regime of the grid,ii,estatistica no texto — E5 external validity
+supplementary.tex,119,3.59,($m              }=3.59$).,ii,estatistica no texto — E5 external validity
+supplementary.tex,122,86.0,"$86.0-66.2=19.8$~pp (min--max minus vector, greedy",ii,estatistica no texto — E5 external validity
+supplementary.tex,122,-66.2,"$86.0-66.2=19.8$~pp (min--max minus vector, greedy asse",ii,estatistica no texto — E5 external validity
+supplementary.tex,122,19.8,"$86.0-66.2=19.8$~pp (min--max minus vector, greedy assembly,",ii,estatistica no texto — E5 external validity
+supplementary.tex,130,7.5,"95\\%$ prediction interval for a new instance of $[7.5,\\,36.9]$~pp;",ii,estatistica no texto — E5 external validity
+supplementary.tex,130,36.9,"prediction interval for a new instance of $[7.5,\\,36.9]$~pp;",ii,estatistica no texto — E5 external validity
+supplementary.tex,131,14.0,the model in $      m{TV}$ predicts $14.0$~pp with interval,ii,estatistica no texto — E5 external validity
+supplementary.tex,132,-4.7,"$[-4.7,\\,32.7]$~pp.",ii,estatistica no texto — E5 external validity
+supplementary.tex,132,32.7,"$[-4.7,\\,32.7]$~pp.",ii,estatistica no texto — E5 external validity
+supplementary.tex,133,19.8,Both prediction intervals contain the observed $19.8$~pp.,ii,estatistica no texto — E5 external validity
+supplementary.tex,135,22.2,by $22.2-19.8=2.4$~pp; the TV-based prediction falls $,ii,estatistica no texto — E5 external validity
+supplementary.tex,135,-19.8,by $22.2-19.8=2.4$~pp; the TV-based prediction falls $5.8$,ii,estatistica no texto — E5 external validity
+supplementary.tex,135,2.4,by $22.2-19.8=2.4$~pp; the TV-based prediction falls $5.8$~pp sh,ii,estatistica no texto — E5 external validity
+supplementary.tex,135,5.8,22.2-19.8=2.4$~pp; the TV-based prediction falls $5.8$~pp short,ii,estatistica no texto — E5 external validity
+supplementary.tex,136,14.0,($14.0-19.8=-5.8$~pp).,ii,estatistica no texto — E5 external validity
+supplementary.tex,136,-19.8,($14.0-19.8=-5.8$~pp).,ii,estatistica no texto — E5 external validity
+supplementary.tex,136,-5.8,($14.0-19.8=-5.8$~pp).,ii,estatistica no texto — E5 external validity
+supplementary.tex,153,2.88,"$2.88      $ while       t{urban} $(0.53      )$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,153,0.53,"$2.88      $ while       t{urban} $(0.53      )$,       t{aspect}",ii,estatistica no texto — E5 external validity
+supplementary.tex,154,0.51,"$(0.51      )$,       t{aero} $(0.43      )$ and",ii,estatistica no texto — E5 external validity
+supplementary.tex,155,0.40,$(0.40      )$ are independently and unequally defla,ii,estatistica no texto — E5 external validity
+supplementary.tex,174,0,Cells with $n                 }=0$ carry no distortion and are,ii,estatistica no texto — E5 external validity
+supplementary.tex,178,0.95,correspondingly and at $p  =0.95$ peaks at $n                 }=2$;,ii,estatistica no texto — E5 external validity
+supplementary.tex,187,0,0 & --- & 0.007--0.008 & --- & --- & $         $ \\,i,tabela de dados — E5-external
+supplementary.tex,187,0.007,0 & --- & 0.007--0.008 & --- & --- & $         $ \\\\,i,tabela de dados — E5-external
+supplementary.tex,187,-0.008,0 & --- & 0.007--0.008 & --- & --- & $         $ \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,1,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,0.50,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,0.121,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,3.59,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,0.128,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,0.065,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,189,1,1 & 0.75 & 0.191 & 3.59 & 0.201 & 0.192 \\\\,i,tabela de dados — E5-external
+supplementary.tex,189,0.191,1 & 0.75 & 0.191 & 3.59 & 0.201 & 0.192 \\\\,i,tabela de dados — E5-external
+supplementary.tex,189,3.59,1 & 0.75 & 0.191 & 3.59 & 0.201 & 0.192 \\\\,i,tabela de dados — E5-external
+supplementary.tex,189,0.201,1 & 0.75 & 0.191 & 3.59 & 0.201 & 0.192 \\\\,i,tabela de dados — E5-external
+supplementary.tex,189,0.192,1 & 0.75 & 0.191 & 3.59 & 0.201 & 0.192 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,1,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,0.90,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,0.262,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,3.59,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,0.276,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,0.360,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,1,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,0.95,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,0.301,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,3.59,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,0.318,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,0.196,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,192,0.50,2 & 0.50 & 0.165 & 6.42 & 0.130 & 0.105 \\\\,i,tabela de dados — E5-external
+supplementary.tex,192,0.165,2 & 0.50 & 0.165 & 6.42 & 0.130 & 0.105 \\\\,i,tabela de dados — E5-external
+supplementary.tex,192,6.42,2 & 0.50 & 0.165 & 6.42 & 0.130 & 0.105 \\\\,i,tabela de dados — E5-external
+supplementary.tex,192,0.130,2 & 0.50 & 0.165 & 6.42 & 0.130 & 0.105 \\\\,i,tabela de dados — E5-external
+supplementary.tex,193,0.216,2 & 0.75 & 0.216 & 6.42 & 0.170 & 0.057 \\\\,i,tabela de dados — E5-external
+supplementary.tex,193,6.42,2 & 0.75 & 0.216 & 6.42 & 0.170 & 0.057 \\\\,i,tabela de dados — E5-external
+supplementary.tex,193,0.170,2 & 0.75 & 0.216 & 6.42 & 0.170 & 0.057 \\\\,i,tabela de dados — E5-external
+supplementary.tex,193,0.057,2 & 0.75 & 0.216 & 6.42 & 0.170 & 0.057 \\\\,i,tabela de dados — E5-external
+supplementary.tex,194,0.90,2 & 0.90 & 0.307 & 6.42 & 0.242 & 0.146 \\\\,i,tabela de dados — E5-external
+supplementary.tex,194,0.307,2 & 0.90 & 0.307 & 6.42 & 0.242 & 0.146 \\\\,i,tabela de dados — E5-external
+supplementary.tex,194,6.42,2 & 0.90 & 0.307 & 6.42 & 0.242 & 0.146 \\\\,i,tabela de dados — E5-external
+supplementary.tex,194,0.242,2 & 0.90 & 0.307 & 6.42 & 0.242 & 0.146 \\\\,i,tabela de dados — E5-external
+supplementary.tex,194,0.146,2 & 0.90 & 0.307 & 6.42 & 0.242 & 0.146 \\\\,i,tabela de dados — E5-external
+supplementary.tex,195,0.95,2 & 0.95 & 0.379 & 6.42 & 0.299 & 0.135 \\\\,i,tabela de dados — E5-external
+supplementary.tex,195,0.379,2 & 0.95 & 0.379 & 6.42 & 0.299 & 0.135 \\\\,i,tabela de dados — E5-external
+supplementary.tex,195,6.42,2 & 0.95 & 0.379 & 6.42 & 0.299 & 0.135 \\\\,i,tabela de dados — E5-external
+supplementary.tex,195,0.299,2 & 0.95 & 0.379 & 6.42 & 0.299 & 0.135 \\\\,i,tabela de dados — E5-external
+supplementary.tex,195,0.135,2 & 0.95 & 0.379 & 6.42 & 0.299 & 0.135 \\\\,i,tabela de dados — E5-external
+supplementary.tex,196,0.50,3 & 0.50 & 0.160 & 8.38 & 0.110 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,196,0.160,3 & 0.50 & 0.160 & 8.38 & 0.110 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,196,8.38,3 & 0.50 & 0.160 & 8.38 & 0.110 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,196,0.110,3 & 0.50 & 0.160 & 8.38 & 0.110 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,196,0.065,3 & 0.50 & 0.160 & 8.38 & 0.110 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,197,0.225,3 & 0.75 & 0.225 & 8.38 & 0.155 & 0.052 \\\\,i,tabela de dados — E5-external
+supplementary.tex,197,8.38,3 & 0.75 & 0.225 & 8.38 & 0.155 & 0.052 \\\\,i,tabela de dados — E5-external
+supplementary.tex,197,0.155,3 & 0.75 & 0.225 & 8.38 & 0.155 & 0.052 \\\\,i,tabela de dados — E5-external
+supplementary.tex,198,0.90,3 & 0.90 & 0.303 & 8.38 & 0.210 & 0.129 \\\\,i,tabela de dados — E5-external
+supplementary.tex,198,0.303,3 & 0.90 & 0.303 & 8.38 & 0.210 & 0.129 \\\\,i,tabela de dados — E5-external
+supplementary.tex,198,8.38,3 & 0.90 & 0.303 & 8.38 & 0.210 & 0.129 \\\\,i,tabela de dados — E5-external
+supplementary.tex,198,0.210,3 & 0.90 & 0.303 & 8.38 & 0.210 & 0.129 \\\\,i,tabela de dados — E5-external
+supplementary.tex,198,0.129,3 & 0.90 & 0.303 & 8.38 & 0.210 & 0.129 \\\\,i,tabela de dados — E5-external
+supplementary.tex,199,0.95,3 & 0.95 & 0.349 & 8.38 & 0.241 & 0.131 \\\\,i,tabela de dados — E5-external
+supplementary.tex,199,8.38,3 & 0.95 & 0.349 & 8.38 & 0.241 & 0.131 \\\\,i,tabela de dados — E5-external
+supplementary.tex,199,0.241,3 & 0.95 & 0.349 & 8.38 & 0.241 & 0.131 \\\\,i,tabela de dados — E5-external
+supplementary.tex,200,0.50,4 & 0.50 & 0.153 & 9.67 & 0.099 & 0.025 \\\\,i,tabela de dados — E5-external
+supplementary.tex,200,0.153,4 & 0.50 & 0.153 & 9.67 & 0.099 & 0.025 \\\\,i,tabela de dados — E5-external
+supplementary.tex,200,9.67,4 & 0.50 & 0.153 & 9.67 & 0.099 & 0.025 \\\\,i,tabela de dados — E5-external
+supplementary.tex,200,0.099,4 & 0.50 & 0.153 & 9.67 & 0.099 & 0.025 \\\\,i,tabela de dados — E5-external
+supplementary.tex,201,0.211,4 & 0.75 & 0.211 & 9.67 & 0.136 & 0.020 \\\\,i,tabela de dados — E5-external
+supplementary.tex,201,9.67,4 & 0.75 & 0.211 & 9.67 & 0.136 & 0.020 \\\\,i,tabela de dados — E5-external
+supplementary.tex,201,0.136,4 & 0.75 & 0.211 & 9.67 & 0.136 & 0.020 \\\\,i,tabela de dados — E5-external
+supplementary.tex,201,0.020,4 & 0.75 & 0.211 & 9.67 & 0.136 & 0.020 \\\\,i,tabela de dados — E5-external
+supplementary.tex,202,0.90,4 & 0.90 & 0.269 & 9.67 & 0.173 & 0.058 \\\\,i,tabela de dados — E5-external
+supplementary.tex,202,0.269,4 & 0.90 & 0.269 & 9.67 & 0.173 & 0.058 \\\\,i,tabela de dados — E5-external
+supplementary.tex,202,9.67,4 & 0.90 & 0.269 & 9.67 & 0.173 & 0.058 \\\\,i,tabela de dados — E5-external
+supplementary.tex,202,0.173,4 & 0.90 & 0.269 & 9.67 & 0.173 & 0.058 \\\\,i,tabela de dados — E5-external
+supplementary.tex,202,0.058,4 & 0.90 & 0.269 & 9.67 & 0.173 & 0.058 \\\\,i,tabela de dados — E5-external
+supplementary.tex,203,0.95,4 & 0.95 & 0.315 & 9.67 & 0.203 & 0.083 \\\\,i,tabela de dados — E5-external
+supplementary.tex,203,0.315,4 & 0.95 & 0.315 & 9.67 & 0.203 & 0.083 \\\\,i,tabela de dados — E5-external
+supplementary.tex,203,9.67,4 & 0.95 & 0.315 & 9.67 & 0.203 & 0.083 \\\\,i,tabela de dados — E5-external
+supplementary.tex,203,0.203,4 & 0.95 & 0.315 & 9.67 & 0.203 & 0.083 \\\\,i,tabela de dados — E5-external
+supplementary.tex,203,0.083,4 & 0.95 & 0.315 & 9.67 & 0.203 & 0.083 \\\\,i,tabela de dados — E5-external
+supplementary.tex,226,48,"P1 ($48{,}000/48{,}000$ in both) and P2 (Mono~$85/88$,",ii,estatistica no texto — E6 sensitivity
+supplementary.tex,226,00,"P1 ($48{,}000/48{,}000$ in both) and P2 (Mono~$85/88$, $p<0.",ii,estatistica no texto — E6 sensitivity
+supplementary.tex,226,000,"P1 ($48{,}000/48{,}000$ in both) and P2 (Mono~$85/88$, $p<0.001$ in b",ii,estatistica no texto — E6 sensitivity
+supplementary.tex,259,1,"Beta(1,3)",ii,estatistica no texto — E6 sensitivity
+supplementary.tex,351,1,M & $A_j        1$ (min--max)                        & 0       & 0,i,tabela de dados — E1-prespec
+supplementary.tex,351,0,A_j        1$ (min--max)                        & 0       & 0 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,351,0,1$ (min--max)                        & 0       & 0 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,352,0.2489,$A_j =      A_g$ (between-group only)           & 0.2489  & 0 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,352,0,A_g$ (between-group only)           & 0.2489  & 0 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,353,0,$A_j             _j/     A_g$ (within only)    & 0       & 0.1986 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,353,0.1986,_j/     A_g$ (within only)    & 0       & 0.1986 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,354,0.2489,"$A_j =     _j$ (vector, as in WP3)             & 0.2489  & 0.1986 \\\\",i,tabela de dados — E1-prespec
+supplementary.tex,354,0.1986,"_j$ (vector, as in WP3)             & 0.2489  & 0.1986 \\\\",i,tabela de dados — E1-prespec
+supplementary.tex,361,0,"t{perm},    t{slope},    t{roads}\\}$, indices $[0,1,2]$,",iii,constante PRESPEC — E1 predictions
+supplementary.tex,361,1,"t{perm},    t{slope},    t{roads}\\}$, indices $[0,1,2]$,",iii,constante PRESPEC — E1 predictions
+supplementary.tex,362,0.2950,"$W      =0.2950$, $     A      =0.3731$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,362,0.3731,"$W      =0.2950$, $     A      =0.3731$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,364,0.3560,"indices $[3      7]$, $W      =0.3560$, $     A      =0.1458$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,364,0.1458,"ces $[3      7]$, $W      =0.3560$, $     A      =0.1458$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,366,0.3490,"$W      =0.3490$, $     A      =0.1157$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,366,0.1157,"$W      =0.3490$, $     A      =0.1157$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,428,473,urpose:} Test whether the reference-set mismatch (473 vs.\\ 389 sites,iii,constante PRESPEC — E4 design
+supplementary.tex,428,389,Test whether the reference-set mismatch (473 vs.\\ 389 sites,iii,constante PRESPEC — E4 design
+supplementary.tex,730,1,(1)~the injected column values were re-normalised a,ii,estatistica no texto — F8 benchmark
+supplementary.tex,732,0,"(2)~the       t{aspect} column values ($   [0,1]$) were no longer in",ii,estatistica no texto — F8 benchmark
+supplementary.tex,732,1,"(2)~the       t{aspect} column values ($   [0,1]$) were no longer in",ii,estatistica no texto — F8 benchmark
+supplementary.tex,753,94.4,mm  & optimal &  94.4 & --- \\\\,i,tabela de dados — F8-benchmark
+supplementary.tex,754,72.4,mm  & greedy  &  72.4 & --- \\\\,i,tabela de dados — F8-benchmark
+supplementary.tex,761,1,ult is exactly the value predicted by Proposition~1,ii,estatistica no texto — F8 benchmark
+supplementary.tex,764,5.6,"ormalised frontier, min--max normalisation loses $5.6$~pp",ii,estatistica no texto — F8 benchmark
+supplementary.tex,765,27.6,(optimal) and $27.6$~pp (greedy) relative to the aligned vector s,ii,estatistica no texto — F8 benchmark
+supplementary.tex,770,5.6,"$5.6$~pp, but vector evaluated against a min--max f",ii,estatistica no texto — F8 benchmark
+supplementary.tex,771,43.2,$43.2$~pp ($100.0-56.8\\%$); the two penalties are n,ii,estatistica no texto — F8 benchmark
+supplementary.tex,771,-56,$43.2$~pp ($100.0-56.8\\%$); the two penalties are not symmetric bec,ii,estatistica no texto — F8 benchmark
+supplementary.tex,814,0.0,"$s_B$ (between-group spread) & 0.0, 0.5, 1.0 \\\\",i,tabela de dados — E5-grid
+supplementary.tex,814,1.0,"$s_B$ (between-group spread) & 0.0, 0.5, 1.0 \\\\",i,tabela de dados — E5-grid
+supplementary.tex,815,0.0,"$s_W$ (within-group spread) & 0.0, 0.25, 0.5, 0.75, 1.0 \\\\",i,tabela de dados — E5-grid
+supplementary.tex,815,1.0,"_W$ (within-group spread) & 0.0, 0.25, 0.5, 0.75, 1.0 \\\\",i,tabela de dados — E5-grid
+supplementary.tex,825,80,Sites generated randomly within an $80        $~km bounding box.,i,tabela de dados — E5 grid results
+supplementary.tex,828,0,"mplitude vectors are imposed directly via $s_W   [0,1]$, ensuring",i,tabela de dados — E5 grid results
+supplementary.tex,828,1,"litude vectors are imposed directly via $s_W   [0,1]$, ensuring",i,tabela de dados — E5 grid results
+supplementary.tex,829,0,"$      m{TV}_W$ spans $[0,\\,0.096]$ independently of $N$.",i,tabela de dados — E5 grid results
+supplementary.tex,829,0.096,"$      m{TV}_W$ spans $[0,\\,0.096]$ independently of $N$.",i,tabela de dados — E5 grid results
+supplementary.tex,903,1,about amplitude distortion (Remark~1 in main text).,i,tabela de dados — E5 grid results
+supplementary.tex,907,1,+      N +       m{geometry} + (1          m{rep})$.,i,tabela de dados — E5 grid results
+supplementary.tex,908,-1.3,Coefficient on $      m{TV}_W$: $-1.3$~pp per $0.1$ of $      m{TV}_W$,i,tabela de dados — E5 grid results
+supplementary.tex,909,-5.1,"(95\\% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$).",i,tabela de dados — E5 grid results
+supplementary.tex,909,2.4,"(95\\% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$).",i,tabela de dados — E5 grid results
+supplementary.tex,909,0.47,"% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$).",i,tabela de dados — E5 grid results
+supplementary.tex,911,-1.3,"($-1.3$~pp, CI $[-4.7,\\,+2.1]$).",i,tabela de dados — E5 grid results
+supplementary.tex,911,-4.7,"($-1.3$~pp, CI $[-4.7,\\,+2.1]$).",i,tabela de dados — E5 grid results
+supplementary.tex,911,2.1,"($-1.3$~pp, CI $[-4.7,\\,+2.1]$).",i,tabela de dados — E5 grid results
+supplementary.tex,912,6.2,"Instance size ($+6.2$~pp per unit $     N$, $p<0.001$) and",i,tabela de dados — E5 grid results
+supplementary.tex,913,8.1,"geometry (grid $+8.1$~pp, uniform $+8.6$~pp relative to clustered,",i,tabela de dados — E5 grid results
+supplementary.tex,913,8.6,"geometry (grid $+8.1$~pp, uniform $+8.6$~pp relative to clustered,",i,tabela de dados — E5 grid results
+supplementary.tex,924,0.034,"Pooled $r(      m{TV}_W,\\,    t{loss})=0.034$ ($p=0.50$).",i,tabela de dados — E5 grid results
+supplementary.tex,924,0.50,"Pooled $r(      m{TV}_W,\\,    t{loss})=0.034$ ($p=0.50$).",i,tabela de dados — E5 grid results
+supplementary.tex,927,-5.1,"the confidence interval ($[-5.1,\\,+2.4]$~pp per $0.1$ of $      m{TV}_W$)",i,tabela de dados — E5 grid results
+supplementary.tex,927,2.4,"the confidence interval ($[-5.1,\\,+2.4]$~pp per $0.1$ of $      m{TV}_W$)",i,tabela de dados — E5 grid results
+supplementary.tex,934,31.8,"that stratum is 75.6\\% (SD 31.8), against $        \\%$ in every other",i,tabela de dados — E5 grid results
+supplementary.tex,937,69.8,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1",i,tabela de dados — E5 grid results
+supplementary.tex,937,89.3,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,937,85.8,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,937,59.9,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,937,73,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,937,0,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,937,1,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,939,0,The instance with $s_W=s_B=0$ (130 feasible trios) has,i,tabela de dados — E5 grid results
+supplementary.tex,944,0,valid portfolio ($C=0$: no three mutually separated sites were reachab,i,tabela de dados — E5 grid results
+supplementary.tex,949,0,$Q                } | C$ is undefined when $P(C)=0$.,i,tabela de dados — E5 grid results
+supplementary.tex,957,1,"Pareto-efficient by construction (Proposition~1), and greedy loss",i,tabela de dados — E5 grid results
+supplementary.tex,996,86,$Q  [    t{SAW/mm/grd}] = 86.0\\%$  &                              &,i,tabela de dados — data-prov
+supplementary.tex,998,66,$Q  [    t{SAW/vec/grd}] = 66.2\\%$ &                              &,i,tabela de dados — data-prov
+supplementary.tex,999,56,$Q  [    t{SAW/vec/opt}] = 56.8\\%$ &                              &,i,tabela de dados — data-prov
+supplementary.tex,1000,96,$Q  [    t{TOPSIS/mm/opt}] = 96.6\\%$ &                              &,i,tabela de dados — data-prov
+supplementary.tex,1001,52,$Q  [    t{TOPSIS/vec/opt}] = 52.4\\%$ &                              &,i,tabela de dados — data-prov
+supplementary.tex,1004,0,"SAW$-$TOPSIS pooled $+0.5\\,      m{pp}$ &",i,tabela de dados — data-prov
+supplementary.tex,1008,64,E1-W optimal $Q   = 64.2\\%$ &                         &,i,tabela de dados — data-prov
+supplementary.tex,1009,56,E1-V optimal $Q   = 56.8\\%$ &                         &,i,tabela de dados — data-prov
+supplementary.tex,1010,0.082,$      m{TV}_W(r_j)=0.082$ &                     &                  &,i,tabela de dados — data-prov
+supplementary.tex,1011,0.085,$      m{TV}_W(1/r_j)=0.085$ &                     &                  &,i,tabela de dados — data-prov
+supplementary.tex,1017,8.8,"Greedy gain R1-2 $+11.8\\,      m{pp}$ (CI $[+8.8,+14.8]$) &                         &",i,tabela de dados — data-prov
+supplementary.tex,1017,14.8,"Greedy gain R1-2 $+11.8\\,      m{pp}$ (CI $[+8.8,+14.8]$) &                         &",i,tabela de dados — data-prov
+supplementary.tex,1022,84,$N_    t{cand}/A$ greedy $=84.6\\%$ &                                 v3 &,i,tabela de dados — data-prov
+supplementary.tex,1024,58,$N_    t{via}/A$ greedy $=58.8\\%$ &                                 v3 &,i,tabela de dados — data-prov
+supplementary.tex,1026,473,rlier run (commit                 ) used trios of 473 candidates — invalid; reverted,iv,tabela proveniencia — Data Provenance
+supplementary.tex,1032,213,$|F_A|=213$ &                              &,i,tabela de dados — data-prov
+supplementary.tex,1033,181,"$|F     |=181$ & fainter (sorted dominance, inline) &",i,tabela de dados — data-prov
+supplementary.tex,1034,132,"$|F_A      F     |=132$ & fainter (sorted dominance, inline) &",i,tabela de dados — data-prov
+supplementary.tex,1047,0,"$     e{x}_j   [0,1]$ is normalised by its Euclidean norm, and the",iii,constante estrutural — orientation convention
+supplementary.tex,1047,1,"$     e{x}_j   [0,1]$ is normalised by its Euclidean norm, and the c",iii,constante estrutural — orientation convention
+supplementary.tex,1049,1,($1-c_j$ for $G       G  $ criteria).,iii,constante estrutural — orientation convention
+supplementary.tex,1050,1,Convention~B: the cost orientation $1-     e{x}_j$ is applied before,iii,constante estrutural — orientation convention
+supplementary.tex,1052,1,litude under Convention~B is $    _j^B = 1/  Vert 1-     e{      f{x}}_j  Vert  $,iii,constante estrutural — orientation convention
+supplementary.tex,1053,1,(range of $1-     e{x}_j$ is always $1$ by min--max scaling).,iii,constante estrutural — orientation convention
+supplementary.tex,1053,1,(range of $1-     e{x}_j$ is always $1$ by min--max scaling).,iii,constante estrutural — orientation convention
+supplementary.tex,1058,1,cause the inverted column concentrates mass near $1$,iii,constante estrutural — orientation convention
+supplementary.tex,1059,1,(large $  Vert 1-     e{x}_j  Vert  $ $           $ small $    _j,iii,constante estrutural — orientation convention
+supplementary.tex,1071,1,Convention~B: cost orientation $1-     e{x}_j$ applied before forming,iii,constante estrutural — orientation convention
+supplementary.tex,1072,1,the norm; $    _j^B = 1/  Vert 1-     e{      f{x}}_j  Vert  $.,iii,constante estrutural — orientation convention
+supplementary.tex,1080,052,t{perm}      & $G  $ & 0.583 &       f{0.052} & zero-inflated (350 tied zeros) \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1081,072,t{slope}     & $G  $ & 0.139 &       f{0.072} & \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1082,059,t{roads}     & $G  $ & 0.206 &       f{0.059} & \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1083,057,t{rivers}    & $G  $ & 0.265 &       f{0.057} & \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1084,058,t{aspect}    & $G  $ & 0.103 &       f{0.058} & binary ($n  =94$ SE-facing) \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1085,069,t{coast}     & $G  $ & 0.131 &       f{0.069} & \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1086,078,t{protected} & $G  $ & 0.105 &       f{0.078} & \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1087,098,t{wells}     & $G  $ & 0.084 &       f{0.098} & negatively skewed \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1107,1,"f ones), with $N=     $. The amplitude is $N/[2(N+1)]=0.499$",iii,constante estrutural — orientation convention
+supplementary.tex,1108,1,for any class balance (solid line); $(N-1)/(N+1)=0.995$ for continuous,iii,constante estrutural — orientation convention
+supplementary.tex,1108,1,for any class balance (solid line); $(N-1)/(N+1)=0.995$ for continuous,iii,constante estrutural — orientation convention
+supplementary.tex,1125,19.0,Python library (v0.19.0) using the same UTM~Zone~26N projection as th,iii,constante estrutural — Santiago extraction
+supplementary.tex,1128,0,"aspect (geographic descent azimuth, $0^     $=N, clockwise) was computed with",iii,constante estrutural — Santiago extraction
+supplementary.tex,1162,0.0397,A1 & Geology (permeability)    & $G_A$ & 0.0397 & 0.153 & 0.92 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1162,0.153,A1 & Geology (permeability)    & $G_A$ & 0.0397 & 0.153 & 0.92 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1162,0.92,logy (permeability)    & $G_A$ & 0.0397 & 0.153 & 0.92 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1163,0.0270,A3 & Slope                     & $G_A$ & 0.0270 & 0.144 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1163,0.144,A3 & Slope                     & $G_A$ & 0.0270 & 0.144 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1163,0.87,pe                     & $G_A$ & 0.0270 & 0.144 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1164,0.0397,A4 & Cultural heritage         & $G_A$ & 0.0397 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1164,0.136,A4 & Cultural heritage         & $G_A$ & 0.0397 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1164,0.82,tural heritage         & $G_A$ & 0.0397 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1165,0.0163,A5 & Hydrological risk         & $G_A$ & 0.0163 & 0.218 & 1.31 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1165,0.218,A5 & Hydrological risk         & $G_A$ & 0.0163 & 0.218 & 1.31 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1166,0.0324,A6 & Distance to water bodies  & $G_A$ & 0.0324 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1166,0.136,A6 & Distance to water bodies  & $G_A$ & 0.0324 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1166,0.82,tance to water bodies  & $G_A$ & 0.0324 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1167,0.0270,A7 & Aspect (SE-facing)        & $G_A$ & 0.0270 & 0.152 & 0.92 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1167,0.92,ect (SE-facing)        & $G_A$ & 0.0270 & 0.152 & 0.92 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1168,0.2096,B1 & Distance to urban areas   & $G_B$ & 0.2096 & 0.177 & 1.06 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1168,0.177,B1 & Distance to urban areas   & $G_B$ & 0.2096 & 0.177 & 1.06 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1168,1.06,tance to urban areas   & $G_B$ & 0.2096 & 0.177 & 1.06 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1169,0.1048,B2 & Distance to roads         & $G_B$ & 0.1048 & 0.145 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1169,0.145,B2 & Distance to roads         & $G_B$ & 0.1048 & 0.145 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1169,0.87,tance to roads         & $G_B$ & 0.1048 & 0.145 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1170,0.1048,B3 & Distance to coast         & $G_B$ & 0.1048 & 0.257 & 1.55 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1170,0.257,B3 & Distance to coast         & $G_B$ & 0.1048 & 0.257 & 1.55 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1170,1.55,tance to coast         & $G_B$ & 0.1048 & 0.257 & 1.55 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1171,0.0759,C1 & Distance to protected areas & $G_C$ & 0.0759 & 0.152 & 0.91 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1171,0.91,nce to protected areas & $G_C$ & 0.0759 & 0.152 & 0.91 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1172,0.0253,C2 & Distance to airports      & $G_C$ & 0.0253 & 0.105 & 0.63 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1172,0.63,tance to airports      & $G_C$ & 0.0253 & 0.105 & 0.63 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1173,0.0981,D1 & Distance to landfill      & $G_D$ & 0.0981 & 0.159 & 0.95 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1173,0.159,D1 & Distance to landfill      & $G_D$ & 0.0981 & 0.159 & 0.95 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1173,0.95,tance to landfill      & $G_D$ & 0.0981 & 0.159 & 0.95 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1174,0.1993,D2 & Land use                  & $G_D$ & 0.1993 & 0.150 & 0.90 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1174,0.150,D2 & Land use                  & $G_D$ & 0.1993 & 0.150 & 0.90 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1174,0.90,d use                  & $G_D$ & 0.1993 & 0.150 & 0.90 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1176,0.076,$      m{TV}$ & & & & & 0.076 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1208,59.4,"SAW    & mm, greedy   & 100.0 & 59.4 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1210,84.2,"& vec, greedy  &  84.2 &  34.2 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1210,34.2,"& vec, greedy  &  84.2 &  34.2 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1211,84.2,"& vec, optimal &  84.2 &  98.6 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1211,98.6,"& vec, optimal &  84.2 &  98.6 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1213,96.6,"TOPSIS & mm, greedy   &  96.6 &  76.0 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1213,76.0,"TOPSIS & mm, greedy   &  96.6 &  76.0 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1214,96.6,"& mm, optimal  &  96.6 &  98.8 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1214,98.8,"& mm, optimal  &  96.6 &  98.8 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1215,46.6,"& vec, greedy  &  46.6 &  53.8 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1215,53.8,"& vec, greedy  &  46.6 &  53.8 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1216,46.6,"& vec, optimal &  46.6 &  98.2 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1216,98.2,"& vec, optimal &  46.6 &  98.2 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1250,84.8,SAW/vec/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1250,82.8,SAW/vec/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1250,77.0,SAW/vec/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1250,84.2,SAW/vec/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1250,87.2,SAW/vec/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1250,94.4,c/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1251,85.0,SAW/vec/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1251,83.4,SAW/vec/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1251,77.0,SAW/vec/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1251,84.2,SAW/vec/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1251,87.2,SAW/vec/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1251,94.4,c/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1252,88.4,TOPSIS/mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1252,86.8,TOPSIS/mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1252,93.2,TOPSIS/mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1252,96.6,TOPSIS/mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1252,97.6,TOPSIS/mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1252,98.6,mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1253,88.4,TOPSIS/mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1253,87.4,TOPSIS/mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1253,93.2,TOPSIS/mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1253,96.6,TOPSIS/mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1253,97.6,TOPSIS/mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1253,98.6,mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1254,57.6,TOPSIS/vec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1254,50.0,TOPSIS/vec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1254,44.6,TOPSIS/vec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1254,46.6,TOPSIS/vec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1254,52.6,TOPSIS/vec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1254,58.8,ec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1255,57.6,TOPSIS/vec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1255,50.2,TOPSIS/vec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1255,44.4,TOPSIS/vec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1255,46.6,TOPSIS/vec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1255,52.8,TOPSIS/vec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1255,59.0,ec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1257,22.1,K6 (SAW$-$TOPSIS) & $+22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+,i,tabela de dados — sant-kappa
+supplementary.tex,1257,26.4,K6 (SAW$-$TOPSIS) & $+22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0,i,tabela de dados — sant-kappa
+supplementary.tex,1257,23.9,K6 (SAW$-$TOPSIS) & $+22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0.0$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1257,26.2,(SAW$-$TOPSIS) & $+22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0.0$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1257,23.8,PSIS) & $+22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0.0$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1257,24.1,22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0.0$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1257,0.0,+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0.0$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,90.2,SAW/mm/grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0,i,tabela de dados — sant-kappa
+supplementary.tex,1260,85.8,SAW/mm/grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,72.8,SAW/mm/grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,59.4,SAW/mm/grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,36.0,SAW/mm/grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,9.0,grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,0.0,90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,85.6,SAW/vec/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0,i,tabela de dados — sant-kappa
+supplementary.tex,1262,73.4,SAW/vec/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,51.0,SAW/vec/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,34.2,SAW/vec/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,14.8,SAW/vec/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,3.2,/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,0.0,85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1263,99.8,SAW/vec/opt  &  99.8 &  99.6 &  99.6 &  98.6 &  99.8 & 100.0 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1263,99.6,SAW/vec/opt  &  99.8 &  99.6 &  99.6 &  98.6 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1263,99.6,SAW/vec/opt  &  99.8 &  99.6 &  99.6 &  98.6 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1263,98.6,SAW/vec/opt  &  99.8 &  99.6 &  99.6 &  98.6 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1263,99.8,SAW/vec/opt  &  99.8 &  99.6 &  99.6 &  98.6 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1264,88.0,TOPSIS/mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1264,78.8,TOPSIS/mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1264,74.0,TOPSIS/mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1264,76.0,TOPSIS/mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1264,80.6,TOPSIS/mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1264,93.4,mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1265,98.8,TOPSIS/mm/opt &  98.8 &  99.6 &  99.0 &  98.8 &  99.8 & 100.0 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1265,99.6,TOPSIS/mm/opt &  98.8 &  99.6 &  99.0 &  98.8 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1265,99.0,TOPSIS/mm/opt &  98.8 &  99.6 &  99.0 &  98.8 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1265,98.8,TOPSIS/mm/opt &  98.8 &  99.6 &  99.0 &  98.8 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1265,99.8,TOPSIS/mm/opt &  98.8 &  99.6 &  99.0 &  98.8 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,75.6,TOPSIS/vec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0,i,tabela de dados — sant-kappa
+supplementary.tex,1266,69.6,TOPSIS/vec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,60.0,TOPSIS/vec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,53.8,TOPSIS/vec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,37.8,TOPSIS/vec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,28.2,ec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,0.0,75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1267,89.6,TOPSIS/vec/opt &  89.6 &  96.2 &  97.2 &  98.2 &  99.8 & 100.0 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1267,96.2,TOPSIS/vec/opt &  89.6 &  96.2 &  97.2 &  98.2 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1267,97.2,TOPSIS/vec/opt &  89.6 &  96.2 &  97.2 &  98.2 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1267,98.2,TOPSIS/vec/opt &  89.6 &  96.2 &  97.2 &  98.2 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1267,99.8,TOPSIS/vec/opt &  89.6 &  96.2 &  97.2 &  98.2 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1269,7.5,K6 (SAW$-$TOPSIS) & $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.,i,tabela de dados — sant-kappa
+supplementary.tex,1269,4.7,K6 (SAW$-$TOPSIS) & $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33,i,tabela de dados — sant-kappa
+supplementary.tex,1269,-2.6,K6 (SAW$-$TOPSIS) & $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33.3$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1269,-11.9,K6 (SAW$-$TOPSIS) & $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33.3$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1269,-22.5,-$TOPSIS) & $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33.3$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1269,-36.5,& $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33.3$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1269,-33.3,$+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33.3$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1312,0,type exclusion made S-N degenerate ($N_    t{adm}=0$). &,iv,tabela historica — departures
+supplementary.tex,1318,1,"S-N spacing 1{,}250\\,m $   $ 1{,}000\\,m per pre-registered rul",iv,tabela historica — departures
+supplementary.tex,1318,1,"S-N spacing 1{,}250\\,m $   $ 1{,}000\\,m per pre-registered rule;",iv,tabela historica — departures
+supplementary.tex,1318,00,"S-N spacing 1{,}250\\,m $   $ 1{,}000\\,m per pre-registered rule;",iv,tabela historica — departures
+supplementary.tex,1319,1,"S-T stayed at 1{,}250\\,m. & No & None \\\\[   ]",i,tabela de dados — sant-depart
+supplementary.tex,1324,1,S-T extraction ran before explicit Stage~1 confirmation and with,iv,tabela historica — departures
+supplementary.tex,1326,1,Stage~1 committed before extraction in git; no result us,i,tabela de dados — sant-depart
+supplementary.tex,1331,1,$      \\!=\\!      $: 1 deterministic draw instead of 500.,iv,tabela historica — departures
+supplementary.tex,1332,1,All 500 would be identical; 1 is sufficient. & No & None \\\\[   ],i,tabela de dados — sant-depart
+supplementary.tex,1350,1,$R = 1-Q  $ $   $ mean value regret. & Before ($R$ not,i,tabela de dados — sant-depart
+supplementary.tex,1364,35,E1-B zero-regret fraction corrected from 28\\% to 35.4\\% &,iv,tabela historica — departures
+supplementary.tex,1384,0.0314,y repeats Stage~4 S-N with the A2 weight ($w     =0.0314$),i,tabela de dados — SENS-ZDTI
+supplementary.tex,1387,0.20,The scale factor is $0.208/(0.208-0.0314)=1.17780$.,i,tabela de dados — SENS-ZDTI
+supplementary.tex,1387,0.208,The scale factor is $0.208/(0.208-0.0314)=1.17780$.,i,tabela de dados — SENS-ZDTI
+supplementary.tex,1387,-0.0314,The scale factor is $0.208/(0.208-0.0314)=1.17780$.,i,tabela de dados — SENS-ZDTI
+supplementary.tex,1387,1.17780,The scale factor is $0.208/(0.208-0.0314)=1.17780$.,i,tabela de dados — SENS-ZDTI
+supplementary.tex,1394,1,(SAW/mm/opt fixed at $100\\%$ by Proposition~1; other optimal cells,i,tabela de dados — SENS-ZDTI
+supplementary.tex,1395,1.0,"change by at most $1.0$\\,pp relative to the main run).",i,tabela de dados — SENS-ZDTI
+supplementary.tex,1396,9.0,"Greedy-assembly cells show differences of up to $9.0$\\,pp",i,tabela de dados — SENS-ZDTI
+supplementary.tex,1406,1.17780,eight redistributed within Group~A (scale factor $1.17780$).,i,tabela de dados — SENS-ZDTI
+tab_kappa_supp.tex,23,97.4,"t{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &",,
+tab_kappa_supp.tex,23,97.6,"t{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &",,
+tab_kappa_supp.tex,23,92.4,"t{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &                \\\\",,
+tab_kappa_supp.tex,23,86.0,"t{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &                \\\\",,
+tab_kappa_supp.tex,23,79.0,"t{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &                \\\\",,
+tab_kappa_supp.tex,23,72.2,"mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &                \\\\",,
+tab_kappa_supp.tex,25,82.8,"t{SAW, vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &",,
+tab_kappa_supp.tex,25,77.0,"t{SAW, vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &",,
+tab_kappa_supp.tex,25,71.2,"t{SAW, vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &                \\\\",,
+tab_kappa_supp.tex,25,66.2,"t{SAW, vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &                \\\\",,
+tab_kappa_supp.tex,25,75.8,"t{SAW, vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &                \\\\",,
+tab_kappa_supp.tex,25,88.6,"vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &                \\\\",,
+tab_kappa_supp.tex,26,86.2,"t{SAW, vec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f",,
+tab_kappa_supp.tex,26,79.4,"t{SAW, vec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f{",,
+tab_kappa_supp.tex,26,68.6,"t{SAW, vec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f{",,
+tab_kappa_supp.tex,26,56.8,"t{SAW, vec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f{              }$ \\\\",,
+tab_kappa_supp.tex,26,52.2,"{SAW, vec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f{              }$ \\\\",,
+tab_kappa_supp.tex,26,50.2,"ec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f{              }$ \\\\",,
+tab_kappa_supp.tex,27,86.6,"t{TOPSIS, mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &",,
+tab_kappa_supp.tex,27,89.8,"t{TOPSIS, mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &",,
+tab_kappa_supp.tex,27,92.2,"t{TOPSIS, mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &                \\\\",,
+tab_kappa_supp.tex,27,94.4,"t{TOPSIS, mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &                \\\\",,
+tab_kappa_supp.tex,27,96.8,"TOPSIS, mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &                \\\\",,
+tab_kappa_supp.tex,27,99.2,"mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &                \\\\",,
+tab_kappa_supp.tex,28,90.8,"t{TOPSIS, mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &",,
+tab_kappa_supp.tex,28,92.2,"t{TOPSIS, mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &",,
+tab_kappa_supp.tex,28,95.8,"t{TOPSIS, mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &                \\\\",,
+tab_kappa_supp.tex,28,96.6,"t{TOPSIS, mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &                \\\\",,
+tab_kappa_supp.tex,28,95.6,"OPSIS, mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &                \\\\",,
+tab_kappa_supp.tex,28,98.8,"mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &                \\\\",,
+tab_kappa_supp.tex,29,59.2,"t{TOPSIS, vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &",,
+tab_kappa_supp.tex,29,52.0,"t{TOPSIS, vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &",,
+tab_kappa_supp.tex,29,57.0,"t{TOPSIS, vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &                \\\\",,
+tab_kappa_supp.tex,29,63.4,"t{TOPSIS, vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &                \\\\",,
+tab_kappa_supp.tex,29,73.4,"OPSIS, vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &                \\\\",,
+tab_kappa_supp.tex,29,89.8,"vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &                \\\\",,
+tab_kappa_supp.tex,30,57.2,"t{TOPSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f",,
+tab_kappa_supp.tex,30,51.0,"t{TOPSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f{",,
+tab_kappa_supp.tex,30,55.0,"t{TOPSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f{",,
+tab_kappa_supp.tex,30,52.4,"t{TOPSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f{              }$ \\\\",,
+tab_kappa_supp.tex,30,53.8,"PSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f{              }$ \\\\",,
+tab_kappa_supp.tex,30,49.0,"ec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f{              }$ \\\\",,
+main.tex,23,1,d{      }[1]{},,
+main.tex,106,1,[1],,
+main.tex,107,1,[1]{This article has a replication package; see Dat,,
+main.tex,110,1,[1]{Julio L.~Azancort Neto}[,,
+main.tex,111,1,[1],,
+main.tex,116,1,"[1]{organization={Instituto de Tecnologia, Universi",,
+main.tex,120,1,[1]{Corresponding author},,
+main.tex,244,1,Min--max normalisation has $A_j        1$ and is the unique,,
+main.tex,725,0,"Let $c_j(i)   [0,1]$ be the partial value of site~$i$ on criterio",,
+main.tex,725,1,"Let $c_j(i)   [0,1]$ be the partial value of site~$i$ on criterion~",,
+main.tex,727,1,"$G  $ (in $G  $, distance criteria enter as $1-   t{x}_j$",,
+main.tex,747,0,Criteria in $G  $ and $G  $ are costs ($c_j(i)=0$ is most favourable);,,
+main.tex,748,1,the SAW score uses $1-c_j(a)$ to orient them as benefits.,,
+main.tex,751,1,($n  =94$) directly in the score; $F  $ uses $1-b_      m{asp}$.,,
+main.tex,752,1,Criteria in $G  $ are benefits ($c_j(i)=1$ most favourable); score and,,
+main.tex,759,1,t{perm}      & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,760,1,t{slope}     & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,761,1,t{roads}     & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,762,1,t{rivers}    & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,764,1,t{coast}     & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,765,1,t{protected} & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,766,1,t{wells}     & $G  $ & min & $1-c_j(a)$ \\\\,,
+main.tex,775,1,"t}, the decision-matrix encoding ($b_      m{asp}=1$ for",,
+main.tex,776,1,cing) and the objective encoding ($c_      m{asp}=1-b_      m{asp}$),,
+main.tex,785,1,$s(a)=                        w_j(1-c_j(a))+                w_j c_j(a)$;,,
+main.tex,831,0,"where $(x)    =    (0,x)$, so $      m{gap}(t)=0$ if $t        $.",,
+main.tex,831,0,"where $(x)    =    (0,x)$, so $      m{gap}(t)=0$ if $t        $.",,
+main.tex,860,1,that follow correspond to Stages~1--6 in order.,,
+main.tex,867,1,Stage~1: GIS dataset with     a{} viable sites and 11 cr,,
+main.tex,886,1,Stage~1 of Figure~                  . The dataset is use,,
+main.tex,888,1,"fined as centroids of the land-covered portion of 1~km $      $ 1~km grid cells, retaining",,
+main.tex,888,1,"oids of the land-covered portion of 1~km $      $ 1~km grid cells, retaining",,
+main.tex,906,0,"is the geographic descent azimuth (0          e{}=N, clockwise), computed via",,
+main.tex,909,0,"(admissibility filter:                         $>0$), the mean cosine",,
+main.tex,956,0,"pping a protected area (                        $=0$) are removed,",,
+main.tex,996,1,re complemented in~              (subtracted from~1 after,,
+main.tex,1000,1,and $N/[2(N+1)]$ under rank normalisation (Eq.~,,
+main.tex,1009,0,coded as zero: coding SE-facing sites as $0$ instead of $1$ would change,,
+main.tex,1009,1,s zero: coding SE-facing sites as $0$ instead of $1$ would change,,
+main.tex,1011,1,normalising $1-     e{x}$ for       t{perm} would give $,,
+main.tex,1019,1,"$1$ under min--max, and rank amplitudes depend only",,
+main.tex,1022,0,"when $    _j x_j=0$ (true for              ,               ,",,
+main.tex,1143,0,"$[0,1]$ and retains information about how far below",,
+main.tex,1143,1,"$[0,1]$ and retains information about how far below th",,
+main.tex,1145,0,$Q  =0$ if $Q  =1$; the converse does not hold in gener,,
+main.tex,1145,1,$Q  =0$ if $Q  =1$; the converse does not hold in general: a portf,,
+main.tex,1151,1,The cell SAW/min--max/optimal satisfies $Q  =1$ and $Q  =0$ by,,
+main.tex,1151,0,l SAW/min--max/optimal satisfies $Q  =1$ and $Q  =0$ by,,
+main.tex,1170,0,"$R   [0,1]$ by construction; $R=0$ iff $M(w)=t^*$; $R=1$",,
+main.tex,1170,1,"$R   [0,1]$ by construction; $R=0$ iff $M(w)=t^*$; $R=1$ i",,
+main.tex,1170,0,"$R   [0,1]$ by construction; $R=0$ iff $M(w)=t^*$; $R=1$ iff $M(w)$ is",,
+main.tex,1170,1,"[0,1]$ by construction; $R=0$ iff $M(w)=t^*$; $R=1$ iff $M(w)$ is",,
+main.tex,1359,1,"$D =     _j w_j |A_j - 1|$ does not, and is therefore not an",,
+main.tex,1364,1,"$A_j        1$ by construction, so $w              } = w$.",,
+main.tex,1371,1,"the range of $     e{      f{x}}_j$ is always~$1$, so $A_j = 1/  Vert     e{      f{x}}_j  Vert",,
+main.tex,1380,1,t{Midranks scaled by $N+1$.}\\;,,
+main.tex,1381,1,"$A_j = (r_j        - r_j       )/(N+1)$, which approaches~$1$",,
+main.tex,1381,1,"_j        - r_j       )/(N+1)$, which approaches~$1$",,
+main.tex,1384,1,"the midranks of the two groups are $(1+n  )/2$ and $(n  +1+N)/2$,",,
+main.tex,1384,1,"ranks of the two groups are $(1+n  )/2$ and $(n  +1+N)/2$,",,
+main.tex,1407,616,"deflated ($A_j = 0.547$, factor $      f{0.616      }$) because 350",,
+main.tex,1409,1,hile       t{aspect} (binary) gives $A_j = N/[2(N+1)],,
+main.tex,1410,562,$ (factor $      f{0.562      }$) as predicted by,,
+main.tex,1413,1,$) because the mean amplitude $   r{A}<1$,,
+main.tex,1479,0,"handles $             $; when $      m{TV}>0$, the total variation~              is the $",,
+main.tex,1663,1,ity~                is exact for SAW ($          =1$).,,
+main.tex,1697,0,Let $P_j(d) =       f{1}[d > 0]$ (the usual criterion).,,
+main.tex,1745,1,"$     -      = 1$, giving $    _j = 1/          $.      $       $",,
+main.tex,1763,1,Min--max gives $A_j=1$ by construction.,,
+main.tex,1764,1,"Under midranks scaled by $N+1$, a continuous criterion without ties has",,
+main.tex,1765,1,"$A_j=(N-1)/(N+1)=0.995$, while a binary criterion has",,
+main.tex,1765,1,"$A_j=(N-1)/(N+1)=0.995$, while a binary criterion has",,
+main.tex,1766,1,$A_j=N/[2(N+1)]=0.499$ by                        ;,,
+main.tex,1780,51,$G  $ & 0.075 & 1.000 & 0.103 & 0.499 &       f{0.51} &       f{0.56} \\\\,,
+main.tex,1780,56,1.000 & 0.103 & 0.499 &       f{0.51} &       f{0.56} \\\\,,
+main.tex,1784,53,$G  $ & 0.166 & 1.000 & 0.107 & 0.989 &       f{0.53} & 1.11 \\\\,,
+main.tex,1885,1,controlling for items~1 and~2.,,
+main.tex,1923,1,"scalarisation ($S=0.295f  +0.356f  +0.349(1-f  )$, their Table~10,",,
+main.tex,1950,0,"dominated portfolio, though on Fogo gap~$=0$ coincided with",,
+main.tex,1985,0,Blue diamonds: Pareto-efficient portfolios (gap~$=0$);,,
+main.tex,1986,0,orange crosses: dominated portfolios (gap~$>0$).,,
+main.tex,2006,0,rescaling of all amplitudes: a factor $c>0$ applied to every $A_j$,,
+main.tex,2028,1,min--max & $       1$                        & 0.000 & $,,
+main.tex,2029,1,ks & ${            (r_j       {-}r_j       )/(N{+}1)}$ & $      $ & $                $\\% & $,,
+main.tex,2059,0,cells as $Q  $ does: it is below $0.2\\%$ of the attainable range in,,
+main.tex,2063,1,tfolio that misses the frontier falls on average $1$--$3\\%$ of the,,
+main.tex,2081,0,"By construction, $R=0$ only for SAW/min--max/optimal.",,
+main.tex,2105,1,percent of the attainable range; CG $= Q  /(1-Q  )$ is the mean shortfall,,
+main.tex,2315,0,"sites near low-permeability units (             $=0$),",,
+main.tex,2354,0,"$         [0^     ,360^     )$: the site with the highest azi",,
+main.tex,2355,1,receives score~$1$; scores decrease monotonically as $      $ decr,,
+main.tex,2356,0,"reaching~$0$ at the minimum azimuth (NNE, near $0^     $).",,
+main.tex,2356,0,"reaching~$0$ at the minimum azimuth (NNE, near $0^     $).",,
+main.tex,2357,1,at due north: a site at $359^     $ scores near~$1$,,
+main.tex,2358,1,"while a site at $1^     $ scores near~$0$, even though both face ne",,
+main.tex,2358,0,"while a site at $1^     $ scores near~$0$, even though both face nearly",,
+main.tex,2431,1,Cell~M sets $A_j      1$.,,
+main.tex,2461,0,M (min--max)     & 0       & 0       & $             $\\%  & $,,
+main.tex,2461,0,M (min--max)     & 0       & 0       & $             $\\%  & $             $\\% &,,
+main.tex,2461,0,$             $\\%  & $             $\\% & {---} & 0 & $             $ \\\\,,
+main.tex,2462,0,B (between only) &         & 0       & $             $\\% & $             $\\% &,,
+main.tex,2462,0.0,0       & $             $\\% & $             $\\% & 0.0 & $           B{}    $ & $               $ \\\\,,
+main.tex,2463,0,W (within only)  & 0       &         & $             $\\%  & $,,
+main.tex,2466,0,$R$ in percentage of attainable $V$-range; $R=0$ means $t^*_w$ selected exactly.}\\\\,,
+main.tex,2468,0,\\%$ of draws select $t^*$ exactly ($R=0$)).},,
+main.tex,2554,1,"Families are: lognormal, $      m{Beta}(1,3)$, uniform, and zero-inflated",,
+main.tex,2558,0,"B: $      m{TV}_B>0$, for P1);",,
+main.tex,2562,0,"V, $      m{TV}_W=              $, $      m{TV}_B>0$)",,
+main.tex,2578,0,"terion: $r_s(      m{TV}_W, Q                }) < 0$ in $     \\%$ of instances per family; Supplemen",,
+main.tex,2579,0,"among informative instances $r_s < 0$ in $100\\%$ per family, satisfying the pre-speci",,
+main.tex,2679,1,$               _j w_j  ]=    _j w        +(1-    _j w        )/(      +1)$,,
+main.tex,2679,1,]=    _j w        +(1-    _j w        )/(      +1)$,,
+main.tex,2870,1,"), and SAW by analogy with $          =1$.",,
+main.tex,2918,1,Dividing by $N+1$ is a common scale factor and does not alter eff,,
+main.tex,2973,1,$x        1-x$ is affine.,,
+main.tex,2995,1,$          =     (1-              _j     w_j       ),,
+main.tex,2997,1,(individual $          _j=w_j(1-w_j)/       t{      m{Var}}(w_j)-1$,,
+main.tex,3094,1,"$(x       -x)/(x       -x       )=1-(x-x       )/(x       -x       )$),",,
+main.tex,3097,0,"tance along the path $A_j(t)=    _j      $, $t   [0,1]$, which",,
+main.tex,3097,1,"nce along the path $A_j(t)=    _j      $, $t   [0,1]$, which",,
+main.tex,3098,0,interpolates between min--max ($t=0$) and vector normalisation ($t=1$).,,
+main.tex,3098,1,een min--max ($t=0$) and vector normalisation ($t=1$).,,
+main.tex,3195,0,"ive~3, ties elsewhere), yet $      m{gap}(t)=    (0,0,1)=0$.",,
+main.tex,3195,0,"e~3, ties elsewhere), yet $      m{gap}(t)=    (0,0,1)=0$.",,
+main.tex,3195,1,"3, ties elsewhere), yet $      m{gap}(t)=    (0,0,1)=0$.",,
+main.tex,3195,0,"ties elsewhere), yet $      m{gap}(t)=    (0,0,1)=0$.",,
+main.tex,3260,1,"n a portfolio misses the frontier, it does so by $1$--$3\\%$ of the",,
+main.tex,3391,0,"from raw data, and exits~0 on exact agreement with the values",,
+macros_santiago.tex,197,699,"d{             }{16{,}699{,}705}",,
+macros_santiago.tex,197,705,"d{             }{16{,}699{,}705}",,
+macros_santiago.tex,207,995,"d{             }{77{,}995}",,
+macros_santiago.tex,220,944,"d{              }{1{,}944{,}653}",,
+macros_santiago.tex,220,653,"d{              }{1{,}944{,}653}",,
+santiago.tex,65,1,"S-N spacing was corrected from 1{,}250\\,m to 1{,}000\\,m;",,
+santiago.tex,65,1,"S-N spacing was corrected from 1{,}250\\,m to 1{,}000\\,m;",,
+santiago.tex,65,00,"S-N spacing was corrected from 1{,}250\\,m to 1{,}000\\,m;",,
+santiago.tex,124,1,(A5~§1).,,
+santiago.tex,209,0,"S0  & $Q  (    t{SAW,mm,opt})=100\\%$; $R=0$; E1-B opt $Q  =100\\%$",,
+santiago.tex,212,0,$R=0$ in                  /          s{} ($,,
+santiago.tex,215,0,$R=0$ in                  /          s{} ($,,
+santiago.tex,219,0,",mm,grd}) > Q  (    t{SAW,vec,grd})$; CI~$        0$",,
+santiago.tex,226,0,"vec,grd}) > Q  (    t{SAW,vec,opt})$; CI~$        0$",,
+santiago.tex,268,0,"W,vec,grd}) > R(    t{SAW,vec,opt})$; CI~$        0$",,
+santiago.tex,276,0,"S7a & $R(    t{E1-B,opt}) > 0$; CI~$        0$",,
+santiago.tex,276,0,"S7a & $R(    t{E1-B,opt}) > 0$; CI~$        0$",,
+santiago.tex,335,0,"\\{25,      ,1000\\}$ with S1 CI entirely below~0",,
+supplementary.tex,40,0.90,"with $p     \\{0.50,0.75,0.90,0.95\\}$ and two tail shapes (lognormal,",ii,estatistica no texto — E5 external validity
+supplementary.tex,40,0.9,"with $p     \\{0.50,0.75,0.90,0.95\\}$ and two tail shapes (lognormal,",ii,estatistica no texto — E5 external validity
+supplementary.tex,48,1,Proposition~                   and returned $Q  =1$ in $240/240$,ii,estatistica no texto — E5 external validity
+supplementary.tex,48,24,ition~                   and returned $Q  =1$ in $240/240$,ii,estatistica no texto — E5 external validity
+supplementary.tex,55,4.8,effect of $4.8$ and an effective sample size of,ii,estatistica no texto — E5 external validity
+supplementary.tex,62,0.600,$r=0.600$ ($95\\%$ CI by Fisher transformation $[0.214,ii,estatistica no texto — E5 external validity
+supplementary.tex,62,0.214,"$r=0.600$ ($95\\%$ CI by Fisher transformation $[0.214,\\,0.824]$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,62,0.824,"00$ ($95\\%$ CI by Fisher transformation $[0.214,\\,0.824]$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,63,21,"$n=20$), but the relation is not monotone: $21.6\\%$ of the $190$ cell",ii,estatistica no texto — E5 external validity
+supplementary.tex,63,190,ut the relation is not monotone: $21.6\\%$ of the $190$ cell,ii,estatistica no texto — E5 external validity
+supplementary.tex,64,0.550,pairs are inversions (Kendall $    _b=0.550$).,ii,estatistica no texto — E5 external validity
+supplementary.tex,67,0.346,"indistinguishable from no effect ($r=0.346$, $p=0.189$): the",ii,estatistica no texto — E5 external validity
+supplementary.tex,67,0.189,"indistinguishable from no effect ($r=0.346$, $p=0.189$): the",ii,estatistica no texto — E5 external validity
+supplementary.tex,73,1,"holding $n                 }=1$, the loss rises with $p  $ up to",ii,estatistica no texto — E5 external validity
+supplementary.tex,74,0.90,$0.90$ and then falls by $16.4$~pp at $p  =0.95$ al,ii,estatistica no texto — E5 external validity
+supplementary.tex,74,16.4,$0.90$ and then falls by $16.4$~pp at $p  =0.95$ although,ii,estatistica no texto — E5 external validity
+supplementary.tex,74,0.95,$0.90$ and then falls by $16.4$~pp at $p  =0.95$ although,ii,estatistica no texto — E5 external validity
+supplementary.tex,81,0.057,"$R                }=0.057$ for $      m{TV}$ alone ($r=0.346$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,81,0.346,"}=0.057$ for $      m{TV}$ alone ($r=0.346$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,82,0.189,"$p=0.189$, statistically indistinguishable from no ef",ii,estatistica no texto — E5 external validity
+supplementary.tex,83,0.488,against $R                }=0.488$ for $  Vert        Vert  $,ii,estatistica no texto — E5 external validity
+supplementary.tex,84,0.723,"of~                  ($r=0.723$, $p=0.002$).",ii,estatistica no texto — E5 external validity
+supplementary.tex,84,0.002,"of~                  ($r=0.723$, $p=0.002$).",ii,estatistica no texto — E5 external validity
+supplementary.tex,86,0.582,$R                }=0.582$ with a negative coefficient on,ii,estatistica no texto — E5 external validity
+supplementary.tex,87,-0.026,"$m              }$ ($-0.026$ per effective criterion, $p=0.0008$): at",ii,estatistica no texto — E5 external validity
+supplementary.tex,87,0.0008,"}$ ($-0.026$ per effective criterion, $p=0.0008$): at",ii,estatistica no texto — E5 external validity
+supplementary.tex,91,0.665,"with both predictors, reaches $R                }=0.665$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,100,59,"$\\{3.59,\\,6.42,\\,8.38,\\,9.67\\}$ across the grid",ii,estatistica no texto — E5 external validity
+supplementary.tex,100,6.42,"$\\{3.59,\\,6.42,\\,8.38,\\,9.67\\}$ across the grid",ii,estatistica no texto — E5 external validity
+supplementary.tex,100,8.38,"$\\{3.59,\\,6.42,\\,8.38,\\,9.67\\}$ across the grid",ii,estatistica no texto — E5 external validity
+supplementary.tex,100,9.6,"$\\{3.59,\\,6.42,\\,8.38,\\,9.67\\}$ across the grid",ii,estatistica no texto — E5 external validity
+supplementary.tex,101,1,"arman }    (m              },n                 })=1$).",ii,estatistica no texto — E5 external validity
+supplementary.tex,104,0.582,($R                }=0.582$) is a reparameterisation of the model in,ii,estatistica no texto — E5 external validity
+supplementary.tex,105,0.532,"$      m{TV}$ and $n                 }$ ($0.532$), and the",ii,estatistica no texto — E5 external validity
+supplementary.tex,117,4.05,"Fogo has $m              }=4.05$ on the admissible range $[2,11]$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,118,1,placing it near the $n                 }=1$ regime of the grid,ii,estatistica no texto — E5 external validity
+supplementary.tex,119,3.59,($m              }=3.59$).,ii,estatistica no texto — E5 external validity
+supplementary.tex,122,86.0,"$86.0-66.2=19.8$~pp (min--max minus vector, greedy",ii,estatistica no texto — E5 external validity
+supplementary.tex,122,-66.2,"$86.0-66.2=19.8$~pp (min--max minus vector, greedy asse",ii,estatistica no texto — E5 external validity
+supplementary.tex,122,19.8,"$86.0-66.2=19.8$~pp (min--max minus vector, greedy assembly,",ii,estatistica no texto — E5 external validity
+supplementary.tex,130,7.5,"95\\%$ prediction interval for a new instance of $[7.5,\\,36.9]$~pp;",ii,estatistica no texto — E5 external validity
+supplementary.tex,130,36.9,"prediction interval for a new instance of $[7.5,\\,36.9]$~pp;",ii,estatistica no texto — E5 external validity
+supplementary.tex,131,14.0,the model in $      m{TV}$ predicts $14.0$~pp with interval,ii,estatistica no texto — E5 external validity
+supplementary.tex,132,-4.7,"$[-4.7,\\,32.7]$~pp.",ii,estatistica no texto — E5 external validity
+supplementary.tex,132,32.7,"$[-4.7,\\,32.7]$~pp.",ii,estatistica no texto — E5 external validity
+supplementary.tex,133,19.8,Both prediction intervals contain the observed $19.8$~pp.,ii,estatistica no texto — E5 external validity
+supplementary.tex,135,22.2,by $22.2-19.8=2.4$~pp; the TV-based prediction falls $,ii,estatistica no texto — E5 external validity
+supplementary.tex,135,-19.8,by $22.2-19.8=2.4$~pp; the TV-based prediction falls $5.8$,ii,estatistica no texto — E5 external validity
+supplementary.tex,135,2.4,by $22.2-19.8=2.4$~pp; the TV-based prediction falls $5.8$~pp sh,ii,estatistica no texto — E5 external validity
+supplementary.tex,135,5.8,22.2-19.8=2.4$~pp; the TV-based prediction falls $5.8$~pp short,ii,estatistica no texto — E5 external validity
+supplementary.tex,136,14.0,($14.0-19.8=-5.8$~pp).,ii,estatistica no texto — E5 external validity
+supplementary.tex,136,-19.8,($14.0-19.8=-5.8$~pp).,ii,estatistica no texto — E5 external validity
+supplementary.tex,136,-5.8,($14.0-19.8=-5.8$~pp).,ii,estatistica no texto — E5 external validity
+supplementary.tex,153,2.88,"$2.88      $ while       t{urban} $(0.53      )$,",ii,estatistica no texto — E5 external validity
+supplementary.tex,153,0.53,"$2.88      $ while       t{urban} $(0.53      )$,       t{aspect}",ii,estatistica no texto — E5 external validity
+supplementary.tex,154,0.51,"$(0.51      )$,       t{aero} $(0.43      )$ and",ii,estatistica no texto — E5 external validity
+supplementary.tex,155,0.40,$(0.40      )$ are independently and unequally defla,ii,estatistica no texto — E5 external validity
+supplementary.tex,174,0,Cells with $n                 }=0$ carry no distortion and are,ii,estatistica no texto — E5 external validity
+supplementary.tex,178,0.95,correspondingly and at $p  =0.95$ peaks at $n                 }=2$;,ii,estatistica no texto — E5 external validity
+supplementary.tex,187,0,0 & --- & 0.007--0.008 & --- & --- & $         $ \\,i,tabela de dados — E5-external
+supplementary.tex,187,0.007,0 & --- & 0.007--0.008 & --- & --- & $         $ \\\\,i,tabela de dados — E5-external
+supplementary.tex,187,-0.008,0 & --- & 0.007--0.008 & --- & --- & $         $ \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,1,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,0.50,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,0.121,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,3.59,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,0.128,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,188,0.065,1 & 0.50 & 0.121 & 3.59 & 0.128 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,189,1,1 & 0.75 & 0.191 & 3.59 & 0.201 & 0.192 \\\\,i,tabela de dados — E5-external
+supplementary.tex,189,0.191,1 & 0.75 & 0.191 & 3.59 & 0.201 & 0.192 \\\\,i,tabela de dados — E5-external
+supplementary.tex,189,3.59,1 & 0.75 & 0.191 & 3.59 & 0.201 & 0.192 \\\\,i,tabela de dados — E5-external
+supplementary.tex,189,0.201,1 & 0.75 & 0.191 & 3.59 & 0.201 & 0.192 \\\\,i,tabela de dados — E5-external
+supplementary.tex,189,0.192,1 & 0.75 & 0.191 & 3.59 & 0.201 & 0.192 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,1,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,0.90,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,0.262,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,3.59,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,0.276,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,190,0.360,1 & 0.90 & 0.262 & 3.59 & 0.276 & 0.360 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,1,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,0.95,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,0.301,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,3.59,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,0.318,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,191,0.196,1 & 0.95 & 0.301 & 3.59 & 0.318 & 0.196 \\\\,i,tabela de dados — E5-external
+supplementary.tex,192,0.50,2 & 0.50 & 0.165 & 6.42 & 0.130 & 0.105 \\\\,i,tabela de dados — E5-external
+supplementary.tex,192,0.165,2 & 0.50 & 0.165 & 6.42 & 0.130 & 0.105 \\\\,i,tabela de dados — E5-external
+supplementary.tex,192,6.42,2 & 0.50 & 0.165 & 6.42 & 0.130 & 0.105 \\\\,i,tabela de dados — E5-external
+supplementary.tex,192,0.130,2 & 0.50 & 0.165 & 6.42 & 0.130 & 0.105 \\\\,i,tabela de dados — E5-external
+supplementary.tex,193,0.216,2 & 0.75 & 0.216 & 6.42 & 0.170 & 0.057 \\\\,i,tabela de dados — E5-external
+supplementary.tex,193,6.42,2 & 0.75 & 0.216 & 6.42 & 0.170 & 0.057 \\\\,i,tabela de dados — E5-external
+supplementary.tex,193,0.170,2 & 0.75 & 0.216 & 6.42 & 0.170 & 0.057 \\\\,i,tabela de dados — E5-external
+supplementary.tex,193,0.057,2 & 0.75 & 0.216 & 6.42 & 0.170 & 0.057 \\\\,i,tabela de dados — E5-external
+supplementary.tex,194,0.90,2 & 0.90 & 0.307 & 6.42 & 0.242 & 0.146 \\\\,i,tabela de dados — E5-external
+supplementary.tex,194,0.307,2 & 0.90 & 0.307 & 6.42 & 0.242 & 0.146 \\\\,i,tabela de dados — E5-external
+supplementary.tex,194,6.42,2 & 0.90 & 0.307 & 6.42 & 0.242 & 0.146 \\\\,i,tabela de dados — E5-external
+supplementary.tex,194,0.242,2 & 0.90 & 0.307 & 6.42 & 0.242 & 0.146 \\\\,i,tabela de dados — E5-external
+supplementary.tex,194,0.146,2 & 0.90 & 0.307 & 6.42 & 0.242 & 0.146 \\\\,i,tabela de dados — E5-external
+supplementary.tex,195,0.95,2 & 0.95 & 0.379 & 6.42 & 0.299 & 0.135 \\\\,i,tabela de dados — E5-external
+supplementary.tex,195,0.379,2 & 0.95 & 0.379 & 6.42 & 0.299 & 0.135 \\\\,i,tabela de dados — E5-external
+supplementary.tex,195,6.42,2 & 0.95 & 0.379 & 6.42 & 0.299 & 0.135 \\\\,i,tabela de dados — E5-external
+supplementary.tex,195,0.299,2 & 0.95 & 0.379 & 6.42 & 0.299 & 0.135 \\\\,i,tabela de dados — E5-external
+supplementary.tex,195,0.135,2 & 0.95 & 0.379 & 6.42 & 0.299 & 0.135 \\\\,i,tabela de dados — E5-external
+supplementary.tex,196,0.50,3 & 0.50 & 0.160 & 8.38 & 0.110 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,196,0.160,3 & 0.50 & 0.160 & 8.38 & 0.110 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,196,8.38,3 & 0.50 & 0.160 & 8.38 & 0.110 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,196,0.110,3 & 0.50 & 0.160 & 8.38 & 0.110 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,196,0.065,3 & 0.50 & 0.160 & 8.38 & 0.110 & 0.065 \\\\,i,tabela de dados — E5-external
+supplementary.tex,197,0.225,3 & 0.75 & 0.225 & 8.38 & 0.155 & 0.052 \\\\,i,tabela de dados — E5-external
+supplementary.tex,197,8.38,3 & 0.75 & 0.225 & 8.38 & 0.155 & 0.052 \\\\,i,tabela de dados — E5-external
+supplementary.tex,197,0.155,3 & 0.75 & 0.225 & 8.38 & 0.155 & 0.052 \\\\,i,tabela de dados — E5-external
+supplementary.tex,198,0.90,3 & 0.90 & 0.303 & 8.38 & 0.210 & 0.129 \\\\,i,tabela de dados — E5-external
+supplementary.tex,198,0.303,3 & 0.90 & 0.303 & 8.38 & 0.210 & 0.129 \\\\,i,tabela de dados — E5-external
+supplementary.tex,198,8.38,3 & 0.90 & 0.303 & 8.38 & 0.210 & 0.129 \\\\,i,tabela de dados — E5-external
+supplementary.tex,198,0.210,3 & 0.90 & 0.303 & 8.38 & 0.210 & 0.129 \\\\,i,tabela de dados — E5-external
+supplementary.tex,198,0.129,3 & 0.90 & 0.303 & 8.38 & 0.210 & 0.129 \\\\,i,tabela de dados — E5-external
+supplementary.tex,199,0.95,3 & 0.95 & 0.349 & 8.38 & 0.241 & 0.131 \\\\,i,tabela de dados — E5-external
+supplementary.tex,199,8.38,3 & 0.95 & 0.349 & 8.38 & 0.241 & 0.131 \\\\,i,tabela de dados — E5-external
+supplementary.tex,199,0.241,3 & 0.95 & 0.349 & 8.38 & 0.241 & 0.131 \\\\,i,tabela de dados — E5-external
+supplementary.tex,200,0.50,4 & 0.50 & 0.153 & 9.67 & 0.099 & 0.025 \\\\,i,tabela de dados — E5-external
+supplementary.tex,200,0.153,4 & 0.50 & 0.153 & 9.67 & 0.099 & 0.025 \\\\,i,tabela de dados — E5-external
+supplementary.tex,200,9.67,4 & 0.50 & 0.153 & 9.67 & 0.099 & 0.025 \\\\,i,tabela de dados — E5-external
+supplementary.tex,200,0.099,4 & 0.50 & 0.153 & 9.67 & 0.099 & 0.025 \\\\,i,tabela de dados — E5-external
+supplementary.tex,201,0.211,4 & 0.75 & 0.211 & 9.67 & 0.136 & 0.020 \\\\,i,tabela de dados — E5-external
+supplementary.tex,201,9.67,4 & 0.75 & 0.211 & 9.67 & 0.136 & 0.020 \\\\,i,tabela de dados — E5-external
+supplementary.tex,201,0.136,4 & 0.75 & 0.211 & 9.67 & 0.136 & 0.020 \\\\,i,tabela de dados — E5-external
+supplementary.tex,201,0.020,4 & 0.75 & 0.211 & 9.67 & 0.136 & 0.020 \\\\,i,tabela de dados — E5-external
+supplementary.tex,202,0.90,4 & 0.90 & 0.269 & 9.67 & 0.173 & 0.058 \\\\,i,tabela de dados — E5-external
+supplementary.tex,202,0.269,4 & 0.90 & 0.269 & 9.67 & 0.173 & 0.058 \\\\,i,tabela de dados — E5-external
+supplementary.tex,202,9.67,4 & 0.90 & 0.269 & 9.67 & 0.173 & 0.058 \\\\,i,tabela de dados — E5-external
+supplementary.tex,202,0.173,4 & 0.90 & 0.269 & 9.67 & 0.173 & 0.058 \\\\,i,tabela de dados — E5-external
+supplementary.tex,202,0.058,4 & 0.90 & 0.269 & 9.67 & 0.173 & 0.058 \\\\,i,tabela de dados — E5-external
+supplementary.tex,203,0.95,4 & 0.95 & 0.315 & 9.67 & 0.203 & 0.083 \\\\,i,tabela de dados — E5-external
+supplementary.tex,203,0.315,4 & 0.95 & 0.315 & 9.67 & 0.203 & 0.083 \\\\,i,tabela de dados — E5-external
+supplementary.tex,203,9.67,4 & 0.95 & 0.315 & 9.67 & 0.203 & 0.083 \\\\,i,tabela de dados — E5-external
+supplementary.tex,203,0.203,4 & 0.95 & 0.315 & 9.67 & 0.203 & 0.083 \\\\,i,tabela de dados — E5-external
+supplementary.tex,203,0.083,4 & 0.95 & 0.315 & 9.67 & 0.203 & 0.083 \\\\,i,tabela de dados — E5-external
+supplementary.tex,226,48,"P1 ($48{,}000/48{,}000$ in both) and P2 (Mono~$85/88$,",ii,estatistica no texto — E6 sensitivity
+supplementary.tex,226,00,"P1 ($48{,}000/48{,}000$ in both) and P2 (Mono~$85/88$, $p<0.",ii,estatistica no texto — E6 sensitivity
+supplementary.tex,226,000,"P1 ($48{,}000/48{,}000$ in both) and P2 (Mono~$85/88$, $p<0.001$ in b",ii,estatistica no texto — E6 sensitivity
+supplementary.tex,259,1,"Beta(1,3)",ii,estatistica no texto — E6 sensitivity
+supplementary.tex,351,1,M & $A_j        1$ (min--max)                        & 0       & 0,i,tabela de dados — E1-prespec
+supplementary.tex,351,0,A_j        1$ (min--max)                        & 0       & 0 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,351,0,1$ (min--max)                        & 0       & 0 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,352,0.2489,$A_j =      A_g$ (between-group only)           & 0.2489  & 0 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,352,0,A_g$ (between-group only)           & 0.2489  & 0 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,353,0,$A_j             _j/     A_g$ (within only)    & 0       & 0.1986 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,353,0.1986,_j/     A_g$ (within only)    & 0       & 0.1986 \\\\,i,tabela de dados — E1-prespec
+supplementary.tex,354,0.2489,"$A_j =     _j$ (vector, as in WP3)             & 0.2489  & 0.1986 \\\\",i,tabela de dados — E1-prespec
+supplementary.tex,354,0.1986,"_j$ (vector, as in WP3)             & 0.2489  & 0.1986 \\\\",i,tabela de dados — E1-prespec
+supplementary.tex,361,0,"t{perm},    t{slope},    t{roads}\\}$, indices $[0,1,2]$,",iii,constante PRESPEC — E1 predictions
+supplementary.tex,361,1,"t{perm},    t{slope},    t{roads}\\}$, indices $[0,1,2]$,",iii,constante PRESPEC — E1 predictions
+supplementary.tex,362,0.2950,"$W      =0.2950$, $     A      =0.3731$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,362,0.3731,"$W      =0.2950$, $     A      =0.3731$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,364,0.3560,"indices $[3      7]$, $W      =0.3560$, $     A      =0.1458$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,364,0.1458,"ces $[3      7]$, $W      =0.3560$, $     A      =0.1458$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,366,0.3490,"$W      =0.3490$, $     A      =0.1157$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,366,0.1157,"$W      =0.3490$, $     A      =0.1157$.",iii,constante PRESPEC — E1 predictions
+supplementary.tex,428,473,urpose:} Test whether the reference-set mismatch (473 vs.\\ 389 sites,iii,constante PRESPEC — E4 design
+supplementary.tex,428,389,Test whether the reference-set mismatch (473 vs.\\ 389 sites,iii,constante PRESPEC — E4 design
+supplementary.tex,730,1,(1)~the injected column values were re-normalised a,ii,estatistica no texto — F8 benchmark
+supplementary.tex,732,0,"(2)~the       t{aspect} column values ($   [0,1]$) were no longer in",ii,estatistica no texto — F8 benchmark
+supplementary.tex,732,1,"(2)~the       t{aspect} column values ($   [0,1]$) were no longer in",ii,estatistica no texto — F8 benchmark
+supplementary.tex,753,94.4,mm  & optimal &  94.4 & --- \\\\,i,tabela de dados — F8-benchmark
+supplementary.tex,754,72.4,mm  & greedy  &  72.4 & --- \\\\,i,tabela de dados — F8-benchmark
+supplementary.tex,761,1,ult is exactly the value predicted by Proposition~1,ii,estatistica no texto — F8 benchmark
+supplementary.tex,764,5.6,"ormalised frontier, min--max normalisation loses $5.6$~pp",ii,estatistica no texto — F8 benchmark
+supplementary.tex,765,27.6,(optimal) and $27.6$~pp (greedy) relative to the aligned vector s,ii,estatistica no texto — F8 benchmark
+supplementary.tex,770,5.6,"$5.6$~pp, but vector evaluated against a min--max f",ii,estatistica no texto — F8 benchmark
+supplementary.tex,771,43.2,$43.2$~pp ($100.0-56.8\\%$); the two penalties are n,ii,estatistica no texto — F8 benchmark
+supplementary.tex,771,-56,$43.2$~pp ($100.0-56.8\\%$); the two penalties are not symmetric bec,ii,estatistica no texto — F8 benchmark
+supplementary.tex,814,0.0,"$s_B$ (between-group spread) & 0.0, 0.5, 1.0 \\\\",i,tabela de dados — E5-grid
+supplementary.tex,814,1.0,"$s_B$ (between-group spread) & 0.0, 0.5, 1.0 \\\\",i,tabela de dados — E5-grid
+supplementary.tex,815,0.0,"$s_W$ (within-group spread) & 0.0, 0.25, 0.5, 0.75, 1.0 \\\\",i,tabela de dados — E5-grid
+supplementary.tex,815,1.0,"_W$ (within-group spread) & 0.0, 0.25, 0.5, 0.75, 1.0 \\\\",i,tabela de dados — E5-grid
+supplementary.tex,825,80,Sites generated randomly within an $80        $~km bounding box.,i,tabela de dados — E5 grid results
+supplementary.tex,828,0,"mplitude vectors are imposed directly via $s_W   [0,1]$, ensuring",i,tabela de dados — E5 grid results
+supplementary.tex,828,1,"litude vectors are imposed directly via $s_W   [0,1]$, ensuring",i,tabela de dados — E5 grid results
+supplementary.tex,829,0,"$      m{TV}_W$ spans $[0,\\,0.096]$ independently of $N$.",i,tabela de dados — E5 grid results
+supplementary.tex,829,0.096,"$      m{TV}_W$ spans $[0,\\,0.096]$ independently of $N$.",i,tabela de dados — E5 grid results
+supplementary.tex,903,1,about amplitude distortion (Remark~1 in main text).,i,tabela de dados — E5 grid results
+supplementary.tex,907,1,+      N +       m{geometry} + (1          m{rep})$.,i,tabela de dados — E5 grid results
+supplementary.tex,908,-1.3,Coefficient on $      m{TV}_W$: $-1.3$~pp per $0.1$ of $      m{TV}_W$,i,tabela de dados — E5 grid results
+supplementary.tex,909,-5.1,"(95\\% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$).",i,tabela de dados — E5 grid results
+supplementary.tex,909,2.4,"(95\\% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$).",i,tabela de dados — E5 grid results
+supplementary.tex,909,0.47,"% bootstrap CI over instances $[-5.1,\\,+2.4]$, $p=0.47$).",i,tabela de dados — E5 grid results
+supplementary.tex,911,-1.3,"($-1.3$~pp, CI $[-4.7,\\,+2.1]$).",i,tabela de dados — E5 grid results
+supplementary.tex,911,-4.7,"($-1.3$~pp, CI $[-4.7,\\,+2.1]$).",i,tabela de dados — E5 grid results
+supplementary.tex,911,2.1,"($-1.3$~pp, CI $[-4.7,\\,+2.1]$).",i,tabela de dados — E5 grid results
+supplementary.tex,912,6.2,"Instance size ($+6.2$~pp per unit $     N$, $p<0.001$) and",i,tabela de dados — E5 grid results
+supplementary.tex,913,8.1,"geometry (grid $+8.1$~pp, uniform $+8.6$~pp relative to clustered,",i,tabela de dados — E5 grid results
+supplementary.tex,913,8.6,"geometry (grid $+8.1$~pp, uniform $+8.6$~pp relative to clustered,",i,tabela de dados — E5 grid results
+supplementary.tex,924,0.034,"Pooled $r(      m{TV}_W,\\,    t{loss})=0.034$ ($p=0.50$).",i,tabela de dados — E5 grid results
+supplementary.tex,924,0.50,"Pooled $r(      m{TV}_W,\\,    t{loss})=0.034$ ($p=0.50$).",i,tabela de dados — E5 grid results
+supplementary.tex,927,-5.1,"the confidence interval ($[-5.1,\\,+2.4]$~pp per $0.1$ of $      m{TV}_W$)",i,tabela de dados — E5 grid results
+supplementary.tex,927,2.4,"the confidence interval ($[-5.1,\\,+2.4]$~pp per $0.1$ of $      m{TV}_W$)",i,tabela de dados — E5 grid results
+supplementary.tex,934,31.8,"that stratum is 75.6\\% (SD 31.8), against $        \\%$ in every other",i,tabela de dados — E5 grid results
+supplementary.tex,937,69.8,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1",i,tabela de dados — E5 grid results
+supplementary.tex,937,89.3,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,937,85.8,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,937,59.9,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,937,73,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,937,0,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,937,1,"(69.8, 89.3, 85.8, 59.9, 73.4\\% for $s_W=0,      ,1$).",i,tabela de dados — E5 grid results
+supplementary.tex,939,0,The instance with $s_W=s_B=0$ (130 feasible trios) has,i,tabela de dados — E5 grid results
+supplementary.tex,944,0,valid portfolio ($C=0$: no three mutually separated sites were reachab,i,tabela de dados — E5 grid results
+supplementary.tex,949,0,$Q                } | C$ is undefined when $P(C)=0$.,i,tabela de dados — E5 grid results
+supplementary.tex,957,1,"Pareto-efficient by construction (Proposition~1), and greedy loss",i,tabela de dados — E5 grid results
+supplementary.tex,996,86,$Q  [    t{SAW/mm/grd}] = 86.0\\%$  &                              &,i,tabela de dados — data-prov
+supplementary.tex,998,66,$Q  [    t{SAW/vec/grd}] = 66.2\\%$ &                              &,i,tabela de dados — data-prov
+supplementary.tex,999,56,$Q  [    t{SAW/vec/opt}] = 56.8\\%$ &                              &,i,tabela de dados — data-prov
+supplementary.tex,1000,96,$Q  [    t{TOPSIS/mm/opt}] = 96.6\\%$ &                              &,i,tabela de dados — data-prov
+supplementary.tex,1001,52,$Q  [    t{TOPSIS/vec/opt}] = 52.4\\%$ &                              &,i,tabela de dados — data-prov
+supplementary.tex,1004,0,"SAW$-$TOPSIS pooled $+0.5\\,      m{pp}$ &",i,tabela de dados — data-prov
+supplementary.tex,1008,64,E1-W optimal $Q   = 64.2\\%$ &                         &,i,tabela de dados — data-prov
+supplementary.tex,1009,56,E1-V optimal $Q   = 56.8\\%$ &                         &,i,tabela de dados — data-prov
+supplementary.tex,1010,0.082,$      m{TV}_W(r_j)=0.082$ &                     &                  &,i,tabela de dados — data-prov
+supplementary.tex,1011,0.085,$      m{TV}_W(1/r_j)=0.085$ &                     &                  &,i,tabela de dados — data-prov
+supplementary.tex,1017,8.8,"Greedy gain R1-2 $+11.8\\,      m{pp}$ (CI $[+8.8,+14.8]$) &                         &",i,tabela de dados — data-prov
+supplementary.tex,1017,14.8,"Greedy gain R1-2 $+11.8\\,      m{pp}$ (CI $[+8.8,+14.8]$) &                         &",i,tabela de dados — data-prov
+supplementary.tex,1022,84,$N_    t{cand}/A$ greedy $=84.6\\%$ &                                 v3 &,i,tabela de dados — data-prov
+supplementary.tex,1024,58,$N_    t{via}/A$ greedy $=58.8\\%$ &                                 v3 &,i,tabela de dados — data-prov
+supplementary.tex,1026,473,rlier run (commit                 ) used trios of 473 candidates — invalid; reverted,iv,tabela proveniencia — Data Provenance
+supplementary.tex,1032,213,$|F_A|=213$ &                              &,i,tabela de dados — data-prov
+supplementary.tex,1033,181,"$|F     |=181$ & fainter (sorted dominance, inline) &",i,tabela de dados — data-prov
+supplementary.tex,1034,132,"$|F_A      F     |=132$ & fainter (sorted dominance, inline) &",i,tabela de dados — data-prov
+supplementary.tex,1047,0,"$     e{x}_j   [0,1]$ is normalised by its Euclidean norm, and the",iii,constante estrutural — orientation convention
+supplementary.tex,1047,1,"$     e{x}_j   [0,1]$ is normalised by its Euclidean norm, and the c",iii,constante estrutural — orientation convention
+supplementary.tex,1049,1,($1-c_j$ for $G       G  $ criteria).,iii,constante estrutural — orientation convention
+supplementary.tex,1050,1,Convention~B: the cost orientation $1-     e{x}_j$ is applied before,iii,constante estrutural — orientation convention
+supplementary.tex,1052,1,litude under Convention~B is $    _j^B = 1/  Vert 1-     e{      f{x}}_j  Vert  $,iii,constante estrutural — orientation convention
+supplementary.tex,1053,1,(range of $1-     e{x}_j$ is always $1$ by min--max scaling).,iii,constante estrutural — orientation convention
+supplementary.tex,1053,1,(range of $1-     e{x}_j$ is always $1$ by min--max scaling).,iii,constante estrutural — orientation convention
+supplementary.tex,1058,1,cause the inverted column concentrates mass near $1$,iii,constante estrutural — orientation convention
+supplementary.tex,1059,1,(large $  Vert 1-     e{x}_j  Vert  $ $           $ small $    _j,iii,constante estrutural — orientation convention
+supplementary.tex,1071,1,Convention~B: cost orientation $1-     e{x}_j$ applied before forming,iii,constante estrutural — orientation convention
+supplementary.tex,1072,1,the norm; $    _j^B = 1/  Vert 1-     e{      f{x}}_j  Vert  $.,iii,constante estrutural — orientation convention
+supplementary.tex,1080,052,t{perm}      & $G  $ & 0.583 &       f{0.052} & zero-inflated (350 tied zeros) \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1081,072,t{slope}     & $G  $ & 0.139 &       f{0.072} & \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1082,059,t{roads}     & $G  $ & 0.206 &       f{0.059} & \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1083,057,t{rivers}    & $G  $ & 0.265 &       f{0.057} & \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1084,058,t{aspect}    & $G  $ & 0.103 &       f{0.058} & binary ($n  =94$ SE-facing) \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1085,069,t{coast}     & $G  $ & 0.131 &       f{0.069} & \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1086,078,t{protected} & $G  $ & 0.105 &       f{0.078} & \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1087,098,t{wells}     & $G  $ & 0.084 &       f{0.098} & negatively skewed \\\\,i,tabela de dados — orient-conv
+supplementary.tex,1107,1,"f ones), with $N=     $. The amplitude is $N/[2(N+1)]=0.499$",iii,constante estrutural — orientation convention
+supplementary.tex,1108,1,for any class balance (solid line); $(N-1)/(N+1)=0.995$ for continuous,iii,constante estrutural — orientation convention
+supplementary.tex,1108,1,for any class balance (solid line); $(N-1)/(N+1)=0.995$ for continuous,iii,constante estrutural — orientation convention
+supplementary.tex,1125,19.0,Python library (v0.19.0) using the same UTM~Zone~26N projection as th,iii,constante estrutural — Santiago extraction
+supplementary.tex,1128,0,"aspect (geographic descent azimuth, $0^     $=N, clockwise) was computed with",iii,constante estrutural — Santiago extraction
+supplementary.tex,1162,0.0397,A1 & Geology (permeability)    & $G_A$ & 0.0397 & 0.153 & 0.92 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1162,0.153,A1 & Geology (permeability)    & $G_A$ & 0.0397 & 0.153 & 0.92 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1162,0.92,logy (permeability)    & $G_A$ & 0.0397 & 0.153 & 0.92 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1163,0.0270,A3 & Slope                     & $G_A$ & 0.0270 & 0.144 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1163,0.144,A3 & Slope                     & $G_A$ & 0.0270 & 0.144 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1163,0.87,pe                     & $G_A$ & 0.0270 & 0.144 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1164,0.0397,A4 & Cultural heritage         & $G_A$ & 0.0397 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1164,0.136,A4 & Cultural heritage         & $G_A$ & 0.0397 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1164,0.82,tural heritage         & $G_A$ & 0.0397 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1165,0.0163,A5 & Hydrological risk         & $G_A$ & 0.0163 & 0.218 & 1.31 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1165,0.218,A5 & Hydrological risk         & $G_A$ & 0.0163 & 0.218 & 1.31 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1166,0.0324,A6 & Distance to water bodies  & $G_A$ & 0.0324 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1166,0.136,A6 & Distance to water bodies  & $G_A$ & 0.0324 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1166,0.82,tance to water bodies  & $G_A$ & 0.0324 & 0.136 & 0.82 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1167,0.0270,A7 & Aspect (SE-facing)        & $G_A$ & 0.0270 & 0.152 & 0.92 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1167,0.92,ect (SE-facing)        & $G_A$ & 0.0270 & 0.152 & 0.92 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1168,0.2096,B1 & Distance to urban areas   & $G_B$ & 0.2096 & 0.177 & 1.06 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1168,0.177,B1 & Distance to urban areas   & $G_B$ & 0.2096 & 0.177 & 1.06 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1168,1.06,tance to urban areas   & $G_B$ & 0.2096 & 0.177 & 1.06 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1169,0.1048,B2 & Distance to roads         & $G_B$ & 0.1048 & 0.145 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1169,0.145,B2 & Distance to roads         & $G_B$ & 0.1048 & 0.145 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1169,0.87,tance to roads         & $G_B$ & 0.1048 & 0.145 & 0.87 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1170,0.1048,B3 & Distance to coast         & $G_B$ & 0.1048 & 0.257 & 1.55 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1170,0.257,B3 & Distance to coast         & $G_B$ & 0.1048 & 0.257 & 1.55 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1170,1.55,tance to coast         & $G_B$ & 0.1048 & 0.257 & 1.55 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1171,0.0759,C1 & Distance to protected areas & $G_C$ & 0.0759 & 0.152 & 0.91 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1171,0.91,nce to protected areas & $G_C$ & 0.0759 & 0.152 & 0.91 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1172,0.0253,C2 & Distance to airports      & $G_C$ & 0.0253 & 0.105 & 0.63 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1172,0.63,tance to airports      & $G_C$ & 0.0253 & 0.105 & 0.63 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1173,0.0981,D1 & Distance to landfill      & $G_D$ & 0.0981 & 0.159 & 0.95 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1173,0.159,D1 & Distance to landfill      & $G_D$ & 0.0981 & 0.159 & 0.95 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1173,0.95,tance to landfill      & $G_D$ & 0.0981 & 0.159 & 0.95 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1174,0.1993,D2 & Land use                  & $G_D$ & 0.1993 & 0.150 & 0.90 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1174,0.150,D2 & Land use                  & $G_D$ & 0.1993 & 0.150 & 0.90 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1174,0.90,d use                  & $G_D$ & 0.1993 & 0.150 & 0.90 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1176,0.076,$      m{TV}$ & & & & & 0.076 \\\\,i,tabela de dados — sant-extract
+supplementary.tex,1208,59.4,"SAW    & mm, greedy   & 100.0 & 59.4 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1210,84.2,"& vec, greedy  &  84.2 &  34.2 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1210,34.2,"& vec, greedy  &  84.2 &  34.2 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1211,84.2,"& vec, optimal &  84.2 &  98.6 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1211,98.6,"& vec, optimal &  84.2 &  98.6 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1213,96.6,"TOPSIS & mm, greedy   &  96.6 &  76.0 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1213,76.0,"TOPSIS & mm, greedy   &  96.6 &  76.0 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1214,96.6,"& mm, optimal  &  96.6 &  98.8 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1214,98.8,"& mm, optimal  &  96.6 &  98.8 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1215,46.6,"& vec, greedy  &  46.6 &  53.8 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1215,53.8,"& vec, greedy  &  46.6 &  53.8 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1216,46.6,"& vec, optimal &  46.6 &  98.2 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1216,98.2,"& vec, optimal &  46.6 &  98.2 \\\\",i,tabela de dados — sant-s4
+supplementary.tex,1250,84.8,SAW/vec/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1250,82.8,SAW/vec/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1250,77.0,SAW/vec/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1250,84.2,SAW/vec/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1250,87.2,SAW/vec/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1250,94.4,c/grd  &  84.8 &  82.8 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1251,85.0,SAW/vec/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1251,83.4,SAW/vec/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1251,77.0,SAW/vec/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1251,84.2,SAW/vec/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1251,87.2,SAW/vec/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1251,94.4,c/opt  &  85.0 &  83.4 &  77.0 &  84.2 &  87.2 &  94.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1252,88.4,TOPSIS/mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1252,86.8,TOPSIS/mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1252,93.2,TOPSIS/mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1252,96.6,TOPSIS/mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1252,97.6,TOPSIS/mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1252,98.6,mm/grd &  88.4 &  86.8 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1253,88.4,TOPSIS/mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1253,87.4,TOPSIS/mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1253,93.2,TOPSIS/mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1253,96.6,TOPSIS/mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1253,97.6,TOPSIS/mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1253,98.6,mm/opt &  88.4 &  87.4 &  93.2 &  96.6 &  97.6 &  98.6 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1254,57.6,TOPSIS/vec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1254,50.0,TOPSIS/vec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1254,44.6,TOPSIS/vec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1254,46.6,TOPSIS/vec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1254,52.6,TOPSIS/vec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1254,58.8,ec/grd &  57.6 &  50.0 &  44.6 &  46.6 &  52.6 &  58.8 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1255,57.6,TOPSIS/vec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1255,50.2,TOPSIS/vec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1255,44.4,TOPSIS/vec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1255,46.6,TOPSIS/vec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1255,52.8,TOPSIS/vec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1255,59.0,ec/opt &  57.6 &  50.2 &  44.4 &  46.6 &  52.8 &  59.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1257,22.1,K6 (SAW$-$TOPSIS) & $+22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+,i,tabela de dados — sant-kappa
+supplementary.tex,1257,26.4,K6 (SAW$-$TOPSIS) & $+22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0,i,tabela de dados — sant-kappa
+supplementary.tex,1257,23.9,K6 (SAW$-$TOPSIS) & $+22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0.0$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1257,26.2,(SAW$-$TOPSIS) & $+22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0.0$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1257,23.8,PSIS) & $+22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0.0$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1257,24.1,22.1$ & $+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0.0$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1257,0.0,+26.4$ & $+23.9$ & $+26.2$ & $+23.8$ & $+24.1$ & $0.0$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,90.2,SAW/mm/grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0,i,tabela de dados — sant-kappa
+supplementary.tex,1260,85.8,SAW/mm/grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,72.8,SAW/mm/grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,59.4,SAW/mm/grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,36.0,SAW/mm/grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,9.0,grd   &  90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1260,0.0,90.2 &  85.8 &  72.8 &  59.4 &  36.0 &   9.0 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,85.6,SAW/vec/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0,i,tabela de dados — sant-kappa
+supplementary.tex,1262,73.4,SAW/vec/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,51.0,SAW/vec/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,34.2,SAW/vec/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,14.8,SAW/vec/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,3.2,/grd  &  85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1262,0.0,85.6 &  73.4 &  51.0 &  34.2 &  14.8 &   3.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1263,99.8,SAW/vec/opt  &  99.8 &  99.6 &  99.6 &  98.6 &  99.8 & 100.0 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1263,99.6,SAW/vec/opt  &  99.8 &  99.6 &  99.6 &  98.6 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1263,99.6,SAW/vec/opt  &  99.8 &  99.6 &  99.6 &  98.6 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1263,98.6,SAW/vec/opt  &  99.8 &  99.6 &  99.6 &  98.6 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1263,99.8,SAW/vec/opt  &  99.8 &  99.6 &  99.6 &  98.6 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1264,88.0,TOPSIS/mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1264,78.8,TOPSIS/mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1264,74.0,TOPSIS/mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1264,76.0,TOPSIS/mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1264,80.6,TOPSIS/mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1264,93.4,mm/grd &  88.0 &  78.8 &  74.0 &  76.0 &  80.6 &  93.4 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1265,98.8,TOPSIS/mm/opt &  98.8 &  99.6 &  99.0 &  98.8 &  99.8 & 100.0 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1265,99.6,TOPSIS/mm/opt &  98.8 &  99.6 &  99.0 &  98.8 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1265,99.0,TOPSIS/mm/opt &  98.8 &  99.6 &  99.0 &  98.8 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1265,98.8,TOPSIS/mm/opt &  98.8 &  99.6 &  99.0 &  98.8 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1265,99.8,TOPSIS/mm/opt &  98.8 &  99.6 &  99.0 &  98.8 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,75.6,TOPSIS/vec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0,i,tabela de dados — sant-kappa
+supplementary.tex,1266,69.6,TOPSIS/vec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,60.0,TOPSIS/vec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,53.8,TOPSIS/vec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,37.8,TOPSIS/vec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,28.2,ec/grd &  75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1266,0.0,75.6 &  69.6 &  60.0 &  53.8 &  37.8 &  28.2 &   0.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1267,89.6,TOPSIS/vec/opt &  89.6 &  96.2 &  97.2 &  98.2 &  99.8 & 100.0 & 100,i,tabela de dados — sant-kappa
+supplementary.tex,1267,96.2,TOPSIS/vec/opt &  89.6 &  96.2 &  97.2 &  98.2 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1267,97.2,TOPSIS/vec/opt &  89.6 &  96.2 &  97.2 &  98.2 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1267,98.2,TOPSIS/vec/opt &  89.6 &  96.2 &  97.2 &  98.2 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1267,99.8,TOPSIS/vec/opt &  89.6 &  96.2 &  97.2 &  98.2 &  99.8 & 100.0 & 100.0 \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1269,7.5,K6 (SAW$-$TOPSIS) & $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.,i,tabela de dados — sant-kappa
+supplementary.tex,1269,4.7,K6 (SAW$-$TOPSIS) & $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33,i,tabela de dados — sant-kappa
+supplementary.tex,1269,-2.6,K6 (SAW$-$TOPSIS) & $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33.3$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1269,-11.9,K6 (SAW$-$TOPSIS) & $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33.3$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1269,-22.5,-$TOPSIS) & $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33.3$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1269,-36.5,& $+7.5$ & $+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33.3$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1269,-33.3,$+4.7$ & $-2.6$ & $-11.9$ & $-22.5$ & $-36.5$ & $-33.3$ \\\\,i,tabela de dados — sant-kappa
+supplementary.tex,1312,0,type exclusion made S-N degenerate ($N_    t{adm}=0$). &,iv,tabela historica — departures
+supplementary.tex,1318,1,"S-N spacing 1{,}250\\,m $   $ 1{,}000\\,m per pre-registered rul",iv,tabela historica — departures
+supplementary.tex,1318,1,"S-N spacing 1{,}250\\,m $   $ 1{,}000\\,m per pre-registered rule;",iv,tabela historica — departures
+supplementary.tex,1318,00,"S-N spacing 1{,}250\\,m $   $ 1{,}000\\,m per pre-registered rule;",iv,tabela historica — departures
+supplementary.tex,1319,1,"S-T stayed at 1{,}250\\,m. & No & None \\\\[   ]",i,tabela de dados — sant-depart
+supplementary.tex,1324,1,S-T extraction ran before explicit Stage~1 confirmation and with,iv,tabela historica — departures
+supplementary.tex,1326,1,Stage~1 committed before extraction in git; no result us,i,tabela de dados — sant-depart
+supplementary.tex,1331,1,$      \\!=\\!      $: 1 deterministic draw instead of 500.,iv,tabela historica — departures
+supplementary.tex,1332,1,All 500 would be identical; 1 is sufficient. & No & None \\\\[   ],i,tabela de dados — sant-depart
+supplementary.tex,1350,1,$R = 1-Q  $ $   $ mean value regret. & Before ($R$ not,i,tabela de dados — sant-depart
+supplementary.tex,1364,35,E1-B zero-regret fraction corrected from 28\\% to 35.4\\% &,iv,tabela historica — departures
+supplementary.tex,1384,0.0314,y repeats Stage~4 S-N with the A2 weight ($w     =0.0314$),i,tabela de dados — SENS-ZDTI
+supplementary.tex,1387,0.20,The scale factor is $0.208/(0.208-0.0314)=1.17780$.,i,tabela de dados — SENS-ZDTI
+supplementary.tex,1387,0.208,The scale factor is $0.208/(0.208-0.0314)=1.17780$.,i,tabela de dados — SENS-ZDTI
+supplementary.tex,1387,-0.0314,The scale factor is $0.208/(0.208-0.0314)=1.17780$.,i,tabela de dados — SENS-ZDTI
+supplementary.tex,1387,1.17780,The scale factor is $0.208/(0.208-0.0314)=1.17780$.,i,tabela de dados — SENS-ZDTI
+supplementary.tex,1394,1,(SAW/mm/opt fixed at $100\\%$ by Proposition~1; other optimal cells,i,tabela de dados — SENS-ZDTI
+supplementary.tex,1395,1.0,"change by at most $1.0$\\,pp relative to the main run).",i,tabela de dados — SENS-ZDTI
+supplementary.tex,1396,9.0,"Greedy-assembly cells show differences of up to $9.0$\\,pp",i,tabela de dados — SENS-ZDTI
+supplementary.tex,1406,1.17780,eight redistributed within Group~A (scale factor $1.17780$).,i,tabela de dados — SENS-ZDTI
+tab_kappa_supp.tex,23,97.4,"t{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &",,
+tab_kappa_supp.tex,23,97.6,"t{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &",,
+tab_kappa_supp.tex,23,92.4,"t{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &                \\\\",,
+tab_kappa_supp.tex,23,86.0,"t{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &                \\\\",,
+tab_kappa_supp.tex,23,79.0,"t{SAW, mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &                \\\\",,
+tab_kappa_supp.tex,23,72.2,"mm, greedy} & 97.4 & 97.6 & 92.4 & 86.0 & 79.0 & 72.2 &                \\\\",,
+tab_kappa_supp.tex,25,82.8,"t{SAW, vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &",,
+tab_kappa_supp.tex,25,77.0,"t{SAW, vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &",,
+tab_kappa_supp.tex,25,71.2,"t{SAW, vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &                \\\\",,
+tab_kappa_supp.tex,25,66.2,"t{SAW, vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &                \\\\",,
+tab_kappa_supp.tex,25,75.8,"t{SAW, vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &                \\\\",,
+tab_kappa_supp.tex,25,88.6,"vec, greedy} & 82.8 & 77.0 & 71.2 & 66.2 & 75.8 & 88.6 &                \\\\",,
+tab_kappa_supp.tex,26,86.2,"t{SAW, vec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f",,
+tab_kappa_supp.tex,26,79.4,"t{SAW, vec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f{",,
+tab_kappa_supp.tex,26,68.6,"t{SAW, vec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f{",,
+tab_kappa_supp.tex,26,56.8,"t{SAW, vec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f{              }$ \\\\",,
+tab_kappa_supp.tex,26,52.2,"{SAW, vec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f{              }$ \\\\",,
+tab_kappa_supp.tex,26,50.2,"ec, optimal} & 86.2 & 79.4 & 68.6 & 56.8 & 52.2 & 50.2 & $      f{              }$ \\\\",,
+tab_kappa_supp.tex,27,86.6,"t{TOPSIS, mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &",,
+tab_kappa_supp.tex,27,89.8,"t{TOPSIS, mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &",,
+tab_kappa_supp.tex,27,92.2,"t{TOPSIS, mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &                \\\\",,
+tab_kappa_supp.tex,27,94.4,"t{TOPSIS, mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &                \\\\",,
+tab_kappa_supp.tex,27,96.8,"TOPSIS, mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &                \\\\",,
+tab_kappa_supp.tex,27,99.2,"mm, greedy} & 86.6 & 89.8 & 92.2 & 94.4 & 96.8 & 99.2 &                \\\\",,
+tab_kappa_supp.tex,28,90.8,"t{TOPSIS, mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &",,
+tab_kappa_supp.tex,28,92.2,"t{TOPSIS, mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &",,
+tab_kappa_supp.tex,28,95.8,"t{TOPSIS, mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &                \\\\",,
+tab_kappa_supp.tex,28,96.6,"t{TOPSIS, mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &                \\\\",,
+tab_kappa_supp.tex,28,95.6,"OPSIS, mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &                \\\\",,
+tab_kappa_supp.tex,28,98.8,"mm, optimal} & 90.8 & 92.2 & 95.8 & 96.6 & 95.6 & 98.8 &                \\\\",,
+tab_kappa_supp.tex,29,59.2,"t{TOPSIS, vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &",,
+tab_kappa_supp.tex,29,52.0,"t{TOPSIS, vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &",,
+tab_kappa_supp.tex,29,57.0,"t{TOPSIS, vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &                \\\\",,
+tab_kappa_supp.tex,29,63.4,"t{TOPSIS, vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &                \\\\",,
+tab_kappa_supp.tex,29,73.4,"OPSIS, vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &                \\\\",,
+tab_kappa_supp.tex,29,89.8,"vec, greedy} & 59.2 & 52.0 & 57.0 & 63.4 & 73.4 & 89.8 &                \\\\",,
+tab_kappa_supp.tex,30,57.2,"t{TOPSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f",,
+tab_kappa_supp.tex,30,51.0,"t{TOPSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f{",,
+tab_kappa_supp.tex,30,55.0,"t{TOPSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f{",,
+tab_kappa_supp.tex,30,52.4,"t{TOPSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f{              }$ \\\\",,
+tab_kappa_supp.tex,30,53.8,"PSIS, vec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f{              }$ \\\\",,
+tab_kappa_supp.tex,30,49.0,"ec, optimal} & 57.2 & 51.0 & 55.0 & 52.4 & 53.8 & 49.0 & $      f{              }$ \\\\",,

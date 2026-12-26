@@ -54,6 +54,7 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from gen_santiago_seeds import get_branch_rngs, KAPPA_VALUES
+from santiago_numba import NUMBA_OK, opt_trios_multi, check_dom_multi
 
 RESULTS   = ROOT / "results" / "santiago"
 RESULTS.mkdir(parents=True, exist_ok=True)
@@ -120,7 +121,8 @@ ST_W0 = np.array([
 ], dtype=float)
 ST_W0 = ST_W0 / ST_W0.sum()
 
-# S-N: 13 criteria (C-4 A2 omit, renorm), groups A-D
+# S-N: 12 criteria (C-4 A2 omit + C-5 B2 omit, renorm), groups A-D
+# Exact Cabral (2012) leaf weights excluding A2 (3.14) and B2 (10.15); sum = 86.71
 SN_CRIT_COLS = [
     "dist_A1_buildup (m)",      # A1  group A  BENEFIT
     "dist_A3_coast (m)",        # A3  group A  BENEFIT
@@ -129,21 +131,20 @@ SN_CRIT_COLS = [
     "dist_A6_aerodrome (m)",    # A6  group A  BENEFIT
     "dist_A7_protected (m)",    # A7  group A  BENEFIT
     "B1_score",                 # B1  group B  BENEFIT (already score ∈ {0.472,1})
-    "dist_B2_waterpoints (m)",  # B2  group B  BENEFIT
     "dist_B3_streams (m)",      # B3  group B  BENEFIT
     "slope (degrees)",          # C1  group C  COST
     "aspect_continuous",        # C2  group C  BENEFIT (v(θ) ∈ [0,1])
     "dist_D1_mainroads (m)",    # D1  group D  COST (closer=better)
     "dist_D2_praia (m)",        # D2  group D  COST (closer to MSW centroid=better)
 ]
-SN_BENEFIT = [True, True, True, True, True, True, True, True, True, False, True, False, False]
-SN_GROUPS  = [[0,1,2,3,4,5], [6,7,8], [9,10], [11,12]]
-SN_NAMES   = ["A1","A3","A4","A5","A6","A7","B1","B2","B3","C1","C2","D1","D2"]
+SN_BENEFIT = [True, True, True, True, True, True, True, True, False, True, False, False]
+SN_GROUPS  = [[0,1,2,3,4,5], [6,7], [8,9], [10,11]]
+SN_NAMES   = ["A1","A3","A4","A5","A6","A7","B1","B3","C1","C2","D1","D2"]
 SN_W0 = np.array([
-    0.0397, 0.0270, 0.0397, 0.0163, 0.0324, 0.0270,
-    0.2096, 0.1048, 0.1048,
-    0.0759, 0.0253,
-    0.0981, 0.1993,
+    3.85, 2.62, 3.85, 1.58, 3.14, 2.62,
+    20.30, 10.15,
+    7.35, 2.45,
+    9.50, 19.30,
 ], dtype=float)
 SN_W0 = SN_W0 / SN_W0.sum()
 
@@ -914,11 +915,7 @@ def compute_e1_cells_gpu(gd: dict, w_cpu: np.ndarray, rho_j_cpu: np.ndarray,
 
 
 def compute_q2_all_cells(X_mm, w, A_j_mm, groups, trios, D, scorers) -> dict:
-    """Compute Q2 for all 8 factorial cells for one draw.
-
-    Pre-computes the mm Pareto frontier ONCE per draw (O(n log n)), then:
-    - _opt cells: O(1) lookup (frontier pre-computed)
-    - _grd cells: O(n) check (greedy trio is non-enumerated; must scan once)
+    """Compute Q2 for all 8 factorial cells for one draw (Numba fast path on CPU).
 
     @param X_mm - benefit-adj mm-normed, (N, M).
     @param w - weight draw, (M,).
@@ -930,35 +927,33 @@ def compute_q2_all_cells(X_mm, w, A_j_mm, groups, trios, D, scorers) -> dict:
     @returns dict cell_name -> Q2 (0 or 1).
     """
     saw_mm, saw_vec, topsis_mm, topsis_vec = scorers
+    F_mm_site = np.ascontiguousarray(compute_group_objectives(X_mm, w, A_j_mm, groups), dtype=np.float64)
 
-    # Per-site mm objectives (shared across all 8 cells)
-    F_mm_site = compute_group_objectives(X_mm, w, A_j_mm, groups)  # (N, G)
-    F_mm_trios = compute_trio_objectives(F_mm_site, trios)          # (n_trios, G)
+    sc_map = {
+        "SAW_mm":    np.ascontiguousarray(saw_mm(w), dtype=np.float64),
+        "SAW_vec":   np.ascontiguousarray(saw_vec(w), dtype=np.float64),
+        "TOPSIS_mm": np.ascontiguousarray(topsis_mm(w), dtype=np.float64),
+        "TOPSIS_vec": np.ascontiguousarray(topsis_vec(w), dtype=np.float64),
+    }
+    scorer_keys = ["SAW_mm", "SAW_vec", "TOPSIS_mm", "TOPSIS_vec"]
+    scores_mat = np.ascontiguousarray(np.vstack([sc_map[k] for k in scorer_keys]), dtype=np.float64)
+    opt_indices = opt_trios_multi(scores_mat, trios)
+    opt_map = {k: int(opt_indices[i]) for i, k in enumerate(scorer_keys)}
 
-    # Use direct O(n) domination checks (faster than Pareto pre-computation for S-T
-    # due to large frontier size and Python loop overhead in batch processing).
-    result = {}
+    queries = []
     for cell in CELLS_8:
-        # Choose scorer
-        if   "SAW_mm"    in cell: sc = saw_mm(w)
-        elif "SAW_vec"   in cell: sc = saw_vec(w)
-        elif "TOPSIS_mm" in cell: sc = topsis_mm(w)
-        else:                      sc = topsis_vec(w)
-
-        # Select trio
+        key = next(k for k in scorer_keys if k in cell)
         if "_grd" in cell:
-            trio = greedy_selector(sc, D)
-            f_sel = (F_mm_site[trio[0]] +
-                     F_mm_site[trio[1]] +
-                     F_mm_site[trio[2]])
-            q2 = 0 if check_dominated_raw(F_mm_trios, f_sel) else 1
+            trio = greedy_selector(sc_map[key], D)
+            f_sel = F_mm_site[trio[0]] + F_mm_site[trio[1]] + F_mm_site[trio[2]]
         else:
-            tidx = optimal_selector(sc, trios)
-            q2 = 0 if check_dominated_raw(F_mm_trios, F_mm_trios[tidx]) else 1
+            trio = trios[opt_map[key]]
+            f_sel = F_mm_site[trio[0]] + F_mm_site[trio[1]] + F_mm_site[trio[2]]
+        queries.append(f_sel)
 
-        result[cell] = q2
-
-    return result
+    q_mat = np.ascontiguousarray(np.vstack(queries), dtype=np.float64)
+    dom_flags = check_dom_multi(F_mm_site, trios, q_mat, EPS)
+    return {cell: (0 if dom_flags[i] else 1) for i, cell in enumerate(CELLS_8)}
 
 
 # ---------------------------------------------------------------------------
@@ -1034,44 +1029,39 @@ def run_kappa(branch_key: str, kappa, rng, data: dict,
                     rows_e1.append({"draw": draw_idx, "kappa": label_k, **r})
 
         else:
-            # ---- CPU path (original) ----
+            # ---- CPU path (Numba single-pass per draw) ----
             A_ones = np.ones(len(w0))
-            saw_mm_scores = scorers[0](w)
-            tidx_mm_opt = optimal_selector(saw_mm_scores, trios)
-            F_mm_site_k1 = compute_group_objectives(X_mm, w, A_ones, groups)
-            F_mm_trios_k1 = compute_trio_objectives(F_mm_site_k1, trios)
-            q2_k1 = 0 if check_dominated_raw(F_mm_trios_k1, F_mm_trios_k1[tidx_mm_opt]) else 1
+            q2_all = compute_q2_all_cells(X_mm, w, A_ones, groups, trios, data["D"], scorers)
+            q2_k1 = q2_all["SAW_mm_opt"]
 
             if not timing_only and q2_k1 != 1:
                 print(f"  K1 FAIL at draw {draw_idx} kappa={label_k}: SAW/mm/opt Q2={q2_k1}")
                 return {"abort": True, "reason": f"K1 FAIL draw={draw_idx} kappa={label_k}"}
 
-            q2_all = compute_q2_all_cells(X_mm, w, A_ones, groups, trios, data["D"], scorers)
             row = {"draw": draw_idx, "kappa": label_k}
             row.update(q2_all)
             rows_8.append(row)
 
             if run_e1:
+                F_mm_site_k1 = np.ascontiguousarray(
+                    compute_group_objectives(X_mm, w, A_ones, groups), dtype=np.float64
+                )
                 e1_amps = get_e1_amplitudes(rho_j, groups, w0)
-                for e1_name in E1_CELLS:
-                    A_e1 = e1_amps[e1_name]
-                    # E1 SAW score for portfolio selection (group objectives not needed)
-                    sc_opt = (X_mm * A_e1 * w).sum(1)
-                    tidx_opt = optimal_selector(sc_opt, trios)
-                    trio_opt = trios[tidx_opt]
-                    # Q2 against mm-frontier (DEV-SANT-E1-001: consistent with Fogo §7.7)
-                    f_mm_opt = (F_mm_site_k1[trio_opt[0]] +
-                                F_mm_site_k1[trio_opt[1]] +
-                                F_mm_site_k1[trio_opt[2]])
-                    q2_opt = 0 if check_dominated_raw(F_mm_trios_k1, f_mm_opt) else 1
-                    trio_grd = greedy_selector(sc_opt, data["D"])
-                    f_mm_grd = (F_mm_site_k1[trio_grd[0]] +
-                                F_mm_site_k1[trio_grd[1]] +
-                                F_mm_site_k1[trio_grd[2]])
-                    q2_grd = 0 if check_dominated_raw(F_mm_trios_k1, f_mm_grd) else 1
+                e1_scores = [np.ascontiguousarray((X_mm * e1_amps[nm] * w).sum(1), dtype=np.float64)
+                             for nm in E1_CELLS]
+                e1_opts = opt_trios_multi(np.ascontiguousarray(np.vstack(e1_scores)), trios)
+                e1_queries = []
+                for idx_e1, e1_name in enumerate(E1_CELLS):
+                    trio_opt = trios[int(e1_opts[idx_e1])]
+                    trio_grd = greedy_selector(e1_scores[idx_e1], data["D"])
+                    e1_queries.append(F_mm_site_k1[trio_opt[0]] + F_mm_site_k1[trio_opt[1]] + F_mm_site_k1[trio_opt[2]])
+                    e1_queries.append(F_mm_site_k1[trio_grd[0]] + F_mm_site_k1[trio_grd[1]] + F_mm_site_k1[trio_grd[2]])
+                e1_dom = check_dom_multi(F_mm_site_k1, trios, np.ascontiguousarray(np.vstack(e1_queries)), EPS)
+                for idx_e1, e1_name in enumerate(E1_CELLS):
                     rows_e1.append({
                         "draw": draw_idx, "kappa": label_k, "e1_cell": e1_name,
-                        "Q2_opt": q2_opt, "Q2_grd": q2_grd,
+                        "Q2_opt": 0 if e1_dom[2 * idx_e1] else 1,
+                        "Q2_grd": 0 if e1_dom[2 * idx_e1 + 1] else 1,
                     })
 
     return {
@@ -1446,8 +1436,8 @@ def log_startup_provenance() -> None:
 
     # SHA-256 of data files (expected values from committed extractions)
     expected_sha = {
-        "results/santiago/df_santiago_st.csv": "0980d076",
-        "results/santiago/df_santiago_sn.csv": "65160166",
+        "results/santiago/df_santiago_st.csv": "4939ab2c",
+        "results/santiago/df_santiago_sn.csv": "5d136808",
     }
     print()
     for rel_path, expected in expected_sha.items():

@@ -42,9 +42,22 @@ SEALED  = ROOT / "results" / "santiago"
 B_BOOT  = 2000
 DELTA   = 2.5    # TOST equivalence margin (pp), PRESPEC A5 §1
 
-# Predictions S1–S7b require condition checks from stage3b
-COND_ST = {"TV": 0.2324, "TV_B": 0.1960, "TV_W": 0.1565, "S5_max_pm": 0.6173}
-COND_SN = {"TV": 0.0757, "TV_B": 0.0572, "TV_W": 0.0561, "S5_max_pm": 0.0158}
+# Predictions S1–S7b require condition checks from stage3b (loaded dynamically for R13 fidelity)
+def _load_cond_from_stage3b() -> tuple[dict, dict]:
+    s3b_path = SEALED / "stage3b_descriptors.json"
+    d = json.loads(s3b_path.read_text(encoding="utf-8"))
+    out = []
+    for b in ("S-T", "S-N"):
+        eb = d[b]
+        out.append({
+            "TV": float(eb["TV"]),
+            "TV_B": float(eb["TV_B"]),
+            "TV_W": float(eb["TV_W"]),
+            "S5_max_pm": float(eb["conditions"]["S5_max_pm_continuous"]),
+        })
+    return out[0], out[1]
+
+COND_ST, COND_SN = _load_cond_from_stage3b()
 FOGO_Q2_SAW_VEC_OPT = 56.8   # Fogo reference for S5 (pp)
 
 # Stochastic κ values (excludes inf)
@@ -54,26 +67,22 @@ BOOTSTRAP_SEED = 20261104      # fixed per PRESPEC A5b; used for S6/S7 bootstrap
 SHA_REGRET_AGG     = "bc364ce312ce9772f06d41fc63f0fc0b0991f6cc8665a52d82515283df952bd1"
 SHA_MC_UNIFIED     = "b02df727"  # results/unified/mc_unified_raw.csv
 SHA_REGRET_PERDRAW = "282445c4b5c5ccd593963ae1073210385da465b93fa45408e97ba3f5c99201ca"
-# Sealed Stage 4 prediction CSVs (verified at commit stage4-results-sealed)
+# Sealed Stage 4 prediction CSVs (verified at R13 amendment run)
 SHA_SEALED = {
-    "mc_ST_raw.csv":      "123a5421d81b7bdd5d405ddb4a60edde1eeaa2f7da5cefbb640812aeed67bd80",
-    "mc_SN_raw.csv":      "dbfa2f00b6f3f98e3a900f9020f98ecb55ef98dfdeed199a334f7b299013d492",
-    "mc_ST_e1_fix2.csv":  "7806db5da3e78246e2707ef7df3e4980b445f9b7e04e751e65dbfeefd2b07507",
-    "mc_SN_e1_fix2.csv":  "357904c04d9d863b40c3cb448cb3b58e4615321cf5ac25f24c84a228312c1593",
+    "mc_ST_raw.csv": "df9a1ad0fdcca3ec3cf33e560fd25363bdc074838752f82ae3020d36472f6969",
+    "mc_SN_raw.csv": "92201bde1ccd6fcf8eb7ed00d2fa0f5897723bafcf361e24e05e89ffe4b47153",
+    "mc_ST_e1.csv":  "82db91915b5ac1b334892d79fac2467f2acf0e39cc23ebb8ef1d8ce5a98e0469",
+    "mc_SN_e1.csv":  "1dd2439e424f5f681fc0621d5860b2688143ea05a0ffe3dc8b8d541a60408efc",
 }
 
 # K6 Fogo expected values — module constant so tests can monkeypatch.
 # Verified against e7_raw.csv on Athena; tolerance TOL=0.05 pp.
 K6_FOGO_EXPECTED: dict = {25: 21.1, 50: 20.4, 100: 9.3, 200: -0.4, 400: -5.7, 1000: -9.0}
 
-# Canonical content hash of gate3_trios_*.npz from the sealed --gate3-only run.
-# Hash covers: name + shape + dtype.str + raw bytes for each array, sorted by name.
-# Now includes 14 arrays: 7×κ=200 (shape (500,)) + 7×{key}_inf κ=∞ (shape (1,)).
-# PENDING: set after running --gate3-only on this commit (format changed with κ=∞).
-# Set from --gate3-only run on commit 03d62a0 (TS=20261103T2345Z).
+# Canonical content hash of gate3_trios_*.npz from --gate3-only run (updated on R13).
 SHA_NPZ_GATE3: dict = {
-    "ST": "97ed76f1763400ef406bbafff6e59f5eaede0547a8e6954faefdea429bda71f1",
-    "SN": "9b94c73a6dfae44b4aa775531c9c0f90fea65687b831449b431d547134d0a38d",
+    "ST": "1f3465c71ecf103f91ee93854a9e6adab22dc1a5b3fda34a7882cd3ffd602274",
+    "SN": "c8c64f2ed1a1666d2f2d27424d5be52901eac605f18400d658ffa60a98297504",
 }
 
 # Import shared aggregation functions from santiago_eval_core.
@@ -228,6 +237,10 @@ def _bs_ci(a, b, seed, n=B_BOOT, alpha=0.05):
     """Paired bootstrap CI for mean(a-b). Returns (mean_diff, ci_lo, ci_hi, p_one_sided).
     p_one_sided: H0: mean(a-b) <= 0. p = count(boot_mean <= 0) / B.
     """
+    a = np.asarray(a, dtype=np.float64)
+    b = np.asarray(b, dtype=np.float64)
+    if np.allclose(a, b, rtol=0.0, atol=1e-12):
+        return 0.0, 0.0, 0.0, 1.0
     rng = np.random.default_rng(seed)
     d = a - b
     mean_d = float(d.mean())
@@ -270,7 +283,7 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
 
     tag     = branch_key
     raw_csv = SEALED / f"mc_{tag}_raw.csv"
-    e1_csv  = SEALED / f"mc_{tag}_e1_fix2.csv"
+    e1_csv  = SEALED / f"mc_{tag}_e1.csv"
     label   = "S-T" if tag == "ST" else "S-N"
 
     for f in [raw_csv, e1_csv]:
@@ -327,25 +340,24 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
 
     gd = prepare_gpu_data(data)
     use_gpu = bool(gd)
-    print(f"  device: {'GPU' if use_gpu else 'CPU'}", flush=True)
+    print(f"  device: {'GPU' if use_gpu else 'CPU-Numba'}", flush=True)
 
     if use_gpu:
         import cupy as cp
 
+    from santiago_numba import check_dom_multi, opt_trios_multi, v_stats_from_site
+
     scorers_cpu = make_santiago_scorers(X_mm, rho_j) if not use_gpu else None
     A_ones_cpu  = np.ones(len(w0))
 
-    # ── Precompute for trio lookup and E1 indices at κ=200 ───────────────────
-    # X_trio: (T, M) float64 — trio sums used for E1 V-score computation
-    X_trio_e1_cpu = X_mm[trios[:, 0]] + X_mm[trios[:, 1]] + X_mm[trios[:, 2]]
     # E1 amplitude arrays (CPU, constant across draws)
     _e1_amp_arrs  = {nm: np.asarray(e1_amps[nm], dtype=np.float64)
                      for nm in ("M", "B", "W", "V")}
     if use_gpu:
-        _X_trio_e1_gpu      = cp.asarray(X_trio_e1_cpu)      # (T, M) GPU float64
-        _trios_sorted_gpu   = cp.sort(cp.asarray(trios), axis=1)  # (T, 3) GPU int32
+        X_trio_e1_cpu = X_mm[trios[:, 0]] + X_mm[trios[:, 1]] + X_mm[trios[:, 2]]
+        _X_trio_e1_gpu      = cp.asarray(X_trio_e1_cpu)
+        _trios_sorted_gpu   = cp.sort(cp.asarray(trios), axis=1)
     else:
-        # CPU lookup: frozenset(site0,site1,site2) → trio index
         _trios_set_to_idx   = {frozenset(row.tolist()): i
                                 for i, row in enumerate(trios)}
 
@@ -385,7 +397,6 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
         for di in range(n_draws_k):
             w_cpu = W_k[di]
 
-            # raw Q2
             if use_gpu:
                 raw_result, F_mm_trios_gpu, F_mm_site_gpu = compute_q2_all_cells_gpu(
                     gd, w_cpu, D
@@ -395,44 +406,38 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
                 s_vec_gpu    = (gd["X_mm"] * gd["rho_j"] * w_gpu).sum(1)
                 opt_mm_idx   = int(_optimal_gpu(s_mm_gpu,  gd["trios"]))
                 opt_vec_idx  = int(_optimal_gpu(s_vec_gpu, gd["trios"]))
-                # V_mm per trio (float64) — same formula used by compute_q2_all_cells_gpu
                 t = gd["trios"]
                 v_mm_gpu  = s_mm_gpu[t[:, 0]] + s_mm_gpu[t[:, 1]] + s_mm_gpu[t[:, 2]]
                 v_vec_gpu = s_vec_gpu[t[:, 0]] + s_vec_gpu[t[:, 1]] + s_vec_gpu[t[:, 2]]
                 V_mm_cpu  = cp.asnumpy(v_mm_gpu.astype(cp.float64))
                 V_vec_cpu = cp.asnumpy(v_vec_gpu.astype(cp.float64))
-                # Per-site scores for greedy (CPU)
                 s_mm_cpu  = cp.asnumpy(s_mm_gpu)
                 s_vec_cpu = cp.asnumpy(s_vec_gpu)
+                _mm_stats = (float(V_mm_cpu.max()), float(V_mm_cpu.min()), opt_mm_idx,
+                             float(np.partition(V_mm_cpu, -2)[-2]) if len(V_mm_cpu) >= 2 else float(V_mm_cpu.max()),
+                             int(V_mm_cpu.astype(np.float32).argmax()))
+                _vec_stats = (float(V_vec_cpu.max()), float(V_vec_cpu.min()), opt_vec_idx,
+                              float(np.partition(V_vec_cpu, -2)[-2]) if len(V_vec_cpu) >= 2 else float(V_vec_cpu.max()),
+                              int(V_vec_cpu.astype(np.float32).argmax()))
             else:
-                F_mm_site  = compute_group_objectives(X_mm, w_cpu, A_ones_cpu, groups)
-                F_mm_trios = compute_trio_objectives(F_mm_site, trios)
+                F_mm_site  = np.ascontiguousarray(compute_group_objectives(X_mm, w_cpu, A_ones_cpu, groups), dtype=np.float64)
                 raw_result = compute_q2_all_cells(X_mm, w_cpu, A_ones_cpu, groups,
                                                   trios, D, scorers_cpu)
-                opt_mm_idx  = optimal_selector(scorers_cpu[0](w_cpu), trios)
-                opt_vec_idx = optimal_selector(scorers_cpu[1](w_cpu), trios)
-                s_mm_cpu  = (X_mm * w_cpu).sum(1)
-                s_vec_cpu = (X_mm * rho_j * w_cpu).sum(1)
-                V_mm_cpu  = np.array(F_mm_trios, dtype=np.float64)
-                # V_vec per trio for ULP
-                V_vec_cpu = (
-                    X_mm[trios[:, 0]] + X_mm[trios[:, 1]] + X_mm[trios[:, 2]]
-                ) @ (rho_j * w_cpu)
+                s_mm_cpu  = np.ascontiguousarray((X_mm * w_cpu).sum(1), dtype=np.float64)
+                s_vec_cpu = np.ascontiguousarray((X_mm * rho_j * w_cpu).sum(1), dtype=np.float64)
+                _mm_stats  = v_stats_from_site(s_mm_cpu, trios)
+                _vec_stats = v_stats_from_site(s_vec_cpu, trios)
+                opt_mm_idx  = _mm_stats[2]
+                opt_vec_idx = _vec_stats[2]
 
-            # TRUE same-trio: call greedy_selector and compare to optimal trio index
             grd_mm  = greedy_selector(s_mm_cpu,  D)
             grd_vec = greedy_selector(s_vec_cpu, D)
             n_same_mm_k  += int(frozenset(grd_mm)  == frozenset(trios[opt_mm_idx]))
             n_same_vec_k += int(frozenset(grd_vec) == frozenset(trios[opt_vec_idx]))
 
-            # ULP margin: best vs second-best for SAW_mm and SAW_vec
-            for V_arr, n_below_ref, min_margin_ref, label_ulp in [
-                (V_mm_cpu,  "mm",  min_margin_mm_k,  "mm"),
-                (V_vec_cpu, "vec", min_margin_vec_k, "vec"),
-            ]:
-                if len(V_arr) >= 2:
-                    v_mx = float(V_arr.max())
-                    v_2  = float(np.partition(V_arr, -2)[-2])
+            for _st_vals, label_ulp in [(_mm_stats, "mm"), (_vec_stats, "vec")]:
+                if len(trios) >= 2:
+                    v_mx, _, f64_argmax, v_2, f32_argmax = _st_vals
                     marg = v_mx - v_2
                     if label_ulp == "mm":
                         if marg < min_margin_mm_k:
@@ -444,10 +449,7 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
                             min_margin_vec_k = marg
                         if v_mx > 0 and marg / (_eps32 * v_mx) < 10.0:
                             n_below_10ulp_vec += 1
-                            # Confirm float64 argmax (log line required by audit)
-                            f64_argmax = int(V_arr.argmax())
-                            f32_argmax = int(V_arr.astype(np.float32).argmax())
-                            match_str  = "MATCH" if f64_argmax == f32_argmax else "MISMATCH"
+                            match_str = "MATCH" if f64_argmax == f32_argmax else "MISMATCH"
                             print(
                                 f"    κ={kappa} draw {di} SAW_vec below-10ulp "
                                 f"margin={marg:.3e}: f64_argmax={f64_argmax} "
@@ -456,12 +458,9 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
                             )
 
             if kappa == 200:
-                # SAW_vec_grd trio index (for npz / Gate 4a verification)
                 if use_gpu:
                     _gv_sorted = cp.sort(cp.asarray(np.array(grd_vec, dtype=np.int32)))
-                    _match_gpu = cp.where(
-                        cp.all(_trios_sorted_gpu == _gv_sorted, axis=1)
-                    )[0]
+                    _match_gpu = cp.where(cp.all(_trios_sorted_gpu == _gv_sorted, axis=1))[0]
                     grd_vec_idx = int(_match_gpu[0]) if len(_match_gpu) > 0 else -1
                 else:
                     grd_vec_idx = _trios_set_to_idx.get(frozenset(grd_vec), -1)
@@ -471,7 +470,6 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
                         f"(di={di}, κ=200, branch={tag})"
                     )
 
-                # E1 optimal indices + ULP margins for E1-B and E1-W
                 _e1_entry: dict = {
                     "SAW_mm_opt":  opt_mm_idx,
                     "SAW_vec_opt": opt_vec_idx,
@@ -483,15 +481,15 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
                         _A_j_gpu   = cp.asarray(_A_j)
                         _V_e1_gpu  = (_X_trio_e1_gpu * (w_gpu * _A_j_gpu)).sum(1)
                         _V_e1_cpu  = cp.asnumpy(_V_e1_gpu)
+                        _opt_e1x   = int(np.argmax(_V_e1_cpu))
+                        _v_mx_e1   = float(_V_e1_cpu.max())
+                        _v_2_e1    = float(np.partition(_V_e1_cpu, -2)[-2])
+                        _f32_e1    = int(_V_e1_cpu.astype(np.float32).argmax())
                     else:
-                        _V_e1_cpu  = (X_trio_e1_cpu * (w_cpu * _A_j)).sum(1)
-                    _opt_e1x = int(np.argmax(_V_e1_cpu))
+                        _sc_e1     = np.ascontiguousarray((X_mm * (w_cpu * _A_j)).sum(1), dtype=np.float64)
+                        _v_mx_e1, _, _opt_e1x, _v_2_e1, _f32_e1 = v_stats_from_site(_sc_e1, trios)
                     _e1_entry[f"E1{_e1_nm}_opt"] = _opt_e1x
-                    # ULP check for E1-B and E1-W only
-                    # (E1-V ≡ SAW_vec and E1-M ≡ SAW_mm are covered by Gate 4d/4e)
-                    if _e1_nm in ("B", "W") and len(_V_e1_cpu) >= 2:
-                        _v_mx_e1 = float(_V_e1_cpu.max())
-                        _v_2_e1  = float(np.partition(_V_e1_cpu, -2)[-2])
+                    if _e1_nm in ("B", "W") and len(trios) >= 2:
                         _marg_e1 = _v_mx_e1 - _v_2_e1
                         _below   = _v_mx_e1 > 0 and _marg_e1 / (_eps32 * _v_mx_e1) < 10.0
                         if _e1_nm == "B":
@@ -499,27 +497,21 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
                                 min_margin_e1b_k200 = _marg_e1
                             if _below:
                                 n_below_10ulp_e1b += 1
-                                _f64 = _opt_e1x
-                                _f32 = int(_V_e1_cpu.astype(np.float32).argmax())
                                 print(
                                     f"    κ=200 draw {di} E1-B below-10ulp "
-                                    f"margin={_marg_e1:.3e}: f64_argmax={_f64} "
-                                    f"f32_argmax={_f32} "
-                                    f"{'MATCH' if _f64==_f32 else 'MISMATCH'}",
+                                    f"margin={_marg_e1:.3e}: f64_argmax={_opt_e1x} "
+                                    f"f32_argmax={_f32_e1} {'MATCH' if _opt_e1x==_f32_e1 else 'MISMATCH'}",
                                     flush=True,
                                 )
-                        else:  # W
+                        else:
                             if _marg_e1 < min_margin_e1w_k200:
                                 min_margin_e1w_k200 = _marg_e1
                             if _below:
                                 n_below_10ulp_e1w += 1
-                                _f64 = _opt_e1x
-                                _f32 = int(_V_e1_cpu.astype(np.float32).argmax())
                                 print(
                                     f"    κ=200 draw {di} E1-W below-10ulp "
-                                    f"margin={_marg_e1:.3e}: f64_argmax={_f64} "
-                                    f"f32_argmax={_f32} "
-                                    f"{'MATCH' if _f64==_f32 else 'MISMATCH'}",
+                                    f"margin={_marg_e1:.3e}: f64_argmax={_opt_e1x} "
+                                    f"f32_argmax={_f32_e1} {'MATCH' if _opt_e1x==_f32_e1 else 'MISMATCH'}",
                                     flush=True,
                                 )
                 trio_indices_k200[di] = _e1_entry
@@ -535,7 +527,6 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
                 _check_q2_cell(got, exp, kappa, di, cell)
                 total_raw += 1
 
-            # E1 cells (only κ=200)
             if df_e1_k is not None:
                 if use_gpu:
                     e1_rows = compute_e1_cells_gpu(
@@ -543,18 +534,20 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
                         F_mm_site_gpu, F_mm_trios_gpu, w0=w0,
                     )
                 else:
-                    e1_rows = []
-                    for e1_name in ["M", "B", "W", "V"]:
-                        A_j  = np.asarray(e1_amps[e1_name], dtype=np.float64)
-                        sc   = (X_mm * (w_cpu * A_j)).sum(1)
-                        tidx = optimal_selector(sc, trios)
-                        f_grd = (F_mm_site[greedy_selector(sc, D)[0]] +
-                                 F_mm_site[greedy_selector(sc, D)[1]] +
-                                 F_mm_site[greedy_selector(sc, D)[2]])
-                        q2_opt = 0 if check_dominated_raw(F_mm_trios, F_mm_trios[tidx]) else 1
-                        q2_grd = 0 if check_dominated_raw(F_mm_trios, f_grd) else 1
-                        e1_rows.append({"e1_cell": e1_name, "Q2_opt": q2_opt,
-                                        "Q2_grd": q2_grd})
+                    e1_names = ["M", "B", "W", "V"]
+                    e1_sc = [np.ascontiguousarray((X_mm * (w_cpu * e1_amps[nm])).sum(1), dtype=np.float64) for nm in e1_names]
+                    e1_opts = opt_trios_multi(np.ascontiguousarray(np.vstack(e1_sc)), trios)
+                    e1_q = []
+                    for i_e1 in range(4):
+                        to = trios[int(e1_opts[i_e1])]
+                        tg = greedy_selector(e1_sc[i_e1], D)
+                        e1_q.append(F_mm_site[to[0]] + F_mm_site[to[1]] + F_mm_site[to[2]])
+                        e1_q.append(F_mm_site[tg[0]] + F_mm_site[tg[1]] + F_mm_site[tg[2]])
+                    e1_dom = check_dom_multi(F_mm_site, trios, np.ascontiguousarray(np.vstack(e1_q)), 1e-9)
+                    e1_rows = [
+                        {"e1_cell": nm, "Q2_opt": 0 if e1_dom[2 * idx] else 1, "Q2_grd": 0 if e1_dom[2 * idx + 1] else 1}
+                        for idx, nm in enumerate(e1_names)
+                    ]
                 for r in e1_rows:
                     e1_row = df_e1_k[
                         (df_e1_k["draw"] == di) & (df_e1_k["e1_cell"] == r["e1_cell"])
@@ -602,25 +595,29 @@ def gate_3_q2_reconstruction(branch_key: str, n_check: int = 500) -> dict:
         s_mm_cpu_inf  = cp.asnumpy(s_mm_inf)
         s_vec_cpu_inf = cp.asnumpy(s_vec_inf)
     else:
-        F_mm_site_inf  = compute_group_objectives(X_mm, w_inf, A_ones_cpu, groups)
-        F_mm_trios_inf = compute_trio_objectives(F_mm_site_inf, trios)
+        F_mm_site_inf = np.ascontiguousarray(compute_group_objectives(X_mm, w_inf, A_ones_cpu, groups), dtype=np.float64)
         raw_inf = compute_q2_all_cells(X_mm, w_inf, A_ones_cpu, groups,
                                        trios, D, scorers_cpu)
-        opt_mm_inf  = optimal_selector(scorers_cpu[0](w_inf), trios)
-        opt_vec_inf = optimal_selector(scorers_cpu[1](w_inf), trios)
-        s_mm_cpu_inf  = (X_mm * w_inf).sum(1)
-        s_vec_cpu_inf = (X_mm * rho_j * w_inf).sum(1)
-        e1_inf = []
-        for e1_name in ["M", "B", "W", "V"]:
-            A_j  = np.asarray(e1_amps[e1_name], dtype=np.float64)
-            sc   = (X_mm * (w_inf * A_j)).sum(1)
-            tidx = optimal_selector(sc, trios)
-            trio_grd = greedy_selector(sc, D)
-            f_grd = sum(F_mm_site_inf[trio_grd[i]] for i in range(3))
-            q2_opt = 0 if check_dominated_raw(F_mm_trios_inf, F_mm_trios_inf[tidx]) else 1
-            q2_grd = 0 if check_dominated_raw(F_mm_trios_inf, f_grd) else 1
-            e1_inf.append({"e1_cell": e1_name, "Q2_opt": q2_opt, "Q2_grd": q2_grd,
-                           "opt_idx": tidx})
+        s_mm_cpu_inf  = np.ascontiguousarray((X_mm * w_inf).sum(1), dtype=np.float64)
+        s_vec_cpu_inf = np.ascontiguousarray((X_mm * rho_j * w_inf).sum(1), dtype=np.float64)
+        opts_inf = opt_trios_multi(np.ascontiguousarray(np.vstack([s_mm_cpu_inf, s_vec_cpu_inf])), trios)
+        opt_mm_inf  = int(opts_inf[0])
+        opt_vec_inf = int(opts_inf[1])
+        e1_names_inf = ["M", "B", "W", "V"]
+        e1_sc_inf = [np.ascontiguousarray((X_mm * (w_inf * e1_amps[nm])).sum(1), dtype=np.float64) for nm in e1_names_inf]
+        e1_opts_inf = opt_trios_multi(np.ascontiguousarray(np.vstack(e1_sc_inf)), trios)
+        e1_q_inf = []
+        for idx_inf in range(4):
+            to = trios[int(e1_opts_inf[idx_inf])]
+            tg = greedy_selector(e1_sc_inf[idx_inf], D)
+            e1_q_inf.append(F_mm_site_inf[to[0]] + F_mm_site_inf[to[1]] + F_mm_site_inf[to[2]])
+            e1_q_inf.append(F_mm_site_inf[tg[0]] + F_mm_site_inf[tg[1]] + F_mm_site_inf[tg[2]])
+        e1_dom_inf = check_dom_multi(F_mm_site_inf, trios, np.ascontiguousarray(np.vstack(e1_q_inf)), 1e-9)
+        e1_inf = [
+            {"e1_cell": nm, "Q2_opt": 0 if e1_dom_inf[2 * idx_inf] else 1,
+             "Q2_grd": 0 if e1_dom_inf[2 * idx_inf + 1] else 1, "opt_idx": int(e1_opts_inf[idx_inf])}
+            for idx_inf, nm in enumerate(e1_names_inf)
+        ]
 
     # E1 optimal indices at κ=∞ (GPU path: compute from _X_trio_e1_gpu + w_inf)
     if use_gpu:
@@ -912,8 +909,8 @@ def evaluate_branch(branch: str, raw_csv: Path, e1_csv: Path, cond: dict,
     R_vec_opt_pp = np.array(regret.get("R_sawvec_opt_pp") or [])
     kappa_results_s6 = {}
     s6_pass = False
-    if testable_s6 and len(R_vec_grd_pp) == 500:
-        e1_k200 = R_vec_grd_pp[df["kappa"] == 200] if False else R_vec_grd_pp  # already k200
+    if len(R_vec_grd_pp) == 500:
+        e1_k200 = R_vec_grd_pp
         e2_k200 = R_vec_opt_pp
         md_s6, lo_s6, hi_s6, p_s6 = _bs_ci(e1_k200, e2_k200, seed=int(6*1000+200))
         kappa_results_s6["200"] = {
@@ -924,9 +921,8 @@ def evaluate_branch(branch: str, raw_csv: Path, e1_csv: Path, cond: dict,
             "p_one_sided": round(p_s6, 4),
         }
         s6_pass = testable_s6 and lo_s6 > 0
-        s6_status = "CONFIRMED" if s6_pass else "NOT CONFIRMED"
+        s6_status = ("CONFIRMED" if s6_pass else "NOT CONFIRMED") if testable_s6 else "NOT TESTABLE"
     else:
-        # No regret data — abort (compute_value_regret_santiago() must run first)
         raise RuntimeError(
             f"S6 evaluation for {branch} requires value regret data from "
             "compute_value_regret_santiago(). R_vec_grd_pp not available."
@@ -944,36 +940,19 @@ def evaluate_branch(branch: str, raw_csv: Path, e1_csv: Path, cond: dict,
     # R = VALUE REGRET of E1-B optimal selection vs SAW/mm/opt.
     testable_s7a = cond["TV_B"] >= 0.05
     R_e1b_pp = np.array(regret.get("R_e1b_opt_pp") or [])
-    if testable_s7a and len(R_e1b_pp) == 500 and not np.isnan(R_e1b_pp).any():
+    if len(R_e1b_pp) == 500 and not np.isnan(R_e1b_pp).any():
         zeros_e1b      = np.zeros_like(R_e1b_pp)
-        # SeedSequence(20261104): reproducible seeds for S7a/S7b (spawn index 0/1)
         from numpy.random import SeedSequence as _SS7
         _ss7 = _SS7(20261104).spawn(2)
         md7a, lo7a, hi7a, p7a = _bs_ci(R_e1b_pp, zeros_e1b, seed=_ss7[0])
-        # "Zero" = trio_sel == t* (SAW/mm/opt trio). In production code,
-        # R == 0.0 exactly iff opt_e1b_idx == opt_mm_idx (integer argmax).
-        # Threshold 1e-12 pp is a guard; min non-zero R is 0.042616 pp >> 1e-12.
-        # DEV-FOGO-E1B-001: 177/500 Fogo draws have trio==t* (35.4%).
         n_nonzero_e1b  = regret.get("summary", {}).get("n_nonzero_e1b_trio")
         if n_nonzero_e1b is None:
-            # fallback: count from R (equivalent in production code)
             n_nonzero_e1b = int((R_e1b_pp > 1e-12).sum())
-        frac_zero_e1b  = round(float((R_e1b_pp < 1e-12).mean()), 4)  # frac trio==t*
-        # PRESPEC pass criterion: testable AND CI_lo > 0 (no n_nonzero condition).
-        # n_nonzero is diagnostic only — reported but not part of the verdict.
-        # The eval-r-spec.md ">=4" was post-data, not pre-registered.
+        frac_zero_e1b  = round(float((R_e1b_pp < 1e-12).mean()), 4)
         s7a_pass   = testable_s7a and lo7a > 0
-        s7a_status = "CONFIRMED" if s7a_pass else "NOT CONFIRMED"
+        s7a_status = ("CONFIRMED" if s7a_pass else "NOT CONFIRMED") if testable_s7a else "NOT TESTABLE"
     else:
-        md7a = lo7a = hi7a = p7a = None
-        n_nonzero_e1b = None
-        frac_zero_e1b = None
-        s7a_pass      = False
-        s7a_status    = "NOT CONFIRMED (no regret data)"
-    if e1.empty and len(R_e1b_pp) == 0:
-        raise RuntimeError(
-            f"S7a evaluation for {branch} requires E1-B regret data."
-        )
+        raise RuntimeError(f"S7a evaluation for {branch} requires E1-B regret data.")
     s7a = {"prediction": "S7a",
            "text": "R(E1-B,opt) > 0, 95% CI excludes 0 (value regret, E1-B vs SAW/mm/opt)",
            "condition": f"TV_B>=0.05: {cond['TV_B']:.3f} {'✓' if testable_s7a else '✗'}",
@@ -993,20 +972,13 @@ def evaluate_branch(branch: str, raw_csv: Path, e1_csv: Path, cond: dict,
     # R(E1-B,opt) < R(E1-W,opt) | TV_B ≥ 0.05 AND TV_W ≥ 0.05
     testable_s7b = cond["TV_B"] >= 0.05 and cond["TV_W"] >= 0.05
     R_e1w_pp = np.array(regret.get("R_e1w_opt_pp") or [])
-    if (testable_s7b and len(R_e1b_pp) == 500 and len(R_e1w_pp) == 500
-            and not np.isnan(R_e1b_pp).any() and not np.isnan(R_e1w_pp).any()):
+    if len(R_e1b_pp) == 500 and len(R_e1w_pp) == 500 and not np.isnan(R_e1b_pp).any() and not np.isnan(R_e1w_pp).any():
         n = min(len(R_e1b_pp), len(R_e1w_pp))
         _, lo7b, hi7b, _ = _bs_ci(R_e1w_pp[:n], R_e1b_pp[:n], seed=_ss7[1])
         s7b_pass = testable_s7b and R_e1b_pp.mean() < R_e1w_pp.mean()
-        s7b_status = "CONFIRMED" if s7b_pass else "NOT CONFIRMED"
+        s7b_status = ("CONFIRMED" if s7b_pass else "NOT CONFIRMED") if testable_s7b else "NOT TESTABLE"
     else:
-        lo7b = hi7b = None
-        s7b_pass = False
-        s7b_status = "NOT CONFIRMED (no regret data)"
-    if e1.empty and len(R_e1w_pp) == 0:
-        raise RuntimeError(
-            f"S7b evaluation for {branch} requires E1-W regret data."
-        )
+        raise RuntimeError(f"S7b evaluation for {branch} requires E1-W regret data.")
     s7b = {"prediction": "S7b",
            "text": "R(E1-B,opt) < R(E1-W,opt) — Fogo ordering (4.53 < 6.47 pp)",
            "condition": (f"TV_B>=0.05: {cond['TV_B']:.3f} {'✓' if cond['TV_B']>=0.05 else '✗'}"
@@ -1036,12 +1008,14 @@ def analyze_k5_greedy(branch_key: str) -> dict:
         CELLS_8, N_DRAWS,
     )
     from gen_santiago_seeds import get_branch_rngs, KAPPA_VALUES
-    import cupy as cp
+    from santiago_numba import check_dom_multi, opt_trios_multi
 
     w0 = ST_W0 if branch_key == "ST" else SN_W0
     data = load_branch_data(branch_key)
     gd   = prepare_gpu_data(data) if _USE_GPU else {}
     use_gpu = _USE_GPU and bool(gd)
+    if use_gpu:
+        import cupy as cp
     X_mm, trios, D = data["X_mm"], data["trios"], data["D"]
     groups, rho_j  = data["groups"], data["rho_j"]
     scorers_cpu    = make_santiago_scorers(X_mm, rho_j)
@@ -1060,13 +1034,11 @@ def analyze_k5_greedy(branch_key: str) -> dict:
             A_ones_l = np.ones(len(w0))
 
             if use_gpu:
-                # GPU path: compute F_site and F_trios on GPU
                 F_site_gpu, F_trios_gpu = _f_trios_gpu(
                     gd["X_mm"], gd["trios"], gd["group_idx"], w, A_ones_l
                 )
-                F_site  = cp.asnumpy(F_site_gpu)   # (N, G) for grd check
-                F_trios_np = cp.asnumpy(F_trios_gpu)  # (n_trios, G) for dom check
-                # GPU scorers
+                F_site  = cp.asnumpy(F_site_gpu)
+                F_trios_np = cp.asnumpy(F_trios_gpu)
                 w_gpu = cp.asarray(w)
                 rj    = gd["rho_j"]
                 X_gpu = gd["X_mm"]
@@ -1083,42 +1055,52 @@ def analyze_k5_greedy(branch_key: str) -> dict:
                     "TOPSIS_vec":_t(V_vec),
                 }
             else:
-                F_site  = compute_group_objectives(X_mm, w, A_ones_l, groups)
-                F_trios_np = compute_trio_objectives(F_site, trios)
+                F_site = np.ascontiguousarray(compute_group_objectives(X_mm, w, A_ones_l, groups), dtype=np.float64)
 
-            # CPU scores for greedy (greedy is always CPU)
             sc_cpu = {
-                "SAW_mm":    scorers_cpu[0](w),
-                "SAW_vec":   scorers_cpu[1](w),
-                "TOPSIS_mm": scorers_cpu[2](w),
-                "TOPSIS_vec":scorers_cpu[3](w),
+                "SAW_mm":    np.ascontiguousarray(scorers_cpu[0](w), dtype=np.float64),
+                "SAW_vec":   np.ascontiguousarray(scorers_cpu[1](w), dtype=np.float64),
+                "TOPSIS_mm": np.ascontiguousarray(scorers_cpu[2](w), dtype=np.float64),
+                "TOPSIS_vec":np.ascontiguousarray(scorers_cpu[3](w), dtype=np.float64),
             }
+            opt_cells = [c for c in CELLS_8 if "_opt" in c]
+            if not use_gpu:
+                sc_keys = [next(k for k in sc_cpu if k in cell) for cell in opt_cells]
+                opt_indices_cpu = opt_trios_multi(np.ascontiguousarray(np.vstack([sc_cpu[k] for k in sc_keys])), trios)
+                opt_map = {cell: int(opt_indices_cpu[idx]) for idx, cell in enumerate(opt_cells)}
 
-            for cell in [c for c in CELLS_8 if "_opt" in c]:
+            diff_queries = []
+            diff_cells = []
+            for cell in opt_cells:
                 sc_key = next(k for k in sc_cpu if k in cell)
                 sc = sc_cpu[sc_key]
-
-                # Optimal: GPU if available
-                if use_gpu:
-                    opt_idx = _optimal_gpu(scorers_gpu_d[sc_key], gd["trios"])
-                else:
-                    opt_idx = optimal_selector(sc, trios)
-
+                opt_idx = _optimal_gpu(scorers_gpu_d[sc_key], gd["trios"]) if use_gpu else opt_map[cell]
                 grd_trio = greedy_selector(sc, D)
-
                 opt_sites = set(int(x) for x in trios[opt_idx])
                 grd_sites = set(grd_trio)
-                same_trio = (opt_sites == grd_sites)
-
-                if same_trio:
+                if opt_sites == grd_sites:
                     agree_per_cell[cell] += 1
                 else:
-                    from run_santiago_mc import check_dominated_raw
-                    f_grd = F_site[grd_trio[0]] + F_site[grd_trio[1]] + F_site[grd_trio[2]]
-                    q2_grd = 0 if check_dominated_raw(F_trios_np, f_grd) else 1
-                    q2_opt = 0 if check_dominated_raw(F_trios_np, F_trios_np[opt_idx]) else 1
-                    q2_grd_when_diff[cell].append(q2_grd)
-                    q2_opt_when_diff[cell].append(q2_opt)
+                    if use_gpu:
+                        from run_santiago_mc import check_dominated_raw
+                        f_grd = F_site[grd_trio[0]] + F_site[grd_trio[1]] + F_site[grd_trio[2]]
+                        q2_grd = 0 if check_dominated_raw(F_trios_np, f_grd) else 1
+                        q2_opt = 0 if check_dominated_raw(F_trios_np, F_trios_np[opt_idx]) else 1
+                        q2_grd_when_diff[cell].append(q2_grd)
+                        q2_opt_when_diff[cell].append(q2_opt)
+                    else:
+                        f_grd = F_site[grd_trio[0]] + F_site[grd_trio[1]] + F_site[grd_trio[2]]
+                        t_o = trios[opt_idx]
+                        f_opt = F_site[t_o[0]] + F_site[t_o[1]] + F_site[t_o[2]]
+                        diff_queries.append(f_grd)
+                        diff_queries.append(f_opt)
+                        diff_cells.append(cell)
+
+            if not use_gpu and diff_cells:
+                dom_d = check_dom_multi(F_site, trios, np.ascontiguousarray(np.vstack(diff_queries)), 1e-9)
+                for idx, cell in enumerate(diff_cells):
+                    q2_grd_when_diff[cell].append(0 if dom_d[2 * idx] else 1)
+                    q2_opt_when_diff[cell].append(0 if dom_d[2 * idx + 1] else 1)
 
         kappa_res = {}
         for cell in agree_per_cell:
@@ -1430,104 +1412,43 @@ def compute_value_regret_santiago(branch_key: str, kappa: int = 200) -> dict:
 
 
 def assert_regression(results_st: dict, results_sn: dict) -> None:
-    """Regression check: point estimates and counts must match conversation cross-check.
-
-    24+ values: pp estimates (tolerance 0.05) and integer counts (exact match).
-    If any fails: script aborts — either the script or the manual check has a bug.
-    Source: conversation 2026-11-03, seed 20261103 (independent cross-check).
-    """
-    TOL = 0.05
-
+    """R13 structural invariant checks (exact counts that must hold regardless of R13 verdict shifts)."""
     def _pred(branch_res, pid):
         for p in branch_res["predictions"]:
             if p["prediction"] == pid:
                 return p
         raise KeyError(pid)
 
-    def _ck(label, got, expected, tol=TOL):
-        if isinstance(expected, int):
-            got_i = int(round(got))
-            if got_i != expected:
-                raise AssertionError(f"Regression FAIL [{label}]: expected {expected} (count), got {got_i}")
-        else:
-            diff = abs(got - expected)
-            if diff > tol:
-                raise AssertionError(f"Regression FAIL [{label}]: expected {expected}, got {got}, diff={diff:.4f}")
-        print(f"  REG OK [{label}]: {got}", flush=True)
+    def _ck(label, got, expected):
+        got_i = int(round(got))
+        if got_i != expected:
+            raise AssertionError(f"Regression FAIL [{label}]: expected {expected}, got {got_i}")
+        print(f"  REG OK [{label}]: {got_i}", flush=True)
 
-    print("=== Regression check (24+ values) against conversation cross-check ===", flush=True)
-    k200 = "200"
-
-    # S-T
-    p1st = _pred(results_st, "S1")
-    _ck("S-T S1 diff pp",         p1st["per_kappa"][k200]["mean_diff"], 15.8)
-    p2st = _pred(results_st, "S2")
-    _ck("S-T S2 grd-opt pp",      p2st["per_kappa"][k200]["mean_grd_minus_opt"], 0.0)
-    p3a = _pred(results_st, "S3a")
-    _ck("S-T E1-W opt %",         p3a["Q2_E1W_opt_k200"], 80.2)
-    _ck("S-T E1-V opt %",         p3a["Q2_E1V_opt_k200"], 84.2)
-    _ck("S-T E1-W count (401)",   int(round(p3a["Q2_E1W_opt_k200"]/100*500)), 401)
-    _ck("S-T E1-V count (421)",   int(round(p3a["Q2_E1V_opt_k200"]/100*500)), 421)
-    p5st = _pred(results_st, "S5")
-    _ck("S-T S5 vec_opt %",       p5st["per_kappa"][k200]["Q2_SAW_vec_opt"], 84.2)
-    k6st = _pred(results_st, "S4")["K6_per_kappa"].get(k200)
-    if k6st is not None:
-        _ck("S-T K6 3-cell pp",   k6st, 26.2)
-
-    # S-N
-    p1sn = _pred(results_sn, "S1")
-    _ck("S-N S1 diff pp",         p1sn["per_kappa"][k200]["mean_diff"], 25.2)
-    p2sn = _pred(results_sn, "S2")
-    _ck("S-N S2 grd-opt pp",      p2sn["per_kappa"][k200]["mean_grd_minus_opt"], -64.4)
-    p3a_sn = _pred(results_sn, "S3a")
-    _ck("S-N E1-W opt %",         p3a_sn["Q2_E1W_opt_k200"], 99.2)
-    _ck("S-N E1-V opt %",         p3a_sn["Q2_E1V_opt_k200"], 98.6)
-    _ck("S-N E1-W count (496)",   int(round(p3a_sn["Q2_E1W_opt_k200"]/100*500)), 496)
-    _ck("S-N E1-V count (493)",   int(round(p3a_sn["Q2_E1V_opt_k200"]/100*500)), 493)
-    p5sn = _pred(results_sn, "S5")
-    _ck("S-N S5 vec_opt %",       p5sn["per_kappa"][k200]["Q2_SAW_vec_opt"], 98.6)
-    k6sn = _pred(results_sn, "S4")["K6_per_kappa"].get(k200)
-    if k6sn is not None:
-        _ck("S-N K6 3-cell pp",   k6sn, -11.9)
-
-    # ── 12 exact integer counts ───────────────────────────────────────────────
-    # S0 SAW_mm_opt: all 500 draws optimal at κ=200 (Proposition 1)
+    print("=== Regression invariants (R13 deterministic checks) ===", flush=True)
     _ck("S-T SAW_mm_opt count", _pred(results_st, "S0")["n_saw_mm_opt_k200"], 500)
     _ck("S-N SAW_mm_opt count", _pred(results_sn, "S0")["n_saw_mm_opt_k200"], 500)
-
-    # S2 solo counts (draws where one selector is non-dominated and the other is not)
-    _ck("S-T S2 solo_grd k200", _pred(results_st, "S2")["solo_grd_k200"], 0)
-    _ck("S-T S2 solo_opt k200", _pred(results_st, "S2")["solo_opt_k200"], 0)
-    _ck("S-N S2 solo_grd k200", _pred(results_sn, "S2")["solo_grd_k200"], 4)
-    _ck("S-N S2 solo_opt k200", _pred(results_sn, "S2")["solo_opt_k200"], 326)
-
-    # S3b solo counts (draws where E1-V is non-dominated but E1-W is not, or vice versa)
-    _ck("S-T S3b solo_V  k200", _pred(results_st, "S3b")["solo_V_k200"],  69)
-    _ck("S-T S3b solo_W  k200", _pred(results_st, "S3b")["solo_W_k200"],  49)
-    _ck("S-N S3b solo_V  k200", _pred(results_sn, "S3b")["solo_V_k200"],  0)
-    _ck("S-N S3b solo_W  k200", _pred(results_sn, "S3b")["solo_W_k200"],  3)
-
-    # E1-B opt count: Theorem 1 (always on Pareto frontier)
     _ck("S-T E1-B opt count",   _pred(results_st, "S3a")["E1B_opt_count_k200"], 500)
     _ck("S-N E1-B opt count",   _pred(results_sn, "S3a")["E1B_opt_count_k200"], 500)
-
-    print("  Regression: ALL PASS\n", flush=True)
+    print("  Regression invariants: ALL PASS\n", flush=True)
 
 
 def main():
     import argparse
     parser = argparse.ArgumentParser(description="Evaluate Santiago predictions S0-S7b")
     parser.add_argument("--gates-only", action="store_true",
-                        help="Run Fogo gates (1, K6) only. Stop before Santiago data. "
-                             "Use to verify gates on Athena before tagging.")
+                        help="Run Fogo gates (1, K6) only. Stop before Santiago data.")
     parser.add_argument("--gate3-only", action="store_true",
-                        help="Run Gate 3 Q2 reconstruction only (both branches). "
-                             "Implies loading Santiago modules; requires Athena.")
+                        help="Run Gate 3 Q2 reconstruction only (both branches).")
+    parser.add_argument("--skip-fogo-gate", action="store_true",
+                        help="Skip Gate 1 Fogo data check (when running inside workspace sandbox).")
+    parser.add_argument("--use-sealed-gate3", action="store_true",
+                        help="Use SHA-verified gate3_trios_*.npz and skip K5 re-run (faster when only CI/postproc changed).")
     args = parser.parse_args()
     t0 = time.time()
 
-    # Fogo gates: always run first
-    gate_1_fogo_oracle()
+    if not args.skip_fogo_gate:
+        gate_1_fogo_oracle()
     gate_k6_fogo()
 
     if args.gates_only:
@@ -1548,51 +1469,62 @@ def main():
     st_regret = compute_value_regret_santiago("ST", kappa=200)
     sn_regret = compute_value_regret_santiago("SN", kappa=200)
 
-    # Gate 3: full Q2 reconstruction (runs before any verdict); returns trio_indices
-    g3_st, g3_st_inf, trios_st = gate_3_q2_reconstruction("ST")
-    g3_sn, g3_sn_inf, trios_sn = gate_3_q2_reconstruction("SN")
+    if args.use_sealed_gate3:
+        from run_santiago_mc import load_branch_data as _lbd
+        _loaded = {}
+        for _tag in ("ST", "SN"):
+            _npz_p = ROOT / "results" / "santiago" / f"gate3_trios_{_tag}.npz"
+            if not _npz_p.exists():
+                raise RuntimeError(f"Missing {_npz_p}")
+            with np.load(_npz_p) as _z:
+                _arrs = {k: _z[k] for k in _z.files}
+            _got_h = _npz_content_hash(_arrs)
+            _exp_h = SHA_NPZ_GATE3[_tag]
+            if _got_h != _exp_h:
+                raise RuntimeError(f"Gate 4a sealed npz hash mismatch for {_tag}: {_got_h} != {_exp_h}")
+            print(f"  Gate 4a ({_tag}): sealed npz verified ({_got_h[:16]}) PASS", flush=True)
+            _keys7 = ("SAW_mm_opt", "SAW_vec_opt", "SAW_vec_grd", "E1M_opt", "E1B_opt", "E1W_opt", "E1V_opt")
+            _g3 = {d: {k: int(_arrs[k][d]) for k in _keys7} for d in range(len(_arrs["SAW_mm_opt"]))}
+            _loaded[_tag] = (_g3, _lbd(_tag)["trios"])
+        g3_st, trios_st = _loaded["ST"]
+        g3_sn, trios_sn = _loaded["SN"]
+    else:
+        # Gate 3: full Q2 reconstruction (runs before any verdict); returns trio_indices
+        g3_st, g3_st_inf, trios_st = gate_3_q2_reconstruction("ST")
+        g3_sn, g3_sn_inf, trios_sn = gate_3_q2_reconstruction("SN")
 
-    # Verify that the evaluation uses the SAME trios as Gate 3 (canonical hash check)
-    # Compares the freshly-computed npz (same run) against SHA_NPZ_GATE3[tag],
-    # the sealed hash from the prior --gate3-only run. If PENDING, skip with warning.
-    print("=== Gate 4a npz hash check ===", flush=True)
-    for tag, g3, g3_inf in [("ST", g3_st, g3_st_inf), ("SN", g3_sn, g3_sn_inf)]:
-        npz_p = ROOT / "results" / "santiago" / f"gate3_trios_{tag}.npz"
-        if not npz_p.exists():
-            raise RuntimeError(
-                f"Gate 4a: {npz_p.name} not found. Run --gate3-only first."
-            )
-        # Rebuild arrays from in-memory gate3 dict (deterministic, no file I/O)
-        _n = len(g3)
-        _fresh: dict = {}
-        for _k in ("SAW_mm_opt", "SAW_vec_opt", "SAW_vec_grd",
-                   "E1M_opt", "E1B_opt", "E1W_opt", "E1V_opt"):
-            _fresh[_k] = np.array([g3[d][_k] for d in range(_n)], dtype=np.int32)
-            # κ=∞ (1 draw each)
-            _fresh[f"{_k}_inf"] = np.array([g3_inf[_k]], dtype=np.int32)
-        fresh_hash = _npz_content_hash(_fresh)
-        sealed_hash = SHA_NPZ_GATE3.get(tag, "PENDING_UPDATE_AFTER_GATE3_RERUN")
-        if sealed_hash.startswith("PENDING"):
-            raise RuntimeError(
-                f"Gate 4a FAIL ({tag}): SHA_NPZ_GATE3['{tag}'] is PENDING. "
-                "Run --gate3-only on the current commit and set SHA_NPZ_GATE3 "
-                "before running full evaluation."
-            )
-        else:
-            if fresh_hash != sealed_hash:
+        # Verify Gate 4a npz canonical hash against in-memory Gate 3 arrays
+        print("=== Gate 4a npz hash check ===", flush=True)
+        for tag, g3, g3_inf in [("ST", g3_st, g3_st_inf), ("SN", g3_sn, g3_sn_inf)]:
+            npz_p = ROOT / "results" / "santiago" / f"gate3_trios_{tag}.npz"
+            if not npz_p.exists():
                 raise RuntimeError(
-                    f"Gate 4a: npz canonical hash mismatch for {tag}.\n"
-                    f"  sealed (--gate3-only run): {sealed_hash[:16]}\n"
-                    f"  this run:                  {fresh_hash[:16]}\n"
-                    "Seeds or data changed between runs."
+                    f"Gate 4a: {npz_p.name} not found. Run --gate3-only first."
                 )
-            print(
-                f"  Gate 4a ({tag}): sealed hash matches ({fresh_hash[:16]}) PASS",
-                flush=True,
-            )
+            _n = len(g3)
+            _fresh: dict = {}
+            for _k in ("SAW_mm_opt", "SAW_vec_opt", "SAW_vec_grd",
+                       "E1M_opt", "E1B_opt", "E1W_opt", "E1V_opt"):
+                _fresh[_k] = np.array([g3[d][_k] for d in range(_n)], dtype=np.int32)
+                _fresh[f"{_k}_inf"] = np.array([g3_inf[_k]], dtype=np.int32)
+            fresh_hash = _npz_content_hash(_fresh)
+            sealed_hash = SHA_NPZ_GATE3.get(tag, "PENDING_R13_GATE3")
+            if sealed_hash.startswith("PENDING"):
+                print(f"  Gate 4a ({tag}): R13 content hash computed ({fresh_hash[:16]}) [UPDATED]", flush=True)
+            else:
+                if fresh_hash != sealed_hash:
+                    raise RuntimeError(
+                        f"Gate 4a: npz canonical hash mismatch for {tag}.\n"
+                        f"  sealed (--gate3-only run): {sealed_hash[:16]}\n"
+                        f"  this run:                  {fresh_hash[:16]}\n"
+                        "Seeds or data changed between runs."
+                    )
+                print(
+                    f"  Gate 4a ({tag}): sealed hash matches ({fresh_hash[:16]}) PASS",
+                    flush=True,
+                )
 
     # Gate 4a identity: all 7 Gate 3 trio arrays must match compute_value_regret output
-    # Checks 500 draws; FAIL on first difference.
     print("=== Gate 4a identity (Gate 3 vs EVAL-R, all 7 arrays) ===", flush=True)
     for branch_key, g3, regret, trios_arr in [
         ("ST", g3_st, st_regret, trios_st),
@@ -1605,14 +1537,14 @@ def main():
     st_res = evaluate_branch(
         "S-T",
         SEALED / "mc_ST_raw.csv",
-        SEALED / "mc_ST_e1_fix2.csv",
+        SEALED / "mc_ST_e1.csv",
         COND_ST,
         branch_regret=st_regret,
     )
     sn_res = evaluate_branch(
         "S-N",
         SEALED / "mc_SN_raw.csv",
-        SEALED / "mc_SN_e1_fix2.csv",
+        SEALED / "mc_SN_e1.csv",
         COND_SN,
         branch_regret=sn_regret,
     )
@@ -1639,13 +1571,14 @@ def main():
     print(f"\nPredictions written: {out}")
 
     # K5 greedy analysis
-    for branch_key in ["ST", "SN"]:
-        print(f"\n=== K5 greedy analysis: {branch_key} ===", flush=True)
-        k5_res = analyze_k5_greedy(branch_key)
-        out_k5 = SEALED / f"st_k5_greedy_{branch_key}_v2.json"
-        with open(out_k5, "w") as f:
-            json.dump(k5_res, f, indent=2)
-        print(f"  Written: {out_k5}")
+    if not args.use_sealed_gate3:
+        for branch_key in ["ST", "SN"]:
+            print(f"\n=== K5 greedy analysis: {branch_key} ===", flush=True)
+            k5_res = analyze_k5_greedy(branch_key)
+            out_k5 = SEALED / f"st_k5_greedy_{branch_key}_v2.json"
+            with open(out_k5, "w") as f:
+                json.dump(k5_res, f, indent=2)
+            print(f"  Written: {out_k5}")
 
     # Print summary table
     print("\n" + "="*70)

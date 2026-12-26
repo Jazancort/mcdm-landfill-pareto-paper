@@ -1,0 +1,194 @@
+macro,value,source_tex,generator,category,justification
+AggContrastPooled,-0.4,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AggContrastPooledHi,1.2,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AggContrastPooledLo,-2.0,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AggKfourhundredHi,-4.1,macros/macros_e7.tex,manually maintained,a,E7 kappa CI bound — generator produces full grid; only point estimates used in text
+AggKfourhundredLo,-7.3,macros/macros_e7.tex,manually maintained,a,E7 kappa CI bound — generator produces full grid; only point estimates used in text
+AggKonehundredHi,11.6,macros/macros_e7.tex,manually maintained,a,E7 kappa CI bound — generator produces full grid; only point estimates used in text
+AggKonehundredLo,7.1,macros/macros_e7.tex,manually maintained,a,E7 kappa CI bound — generator produces full grid; only point estimates used in text
+AggKthousandHi,-7.5,macros/macros_e7.tex,manually maintained,a,E7 kappa CI bound — generator produces full grid; only point estimates used in text
+AggKthousandLo,-10.5,macros/macros_e7.tex,manually maintained,a,E7 kappa CI bound — generator produces full grid; only point estimates used in text
+AggKtwentyfiveHi,23.9,macros/macros_e7.tex,manually maintained,a,E7 kappa CI bound — generator produces full grid; only point estimates used in text
+AggKtwentyfiveLo,18.5,macros/macros_e7.tex,manually maintained,a,E7 kappa CI bound — generator produces full grid; only point estimates used in text
+AggMMoptCIhi,5.0,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AggMMoptCIlo,1.8,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AggStratumMMgrdAbs,8.4,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AggStratumMMopt,3.4,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AggStratumVecgrd,2.8,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AggVecgrdCIhi,5.2,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AggVecgrdCIlo,0.4,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AsmMM,8.1,macros/macros.tex,manually maintained,b,check_consistency.py §3 — compared against (asm_SAW_mm + asm_TOPSIS_mm)/2
+AsmVecSAWKfifty,+2.4,macros/macros_e7.tex,manually maintained,b,Kappa=50 assembly — used in verify scripts
+AsmVecSAWKfourhundred,-23.6,macros/macros_e7.tex,manually maintained,a,Assembly contrast at kappa level — generator produces full grid
+AsmVecSAWKonehundred,-2.6,macros/macros_e7.tex,manually maintained,a,Assembly contrast at kappa level — generator produces full grid
+AsmVecTOPKfifty,-1.0,macros/macros_e7.tex,manually maintained,b,Kappa=50 assembly — used in verify scripts
+AsmVecTOPKfourhundred,-19.6,macros/macros_e7.tex,manually maintained,a,Assembly contrast at kappa level — generator produces full grid
+AsmVecTOPKonehundred,-2.0,macros/macros_e7.tex,manually maintained,a,Assembly contrast at kappa level — generator produces full grid
+AsmVecTOPKthousand,-40.8,macros/macros_e7.tex,manually maintained,a,Assembly contrast at kappa level — generator produces full grid
+AsmVecTOPKtwentyfive,-2.0,macros/macros_e7.tex,manually maintained,a,Assembly contrast at kappa level — generator produces full grid
+AspLeewardCount,94,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AspLeewardPct,24.2,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AspSpearmanP,0.000,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AspTopQuartile,100,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+AspTopQuartileNonLee,100,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+DeltaTValphaTwo,0.362,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,b,check_consistency.py AMP_CHECKS — compared against amplitudes.json DeltaTV_alpha2
+EsixNcells,7,macros/macros_e6.tex,scripts/generate_macros_e6.py,c,Legacy macro — superseded by current naming convention
+EsixNdraws,"24{,",macros/macros_e6.tex,scripts/generate_macros_e6.py,c,Legacy macro — superseded by current naming convention
+EsixPfourCIhiBeta,0.90,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourCIhiLogn,0.70,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourCIhiUnif,0.75,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourCIhiZinf,0.79,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourCIloBeta,0.51,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourCIloLogn,0.33,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourCIloUnif,0.34,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourCIloZinf,0.46,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourInflAll,34,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 prediction result — generator produces full set
+EsixPfourInflBeta,4,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourInflLogn,12,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourInflUnif,8,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourInflZinf,10,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourPAll,p=0.053,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 prediction result — generator produces full set
+EsixPfourPBeta,p=0.077,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourPLogn,p=1.000,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourPUnif,p=0.815,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourPZinf,p=0.185,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourPropAll,0.61,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 prediction result — generator produces full set
+EsixPfourPropBeta,0.75,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourPropLogn,0.52,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourPropUnif,0.56,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourPropZinf,0.64,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourTiedAll,33,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 prediction result — generator produces full set
+EsixPfourTiedBeta,14,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourTiedLogn,5,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourTiedUnif,12,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPfourTiedZinf,2,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreeDenomAll,120,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 prediction result — generator produces full set
+EsixPthreeDenomBeta,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreeDenomLogn,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreeDenomUnif,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreeDenomZinf,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreePAll,p=0.043,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 prediction result — generator produces full set
+EsixPthreePBeta,p=0.090,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreePLogn,p=0.084,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreePUnif,p=0.598,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreePZinf,p=0.395,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreePreregNAll,98,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 prediction result — generator produces full set
+EsixPthreePreregNBeta,28,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreePreregNLogn,24,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreePreregNUnif,22,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPthreePreregNZinf,24,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoLossyNBeta,18,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoLossyNLogn,20,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoLossyNUnif,22,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoLossyNZinf,28,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoMonoBeta,17,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoMonoLogn,19,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoMonoUnif,22,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoMonoZinf,27,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoPBeta,p<0.001,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoPLogn,p<0.001,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoPUnif,p<0.001,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoPZinf,p<0.001,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoReversalAll,1,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 prediction result — generator produces full set
+EsixPtwoReversalBeta,1,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoReversalLogn,0,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoReversalUnif,0,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoReversalZinf,0,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoStrictOnlyAll,52,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 prediction result — generator produces full set
+EsixPtwoStrictOnlyBeta,6,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoStrictOnlyLogn,15,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoStrictOnlyUnif,9,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoStrictOnlyZinf,22,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoTiesAll,2,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 prediction result — generator produces full set
+EsixPtwoTiesBeta,0,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoTiesLogn,1,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoTiesUnif,0,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixPtwoTiesZinf,1,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPfourCIhiBeta,0.90,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPfourCIhiLogn,0.70,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPfourCIhiUnif,0.80,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPfourCIhiZinf,0.78,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPfourCIloBeta,0.51,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPfourCIloLogn,0.33,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPfourCIloUnif,0.36,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPfourCIloZinf,0.44,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPfourInflAll,32,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 sensitivity pooled — generator produces full set
+EsixSensPfourPropAll,0.61,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 sensitivity pooled — generator produces full set
+EsixSensPfourTiedAll,37,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 sensitivity pooled — generator produces full set
+EsixSensPoneHits,48000,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 sensitivity prediction — generator produces full set
+EsixSensPoneTotal,48000,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 sensitivity prediction — generator produces full set
+EsixSensPthreeDenomAll,120,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 sensitivity pooled — generator produces full set
+EsixSensPthreeDenomBeta,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPthreeDenomLogn,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPthreeDenomUnif,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPthreeDenomZinf,30,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPthreePreregNAll,99,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 sensitivity pooled — generator produces full set
+EsixSensPthreePreregNBeta,27,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPthreePreregNLogn,25,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPthreePreregNUnif,23,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPthreePreregNZinf,24,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 per-family macro — generator produces all 4 families; only pooled (All) used in text
+EsixSensPtwoLossyNAll,88,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 sensitivity pooled — generator produces full set
+EsixSensPtwoMonoAll,85,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 sensitivity pooled — generator produces full set
+EsixSensPtwoPAll,p<0.001,macros/macros_e6.tex,scripts/generate_macros_e6.py,a,E6 sensitivity pooled — generator produces full set
+FEightMMCoinc,201,macros/macros_f8.tex,scripts/generate_macros_f8.py,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightMMDivGrdOff,111,macros/macros_f8.tex,scripts/generate_macros_f8.py,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightMMDivGrdOn,1,macros/macros_f8.tex,scripts/generate_macros_f8.py,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightMMGrdQ,72.4,macros/macros.tex,manually maintained,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightMMOptLoss,5.6,macros/macros.tex,manually maintained,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightMMOptQ,94.4,macros/macros.tex,manually maintained,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightMMOptSE,1.0,macros/macros.tex,manually maintained,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightMMSubopt,299,macros/macros_f8.tex,scripts/generate_macros_f8.py,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightMmVecGrdLoss,33.8,macros/macros_f8.tex,scripts/generate_macros_f8.py,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightVecFrontierSize,153,macros/macros_f8.tex,scripts/generate_macros_f8.py,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightVecGrdQ,100.0,macros/macros.tex,manually maintained,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightVecMMGrdLoss,27.6,macros/macros_f8.tex,scripts/generate_macros_f8.py,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightVecOptQ,100.0,macros/macros.tex,manually maintained,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+FEightVecOptSE,0.0,macros/macros.tex,manually maintained,a,F8 alignment matrix — generator produces 2x2x2 grid; some cells not used in text
+LossTabTVorder,19.8,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+MechOnePredAdmiss,14.7,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+MechOneShare,18,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+MismatchRatioHi,5.4,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+MismatchRatioLo,0.34,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+NeffAHP,9.3,macros/macros_e7.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+NeffCrossover,9.2,macros/macros_e7.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+NeffMeanKthousand,9.3,macros/macros_e7.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+NeffMeanKtwentyfive,7.2,macros/macros_e7.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+NeffRegrN,"3{,",macros/macros_e7.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+NeffRegrR,0.23,macros/macros_e7.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+NeffRegrSlopePP,5.4,macros/macros_e7.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+NormKonehundred,+28.2,macros/macros_e7.tex,manually maintained,a,Normalisation contrast at kappa level — generator produces full grid
+NormMainEffect,34.6,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+QthreeSAWmmGrd,0.0018,macros/macros.tex,manually maintained,a,Q3 metric — generator produces full family; not all used in text
+QthreeSAWmmOpt,0.000,macros/macros.tex,manually maintained,a,Q3 metric — generator produces full family; not all used in text
+QthreeSAWvecGrd,0.0086,macros/macros.tex,manually maintained,a,Q3 metric — generator produces full family; not all used in text
+QthreeSAWvecOpt,0.0087,macros/macros.tex,manually maintained,a,Q3 metric — generator produces full family; not all used in text
+QthreeTOPSISmmGrd,0.0009,macros/macros.tex,manually maintained,a,Q3 metric — generator produces full family; not all used in text
+QthreeTOPSISmmOpt,0.0005,macros/macros.tex,manually maintained,a,Q3 metric — generator produces full family; not all used in text
+QthreeTOPSISvecGrd,0.0114,macros/macros.tex,manually maintained,a,Q3 metric — generator produces full family; not all used in text
+QthreeTOPSISvecOpt,0.0111,macros/macros.tex,manually maintained,a,Q3 metric — generator produces full family; not all used in text
+QtwoEoneM,M,results/e1/e1_macros.tex,scripts/generate_macros_e1.py,a,E1 Q2 value — generator produces full 4-cell table
+QtwoSEmmOptimal,0.0,macros/macros.tex,manually maintained,a,Q2 standard error — generator produces full family; SE values not all used in text
+RVprimeOptimal,88.4,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+RawSensSame,488,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,a,Raw sensitivity macro — generator produces full family
+RawSensTopsisGrdDiff,11,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,a,Raw sensitivity macro — generator produces full family
+RawSensTopsisOptDiff,13,macros/macros_raw_sens.tex,scripts/generate_macros_raw_sens.py,a,Raw sensitivity macro — generator produces full family
+RsqDropFrom,0.984,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+RsqDropTo,0.397,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+SAWgreedyContrast,19.8,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+SAWmeanKfifty,84.7,macros/macros_e7.tex,manually maintained,a,E7 kappa mean — generator produces full grid
+SAWmeanKfourhundred,69.0,macros/macros_e7.tex,manually maintained,a,E7 kappa mean — generator produces full grid
+SAWmeanKonehundred,77.4,macros/macros_e7.tex,manually maintained,a,E7 kappa mean — generator produces full grid
+SAWmeanKthousand,70.3,macros/macros_e7.tex,manually maintained,a,E7 kappa mean — generator produces full grid
+SEfive,6.8,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+SxxPctVecFive,73,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+TOPmeanKfourhundred,74.7,macros/macros_e7.tex,manually maintained,a,E7 kappa mean — generator produces full grid
+TOPmeanKonehundred,68.1,macros/macros_e7.tex,manually maintained,a,E7 kappa mean — generator produces full grid
+TOPmeanKtwohundred,70.1,macros/macros_e7.tex,manually maintained,a,E7 kappa mean — generator produces full grid
+TVWinvrj,0.085,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+TVWrj,0.082,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+TVWrw,0.082,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+TValphaTwo,0.673,macros/macros_amplitudes.tex,scripts/generate_macros_amplitudes.py,b,check_consistency.py AMP_CHECKS — compared against amplitudes.json TV_alpha2
+dffive,3,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+pDropSum,0.18,macros/macros.tex,manually maintained,c,Legacy macro — superseded by current naming convention
+slopeDropSum,30.9,macros/macros.tex,manually maintained,a,Regression slope — generator produces full set
+slopeFive,93.0,macros/macros.tex,manually maintained,a,Regression slope — generator produces full set

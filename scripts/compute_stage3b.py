@@ -451,20 +451,20 @@ ST_CRIT_COLS = [
     "dist_cultivation (m)",        # cult
 ]
 
-# S-N Cabral w0 (C-4 applied: A2 omitted, 13 criteria renormalized; DEV-SANT-ZDTI-001)
-W0_SN_NAMES = ["A1","A3","A4","A5","A6","A7","B1","B2","B3","C1","C2","D1","D2"]
+# S-N Cabral w0 (C-4 A2 omitted + C-5 B2 omitted -> 12 criteria, sum = 86.71 renorm)
+W0_SN_NAMES = ["A1","A3","A4","A5","A6","A7","B1","B3","C1","C2","D1","D2"]
 W0_SN = np.array([
-    0.0397, 0.0270, 0.0397, 0.0163, 0.0324, 0.0270,
-    0.2096, 0.1048, 0.1048,
-    0.0759, 0.0253,
-    0.0981, 0.1993,
+    3.85, 2.62, 3.85, 1.58, 3.14, 2.62,
+    20.30, 10.15,
+    7.35, 2.45,
+    9.50, 19.30,
 ], dtype=float)
 W0_SN = W0_SN / W0_SN.sum()
 
-# S-N groups: A=[0..5], B=[6,7,8], C=[9,10], D=[11,12]
-SN_GROUPS = [[0, 1, 2, 3, 4, 5], [6, 7, 8], [9, 10], [11, 12]]
+# S-N groups: A=[0..5], B=[6,7], C=[8,9], D=[10,11]
+SN_GROUPS = [[0, 1, 2, 3, 4, 5], [6, 7], [8, 9], [10, 11]]
 
-# S-N column names in df_santiago_sn.csv
+# S-N column names in df_santiago_sn.csv (C-5 omits dist_B2_waterpoints as criterion)
 SN_CRIT_COLS = [
     "dist_A1_buildup (m)",      # A1
     "dist_A3_coast (m)",        # A3
@@ -473,7 +473,6 @@ SN_CRIT_COLS = [
     "dist_A6_aerodrome (m)",    # A6
     "dist_A7_protected (m)",    # A7
     "B1_score",                 # B1 (continuous [0,1])
-    "dist_B2_waterpoints (m)",  # B2
     "dist_B3_streams (m)",      # B3
     "slope (degrees)",          # C1
     "aspect_continuous",        # C2 (continuous v(theta))
@@ -668,7 +667,7 @@ def main():
         "timing_est_min": None,
         "comment_spacing": (
             "S-N: spacing rule gives 1000m (n_trios_Ncand=1,146,955 at 1km << 50M). "
-            "Correction from 1250m (DEV-SANT-SPACING-001). New N_adm=190 (was 135 at 1250m)."
+            f"Correction from 1250m (DEV-SANT-SPACING-001). R13 N_adm={desc_sn['N_adm']}."
         ),
     })
 
@@ -691,7 +690,7 @@ def main():
         np.fill_diagonal(A_mat, 0.0)
         t = float(np.einsum("ij,ji->", A_mat @ A_mat, A_mat))
         n_trios_sn = int(round(t / 6.0))
-        print(f"  n_trios(S-N, N_adm=190) = {n_trios_sn:,}")
+        print(f"  n_trios(S-N, N_adm={desc_sn['N_adm']}) = {n_trios_sn:,}")
         desc_sn["n_trios"] = n_trios_sn
     except Exception as e:
         print(f"  WARNING: could not compute n_trios for S-N: {e}")

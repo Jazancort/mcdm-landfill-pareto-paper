@@ -1,0 +1,137 @@
+# checks/orphan_allowlist.txt — Allowed orphan macro patterns for check_macros_provenance.py
+# Format: pattern; justification
+# Patterns are Python regex matched against macro names (re.match, full string).
+# Blank lines and lines starting with # are ignored.
+# Macros matching any pattern here are WARN (not FAIL) when orphaned.
+# Macros NOT matching any pattern here and not used in the manuscript = FAIL.
+
+# ── Category (a): family-generated ───────────────────────────────────────────
+# Generators produce a complete grid/family; only some members are cited in text.
+
+# E7 kappa sweep CI bounds (Hi/Lo) — generator produces full 6-kappa grid
+^AggK[a-z].*(?:Hi|Lo)$; E7 kappa CI bound — generator produces full grid (kappa levels only)
+^Norm.*(?:Hi|Lo)$; E7 kappa CI bound — generator produces full grid
+^Asm.*(?:Hi|Lo)$; E7 kappa CI bound — generator produces full grid
+^Interaction.*(?:Hi|Lo)$; E7 kappa CI bound — generator produces full grid
+^AsmThreecell.*; Assembly pooled contrast — generator produces full family
+^AsmMM$; Assembly min-max contrast — generator produces full family
+
+# E7 kappa sweep point estimates not cited in text
+^SAWmean.*; E7 kappa mean — generator produces full grid
+^TOPmean.*; E7 kappa mean — generator produces full grid
+^NormK.*; Normalisation contrast at kappa level — generator produces full grid
+^AsmVec.*K.*; Assembly contrast at kappa level — generator produces full grid
+^AsmVecTOP.*; Assembly TOPSIS contrast — generator produces full family
+^NeffWithin.*; Neff within-kappa regression — generator produces full set
+
+# E6 per-family macros (Logn/Beta/Unif/Zinf) — only pooled (All) used in text
+^Esix.*(?:Logn|Beta|Unif|Zinf)$; E6 per-family macro — only pooled (All) used in text
+^EsixSens.*(?:Logn|Beta|Unif|Zinf)$; E6 sensitivity per-family — only pooled used in text
+^EsixSens.*All$; E6 sensitivity pooled — generator produces full set
+^EsixP.*; E6 prediction result — generator produces full set
+^EsixSensP.*; E6 sensitivity prediction — generator produces full set
+
+# Santiago per-branch macros — generator produces both branches; some not cited
+^SantST.*; Santiago S-T macro — generator produces both branches
+^SantSN.*; Santiago S-N macro — generator produces both branches
+^SantKone.*; Santiago K1 macro — generator produces full grid
+^SantKtwo.*; Santiago K2 macro — generator produces full grid
+
+# SENS-ZDTI-DISTRIB — generator produces 8×7 grid
+^SensZdti.*; SENS-ZDTI-DISTRIB macro — generator produces 8x7 grid
+
+# Regret macros — generator produces full 8-cell table
+^Regr.*; Regret macro — generator produces full 8-cell table
+
+# Q2/Q3 family variants
+^QtwoSE.*; Q2 standard error — generator produces full family
+^Qtwo.*Kfifty.*; Q2 at kappa=50 — generator produces full family
+^Qthree.*; Q3 metric — generator produces full family
+^CondGap.*; Conditional gap — generator produces full family
+
+# F8 alignment matrix
+^FEight.*; F8 alignment matrix — generator produces 2x2x2 grid
+
+# Amplitude macros
+^Rho.*; Amplitude rho_j — generator produces all 11 criteria
+^DeltaL.*; Delta L-norm — generator produces full set
+^PermAbsDev.*; Perm absolute deviation — generator produces full set
+
+# E1 family
+^Qtwo.*Eone.*; E1 Q2 value — generator produces full 4-cell table
+^Regret.*Eone.*; E1 regret value — generator produces full 4-cell table
+^Eone.*; E1 result — generator produces full 4-cell table
+
+# Structural/frontier variants
+^Fmm.*; Frontier size variant — generator produces full set
+^FA.*; Space-A frontier — generator produces full set
+^RawSens.*; Raw sensitivity macro — generator produces full family
+# AggStratum* — only non-Abs kappa variants are (a); MMgrdAbs/MMopt/Vecgrd are (c) legacy
+^AggStratumK.*; Aggregation stratum at kappa level — generator produces full grid
+# AggContrast* — only kappa-level variants are (a); Pooled variants are (c) legacy
+^AggContrastK.*; Aggregation contrast at kappa level — generator produces full grid
+^AggContrastNorm.*; Aggregation contrast normalisation — generator produces full family
+^AsmMain.*; Assembly pooled contrast — generator produces full family
+^AsmMMSAW.*; Assembly SAW min-max contrast — generator produces full family
+^slope.*; Regression slope — generator produces full set
+^Slope.*; Regression slope — generator produces full set
+^.*KappaInf.*; Kappa-inf macro — generator produces full set
+^.*Kinf.*; Kappa-inf macro — generator produces full set
+
+# R-V cell family — tab:coding2x2 uses only some cells
+# RVprime* are (c) legacy; only RVoptimal/RVgreedy/RVstarOptimal/RVstarGreedy are (a)
+^RVoptimal$; R-V optimal — tab:coding2x2 uses only some cells
+^RVgreedy$; R-V greedy — tab:coding2x2 uses only some cells
+^RVstarOptimal$; R-V* optimal — tab:coding2x2 uses only some cells
+^RVstarGreedy$; R-V* greedy — tab:coding2x2 uses only some cells
+^RaspOptimal$; R-asp optimal — tab:coding2x2 uses only some cells
+^RaspGreedy$; R-asp greedy — tab:coding2x2 uses only some cells
+^RaspLoss$; R-asp loss — tab:coding2x2 uses only some cells
+
+# CI bounds for cells cited only as point estimates
+^AggVecopt.*; Aggregation vec×opt CI bound — generator produces full family
+^EfiveSlope.*; E5 slope CI bound — generator produces full family
+^RoneTwoGrd.*; R1-2 greedy CI bound — generator produces full family
+
+# Metadata macros
+^SantBootSeed.*; Santiago bootstrap seed — metadata macro, not cited in text
+
+# Frontier fraction family
+^FrontFrac.*; Frontier fraction — generator produces all three instances
+
+# Terminology family (Fase 0, commit 3b7a287)
+^Preregdoc$; Terminology family companion to \prereg/\Prereg/\preregdoc (sentence-initial form)
+
+# ── Category (b): script/check-only ──────────────────────────────────────────
+# Used by verify_* or check_* scripts, not in manuscript text.
+# Criterion: macro is READ AND COMPARED by a check (verify_macros_permanent,
+# check_consistency, generate_macros_r1, ...). Appearing only in the generator
+# that writes it does NOT qualify.
+
+^AsmVecSAWKfifty.*; Kappa=50 assembly — used in verify scripts
+^AsmVecTOPKfifty.*; Kappa=50 assembly — used in verify scripts
+# TValphaTwo/TValphaTwoMM/DeltaTValphaTwo: read and compared by check_consistency.py AMP_CHECKS (lines 104-106)
+^TValphaTwo$; check_consistency.py AMP_CHECKS — compared against amplitudes.json TV_alpha2
+^TValphaTwoMM$; check_consistency.py AMP_CHECKS — compared against amplitudes.json TV_alpha2_mm
+^DeltaTValphaTwo$; check_consistency.py AMP_CHECKS — compared against amplitudes.json DeltaTV_alpha2
+# AsmMM: read and compared by check_consistency.py §3 (line ~239)
+^AsmMM$; check_consistency.py §3 — compared against (asm_SAW_mm + asm_TOPSIS_mm)/2
+# RoneOneOptDelta/RoneTwoGrdDelta: read and compared by generate_macros_r1.py assertions
+^RoneOneOptDelta$; generate_macros_r1.py — asserted diff_opt_pp==0.0 and diff_grd_pp==11.8
+^RoneTwoGrdDelta$; generate_macros_r1.py — asserted diff_grd_pp==11.8 against r1_bootstrap.csv
+
+# R13 family-generated tables/diagnostics (E5 compact text cites summary subset)
+^ConvBCostTop.*; Convention B cost-space TOPSIS — generator produces full 4-cell set
+^ESevenHolmDroppedCount$; E7 Holm complement count — generator produces full family
+^ESevenGlobalHolmSigCount$; E7 global m=36 Holm family count — generator produces full family
+^Milp.*; Clique-cover MILP benchmark — generator produces full 3-instance summary
+^Enum.*; Enumeration timing benchmark — generator produces full 3-instance summary
+^Eeight.*; E8 high-cardinality Benson MILP — generator produces full 8-cell grid
+^IdNad.*; Ideal/nadir sensitivity — generator produces full 8-cell grid
+^SantSTExcl.*; Exploratory S-T exclusion sensitivity — generator produces full family
+^NormSAWKthousand$; Signed SAW kappa=1000 contrast — unsigned NormSAWKthousandAbs cited in prose to avoid double negative
+
+# ── LaTeX native commands used in longtable setup ────────────────────────────
+^LTcapwidth$; LaTeX longtable native length — not a project macro
+^LTleft$; LaTeX longtable native length — not a project macro
+^LTright$; LaTeX longtable native length — not a project macro

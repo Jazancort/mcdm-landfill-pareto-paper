@@ -48,7 +48,7 @@ ax.set_xlabel(r"$n_1$ (number of ones in binary criterion)", fontweight="bold")
 ax.set_ylabel(r"$A_j^{\rm rank}$", fontweight="bold")
 ax.set_xlim(0, N)
 ax.set_ylim(0.35, 1.05)
-ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14),
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16),
           ncol=1, frameon=False)
 
 plt.tight_layout(pad=0.5)

@@ -1,0 +1,27 @@
+{
+  "n_draws": 500,
+  "tv": {
+    "convB_G1G2": {
+      "TV": 0.1485,
+      "rho_perm": 0.0515
+    },
+    "convB_costOnly": {
+      "TV": 0.1836,
+      "rho_perm": 0.0515
+    }
+  },
+  "q2_pct": {
+    "convB_G1G2": {
+      "saw_grd": 99.4,
+      "saw_opt": 100.0,
+      "top_grd": 79.4,
+      "top_opt": 92.4
+    },
+    "convB_costOnly": {
+      "saw_grd": 66.6,
+      "saw_opt": 66.0,
+      "top_grd": 66.0,
+      "top_opt": 64.4
+    }
+  }
+}

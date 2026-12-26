@@ -18,50 +18,50 @@
         "testable": true,
         "per_kappa": {
           "25": {
-            "mean_diff": 15.2,
+            "mean_diff": 11.8,
             "ci": [
-              12.2,
-              18.2
+              9.0,
+              14.8
             ],
             "p_one_sided": 0.0005
           },
           "50": {
-            "mean_diff": 17.2,
+            "mean_diff": 14.6,
             "ci": [
-              14.0,
-              20.4
+              11.4,
+              17.6
             ],
             "p_one_sided": 0.0005
           },
           "100": {
-            "mean_diff": 23.0,
+            "mean_diff": 17.4,
             "ci": [
-              19.4,
-              26.8
+              14.2,
+              20.8
             ],
             "p_one_sided": 0.0005
           },
           "200": {
-            "mean_diff": 15.8,
+            "mean_diff": 11.4,
             "ci": [
-              12.6,
-              19.0
+              8.6,
+              14.2
             ],
             "p_one_sided": 0.0005
           },
           "400": {
-            "mean_diff": 12.8,
+            "mean_diff": 11.2,
             "ci": [
-              9.8,
-              15.8
+              8.4,
+              14.0
             ],
             "p_one_sided": 0.0005
           },
           "1000": {
-            "mean_diff": 5.6,
+            "mean_diff": 5.0,
             "ci": [
-              3.6,
-              7.8
+              3.2,
+              7.0
             ],
             "p_one_sided": 0.0005
           }
@@ -79,13 +79,13 @@
       {
         "prediction": "S2",
         "text": "Q2(SAW,vec,opt) < Q2(SAW,vec,grd), 95% CI excludes 0 (greedy reversal)",
-        "condition": "TV_W\u22650.05: 0.157 \u2713",
+        "condition": "TV_W\u22650.05: 0.156 \u2713",
         "testable": true,
         "per_kappa": {
           "25": {
-            "mean_grd_minus_opt": -0.2,
+            "mean_grd_minus_opt": -0.4,
             "ci": [
-              -0.6,
+              -1.0,
               0.0
             ],
             "p_one_sided": 1.0
@@ -146,22 +146,22 @@
       {
         "prediction": "S3a",
         "text": "E1-W opt < 100% AND E1-V opt < 100%",
-        "condition": "TV_W\u22650.05: 0.157 \u2713",
+        "condition": "TV_W\u22650.05: 0.156 \u2713",
         "testable": true,
-        "Q2_E1W_opt_k200": 80.2,
-        "Q2_E1V_opt_k200": 84.2,
+        "Q2_E1W_opt_k200": 87.0,
+        "Q2_E1V_opt_k200": 88.6,
         "E1B_opt_count_k200": 500,
         "result": "CONFIRMED"
       },
       {
         "prediction": "S3b",
         "text": "E1-V opt < E1-W opt (between-group distortion > within-group)",
-        "condition": "TV_W\u22650.05: 0.157 \u2713  TV_B\u22650.05: 0.196 \u2713",
+        "condition": "TV_W\u22650.05: 0.156 \u2713  TV_B\u22650.05: 0.196 \u2713",
         "testable": true,
-        "Q2_E1V_k200": 84.2,
-        "Q2_E1W_k200": 80.2,
-        "solo_V_k200": 69,
-        "solo_W_k200": 49,
+        "Q2_E1V_k200": 88.6,
+        "Q2_E1W_k200": 87.0,
+        "solo_V_k200": 44,
+        "solo_W_k200": 36,
         "result": "NOT CONFIRMED"
       },
       {
@@ -170,16 +170,16 @@
         "condition": "none (descriptive)",
         "testable": true,
         "K6_per_kappa": {
-          "25": 22.07,
-          "50": 26.4,
-          "100": 23.93,
-          "200": 26.2,
-          "400": 23.8,
-          "1000": 24.13
+          "25": 23.07,
+          "50": 25.33,
+          "100": 25.87,
+          "200": 26.0,
+          "400": 21.13,
+          "1000": 21.53
         },
         "K6_inf": 0.0,
         "K5a_assembly_per_kappa": {
-          "25": 0.2,
+          "25": 0.4,
           "50": 0.6,
           "100": 0.0,
           "200": 0.0,
@@ -198,27 +198,27 @@
         "testable": false,
         "per_kappa": {
           "25": {
-            "Q2_SAW_vec_opt": 85.0,
+            "Q2_SAW_vec_opt": 88.4,
             "above_ref": true
           },
           "50": {
-            "Q2_SAW_vec_opt": 83.4,
+            "Q2_SAW_vec_opt": 86.0,
             "above_ref": true
           },
           "100": {
-            "Q2_SAW_vec_opt": 77.0,
+            "Q2_SAW_vec_opt": 82.6,
             "above_ref": true
           },
           "200": {
-            "Q2_SAW_vec_opt": 84.2,
+            "Q2_SAW_vec_opt": 88.6,
             "above_ref": true
           },
           "400": {
-            "Q2_SAW_vec_opt": 87.2,
+            "Q2_SAW_vec_opt": 88.8,
             "above_ref": true
           },
           "1000": {
-            "Q2_SAW_vec_opt": 94.4,
+            "Q2_SAW_vec_opt": 95.0,
             "above_ref": true
           }
         },
@@ -227,18 +227,18 @@
       {
         "prediction": "S6",
         "text": "R(SAW,vec,grd) > R(SAW,vec,opt), 95% CI excludes 0 (value regret)",
-        "condition": "TV_W>=0.05: 0.157 \u2713",
+        "condition": "TV_W>=0.05: 0.156 \u2713",
         "testable": true,
         "per_kappa": {
           "200": {
-            "R_grd_mean": 3.22,
-            "R_opt_mean": 3.22,
+            "R_grd_mean": 2.65,
+            "R_opt_mean": 2.65,
             "mean_diff_R_grd_minus_opt": 0.0,
             "ci": [
-              -0.0,
+              0.0,
               0.0
             ],
-            "p_one_sided": 0.291
+            "p_one_sided": 1.0
           }
         },
         "result": "NOT CONFIRMED",
@@ -249,28 +249,28 @@
         "text": "R(E1-B,opt) > 0, 95% CI excludes 0 (value regret, E1-B vs SAW/mm/opt)",
         "condition": "TV_B>=0.05: 0.196 \u2713",
         "testable": true,
-        "R_E1B_opt_mean_pp": 0.93,
-        "R_E1B_opt_mean_diff_pp": 0.93,
+        "R_E1B_opt_mean_pp": 1.56,
+        "R_E1B_opt_mean_diff_pp": 1.56,
         "ci": [
-          0.84,
-          1.02
+          1.44,
+          1.69
         ],
         "p_one_sided": 0.0005,
-        "n_nonzero_e1b": 322,
-        "frac_R_e1b_zero": 0.356,
+        "n_nonzero_e1b": 417,
+        "frac_R_e1b_zero": 0.166,
         "result": "CONFIRMED",
         "note": "PRESPEC criterion: testable AND CI_lo > 0. n_nonzero reported as diagnostic (not part of verdict). See PRESPEC_SANTIAGO.md S7a."
       },
       {
         "prediction": "S7b",
         "text": "R(E1-B,opt) < R(E1-W,opt) \u2014 Fogo ordering (4.53 < 6.47 pp)",
-        "condition": "TV_B>=0.05: 0.196 \u2713  TV_W>=0.05: 0.157 \u2713",
+        "condition": "TV_B>=0.05: 0.196 \u2713  TV_W>=0.05: 0.156 \u2713",
         "testable": true,
-        "R_E1B_k200": 0.93,
-        "R_E1W_k200": 2.88,
+        "R_E1B_k200": 1.56,
+        "R_E1W_k200": 2.22,
         "ci_W_minus_B": [
-          1.71,
-          2.18
+          0.46,
+          0.86
         ],
         "result": "CONFIRMED",
         "note": "Sign of estimate only per frozen PRESPEC \u00a76. CI is descriptive."
@@ -292,119 +292,119 @@
       {
         "prediction": "S1",
         "text": "Q2(SAW,mm,grd) > Q2(SAW,vec,grd), 95% CI excludes 0",
-        "condition": "TV\u22650.05: 0.076 \u2713",
+        "condition": "TV\u22650.05: 0.086 \u2713",
         "testable": true,
         "per_kappa": {
           "25": {
-            "mean_diff": 4.6,
+            "mean_diff": 2.8,
             "ci": [
-              2.0,
-              7.4
+              0.6,
+              5.0
             ],
-            "p_one_sided": 0.0005
+            "p_one_sided": 0.0095
           },
           "50": {
-            "mean_diff": 12.4,
+            "mean_diff": 0.8,
             "ci": [
-              9.2,
-              15.6
+              -0.6,
+              2.4
             ],
-            "p_one_sided": 0.0005
+            "p_one_sided": 0.1755
           },
           "100": {
-            "mean_diff": 21.8,
+            "mean_diff": 0.6,
             "ci": [
-              17.8,
-              25.8
+              0.0,
+              1.4
             ],
-            "p_one_sided": 0.0005
+            "p_one_sided": 0.048
           },
           "200": {
-            "mean_diff": 25.2,
+            "mean_diff": 0.0,
             "ci": [
-              21.0,
-              29.2
+              0.0,
+              0.0
             ],
-            "p_one_sided": 0.0005
+            "p_one_sided": 1.0
           },
           "400": {
-            "mean_diff": 21.2,
+            "mean_diff": 0.0,
             "ci": [
-              17.6,
-              25.0
+              0.0,
+              0.0
             ],
-            "p_one_sided": 0.0005
+            "p_one_sided": 1.0
           },
           "1000": {
-            "mean_diff": 5.8,
+            "mean_diff": 0.0,
             "ci": [
-              3.8,
-              7.8
+              0.0,
+              0.0
             ],
-            "p_one_sided": 0.0005
+            "p_one_sided": 1.0
           }
         },
         "holm_adj_p": {
-          "25": 0.003,
-          "50": 0.0025,
-          "100": 0.002,
-          "200": 0.0015,
-          "400": 0.001,
-          "1000": 0.0005
+          "25": 0.057,
+          "50": 0.702,
+          "100": 0.24,
+          "200": 1.0,
+          "400": 1.0,
+          "1000": 1.0
         },
-        "result": "CONFIRMED"
+        "result": "INCONCLUSIVE"
       },
       {
         "prediction": "S2",
         "text": "Q2(SAW,vec,opt) < Q2(SAW,vec,grd), 95% CI excludes 0 (greedy reversal)",
-        "condition": "TV_W\u22650.05: 0.056 \u2713",
-        "testable": true,
+        "condition": "TV_W\u22650.05: 0.046 \u2717",
+        "testable": false,
         "per_kappa": {
           "25": {
-            "mean_grd_minus_opt": -14.2,
+            "mean_grd_minus_opt": -22.2,
             "ci": [
-              -17.4,
-              -11.2
+              -26.0,
+              -18.6
             ],
             "p_one_sided": 1.0
           },
           "50": {
-            "mean_grd_minus_opt": -26.2,
+            "mean_grd_minus_opt": -26.6,
             "ci": [
-              -30.0,
-              -22.4
+              -30.4,
+              -22.8
             ],
             "p_one_sided": 1.0
           },
           "100": {
-            "mean_grd_minus_opt": -48.6,
+            "mean_grd_minus_opt": -28.8,
             "ci": [
-              -53.4,
-              -44.4
+              -32.8,
+              -24.8
             ],
             "p_one_sided": 1.0
           },
           "200": {
-            "mean_grd_minus_opt": -64.4,
+            "mean_grd_minus_opt": -29.0,
             "ci": [
-              -68.6,
-              -60.0
+              -33.0,
+              -25.2
             ],
             "p_one_sided": 1.0
           },
           "400": {
-            "mean_grd_minus_opt": -85.0,
+            "mean_grd_minus_opt": -27.6,
             "ci": [
-              -88.0,
-              -81.8
+              -31.6,
+              -23.8
             ],
             "p_one_sided": 1.0
           },
           "1000": {
-            "mean_grd_minus_opt": -96.8,
+            "mean_grd_minus_opt": -17.0,
             "ci": [
-              -98.4,
-              -95.2
+              -20.2,
+              -13.8
             ],
             "p_one_sided": 1.0
           }
@@ -417,30 +417,30 @@
           "400": 1.0,
           "1000": 1.0
         },
-        "solo_grd_k200": 4,
-        "solo_opt_k200": 326,
-        "result": "NOT CONFIRMED"
+        "solo_grd_k200": 0,
+        "solo_opt_k200": 145,
+        "result": "NOT TESTABLE"
       },
       {
         "prediction": "S3a",
         "text": "E1-W opt < 100% AND E1-V opt < 100%",
-        "condition": "TV_W\u22650.05: 0.056 \u2713",
-        "testable": true,
-        "Q2_E1W_opt_k200": 99.2,
-        "Q2_E1V_opt_k200": 98.6,
+        "condition": "TV_W\u22650.05: 0.046 \u2717",
+        "testable": false,
+        "Q2_E1W_opt_k200": 100.0,
+        "Q2_E1V_opt_k200": 100.0,
         "E1B_opt_count_k200": 500,
-        "result": "CONFIRMED"
+        "result": "NOT TESTABLE"
       },
       {
         "prediction": "S3b",
         "text": "E1-V opt < E1-W opt (between-group distortion > within-group)",
-        "condition": "TV_W\u22650.05: 0.056 \u2713  TV_B\u22650.05: 0.057 \u2713",
-        "testable": true,
-        "Q2_E1V_k200": 98.6,
-        "Q2_E1W_k200": 99.2,
+        "condition": "TV_W\u22650.05: 0.046 \u2717  TV_B\u22650.05: 0.081 \u2713",
+        "testable": false,
+        "Q2_E1V_k200": 100.0,
+        "Q2_E1W_k200": 100.0,
         "solo_V_k200": 0,
-        "solo_W_k200": 3,
-        "result": "CONFIRMED"
+        "solo_W_k200": 0,
+        "result": "NOT TESTABLE"
       },
       {
         "prediction": "S4",
@@ -448,51 +448,51 @@
         "condition": "none (descriptive)",
         "testable": true,
         "K6_per_kappa": {
-          "25": 7.47,
-          "50": 4.73,
-          "100": -2.6,
-          "200": -11.93,
-          "400": -22.53,
-          "1000": -36.47
+          "25": 0.87,
+          "50": -1.67,
+          "100": -1.33,
+          "200": -0.73,
+          "400": -0.07,
+          "1000": 0.0
         },
-        "K6_inf": -33.33,
+        "K6_inf": 0.0,
         "K5a_assembly_per_kappa": {
-          "25": 14.2,
-          "50": 26.2,
-          "100": 48.6,
-          "200": 64.4,
-          "400": 85.0,
-          "1000": 96.8
+          "25": 22.2,
+          "50": 26.6,
+          "100": 28.8,
+          "200": 29.0,
+          "400": 27.6,
+          "1000": 17.0
         },
-        "K5a_assembly_inf": 100.0,
-        "K5a_same_sign_1000_inf": true,
-        "K5b_same_sign_1000_inf": true,
+        "K5a_assembly_inf": 0.0,
+        "K5a_same_sign_1000_inf": null,
+        "K5b_same_sign_1000_inf": null,
         "result": "DESCRIPTIVE"
       },
       {
         "prediction": "S5",
         "text": "Q2(SAW,vec,opt) > 56.8% (Fogo reference)",
-        "condition": "max_pm_continuous < 0.5: 0.0158 \u2713",
+        "condition": "max_pm_continuous < 0.5: 0.0225 \u2713",
         "testable": true,
         "per_kappa": {
           "25": {
-            "Q2_SAW_vec_opt": 99.8,
+            "Q2_SAW_vec_opt": 100.0,
             "above_ref": true
           },
           "50": {
-            "Q2_SAW_vec_opt": 99.6,
+            "Q2_SAW_vec_opt": 99.8,
             "above_ref": true
           },
           "100": {
-            "Q2_SAW_vec_opt": 99.6,
+            "Q2_SAW_vec_opt": 99.8,
             "above_ref": true
           },
           "200": {
-            "Q2_SAW_vec_opt": 98.6,
+            "Q2_SAW_vec_opt": 100.0,
             "above_ref": true
           },
           "400": {
-            "Q2_SAW_vec_opt": 99.8,
+            "Q2_SAW_vec_opt": 100.0,
             "above_ref": true
           },
           "1000": {
@@ -505,67 +505,67 @@
       {
         "prediction": "S6",
         "text": "R(SAW,vec,grd) > R(SAW,vec,opt), 95% CI excludes 0 (value regret)",
-        "condition": "TV_W>=0.05: 0.056 \u2713",
-        "testable": true,
+        "condition": "TV_W>=0.05: 0.046 \u2717",
+        "testable": false,
         "per_kappa": {
           "200": {
-            "R_grd_mean": 13.87,
-            "R_opt_mean": 0.43,
-            "mean_diff_R_grd_minus_opt": 13.44,
+            "R_grd_mean": 12.57,
+            "R_opt_mean": 0.25,
+            "mean_diff_R_grd_minus_opt": 12.32,
             "ci": [
-              12.96,
-              13.93
+              12.01,
+              12.64
             ],
             "p_one_sided": 0.0005
           }
         },
-        "result": "CONFIRMED",
+        "result": "NOT TESTABLE",
         "note": "Value regret R per notes/eval-r-spec.md. Secondary test (Fogo delta=1.36pp < 2.5pp threshold)."
       },
       {
         "prediction": "S7a",
         "text": "R(E1-B,opt) > 0, 95% CI excludes 0 (value regret, E1-B vs SAW/mm/opt)",
-        "condition": "TV_B>=0.05: 0.057 \u2713",
+        "condition": "TV_B>=0.05: 0.081 \u2713",
         "testable": true,
-        "R_E1B_opt_mean_pp": 0.06,
-        "R_E1B_opt_mean_diff_pp": 0.06,
+        "R_E1B_opt_mean_pp": 0.07,
+        "R_E1B_opt_mean_diff_pp": 0.07,
         "ci": [
           0.05,
-          0.08
+          0.09
         ],
         "p_one_sided": 0.0005,
-        "n_nonzero_e1b": 102,
-        "frac_R_e1b_zero": 0.796,
+        "n_nonzero_e1b": 87,
+        "frac_R_e1b_zero": 0.826,
         "result": "CONFIRMED",
         "note": "PRESPEC criterion: testable AND CI_lo > 0. n_nonzero reported as diagnostic (not part of verdict). See PRESPEC_SANTIAGO.md S7a."
       },
       {
         "prediction": "S7b",
         "text": "R(E1-B,opt) < R(E1-W,opt) \u2014 Fogo ordering (4.53 < 6.47 pp)",
-        "condition": "TV_B>=0.05: 0.057 \u2713  TV_W>=0.05: 0.056 \u2713",
-        "testable": true,
-        "R_E1B_k200": 0.06,
-        "R_E1W_k200": 0.37,
+        "condition": "TV_B>=0.05: 0.081 \u2713  TV_W>=0.05: 0.046 \u2717",
+        "testable": false,
+        "R_E1B_k200": 0.07,
+        "R_E1W_k200": 0.67,
         "ci_W_minus_B": [
-          0.25,
-          0.38
+          0.47,
+          0.74
         ],
-        "result": "CONFIRMED",
+        "result": "NOT TESTABLE",
         "note": "Sign of estimate only per frozen PRESPEC \u00a76. CI is descriptive."
       }
     ]
   },
   "B_BOOT": 2000,
-  "elapsed_s": 2302.5,
+  "elapsed_s": 174.7,
   "provenance": {
     "script": "evaluate_santiago_predictions.py",
-    "git_commit": "d02a32406e8a51b79fcb2fec53d506ec9164b0ef",
+    "git_commit": "90f77b13c818777bb0e3f00656dd7630406c63f3",
     "repo_clean": false,
     "sealed_csvs": {
-      "mc_ST_raw.csv": "123a5421d81b7bdd5d405ddb4a60edde1eeaa2f7da5cefbb640812aeed67bd80",
-      "mc_SN_raw.csv": "dbfa2f00b6f3f98e3a900f9020f98ecb55ef98dfdeed199a334f7b299013d492",
-      "mc_ST_e1_fix2.csv": "7806db5da3e78246e2707ef7df3e4980b445f9b7e04e751e65dbfeefd2b07507",
-      "mc_SN_e1_fix2.csv": "357904c04d9d863b40c3cb448cb3b58e4615321cf5ac25f24c84a228312c1593"
+      "mc_ST_raw.csv": "df9a1ad0fdcca3ec3cf33e560fd25363bdc074838752f82ae3020d36472f6969",
+      "mc_SN_raw.csv": "92201bde1ccd6fcf8eb7ed00d2fa0f5897723bafcf361e24e05e89ffe4b47153",
+      "mc_ST_e1.csv": "82db91915b5ac1b334892d79fac2467f2acf0e39cc23ebb8ef1d8ce5a98e0469",
+      "mc_SN_e1.csv": "1dd2439e424f5f681fc0621d5860b2688143ea05a0ffe3dc8b8d541a60408efc"
     }
   }
 }

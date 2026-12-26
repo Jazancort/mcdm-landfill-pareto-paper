@@ -378,6 +378,10 @@ macros_out = [
     m("QtwommOptimal",  q3v("saw","minmax","optimal")["Q2_pct"]),
     m("QtwovecGreedy",  q3v("saw","vector","greedy")["Q2_pct"]),
     m("QtwovecOptimal", q3v("saw","vector","optimal")["Q2_pct"]),
+    m("AsmMMSAWContrast", round(
+        q3v("saw","minmax","optimal")["Q2_pct"] -
+        q3v("saw","minmax","greedy")["Q2_pct"], 1),
+        "QtwommOptimal - QtwommGreedy"),
 ]
 
 macros_path = OUT / "mc_unified_macros.tex"

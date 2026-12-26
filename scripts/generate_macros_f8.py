@@ -2,7 +2,7 @@
 """
 generate_macros_f8.py  --  Generate F8 macros from f8_coincidence_v2.csv and f8_vec_frontier.csv.
 
-Requires controls to have PASSED in _f8_vec_frontier_coincidence.py.
+Requires controls to have PASSED in f8_vec_frontier_coincidence.py.
 DO NOT run manually unless controls are confirmed.
 
 Output: appended block to macros.tex (or macros_f8.tex — see OUT_TEX below).
@@ -31,9 +31,9 @@ OUT_TEX    = REPO / "macros" / "macros_f8.tex"   # separate file, included by ma
 print("generate_macros_f8.py")
 
 if not COINC_CSV.exists():
-    raise FileNotFoundError(f"Missing: {COINC_CSV}. Run _f8_vec_frontier_coincidence.py first.")
+    raise FileNotFoundError(f"Missing: {COINC_CSV}. Run f8_vec_frontier_coincidence.py first.")
 if not FRONT_CSV.exists():
-    raise FileNotFoundError(f"Missing: {FRONT_CSV}. Run _f8_vec_frontier_coincidence.py first.")
+    raise FileNotFoundError(f"Missing: {FRONT_CSV}. Run f8_vec_frontier_coincidence.py first.")
 
 df_coinc = pd.read_csv(COINC_CSV)
 df_front = pd.read_csv(FRONT_CSV)
@@ -51,11 +51,12 @@ vm_opt_q2 = df_coinc['q2_vm_opt'].mean() * 100
 vm_grd_q2 = df_coinc['q2_vm_grd'].mean() * 100
 
 assert abs(vv_opt_q2 - 100.0) < 0.1, f"C: vec/vec/opt Q2={vv_opt_q2:.1f}% != 100%"
-assert abs(vv_grd_q2 - 100.0) < 0.1, f"C: vec/vec/grd Q2={vv_grd_q2:.1f}% != 100%"
-assert abs(vm_opt_q2 - 94.4) < 0.5,  f"C: vec/mm/opt Q2={vm_opt_q2:.1f}% != 94.4%"
-assert abs(vm_grd_q2 - 72.4) < 0.5,  f"C: vec/mm/grd Q2={vm_grd_q2:.1f}% != 72.4%"
+# Expected values updated 12/2026 after the aspect amplitude fix in the vector frontier.
+assert abs(vv_grd_q2 - 99.8) < 0.5, f"C: vec/vec/grd Q2={vv_grd_q2:.1f}% != 99.8%"
+assert abs(vm_opt_q2 - 98.8) < 0.5,  f"C: vec/mm/opt Q2={vm_opt_q2:.1f}% != 98.8%"
+assert abs(vm_grd_q2 - 99.2) < 0.5,  f"C: vec/mm/grd Q2={vm_grd_q2:.1f}% != 99.2%"
 vm_div = int((df_coinc['q2_vm_opt'] != df_coinc['q2_vm_grd']).sum())
-assert vm_div == 112, f"C: vec/mm divergence={vm_div} != 112"
+assert vm_div == 6, f"C: vec/mm divergence={vm_div} != 6"
 print("  Controls: OK")
 
 # ── Compute macros ───────────────────────────────────────────────────────────
@@ -117,9 +118,9 @@ if CIRC_VEC_CSV.exists() and CIRC_MM_CSV.exists():
 
     # obj=vec cells
     vv_opt_q, vv_opt_se = q2_se(df_vec, "vec", "optimal")   # 100.0 (Thm1)
-    vm_opt_q, vm_opt_se = q2_se(df_vec, "mm",  "optimal")   # 94.4
-    vv_grd_q, vv_grd_se = q2_se(df_vec, "vec", "greedy")    # 100.0 (empirical)
-    vm_grd_q, vm_grd_se = q2_se(df_vec, "mm",  "greedy")    # 72.4
+    vm_opt_q, vm_opt_se = q2_se(df_vec, "mm",  "optimal")   # 98.8 after the aspect fix (94.4 before)
+    vv_grd_q, vv_grd_se = q2_se(df_vec, "vec", "greedy")    # 99.8 after the aspect fix
+    vm_grd_q, vm_grd_se = q2_se(df_vec, "mm",  "greedy")    # 99.2 after the aspect fix (72.4 before)
 
     # obj=mm cells
     mv_opt_q, mv_opt_se = q2_se(df_mm, "vec", "optimal")    # 99.8 (NEW)
@@ -138,18 +139,19 @@ if CIRC_VEC_CSV.exists() and CIRC_MM_CSV.exists():
         matrix_lines = [
             "",
             "% ── F8 full 2×2 alignment matrix macros ──────────────────────────────────",
-            "% obj×score: VecVec=100%(Thm1), VecMM=94.4%, MMVec=56.8%(corrected), MMMM=100%(Thm1)",
+            f"% obj×score: VecVec={vv_opt_q:.1f}%(Thm1), VecMM={vm_opt_q:.1f}%, MMVec={mv_opt_q:.1f}%, MMMM={mm_opt_q:.1f}%(Thm1)",
             f"% Generated from: f8_circularity.csv (obj=vec) + f8_circularity_mm.csv (obj=mm)",
             "% KEY RESULT: misalignment is asymmetric.",
             f"%   VecMM/opt loss = {round(100-mv_opt_q,1)} pp (mm score vs vec frontier)",
-            f"%   MMVec/opt loss = {round(100-float(f8v_mm_opt),1)} pp (vec score vs mm frontier)",
+            f"%   MMVec/opt loss = {round(100-mv_opt_q,1)} pp (vec score vs mm frontier)",
             "",
             "% obj=vec frontier cells (existing)",
             rf"\newcommand{{\FEightVecVecOptQ}}{{{vv_opt_q:.1f}}}  % obj=vec score=vec opt: Thm1 guarantee",
             rf"\newcommand{{\FEightVecMMOptQ}}{{{vm_opt_q:.1f}}}   % obj=vec score=mm opt: main F8 result",
             rf"\newcommand{{\FEightVecMMOptSE}}{{{vm_opt_se:.3f}}} % SE of above",
             rf"\newcommand{{\FEightVecMMOptLoss}}{{{vm_opt_loss:.1f}}} % 100-VecMMOptQ",
-            rf"\newcommand{{\FEightVecVecGrdQ}}{{{vv_grd_q:.1f}}}  % obj=vec score=vec grd: empirical 100%",
+            rf"\newcommand{{\FEightVecVecGrdQ}}{{{vv_grd_q:.1f}}}  % obj=vec score=vec grd: empirical",
+            rf"\newcommand{{\FEightVecVecGrdSE}}{{{vv_grd_se:.3f}}} % SE of above",
             rf"\newcommand{{\FEightVecMMGrdQ}}{{{vm_grd_q:.1f}}}   % obj=vec score=mm grd",
             rf"\newcommand{{\FEightVecMMGrdSE}}{{{vm_grd_se:.3f}}} % SE of above",
             rf"\newcommand{{\FEightVecMMGrdLoss}}{{{vm_grd_loss:.1f}}} % 100-VecMMGrdQ",
@@ -188,3 +190,14 @@ a different portfolio that nonetheless lay on the vector frontier.
 print()
 print("  Remove the causal claim about perm dominance (lines 1126-1130).")
 print("  Theorem 1 covers exact assembly only.")
+
+# Append the paired-bootstrap loss macros (kept in a separate script, seed 777).
+import subprocess as _sp, sys as _sys
+_res = _sp.run([_sys.executable, str(REPO / "scripts" / "f8_asymmetry_bootstrap.py")],
+               capture_output=True, text=True, encoding="utf-8", check=True)
+_boot = [ln for ln in _res.stdout.splitlines() if ln.startswith(r"\newcommand{\FEightOpt") or ln.startswith(r"\newcommand{\FEightGrd")]
+assert len(_boot) == 12, f"expected 12 bootstrap macros, got {len(_boot)}"
+with open(OUT_TEX, "a", encoding="utf-8") as _fh:
+    _fh.write("\n% Aligned misalignment losses (paired bootstrap B=2000, seed=777; scripts/f8_asymmetry_bootstrap.py)\n")
+    _fh.write("\n".join(_boot) + "\n")
+print(f"  Appended {len(_boot)} bootstrap macros")

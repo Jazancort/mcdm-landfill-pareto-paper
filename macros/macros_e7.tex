@@ -19,10 +19,8 @@
 \newcommand{\AggKthousandLo}{-10.5}
 \newcommand{\AggKthousandHi}{-7.5}
 
-% Update k=200 CI lo to match authoritative E7 (was -2.1 in macros.tex)
-% \AggLo is defined in macros.tex as -2.1; the E7 final run gives -2.2.
-% Difference is 0.1 pp (bootstrap sampling variability). No conclusion affected.
-% The value in macros.tex is kept; update deferred to next full rerun.
+% Primary k=200 contrasts in macros.tex use mc_unified.py (seed=42, B=10000: [-2.1, +1.3]);
+% e7_contrasts.csv (seed=300, B=2000) gives [-2.2, +1.3] (0.1 pp MC bootstrap variance).
 
 % ── Norm_greedy (mm - vec, greedy) ────────────────────────────────────────────
 % k=50 and k=200 already in macros.tex (\NormGreedyContrastKfifty, \NormGreedyContrast)
@@ -73,13 +71,6 @@
 % ── N_eff regression (4.07 / B2) ─────────────────────────────────────────────
 % Source: scripts/analyze_neff_regression.py  (2026-11-xx)
 % Pooled regression: contrast_3inf ~ N_eff, n=3000 draws (6 alpha × 500)
-\newcommand{\NeffAHP}{9.3}          % AHP-deterministic: 1/sum_j w_j^2 = 9.32
-\newcommand{\NeffRegrSlopePP}{5.4}  % |slope| in pp per unit N_eff (signed: negative)
-\newcommand{\NeffRegrR}{0.23}       % |r| pooled (signed: r = -0.23)
-\newcommand{\NeffCrossover}{9.2}    % N_eff* = zero-crossing of regression
-\newcommand{\NeffRegrN}{3{,}000}    % n draws pooled
-\newcommand{\NeffMeanKtwentyfive}{7.2}  % mean N_eff at kappa=25
-\newcommand{\NeffMeanKthousand}{9.3}    % mean N_eff at kappa=1000 (≈ AHP)
 % -- New macros: kappa-framing rewrite (generate_macros_new.py 2026-10-27) ----
 % NormSigMin/Max: min/max of Norm_greedy where 95% CI excludes zero
 \newcommand{\NormSigMin}{13.3}    % kappa=400  (lowest sig value)
@@ -93,3 +84,9 @@
 \newcommand{\NeffWithinSlope}{+1.40}
 \newcommand{\NeffWithinLo}{0.30}
 \newcommand{\NeffWithinHi}{2.50}
+
+% ── Per-operator greedy normalisation contrasts at kappa=1000 (from e7_raw.csv) ──
+\newcommand{\NormSAWKthousand}{-16.4}
+\newcommand{\NormSAWKthousandAbs}{16.4}
+\newcommand{\NormSAWKthousandSE}{2.46}
+\newcommand{\NormTOPKthousand}{+9.4}

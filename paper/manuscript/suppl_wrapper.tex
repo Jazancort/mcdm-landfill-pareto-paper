@@ -1,14 +1,24 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage{booktabs,amsmath,amssymb,longtable,array,xcolor,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,amsmath,amssymb,amsthm,longtable,array,xcolor,graphicx}
+\newtheorem{remark}{Remark}
+\usepackage[protrusion=true,expansion=false]{microtype}
 \usepackage{geometry}
 \geometry{margin=2.5cm}
 % ── Cross-references to main.tex ──────────────────────────────────────────
-% Build order: xelatex main → xelatex suppl_wrapper → xelatex suppl_wrapper
+% Build order: pdflatex main -> bibtex -> suppl_wrapper -> main x2 -> suppl_wrapper
 % The first pass reads main.aux (produced by main compilation).
 % If main.aux is absent, refs will show ?? on first pass only.
 \usepackage{xr}
 \externaldocument{main}   % reads main.aux from the same build directory
 \usepackage{hyperref}
+\hypersetup{pdfauthor={Julio L. Azancort Neto},pdftitle={Supplementary Material: Normalisation as implicit re-weighting in multi-criteria portfolio selection}}
+\renewcommand{\thesubsection}{S\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theremark}{S\arabic{remark}}
+\emergencystretch=2em
 % ─────────────────────────────────────────────────────────────────────────
 \input{macros_structural}
 \input{macros_amplitudes}
@@ -17,9 +27,27 @@
 \input{macros_e6}
 \input{macros_f8}
 \input{macros_e7}
+\input{macros_e7_holm}
 \input{macros_kappa_inf}
+\input{macros_convb}
+\input{macros_sant_convb}
+\input{macros_e8}
+\input{macros_milp}
+\input{macros_vikor_prom}
+\input{macros_ideal_nadir}
+\input{macros_r3}
+\input{macros_r3_tables}
+\input{results/regret/regret_macros}
+\input{results/santiago/macros_santiago}
+\input{results/santiago/macros_descriptive}
+\input{results/santiago/macros_sens_zdti}
+\input{results/santiago/macros_sn_excl_sens}
+\input{results/santiago/macros_sn_gap}
+\input{results/santiago/macros_st_excl_sens}
 \begin{document}
 \title{Supplementary Material}
+\author{Julio L.~Azancort Neto}
+\date{}
 \maketitle
 \tableofcontents
 \newpage

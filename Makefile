@@ -1,46 +1,56 @@
 # Makefile for normalisation paper
-# Windows-compatible (uses uv run python and xelatex)
-#
-# IMPORTANT: Compile in C:\build\paper (not G:) to avoid Google Drive sync
-# truncating the .bbl file between bibtex and xelatex calls.
+# Cross-platform: Linux / macOS / Windows (tested with mingw32-make on Windows)
 #
 # Usage:
-#   make macros   - regenerate macros.tex from CSV results
-#   make check    - run consistency checks (exit 1 if any fail)
-#   make paper    - compile in C:\build\paper (xelatex + bibtex + 2x xelatex)
-#   make all      - macros + check + paper
-#   make clean    - remove auxiliary LaTeX files (does NOT delete main.bbl)
+#   make macros             : regenerate macros from data sources (SHA-verified)
+#   make check              : run 17 consistency, provenance, and audit checks (exit 0 = all pass)
+#   make paper              : compile main.pdf and suppl_wrapper.pdf via scripts/build_paper.py
+#   make figures            : regenerate all 6 main/supplementary figures and graphical abstract
+#   make graphical_abstract : regenerate Elsevier graphical abstract
+#   make all                : macros + paper + check
+#   make reproduce          : verify inputs + macros + paper + check (full pipeline)
+#   make clean              : remove build/ directory
+#
+# Requirements: uv, pdflatex + bibtex (TeX Live / MiKTeX), Python >= 3.12
+# Set MCDM_DATA_DIR to the path of the non-versioned GIS data directory.
 
 PYTHON   = uv run python
-XELATEX  = xelatex -interaction=nonstopmode
-BUILDDIR = C:\build\paper
-SRCDIR   = $(CURDIR)
+BUILD    = build/paper
+MSRC     = paper/manuscript
 
-.PHONY: macros check paper all clean
+.PHONY: all macros check paper figures graphical_abstract markers reproduce clean
 
-all: macros check paper
+all: macros paper check
+
+figures:
+	$(PYTHON) scripts/fig_F1_slope_weights.py
+	$(PYTHON) scripts/fig_F3_pareto.py
+	$(PYTHON) scripts/fig_F4_map.py
+	$(PYTHON) scripts/fig_F5_binary_amplitude.py
+	$(PYTHON) scripts/make_fig_kappa.py
+	$(PYTHON) scripts/capture_workflow.py
+	$(PYTHON) paper/figs/src/fig_graphical_abstract.py
+
+graphical_abstract:
+	$(PYTHON) paper/figs/src/fig_graphical_abstract.py
 
 macros:
-	$(PYTHON) scripts/generate_macros.py
+	$(PYTHON) scripts/make_santiago_macros.py
 
 check: macros
-	$(PYTHON) scripts/check_tab_amplitude.py
-	$(PYTHON) scripts/generate_macros_r1.py
-	$(PYTHON) scripts/check_consistency.py
+	$(PYTHON) -X utf8 scripts/run_checks.py
+
+markers:
+	$(PYTHON) -c "import subprocess,sys; r=subprocess.run(['python','-c',\"import re,pathlib; files=list(pathlib.Path('paper/manuscript').glob('*.tex')); matches=[f'{f.name}:{i+1}: {l.rstrip()}' for f in files for i,l in enumerate(f.read_text('utf-8',errors='replace').splitlines()) if re.search(r'\\\\[[A-Z-]+\\\\]|TODO|XXX',l) and not l.lstrip().startswith('%')]; [print(m) for m in matches]; sys.exit(1 if matches else 0)\"],capture_output=False); sys.exit(r.returncode)"
 
 paper:
-	if not exist "$(BUILDDIR)" mkdir "$(BUILDDIR)"
-	xcopy /E /Y /Q "$(SRCDIR)\*" "$(BUILDDIR)\" >nul 2>&1
-	cd "$(BUILDDIR)\src" && set "TEXINPUTS=.;..\template;;" && $(XELATEX) main.tex
-	cd "$(BUILDDIR)\src" && set "BSTINPUTS=.;..\template;;" && bibtex main
-	cd "$(BUILDDIR)\src" && set "TEXINPUTS=.;..\template;;" && $(XELATEX) suppl_wrapper.tex
-	cd "$(BUILDDIR)\src" && set "TEXINPUTS=.;..\template;;" && $(XELATEX) main.tex
-	cd "$(BUILDDIR)\src" && set "TEXINPUTS=.;..\template;;" && $(XELATEX) main.tex
-	copy /Y "$(BUILDDIR)\src\main.bbl" "$(SRCDIR)\src\main.bbl"
-	copy /Y "$(BUILDDIR)\src\main.pdf" "$(SRCDIR)\src\main.pdf"
-	copy /Y "$(BUILDDIR)\src\suppl_wrapper.aux" "$(SRCDIR)\src\suppl_wrapper.aux"
-	copy /Y "$(BUILDDIR)\src\suppl_wrapper.pdf" "$(SRCDIR)\src\suppl_wrapper.pdf"
+	$(PYTHON) scripts/build_paper.py --build-dir $(BUILD) --src-dir $(MSRC)
+
+reproduce:
+	$(PYTHON) -X utf8 scripts/check_inputs.py
+	$(PYTHON) scripts/make_santiago_macros.py
+	$(PYTHON) scripts/build_paper.py --build-dir $(BUILD) --src-dir $(MSRC)
+	$(PYTHON) -X utf8 scripts/run_checks.py
 
 clean:
-	del /Q *.aux *.log *.out *.toc *.blg *.fls *.fdb_latexmk 2>nul || true
-	@rem NOTE: main.bbl is NOT deleted — bibtex must run to regenerate it.
+	$(PYTHON) -c "import shutil; shutil.rmtree('$(BUILD)', ignore_errors=True)"

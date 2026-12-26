@@ -35,16 +35,18 @@ ROOT         = Path(__file__).parent.parent
 DEFAULT_OUT  = ROOT / "results" / "santiago" / "macros_santiago.tex"
 JSON_PATH    = ROOT / "results" / "santiago" / "santiago_predictions_v2.json"
 STAGE3B_PATH = ROOT / "results" / "santiago" / "stage3b_descriptors.json"
+EVALLOG_PATH = ROOT / "results" / "santiago" / "eval_r13_full.log"
 
-SHA_JSON     = "1fbc412b8ace6bdbd07d74f890f1460a2acdc268ce45ed59fc2a7900e520cf80"
-SHA_STAGE3B  = "710718247783f1eeccbebfe894e953e21f56c963076bbf99e912a5b57f6fcbcc"
-SHA_K6CI     = "88fc473c994794aa83e6a7a45304a3ee65071af9dd9e81799aeb169e5a56395d"
-SHA_ST_E1    = "7806db5da3e78246e2707ef7df3e4980b445f9b7e04e751e65dbfeefd2b07507"
-SHA_SN_E1    = "357904c04d9d863b40c3cb448cb3b58e4615321cf5ac25f24c84a228312c1593"
+SHA_JSON     = "ca9db64b934976cb497494dc0541bcbbae93478ec155feb049ba1848bb7b2531"
+SHA_STAGE3B  = "863faf7b6635df5d62509f827d09f87216273b3d2d37f677355238682d1f5a0c"
+SHA_K6CI     = "ad45949110797cffe1ab2bb3e239c5494e1bfafd80f570bdaef7257c29a32229"
+SHA_ST_E1    = "82db91915b5ac1b334892d79fac2467f2acf0e39cc23ebb8ef1d8ce5a98e0469"
+SHA_EVALLOG  = "29c180bb5937c42d9030a3d48b0aa029cc07a3aa2a811cdfdb2e5feae0d553a2"
+SHA_SN_E1    = "1dd2439e424f5f681fc0621d5860b2688143ea05a0ffe3dc8b8d541a60408efc"
 
 K6CI_PATH    = ROOT / "results" / "santiago" / "santiago_k6_ci.json"
-ST_E1_PATH   = ROOT / "results" / "santiago" / "mc_ST_e1_fix2.csv"
-SN_E1_PATH   = ROOT / "results" / "santiago" / "mc_SN_e1_fix2.csv"
+ST_E1_PATH   = ROOT / "results" / "santiago" / "mc_ST_e1.csv"
+SN_E1_PATH   = ROOT / "results" / "santiago" / "mc_SN_e1.csv"
 
 # κ value → LaTeX-safe macro suffix (no digits in \newcommand names)
 KNAME = {"25": "TwentyFive", "50": "Fifty", "100": "Hundred",
@@ -70,6 +72,11 @@ def p3(x):
 def n(x):
     """Integer count."""
     return str(int(float(x)))
+
+
+def nfmt(x):
+    """Integer with LaTeX thousands separator {,} (for large counts in tables)."""
+    return f"{int(float(x)):,}".replace(",", "{,}")
 
 
 # ── p-value computations ───────────────────────────────────────────────────────
@@ -155,10 +162,12 @@ def generate_lines(data, k6_ci=None):
         kp = p["per_kappa"]["200"]
         lines += [
             cmd(f"Sant{br}StwoResult",    p["result"]),
-            cmd(f"Sant{br}StwoDiff",      pp1(kp["mean_grd_minus_opt"]),
-                f"pp grd\u2212opt ({branch} \u03ba=200)"),
-            cmd(f"Sant{br}StwoCIlo",      pp1(kp["ci"][0])),
-            cmd(f"Sant{br}StwoCIhi",      pp1(kp["ci"][1])),
+            cmd(f"Sant{br}StwoDiff",      pp1(-float(kp["mean_grd_minus_opt"]) + 0.0),
+                f"pp opt\u2212grd ({branch} \u03ba=200; negated from JSON grd\u2212opt)"),
+            cmd(f"Sant{br}StwoCIlo",      pp1(-float(kp["ci"][1]) + 0.0),
+                "CI lower (opt\u2212grd convention)"),
+            cmd(f"Sant{br}StwoCIhi",      pp1(-float(kp["ci"][0]) + 0.0),
+                "CI upper (opt\u2212grd convention)"),
             cmd(f"Sant{br}StwoSoloGrd",   n(p["solo_grd_k200"]),
                 "draws only greedy on frontier"),
             cmd(f"Sant{br}StwoSoloOpt",   n(p["solo_opt_k200"]),
@@ -170,10 +179,14 @@ def generate_lines(data, k6_ci=None):
     lines.append("% \u2500\u2500 S3a (\u03ba=200) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500")
     for branch, br in BRANCHES:
         p = pred(branch, "S3a")
+        w_opt = float(p["Q2_E1W_opt_k200"])
+        v_opt = float(p["Q2_E1V_opt_k200"])
         lines += [
             cmd(f"Sant{br}SthreeaResult", p["result"]),
-            cmd(f"Sant{br}SthreeaEoneW",  pp1(p["Q2_E1W_opt_k200"]), "Q2(E1-W,opt) \\%"),
-            cmd(f"Sant{br}SthreeaEoneV",  pp1(p["Q2_E1V_opt_k200"]), "Q2(E1-V,opt) \\%"),
+            cmd(f"Sant{br}SthreeaEoneW",  pp1(w_opt), "Q2(E1-W,opt) \\%"),
+            cmd(f"Sant{br}SthreeaEoneV",  pp1(v_opt), "Q2(E1-V,opt) \\%"),
+            cmd(f"Sant{br}SthreeaWloss",  pp1(100.0 - w_opt), "100 - Q2(E1-W,opt) pp"),
+            cmd(f"Sant{br}SthreeaVloss",  pp1(100.0 - v_opt), "100 - Q2(E1-V,opt) pp"),
         ]
     lines.append("")
 
@@ -238,7 +251,8 @@ def generate_lines(data, k6_ci=None):
     for branch, br in BRANCHES:
         p    = pred(branch, "S5")
         m    = re.search(r"([\d.]+)\s*[\u2713\u2717]", p["condition"])
-        perm = m.group(1) if m else "NA"
+        perm_raw = float(m.group(1)) if m else None
+        perm = f"{perm_raw:.2f}" if perm_raw is not None else "NA"
         q200 = p["per_kappa"]["200"]["Q2_SAW_vec_opt"]
         lines += [
             cmd(f"Sant{br}SfiveResult", p["result"]),
@@ -295,6 +309,177 @@ def generate_lines(data, k6_ci=None):
     lines.append("")
 
     return lines
+
+
+def _load_evallog():
+    """Load and SHA-verify eval_v2_full_20261104.log; extract per-κ same-vec counts."""
+    if not EVALLOG_PATH.exists():
+        raise RuntimeError(f"Eval log not found: {EVALLOG_PATH}")
+    got = hashlib.sha256(EVALLOG_PATH.read_bytes()).hexdigest()
+    if got != SHA_EVALLOG:
+        raise RuntimeError(
+            f"SHA mismatch for eval_v2_full_20261104.log:\n"
+            f"  expected {SHA_EVALLOG}\n  got      {got}"
+        )
+    print(f"  SHA OK: eval_v2_full_20261104.log ({SHA_EVALLOG[:16]})")
+    text = EVALLOG_PATH.read_text(encoding="utf-8", errors="replace")
+    lines = text.splitlines()
+
+    # Raw row count from gate-3 verification (same line for both branches)
+    # Line format: "  Row counts verified: raw=3001, e1=2004"
+    row_counts = [l for l in lines if "Row counts verified" in l]
+    if len(row_counts) < 2:
+        raise RuntimeError("Expected 2 'Row counts verified' lines in eval log")
+    raw_re = re.search(r"raw=(\d+)", row_counts[0])
+    e1_re  = re.search(r"e1=(\d+)",  row_counts[0])
+    n_raw  = int(raw_re.group(1)) if raw_re else None
+    n_e1   = int(e1_re.group(1))  if e1_re  else None
+    if n_raw != 3001:
+        raise RuntimeError(f"Expected raw=3001, got {n_raw}")
+
+    # same-vec per κ for S-T (first block: lines between first and second "Row counts")
+    # Format: "    κ=  25 OK  same-mm=486/500  same-vec=488/500  ..."
+    rc_idxs = [i for i, l in enumerate(lines) if "Row counts verified" in l]
+    st_lines = lines[rc_idxs[0]:rc_idxs[1]]
+    sv_re = re.compile(r"κ=\s*(\d+|∞)\s+OK.*?same-vec=(\d+)/(\d+)")
+    sv_st = {}
+    for l in st_lines:
+        m = sv_re.search(l)
+        if m:
+            k, n, d = m.group(1), int(m.group(2)), int(m.group(3))
+            sv_st[k] = (n, d)
+
+    # n_e1 / 4 cells = rows per E1 cell (e.g. 2004/4 = 501)
+    n_e1_per_cell = n_e1 // 4 if n_e1 else None
+
+    return {
+        "n_raw":          n_raw,
+        "n_e1_per_cell":  n_e1_per_cell,
+        "sv_st":          sv_st,   # dict κ_str -> (n_same, n_draws)
+    }
+
+
+def _append_extras(lines, data, s3b, evallog=None):
+    """Append additional macros sourced from stage3b, eval log, and PRESPEC constants."""
+    def cmd(macro, value, comment=""):
+        s = f"\\newcommand{{\\{macro}}}{{{value}}}"
+        if comment:
+            s += f"  % {comment}"
+        return s
+
+    lines.append("% ── Stage 3 descriptors: M (criteria count) and spacing (km) ──────────────")
+    lines.append("% Source: stage3b_descriptors.json (SHA above)")
+    for branch, br in [("S-T", "ST"), ("S-N", "SN")]:
+        d = s3b[branch]
+        sp_km = f"{d['spacing_m'] / 1000:.2f}".rstrip("0").rstrip(".")
+        if "." not in sp_km:
+            sp_km += ".0"
+        elif len(sp_km.split(".")[1]) == 1 and sp_km != "1.0":
+            pass
+        lines += [
+            cmd(f"Sant{br}Mcrit",      str(int(d["M"])),      f"criteria in {branch} model"),
+            cmd(f"Sant{br}SpacingKm",  sp_km,                  f"grid spacing km ({branch})"),
+        ]
+    # Fogo reference: m_eff from stage3b, but M and area from published constants
+    fogo = s3b["Fogo_ref"]
+    lines += [
+        cmd("FogoRefMeffCheck", f"{fogo['m_eff']:.2f}",
+            "m_eff Fogo — must equal \\FogoRefMeff above"),
+    ]
+    lines.append("")
+
+    # K6 min/max over stochastic kappa for S-T (for body text)
+    lines.append("% ── K6 stochastic min/max for S-T ─────────────────────────────────────────")
+    lines.append("% Source: santiago_predictions_v2.json (SHA above)")
+    st_k6 = [p for p in data["S-T"]["predictions"] if p["prediction"] == "S4"][0]["K6_per_kappa"]
+    k6_vals = list(st_k6.values())
+    k6_strs = {k: pp1(v) for k, v in st_k6.items()}
+    k6_min_v = min(k6_vals)
+    k6_max_v = max(k6_vals)
+    k6_min_k = [k for k, v in st_k6.items() if v == k6_min_v][0]
+    k6_max_k = [k for k, v in st_k6.items() if v == k6_max_v][0]
+    lines += [
+        cmd("SantSTKsixMin",    pp1(k6_min_v),
+            f"K6 S-T stochastic min = {pp1(k6_min_v)} at κ={k6_min_k}"),
+        cmd("SantSTKsixMinKappa", k6_min_k,       f"κ at min"),
+        cmd("SantSTKsixMax",    pp1(k6_max_v),
+            f"K6 S-T stochastic max = {pp1(k6_max_v)} at κ={k6_max_k}"),
+        cmd("SantSTKsixMaxKappa", k6_max_k,       f"κ at max"),
+    ]
+    lines.append("")
+
+    # Eval-log-sourced macros
+    if evallog:
+        lines.append("% ── Eval-log sourced: same-vec counts and row counts ────────────────────────")
+        lines.append("% Source: eval_v2_full_20261104.log (SHA above); eval commit d02a324")
+        lines += [
+            cmd("SantKoneTotalRows",        str(evallog["n_raw"]),
+                f"total rows in raw MC CSV (6x500+1 = all kappa incl. inf)"),
+            cmd("SantEoneRows",             str(evallog["n_e1_per_cell"]),
+                "rows per E1 cell (500 stoch + 1 det)"),
+        ]
+        # S0: R=0 and E1-B Q2=100% counts
+        # R=0 iff SAW/mm/opt is on the frontier (Q2=100%), same count as SzeroN
+        # E1-B Q2=100% at kappa=200: same as KtwoN (500); plus 1 at kappa=inf
+        for br, branch in [("ST", "S-T"), ("SN", "S-N")]:
+            p_s0 = [p for p in data[branch]["predictions"] if p["prediction"] == "S0"][0]
+            n_zero = int(p_s0["n_saw_mm_opt_k200"])
+            e1b_k200 = evallog["n_e1_per_cell"] - 1  # 501 - 1 = 500
+            lines += [
+                cmd(f"Sant{br}SzeroRzero",  str(n_zero),
+                    f"R=0 draws at kappa=200 for SAW/mm/opt ({branch})"),
+                cmd(f"Sant{br}SzeroEoneB",  str(e1b_k200),
+                    f"E1-B Q2=100% draws at kappa=200 ({branch})"),
+            ]
+        for k_str, (n_same, n_draws) in sorted(evallog["sv_st"].items(),
+                                                key=lambda x: (x[0] == "∞", x[0])):
+            kname = KNAME.get(k_str, "Inf" if k_str == "∞" else k_str)
+            lines.append(cmd(
+                f"SantSTSameVecK{kname}", str(n_same),
+                f"S-T same SAW/vec portfolio (grd==opt) at κ={k_str}"
+            ))
+        lines.append("")
+
+    # Prediction count: S0–S7b (10 per branch, same set) + K1–K6 (6) = 16
+    n_s_preds = len(data["S-T"]["predictions"])
+    assert n_s_preds == 10, f"Expected 10 S-predictions in JSON, got {n_s_preds}"
+    n_k_preds = 6  # K1–K6 (pre-registered in A5 §2; not in santiago_predictions_v2.json)
+    lines.append("% ── Prediction count ──────────────────────────────────────────────────────")
+    lines.append("% Source: santiago_predictions_v2.json (S0-S7b) + A5 §2 (K1-K6)")
+    lines.append(cmd("SantNumPred", str(n_s_preds + n_k_preds),
+                     f"total pre-registered predictions: {n_s_preds} S + {n_k_preds} K"))
+    lines.append("")
+
+    # PRESPEC/A5-sourced constants (SHA: PRESPEC_SANTIAGO_A5.md dd945d1c)
+    lines.append("% ── PRESPEC/A5 constants ───────────────────────────────────────────────────")
+    lines.append("% Source: PRESPEC_SANTIAGO_A5.md §1 (SHA dd945d1c5ef9d238)")
+    lines += [
+        cmd("SantNkappa",       "6",
+            "stochastic kappa values {25,50,100,200,400,1000} (A5 §1)"),
+        cmd("SantNdraws",       "500",
+            "draws per kappa (A5 §1); alias kept separate from Fogo \\ndraws"),
+        cmd("SantSfiveThresh",  "0.5",
+            "S5 testability threshold (PRESPEC_SANTIAGO.md §6)"),
+        cmd("SantTVBThresh",    "0.05",
+            "S3b/S7b TV_B testability threshold (PRESPEC_SANTIAGO.md §6)"),
+        cmd("SantSNmOrig",       "14",
+            "S-N criteria in Cabral (2012) before removing A2"),
+        cmd("SantSNm",            "12",
+            "S-N criteria after removing A2 (C-4) and B2 (C-5)"),
+        cmd("FogoMcrit",        "11",
+            "Fogo AHP model: 11 criteria (main article Table 2)"),
+        cmd("FogoGridSpacingKm", "1.0",
+            "Fogo grid spacing km (PRESPEC_SANTIAGO.md §3 PRE-A)"),
+        cmd("FogoRefPermPM",    "0.90",
+            "Fogo perm point-mass = 350/389 (PRESPEC_SANTIAGO.md §6 note)"),
+        cmd("EsevenBootSeed",   "99",
+            "E7 bootstrap seed (run_e7_kappa_sweep.py:321 def bstrap(...,seed=99))"),
+        cmd("SantMCDmin",       "10",
+            "Santiago d_min (km); A5 §1: portfolio k=3; d_min=10 km"),
+        cmd("SantBootSeedCI",   "20261104",
+            "SeedSequence for santiago_k6_ci.py bootstrap CIs"),
+    ]
+    lines.append("")
 
 
 def _load_stage3b():
@@ -390,22 +575,31 @@ def _append_k_and_table(lines, data, s3b, e1_kinf=None):
             cmd(f"Sant{br}KtwoResult",    k2_pass),
             cmd(f"Sant{br}KtwoN",         n(e1b_200), "draws Q2=100% at k=200"),
             cmd(f"Sant{br}KtwoInfResult", "PASS" if e1b_inf == 1 else "FAIL",
-                f"k=inf: Q2_opt={e1b_inf} from mc_{br}_e1_fix2.csv"),
+                f"k=inf: Q2_opt={e1b_inf} from mc_{br}_e1.csv"),
         ]
+        if br == "SN":
+            lines += [
+                "% k=inf is a single deterministic draw; fraction 1/1 printed in K2 cell",
+                cmd("SantKtwoInfN", str(e1_kinf.get("SN", 1)),
+                    "E1-B/opt Q2_opt at k=inf from mc_SN_e1.csv"),
+            ]
     lines.append("")
 
-    # K3: no reversal -- all k CI lo > 0 (A5:75-78, no multiplicity adjustment)
-    # A5:75-80: "For no kappa... is the 95% CI... entirely below zero"
-    # A5:78: "without multiplicity adjustment (strictly conservative)"
+    # K3: no reversal -- for no kappa is the 95% CI entirely below zero (A5:75-78)
+    # A5:75-80: "For no kappa... is the 95% CI... entirely below zero" -> hi >= 0 for all kappa
     for branch, br in BRANCHES:
         p  = pred(branch, "S1")
         kp = p["per_kappa"]
         lo_vals = [kp[k]["ci"][0] for k in kp]
+        hi_vals = [kp[k]["ci"][1] for k in kp]
         min_lo  = min(lo_vals)
+        min_hi  = min(hi_vals)
         lines += [
-            cmd(f"Sant{br}KthreeResult",  "CONFIRMED" if min_lo > 0 else "NOT CONFIRMED"),
+            cmd(f"Sant{br}KthreeResult",  "CONFIRMED" if min_hi >= 0 else "NOT CONFIRMED"),
             cmd(f"Sant{br}KthreeMinCIlo", pp1(min_lo),
                 f"min CI lower across k ({branch})"),
+            cmd(f"Sant{br}KthreeMinCIhi", pp1(min_hi),
+                f"min CI upper across k ({branch})"),
         ]
     lines.append("")
 
@@ -448,7 +642,7 @@ def _append_k_and_table(lines, data, s3b, e1_kinf=None):
         lines += [
             cmd(f"Sant{br}Ncand",    n(d["N_cand"])),
             cmd(f"Sant{br}Nadm",     n(d["N_adm"])),
-            cmd(f"Sant{br}Ntrios",   n(d["n_trios"])),
+            cmd(f"Sant{br}Ntrios",   nfmt(d["n_trios"])),
             cmd(f"Sant{br}TV",       f"{d['TV']:.3f}"),
             cmd(f"Sant{br}TVB",      f"{d['TV_B']:.3f}"),
             cmd(f"Sant{br}TVW",      f"{d['TV_W']:.3f}"),
@@ -465,7 +659,7 @@ def _append_k_and_table(lines, data, s3b, e1_kinf=None):
         cmd("FogoRefTVW",    f"{f['TV_W']:.3f}"),
         cmd("FogoRefMeff",   f"{f['m_eff']:.2f}"),
         cmd("FogoRefNadm",   n(f["N_adm"])),
-        cmd("FogoRefNtrios", n(f["n_trios"])),
+        cmd("FogoRefNtrios", nfmt(f["n_trios"])),
     ]
     lines.append("")
 
@@ -491,8 +685,10 @@ def main():
     s3b   = _load_stage3b()
     k6_ci = _load_k6_ci()
     e1_kinf = _load_e1_kinf()
+    evallog = _load_evallog()
     lines = generate_lines(data, k6_ci)
     _append_k_and_table(lines, data, s3b, e1_kinf)
+    _append_extras(lines, data, s3b, evallog)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 

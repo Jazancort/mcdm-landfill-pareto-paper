@@ -2,6 +2,26 @@
 
 All notable changes to the replication package are documented here.
 
+## [v2.0] - 2026-12-08
+
+### Added
+- Full *Omega* (Elsevier) manuscript (`main.tex` + `santiago.tex`) and companion Supplementary Material (`suppl_wrapper.tex` + `supplementary.tex`) compiled cleanly with `pdflatex` + `bibtex`.
+- High-cardinality MILP extensions ($k \in \{5, 10\}$, Experiment E8: `run_milp_benchmark.py`) validating Benson efficiency and minimax-gap bounds.
+- Stochastic extensions for VIKOR ($v \in \{0.25, 0.50, 0.75\}$) and continuous linear PROMETHEE II (Types III and V indifference/preference thresholds).
+- Symmetric Convention B sensitivity diagnostics across Fogo and Santiago (`G_1 \cup G_2` complementation vs. uniform pre-norm benefit orientation; `scripts/run_santiago_convb_diag.py`).
+- Santiago Island replication across S-T ($N = 601$, Fogo transfer) and S-N ($N = 178$, 12 active criteria, Cabral 2012 model), exploratory S-T exclusion sensitivity (`N = 362`), UTM aspect projection check, continuous additive $\varepsilon$-dominance shortfall, and ideal/nadir Pareto range sensitivity.
+- Complete verification harness (`scripts/run_checks.py`, 17 automated audit scripts) covering data SHA-256 integrity, macro provenance (`results/macros_provenance.csv`), British terminology, numeric literal auditing, Crossref reference validation, and PDF text/float checks.
+- Publication-grade figures: minimal vector workflow diagram (`fig_workflow`), slope-weights chart (`fig_F1_slope_weights`), Pareto frontier projection (`fig_F3_pareto`), topographic Fogo DEM relief map with Cabo Verde inset (`fig_F4_map`), binary amplitude analysis (`fig_F5_binary_amplitude`), $\kappa$-sensitivity plot (`fig_kappa_santiago`), and graphical abstract (`fig_graphical_abstract`), with overlap-free label placement and negative y-ticks on the $\kappa$ sweep.
+- Expanded `scripts/check_pdf_text.py` regression guards and added `PRESPEC_SANTIAGO.md` §6 testability-gate verification and `K1`--`K4` verdict checks in `scripts/check_santiago_verdicts.py`.
+- Resolved all round-16 audit items: exact zero-difference tie guard in `scripts/evaluate_santiago_predictions.py` (`S-T S6` $p = 1.0$), separated `{0, L, F, H}` ($100\%$) from `{L, F, H}` ($85/88$, $96.6\%$) in `Remark 10` and disclosed all five post hoc E6 specification amendments, aligned Supplementary Note 9 DiD values and Table 12 `(C2)`, added `S-T` `TV_B`/`TV_W` Convention B diagnostics (`macros_sant_convb.tex`), refined Table 1 column widths, and removed minor x-ticks on `fig_kappa_santiago`.
+
+### Changed
+- Aligned Zenodo, CITATION, README, Makefile, Cover Letter, Declaration of generative AI, CAPES Finance Code 001 Funding, and Acknowledgements metadata to release `v2.0` (`2026-12-08`).
+- Configured `.gitattributes` `export-ignore` patterns so release archives exclude internal planning, draft, and diagnostic directories.
+- Removed duplicate legacy `paper/manuscript/Makefile` and `paper/figs/final/` artifacts, leaving `figures/` as the single canonical output directory.
+
+---
+
 ## [v1.1] - 2026-10-28
 
 ### Added
@@ -45,9 +65,9 @@ Initial public release. Contains:
 - Input data for Fogo Island (473 candidate sites).
 - Ten pre-registration documents.
 
-## Milestone: Santiago Phase 1 unblocked
+## Milestone: Santiago Phase 1 verification
 
-PRESPEC_SANTIAGO.md is included in the Zenodo archive (v1.1, 28 Oct 2026). The archive date constitutes an external pre-registration timestamp, predating any Santiago experimental run. Phase 1 may proceed.
+Pre-specification documents (`corpus/PRESPEC*.md`) are included with local git commit timestamps predating execution runs (described in the manuscript Section 8.1 as pre-specified rather than externally pre-registered).
 
 ## AHP eigendecomposition audit (point 1.2, 2026-10-29)
 
@@ -63,3 +83,14 @@ priority vector (Table 5) to three decimal places (max |diff| = 0.001).
 The principal eigenvector from the same matrix differs by up to 0.004.
 Therefore sec 4.2 uses "column-normalised priority vector of Andrade (2015)"
 as the stated method, which matches the actual values.
+
+## Errata (2026-11-10)
+
+**E1-B zero-regret draw fraction**: `RegretEoneBfracZero` corrected from 28% to 35.4%.
+The fraction of draws in which the E1-B/optimal portfolio equals the
+value-optimal portfolio t* was recomputed from the oracle CSV
+(`e1_oracle_per_draw.csv`, SHA=913396ce): 177/500 draws have trio==t*,
+giving 35.4% (not 28% as reported in v1.0–v1.1).
+The correction was applied in commit `96ff26a` (2026-11-10).
+All other E1 values (RegretEoneB, RegretEoneBMed, RegretEoneBSE,
+RegretEoneBGrd, EoneVloss, EoneWloss) are unaffected.
