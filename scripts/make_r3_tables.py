@@ -108,5 +108,28 @@ body = ("\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrrr@{}}\n\\
         + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular*}\n")
 write("tab_weights_sites.tex", body)
 
+# ---- physical description of greedy portfolios (natural units)
+PH = ra.ROOT / "outputs" / "r3" / "physical" / "physical_summary.csv"
+if PH.exists():
+    ph = pd.read_csv(PH)
+    spec = [("slope", "Slope", "degrees", 1.0, 1), ("roads", "Distance to roads", "km", 1e-3, 2),
+            ("rivers", "Distance to streams", "km", 1e-3, 2), ("coast", "Distance to coastline", "km", 1e-3, 2),
+            ("protected", "Distance to protected areas", "km", 1e-3, 2), ("wells", "Distance to wells", "km", 1e-3, 2),
+            ("aspect_se_share", "Southeast-facing share", "fraction", 1.0, 2), ("urban", "Distance to urban cores", "km", 1e-3, 2),
+            ("aero", "Distance to aerodrome", "km", 1e-3, 2), ("cult", "Distance to cultivation", "km", 1e-3, 2)]
+    lines = []
+    for r, (k, nm, unit, scale, nd) in enumerate(spec):
+        vals = []
+        for agg in ("saw", "topsis"):
+            row = ph[(ph["agg"] == agg) & (ph["criterion"] == k)].iloc[0]
+            vals += [f"{row['minmax']*scale:.{nd}f}", f"{row['vector']*scale:.{nd}f}",
+                     f"{tex(row['diff']*scale, nd)} [{tex(row['lo']*scale, nd)}, {tex(row['hi']*scale, nd)}]"]
+        lines.append(f"{nm} ({unit}) & " + " & ".join(cell("Ph", r, c, v) for c, v in enumerate(vals)) + " \\\\")
+    body = ("\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrr@{}}\n\\toprule\n"
+            " & \\multicolumn{3}{c}{SAW, greedy} & \\multicolumn{3}{c}{TOPSIS, greedy} \\\\\n"
+            "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\n"
+            "Portfolio mean & Min--max & Vector & Difference [95\\% CI] & Min--max & Vector & Difference [95\\% CI] \\\\\n\\midrule\n"
+            + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular*}\n")
+    write("tab_physical.tex", body)
 MAC.write_text("\n".join(macro_lines) + "\n", encoding="utf-8", newline="\n")
 print(f"{len(macro_lines)-1} macros -> {MAC.name}")

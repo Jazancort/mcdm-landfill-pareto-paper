@@ -1897,3 +1897,18 @@ normaliser ($\kappa=200$, \RIIIXfiveDraws{} draws).}
 \centering\small
 \input{results/r3/tab_referee}
 \end{table*}
+
+Table~\ref{tab:physical} translates the greedy portfolios into natural units. For each of $\ndraws$ draws
+($\kappa=200$, AHP weights), it averages the raw criterion values of the three selected sites and reports the
+mean across draws with the paired min--max minus vector difference. Min--max portfolios sit on gentler slopes,
+farther from protected areas, wells, and urban cores, and more often on southeast-facing ground; vector portfolios sit closer
+to roads and farther from streams and the coastline. Neither choice is better on every criterion, so the
+frontier contrast reflects which trade-off each normalisation encodes rather than a uniform physical gain.
+Permeability is omitted because nearly every selected site lies at zero distance from low-permeability zones.
+
+\begin{table*}[!t]
+\caption{Portfolio means of raw criteria for greedy SAW and TOPSIS under each normalisation ($\kappa=200$, $\ndraws$ draws).}
+\label{tab:physical}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\input{results/r3/tab_physical}
+\end{table*}
