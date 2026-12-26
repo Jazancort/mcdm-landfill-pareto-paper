@@ -140,25 +140,26 @@ Multi-site facility siting is a portfolio problem under a minimum separation
 rule, yet comparisons measure rank agreement, not Pareto efficiency. Under
 additive aggregation and fixed affine normalisation, the effective weight of a
 criterion equals its nominal weight times the amplitude of its normalised
-values, and exact portfolio assembly is Pareto-efficient on all instances if
-and only if amplitudes are constant within each objective group. On Fogo Island,
+values, and exact portfolio assembly is Pareto-efficient on all instances if and
+only if amplitudes are constant within each objective group. On Fogo Island,
 Cape Verde, enumerating all $\Ntrios$ three-site portfolios gives the exact
 frontier of the analyst's min--max value model over siting cost, environmental
-impact, and social safety. Pooled across simple additive weighting (SAW) and
-TOPSIS, greedy assembly under min--max normalisation attains $\NormSigMin$ to
+impact, and social safety. Pooled across simple additive weighting (SAW) and the
+technique for order of preference by similarity to ideal solution (TOPSIS),
+greedy assembly under min--max normalisation attains $\NormSigMin$ to
 $\NormSigMax$ percentage points (pp) more of that frontier than under vector
 normalisation at Dirichlet concentrations $\kappa\le400$ (500 draws); a
 \RIIIDrawsKthousand{}-draw rerun gives \RIIICsixKthousandMean{}~pp at
 $\kappa=1000$. The advantage is positive for $\RIIIXtwoCsixFracPos\%$ of
 \RIIIXtwoN{} nominal weight vectors and $\RIIIXfourCsixFracPos\%$ of site
-subsamples, varies widely in size, does not depend on the permeability
-criterion, and vanishes against frontiers built with vector or $z$-score
-values, so it measures fidelity to the min--max value model, not absolute
-efficiency. In an amplitude intervention, between-group distortion kept every
-selection on the frontier at a cost of $\RegretEoneB$~pp in value, whereas
-within-group distortion produced a $\EoneWloss$~pp frontier loss. Santiago
-reproduces the advantage on the transferred model only, and the greedy loss
-persists in five- and ten-site portfolios.
+subsamples but varies widely in size. It does not depend on the permeability
+criterion and vanishes against frontiers built with vector or $z$-score values,
+so it measures fidelity to the min--max value model, not absolute efficiency. In
+an amplitude intervention, between-group distortion kept every selection on the
+frontier at a cost of $\RegretEoneB$~pp in value, whereas within-group
+distortion produced a $\EoneWloss$~pp frontier loss. Santiago Island reproduces
+the advantage on the transferred model only, and the greedy loss persists in
+five- and ten-site portfolios.
 \end{abstract}
 
 \begin{keywords}
@@ -208,7 +209,7 @@ Exact integer programming on a ranking \citep{BransMareschal1992,Mavrotas2006,Ve
 is Pareto-efficient across all instances under fixed affine maps if and only
 if amplitudes are constant within each objective group
 (Theorem~\ref{thm:groupconst}). Vector normalisation can therefore drive exact
-assembly off the frontier, and on Fogo it falls even below greedy assembly at
+assembly off the frontier, and on Fogo, under the AHP weight vector, it falls even below greedy assembly at
 moderate to high weight dispersion. In an intervention that imposes each type of distortion separately,
 within-group distortion produces frontier loss, whereas between-group distortion
 produces value regret instead (Section~\ref{sec:e1}). A separate source of loss is a mismatch between how one
@@ -398,9 +399,9 @@ The decision problem is defined in three steps: the admissible candidate sites a
 
 \subsection{Candidate sites and the separation constraint}
 
-Of $\Ncand$ initial centroids, $\Nexcl$ overlap protected areas and are
-excluded (Section~\ref{sec:methods}; cf.\ \citealp{AzancortNeto2021RSD} on socioenvironmental restrictions), leaving $\Sites$ ($|\Sites|=N=\Nvia$)
-described by $m=11$ criteria. A \emph{portfolio} $t\subseteq\Sites$ with
+Candidate centroids that overlap protected areas are
+excluded (cf.\ \citealp{AzancortNeto2021RSD} on socioenvironmental restrictions), leaving the admissible set $\Sites$ ($|\Sites|=N$)
+described by $m$ criteria (Section~\ref{sec:methods} gives the Fogo values). A \emph{portfolio} $t\subseteq\Sites$ with
 $|t|=k$ must satisfy the hard $r$-separation constraint
 \citep{MoonChaudhry1984,Erkut1996}
 \begin{equation}
@@ -1094,7 +1095,7 @@ Hence $t'$ strictly dominates $t$, contradicting~(i).
 
 Theorem~\ref{thm:groupconst} treats the affine parameters $(b_j, A_j)$ as
 exogenously fixed (as in Experiment~E1). Its condition depends on the declared
-partition. At $g=1$ (one aggregate objective) it requires all amplitudes to be equal,
+partition. At $g=1$ (one aggregate objective, possible only when all criteria share one optimisation sense) it requires all amplitudes to be equal,
 the strongest form; at $g=m$ (one objective per criterion) it holds for any $A_j>0$, which
 recovers the full-space result of Remark~\ref{rem:datanorm_pert}. The three groups used
 here sit between these cases, so the same normalisation can preserve efficiency under one
@@ -1182,7 +1183,7 @@ non-additive aggregation ($\topsisexp=2$), and reference-set/coding shifts
 \section{Results}
 \label{sec:results}
 
-Results move from the base portfolios under nominal weights (Section~\ref{sec:base}) through the factorial contrasts (Section~\ref{sec:factorial}) and the alignment and coding diagnostics (Sections~\ref{sec:alignment} and~\ref{sec:coding}) to the within-group intervention and synthetic tests (Section~\ref{sec:e1}), the dispersion and cardinality sweeps (Section~\ref{sec:kappa}), and post hoc diagnostics of the Fogo contrasts (Section~\ref{sec:robust}).
+Results move from the base portfolios under nominal weights (Section~\ref{sec:base}) through the factorial contrasts (Section~\ref{sec:factorial}) and the alignment and coding diagnostics (Sections~\ref{sec:alignment} and~\ref{sec:coding}) to the within-group intervention and synthetic tests (Section~\ref{sec:e1}), the dispersion sweep (Section~\ref{sec:kappa}), the high-cardinality extension (Section~\ref{sec:e8}), and post hoc diagnostics of the Fogo contrasts (Section~\ref{sec:robust}).
 
 \subsection{Base portfolios under nominal weights}
 \label{sec:base}
@@ -1676,7 +1677,7 @@ were $\EsixLossLognRatio\times$--$\EsixLossBetaRatio\times$ those of continuous
 families ($\EsixLossBetaWinfF$--$\EsixLossLognWinfF$~pp).
 
 
-\subsection{Dispersion and cardinality sweeps}
+\subsection{Dispersion sweep}
 \label{sec:kappa}
 
 An exploratory sweep over $w\sim\mathrm{Dir}(\kappa\,\mathbf{w}_0)$
@@ -1717,6 +1718,7 @@ greedy normalisation, $6/6$ optimal normalisation, $4/6$ SAW/vec assembly,
 $3/6$ TOPSIS/vec assembly, and $\ESevenAsmMmTopHolmSig/6$ TOPSIS/mm assembly,
 dropping only $\kappa=200$).
 
+\subsection{High-cardinality extension}
 \label{sec:e8}
 
 In high-cardinality Experiment~E8 ($k\in\{5,10\}$), binary MILP adaptations of Benson's efficiency test \citep{Benson1978}
