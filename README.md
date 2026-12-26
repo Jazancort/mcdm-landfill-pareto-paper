@@ -167,7 +167,7 @@ mcdm-landfill-pareto-paper/
 │   │   ├── refs.bib                  BibTeX database (93 entries)
 │   │   ├── cas-dc.cls, cas-common.sty Elsevier class files
 │   │   ├── main.pdf                  Compiled main manuscript
-│   │   └── suppl_wrapper.pdf         Compiled supplementary PDF
+│   │   └── suppl_wrapper.pdf         Compiled supplementary PDF (built locally, not tracked)
 │   ├── figs/src/                     Workflow HTML & graphical abstract source
 │   └── submission/                   Omega cover letter and submission checklist
 │

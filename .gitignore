@@ -77,3 +77,8 @@ notes/
 run_eval_v2.sh
 .impeccable/
 corpus/RONDA*.md
+
+# Internal review reports (kept local, backup in backup_mcdm\corpus_avaliacao)
+corpus/avaliacao_a1/
+corpus/RELATORIO_*.md
+corpus/PLANO_*.md
