@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 """
+Values updated 12/2026 after scaling binary aspect by 1/sqrt(n1) in the vector frontier:
+L2 = 1.2 pp and L4 = 0.6 pp (5.6 and 27.6 before the fix). Older numbers below are historical.
+
 _f8_asymmetry_bootstrap.py
 ==========================
 Compute paired bootstrap 95% CIs for the four F8 misalignment losses.

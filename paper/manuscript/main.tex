@@ -522,7 +522,7 @@ where $(x)^{+}=\max(0,x)$, so $\mathrm{gap}(t)=0$ whenever $t\in\Fset$
 \label{sec:methods}
 
 The main analysis is conducted on a GIS dataset for Fogo Island, Cape Verde;
-Section~\ref{sec:santiago} evaluates \SantNumPred{} labelled \prereg{} items (fifteen distinct checks) on two
+Section~\ref{sec:santiago} evaluates \SantNumPred{} labelled \prereg{} items (stated in committed plans before the runs, with later amendments disclosed) (fifteen distinct checks) on two
 further instances built from Santiago Island (S-T: Fogo model transferred;
 S-N: independently elicited model), described there and in the Supplementary
 Material.
@@ -1256,7 +1256,7 @@ Section~\ref{sec:coding}.
   three-objective dominance.}
 \end{figure*}
 
-Across the three two-dimensional projections in Figure~\ref{fig:pareto} (evaluated in space~$\Aspace'$), six of the seven canonical portfolios are non-dominated (blue diamonds): min--max optimal SAW, min--max greedy TOPSIS, and PROMETHEE~II (already efficient in~$\Aspace$), together with greedy min--max SAW, greedy vector TOPSIS, and VIKOR, which shift onto the frontier when inadmissible candidates are removed from the normalisation range. Only optimal vector TOPSIS ($\{227,233,345\}$, red cross) remains strictly dominated in~$\Aspace'$.
+In Figure~\ref{fig:pareto}, the non-dominated portfolios (blue diamonds) are min--max optimal SAW, min--max greedy TOPSIS, and PROMETHEE~II (already efficient in~$\Aspace$), together with greedy min--max SAW, greedy vector TOPSIS, and VIKOR, which shift onto the frontier when inadmissible candidates are removed from the normalisation range. Only optimal vector TOPSIS ($\{227,233,345\}$, red cross) remains strictly dominated in~$\Aspace'$.
 
 % ----------------------------------------------------------
 \subsection{Empirical ordering by TV}
@@ -1479,7 +1479,7 @@ Min--max & optimal & $\FEightMmMMOptQ$\% & {---} & $\FEightVecMMOptQ$\% & ($\FEi
          & greedy  & $\FEightMmMMGrdQ$\% & ($\FEightMmMMGrdSE$) & $\FEightVecMMGrdQ$\% & ($\FEightVecMMGrdSE$) \\
 \midrule
 Vector   & optimal & $\FEightMmVecOptQ$\% & ($\FEightMmVecOptSE$) & $\FEightVecVecOptQ$\% & {---} \\
-         & greedy  & $\FEightMmVecGrdQ$\% & ($\FEightMmVecGrdSE$) & $\FEightVecVecGrdQ$\% & {---} \\
+         & greedy  & $\FEightMmVecGrdQ$\% & ($\FEightMmVecGrdSE$) & $\FEightVecVecGrdQ$\% & ($\FEightVecVecGrdSE$) \\
 \bottomrule
 \end{tabular}
 \par\smallskip{\footnotesize Diagonal entries are structural guarantees of Remark~\ref{rem:p1:stmt}
@@ -1501,7 +1501,7 @@ $\FEightGrdMmLossVecScore$~pp relative to the aligned baseline of $\FEightMmMMGr
 (95\%~CI: $[\FEightGrdMmLossVecScoreLo,\FEightGrdMmLossVecScoreHi]$~pp), whereas a min--max score
 against $\mathcal{F}(\mathrm{vec})$ costs $\FEightGrdVecLossMmScore$~pp
 ($[\FEightGrdVecLossMmScoreLo,\FEightGrdVecLossMmScoreHi]$~pp) relative to vec/vec/greedy at
-$\FEightVecVecGrdQ\%$. Min--max selections thus stay on or next to the vector frontier, while vector
+$\FEightVecVecGrdQ\%$. Min--max selections thus lose at most about one percentage point of the vector frontier, while vector
 selections leave the min--max frontier, the pattern that the referee frontiers of
 Section~\ref{sec:robust} reproduce.
 
@@ -1790,7 +1790,7 @@ Replacing the AHP vector by \RIIIXtwoN{} nominal vectors (AHP, equal, rank-order
 $\RIIIXtwoCsixFracPos\%$ of vectors, significantly so for $\RIIIXtwoCsixFracSigPos\%$ and significantly negative for
 $\RIIIXtwoCsixFracSigNeg\%$ (median \RIIIXtwoCsixMedian{}~pp; 5th to 95th percentile \RIIIXtwoCsixQlo{} to
 \RIIIXtwoCsixQhi{}~pp). Its rank correlation with $\mathrm{TV}$ across vectors is \RIIIXtwoSpearmanTV{}, so
-$\mathrm{TV}$ does not predict the size of the effect. The four named vectors give \RIIIXtwoAhpCsix{} (AHP), \RIIIXtwoEqualCsix{} (equal),
+$\mathrm{TV}$ does not predict the size of the effect. In this sample (\RIIIXtwoDraws{} draws per vector, seeds separate from the main factorial), the four named vectors give \RIIIXtwoAhpCsix{} (AHP), \RIIIXtwoEqualCsix{} (equal),
 \RIIIXtwoRocCsix{} (rank-order centroid), and \RIIIXtwoRsCsix{}~pp (rank-sum). The AHP vector is atypical on the other contrasts: its
 SAW--TOPSIS contrast is \RIIIXtwoAhpAgg{}~pp against a median of \RIIIXtwoMedAgg{}~pp across vectors, and its
 SAW/vector assembly contrast is \RIIIXtwoAhpAsmSaw{}~pp against \RIIIXtwoMedAsmSaw{}~pp. Only \RIIIXtwoNearEquivAgg{} of the

@@ -1332,6 +1332,8 @@ print("=== C6a: F8 vector-frontier aspect amplitude ===")
 for _src in (ROOT / "scripts" / "compute_f8_circularity.py",
              ROOT / "scripts" / "f8_vec_frontier_coincidence.py"):
     if not _src.exists():
+        FAIL.append(f"C6a: missing {_src}")
+        print(f"  [FAIL] missing {_src.name}")
         continue
     _code = _src.read_text(encoding="utf-8")
     _ok = "ASPECT_VEC_COST" in _code and "np.where((df_via[COL[k]].values.astype(float) >= 90)" not in _code

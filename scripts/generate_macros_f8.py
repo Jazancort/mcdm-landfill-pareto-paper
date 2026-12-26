@@ -118,9 +118,9 @@ if CIRC_VEC_CSV.exists() and CIRC_MM_CSV.exists():
 
     # obj=vec cells
     vv_opt_q, vv_opt_se = q2_se(df_vec, "vec", "optimal")   # 100.0 (Thm1)
-    vm_opt_q, vm_opt_se = q2_se(df_vec, "mm",  "optimal")   # 94.4
-    vv_grd_q, vv_grd_se = q2_se(df_vec, "vec", "greedy")    # 100.0 (empirical)
-    vm_grd_q, vm_grd_se = q2_se(df_vec, "mm",  "greedy")    # 72.4
+    vm_opt_q, vm_opt_se = q2_se(df_vec, "mm",  "optimal")   # 98.8 after the aspect fix (94.4 before)
+    vv_grd_q, vv_grd_se = q2_se(df_vec, "vec", "greedy")    # 99.8 after the aspect fix
+    vm_grd_q, vm_grd_se = q2_se(df_vec, "mm",  "greedy")    # 99.2 after the aspect fix (72.4 before)
 
     # obj=mm cells
     mv_opt_q, mv_opt_se = q2_se(df_mm, "vec", "optimal")    # 99.8 (NEW)
@@ -139,7 +139,7 @@ if CIRC_VEC_CSV.exists() and CIRC_MM_CSV.exists():
         matrix_lines = [
             "",
             "% ── F8 full 2×2 alignment matrix macros ──────────────────────────────────",
-            "% obj×score: VecVec=100%(Thm1), VecMM=94.4%, MMVec=56.8%(corrected), MMMM=100%(Thm1)",
+            f"% obj×score: VecVec={vv_opt_q:.1f}%(Thm1), VecMM={vm_opt_q:.1f}%, MMVec={mv_opt_q:.1f}%, MMMM={mm_opt_q:.1f}%(Thm1)",
             f"% Generated from: f8_circularity.csv (obj=vec) + f8_circularity_mm.csv (obj=mm)",
             "% KEY RESULT: misalignment is asymmetric.",
             f"%   VecMM/opt loss = {round(100-mv_opt_q,1)} pp (mm score vs vec frontier)",
@@ -150,7 +150,8 @@ if CIRC_VEC_CSV.exists() and CIRC_MM_CSV.exists():
             rf"\newcommand{{\FEightVecMMOptQ}}{{{vm_opt_q:.1f}}}   % obj=vec score=mm opt: main F8 result",
             rf"\newcommand{{\FEightVecMMOptSE}}{{{vm_opt_se:.3f}}} % SE of above",
             rf"\newcommand{{\FEightVecMMOptLoss}}{{{vm_opt_loss:.1f}}} % 100-VecMMOptQ",
-            rf"\newcommand{{\FEightVecVecGrdQ}}{{{vv_grd_q:.1f}}}  % obj=vec score=vec grd: empirical 100%",
+            rf"\newcommand{{\FEightVecVecGrdQ}}{{{vv_grd_q:.1f}}}  % obj=vec score=vec grd: empirical",
+            rf"\newcommand{{\FEightVecVecGrdSE}}{{{vv_grd_se:.3f}}} % SE of above",
             rf"\newcommand{{\FEightVecMMGrdQ}}{{{vm_grd_q:.1f}}}   % obj=vec score=mm grd",
             rf"\newcommand{{\FEightVecMMGrdSE}}{{{vm_grd_se:.3f}}} % SE of above",
             rf"\newcommand{{\FEightVecMMGrdLoss}}{{{vm_grd_loss:.1f}}} % 100-VecMMGrdQ",

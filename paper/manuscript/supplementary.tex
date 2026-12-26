@@ -715,11 +715,11 @@ mm  & greedy  & $\FEightVecMMGrdQ$ & {---} \\
 
 The vec/opt $=100\%$ result matches Remark~\ref{rem:p1:stmt} (score and frontier share the same
 normalisation), providing a direct implementation check. Against the vector frontier, a min--max score
-loses only $\FEightVecMMOptLoss$~pp (optimal) and $\FEightVecMMGrdLoss$~pp (greedy), whereas a vector score
+loses only $\FEightVecMMOptLoss$~pp (optimal, relative to the $100\%$ aligned cell) and $\FEightGrdVecLossMmScore$~pp (greedy, relative to vec/vec greedy at $\FEightVecVecGrdQ\%$), whereas a vector score
 evaluated against $\mathcal{F}(\mathrm{mm})$ loses $\FEightMmVecOptLoss$~pp under optimal assembly. The
 asymmetry agrees with the referee frontiers of Section~\ref{sec:e9}: min--max selections remain close to
 the vector frontier, while vector selections leave the min--max frontier. Neither frontier is an external
-gold standard; the factorial measures alignment with an explicitly chosen value model.
+gold standard; the factorial measures alignment with an explicitly chosen value model. The vec/vec greedy cell differs slightly from the vector referee of Table~\ref{tab:referee} ($\FEightVecVecGrdQ\%$ here) because the two runs use different draws.
 
 % =======================================================================
 % S4b  Reference-set comparison (ARCHIVED — not active evidence)
