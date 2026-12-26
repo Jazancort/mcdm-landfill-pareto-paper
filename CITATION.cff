@@ -3,7 +3,7 @@ message: "If you use this software, please cite it using the metadata below."
 type: software
 title: >-
   Normalisation as implicit re-weighting in multi-criteria portfolio
-  selection: closed form and cost against an exact Pareto frontier
+  selection: closed form and frontier loss against an exact Pareto benchmark
 version: "v2.0"
 date-released: "2026-12-08"
 license: MIT
