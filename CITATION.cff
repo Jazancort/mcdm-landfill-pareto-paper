@@ -4,8 +4,8 @@ type: software
 title: >-
   Normalisation as implicit re-weighting in multi-criteria portfolio
   selection: closed form and frontier loss under the elicited value model
-version: "v2.0"
-date-released: "2026-12-08"
+version: "v2.1"
+date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/Jazancort/mcdm-landfill-pareto-paper"
 url: "https://doi.org/10.5281/zenodo.23676428"
