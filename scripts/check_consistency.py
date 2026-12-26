@@ -1326,6 +1326,18 @@ if _apc_json.exists():
 else:
     print("  [INFO] aspect_polecoding.json not found — run compute_aspect_polecoding.py")
 
+# ── C6a: F8 vector frontier must scale binary aspect by 1/||b|| (bug fixed 12/2026) ──
+print()
+print("=== C6a: F8 vector-frontier aspect amplitude ===")
+for _src in (ROOT / "scripts" / "compute_f8_circularity.py",
+             ROOT / "scripts" / "f8_vec_frontier_coincidence.py"):
+    if not _src.exists():
+        continue
+    _code = _src.read_text(encoding="utf-8")
+    _ok = "ASPECT_VEC_COST" in _code and "np.where((df_via[COL[k]].values.astype(float) >= 90)" not in _code
+    if not _ok:
+        FAIL.append(f"C6a: {_src.name} uses unscaled binary aspect in the vector frontier")
+    print(f"  [{'OK  ' if _ok else 'FAIL'}] {_src.name}: aspect scaled as 1 - b/||b||")
 # ── C6: F8 2×2 alignment matrix — macros vs f8_circularity CSVs ─────────────
 print()
 print("=== C6: F8 alignment matrix — macros vs f8_circularity CSVs ===")

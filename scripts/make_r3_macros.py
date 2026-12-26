@@ -107,6 +107,10 @@ m("RIIIXtwoSpearmanTV", spearman(R2["C6_norm_greedy"], R2["TV"]), "{:+.2f}")
 _ahp = R2[R2["vec"] == "ahp"].iloc[0]
 m("RIIIXtwoAhpAgg", _ahp["agg_3cell"], "{:+.1f}"); m("RIIIXtwoMedAgg", R2["agg_3cell"].median(), "{:+.1f}")
 m("RIIIXtwoAhpAsmSaw", _ahp["asm_saw_vec"], "{:+.1f}"); m("RIIIXtwoMedAsmSaw", R2["asm_saw_vec"].median(), "{:+.1f}")
+m("RIIIXtwoNearEquivAgg", int((R2["agg_3cell"].abs() < 2.5).sum()), "{:d}", note="vectors with |SAW-TOPSIS| < 2.5 pp")
+m("RIIIXtwoNDir", int(R2["vec"].str.startswith("dir1_").sum()), "{:d}")
+for _nm, _tg in (("ahp", "Ahp"), ("equal", "Equal"), ("roc", "Roc"), ("rs", "Rs")):
+    m(f"RIIIXtwo{_tg}Csix", R2.loc[R2["vec"] == _nm, "C6_norm_greedy"].iloc[0], "{:+.1f}")
 m("RIIIXtwoSpearmanMeff", spearman(R2["C6_norm_greedy"], R2["m_eff"]), "{:+.2f}")
 for nm, tag in (("ahp", "Ahp"), ("equal", "Equal"), ("roc", "Roc"), ("rs", "Rs")):
     m(f"RIIIXtwoCsix{tag}", R2.loc[R2.vec == nm, "C6_norm_greedy"].iloc[0], "{:+.1f}")

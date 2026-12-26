@@ -200,8 +200,7 @@ def compute_objs_vec_direct(w):
     for j, k in enumerate(col_names):
         wj = float(w[j])
         if k == "aspect":
-            c = np.where((df_via[COL[k]].values.astype(float) >= 90) &
-                         (df_via[COL[k]].values.astype(float) <= 180), 0.0, 1.0)
+            c = ASPECT_VEC_COST  # 1 - b/||b||, amplitude 1/sqrt(n1) as in Table 4
         elif k in INV_SET:
             c = 1.0 - C_vec_raw[:, j]  # cost-oriented
         elif k in COST_SET:
@@ -215,15 +214,22 @@ def compute_objs_vec_direct(w):
     return f1v, f2v, f3v
 
 # Score vec aligned with these objectives: -(F1+F2)+F3 = direct scalarisation
+_k_asp = "aspect"
+_x_asp = df_via[COL[_k_asp]].to_numpy(dtype=float)
+_b_asp = ((_x_asp >= 90) & (_x_asp <= 180)).astype(np.float64)
+# Vector-normalised aspect: benefit indicator b divided by its L2 norm, then oriented as cost.
+# The earlier version used the raw 0/1 indicator (amplitude 1.0 instead of 1/sqrt(n1)),
+# which gave aspect about 10x the effective weight of the paper's vector normalisation.
+ASPECT_VEC_COST = 1.0 - _b_asp / max(np.sqrt((_b_asp ** 2).sum()), 1e-12)
+assert abs((ASPECT_VEC_COST.max() - ASPECT_VEC_COST.min()) - 1.0 / np.sqrt(_b_asp.sum())) < 1e-12
+
 sign_obj = np.array([-1.0 if k in (f1_set | f2_set) else 1.0
                      for k in col_names])
 # c_j for score: same as objectives but sign-adjusted
 C_score_vec = np.zeros((N, len(col_names)), dtype=np.float64)
 for j, k in enumerate(col_names):
     if k == "aspect":
-        C_score_vec[:, j] = np.where(
-            (df_via[COL[k]].values.astype(float) >= 90) &
-            (df_via[COL[k]].values.astype(float) <= 180), 0.0, 1.0)
+        C_score_vec[:, j] = ASPECT_VEC_COST
     elif k in INV_SET:
         C_score_vec[:, j] = 1.0 - C_vec_raw[:, j]
     elif k in COST_SET:

@@ -686,20 +686,15 @@ frontier with vector-normalised objectives across all four SAW cells from the
 main factorial (score $\in\{\text{mm},\text{vec}\}$, assembly
 $\in\{\text{greedy},\text{opt}\}$; $N=500$, $\kappa=200$, seed~42).
 
-An earlier run injected the vector-normalised score matrix \texttt{X\_adj\_vec}
-into a copy of \texttt{df\_via} and passed it to \texttt{build\_pareto\_utils},
-which caused two errors: (1)~the injected column values were re-normalised a
-second time by the function's internal \texttt{\_norm} call, changing the
-ranking; and (2)~the \textit{aspect} column values ($\in[0,1]$) were no longer
-in the expected azimuth range $[90^\circ,180^\circ]$, so the binary encoding
-classified all sites as windward (constant column). The corrected implementation
-(\texttt{compute\_objs\_vec\_direct}) computes per-column $c_j$ values directly
-from raw data with per-column $L_2$ normalisation and builds the SAW score as
-the direct scalarisation $-(F_1+F_2)+F_3$ using those column values, after a
-five-draw regression check verified vec/opt $=100\%$.
+Two earlier implementations were corrected. The first injected the vector-normalised score matrix
+into the generic frontier builder, which normalised the columns a second time and turned binary
+\textit{aspect} into a constant column. The second computed the objectives directly but left binary
+\textit{aspect} unscaled (amplitude $1$ instead of $1/\sqrt{n_1}=\RhoAspect$), which gave it roughly ten times
+its effective weight under the vector normalisation used everywhere else in the paper. The current
+implementation scales \textit{aspect} like every other column and builds the SAW score as the direct
+scalarisation $-(F_1+F_2)+F_3$ of the same columns; a five-draw regression check confirms vec/opt $=100\%$.
 
-Table~\ref{tab:f8-circularity} summarises the F8 outcomes computed by
-the F8 computation against endogenous
+Table~\ref{tab:f8-circularity} summarises the F8 outcomes against the endogenous
 $\mathcal{F}(\mathrm{vec})$ ($\kappa=200$, $N_{\mathrm{draws}}=\ndraws$).
 
 \begin{table}[!ht]
@@ -710,26 +705,21 @@ $\mathcal{F}(\mathrm{vec})$ ($\kappa=200$, $N_{\mathrm{draws}}=\ndraws$).
 \toprule
 Score norm & Assembly & $Q_2$ (\%) & Remark~\ref{rem:p1:stmt} check \\
 \midrule
-vec & optimal & 100.0 & \textbf{Pass} ($=100\%$ as required) \\
-vec & greedy  & 100.0 & \textbf{Pass} \\
-mm  & optimal &  94.4 & --- \\
-mm  & greedy  &  72.4 & --- \\
+vec & optimal & $\FEightVecVecOptQ$ & \textbf{Pass} ($=100\%$ as required) \\
+vec & greedy  & $\FEightVecVecGrdQ$ & {---} \\
+mm  & optimal & $\FEightVecMMOptQ$ & {---} \\
+mm  & greedy  & $\FEightVecMMGrdQ$ & {---} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The vec/opt $=100\%$ result matches Remark~\ref{rem:p1:stmt} (score and
-frontier share the same normalisation), providing a direct implementation
-check. Under an endogenous vector-normalised frontier, min--max loses $5.6$~pp
-(optimal) and $27.6$~pp (greedy) relative to the aligned vector score.
-This reverses the direction seen in the main factorial, confirming that
-the factorial reflects score--objective alignment within an explicitly
-chosen preference model rather than an intrinsic property of either normalisation;
-neither $\mathcal{F}(\mathrm{mm})$ nor $\mathcal{F}(\mathrm{vec})$ is an external gold standard.
-Note the directional asymmetry between the two internal conventions: min--max
-evaluated against $\mathcal{F}(\mathrm{vec})$ loses $5.6$~pp, whereas vector
-evaluated against $\mathcal{F}(\mathrm{mm})$ loses $43.2$~pp ($100.0-56.8\%$)
-because the two endogenous frontiers differ.
+The vec/opt $=100\%$ result matches Remark~\ref{rem:p1:stmt} (score and frontier share the same
+normalisation), providing a direct implementation check. Against the vector frontier, a min--max score
+loses only $\FEightVecMMOptLoss$~pp (optimal) and $\FEightVecMMGrdLoss$~pp (greedy), whereas a vector score
+evaluated against $\mathcal{F}(\mathrm{mm})$ loses $\FEightMmVecOptLoss$~pp under optimal assembly. The
+asymmetry agrees with the referee frontiers of Section~\ref{sec:e9}: min--max selections remain close to
+the vector frontier, while vector selections leave the min--max frontier. Neither frontier is an external
+gold standard; the factorial measures alignment with an explicitly chosen value model.
 
 % =======================================================================
 % S4b  Reference-set comparison (ARCHIVED — not active evidence)
@@ -960,7 +950,7 @@ $\Nvia/\mathcal{A}$ optimal $=95.0\%$ & space-$\mathcal{A}$ run & No \\
 \multicolumn{3}{p{13.4cm}}{\footnotesize Note: an early exploratory trial incorrectly formed candidate trios from all $\Ncand$ sites and was discarded upon admissibility verification.} \\
 % --- F8 circularity ---
 $Q_2[\text{vec/opt},\,\mathcal{F}(\mathrm{vec})]=100.0\%$ (Remark~\ref{rem:p1:stmt}) & F8 run & No \\
-$Q_2[\text{mm/opt},\,\mathcal{F}(\mathrm{vec})]=94.4\%$ & F8 run & No \\
+$Q_2[\text{mm/opt},\,\mathcal{F}(\mathrm{vec})]=\FEightVecMMOptQ\%$ & F8 run & No \\
 % --- Geometry ---
 $|\mathcal{F}_\mathcal{A}|=\FAsize$ & factorial run & No \\
 $|\mathcal{F}_{\mathcal{A}'}|=\Fmmsize$ & sorted dominance audit & No \\
@@ -1872,13 +1862,18 @@ $\SantSTConvBGoneGtwoTopVecGrd\%$/$\SantSTConvBGoneGtwoTopVecOpt\%$).
 \label{sec:e9}
 Experiment~E9 reruns the Fogo factorial ($k=3$, $d_{\min}=\dmin$~km, Convention~A) under five post hoc variations.
 All draws use $w\sim\mathrm{Dir}(\kappa\,\mathbf{w}_0)$ with the AHP vector $\mathbf{w}_0$ unless stated, independent
-seeds per block, and the same exhaustive frontier as the main factorial; the code is in the replication package (scripts
-\texttt{r3\_run}, \texttt{r3\_analyze}, \texttt{r3\_rand\_base}).
+seeds per block, and the same exhaustive frontier as the main factorial; the replication package lists the code, seeds,
+and commands for each run.
 Table~\ref{tab:precision} reports the greedy and assembly contrasts with \RIIIDrawsKtwohundred{} draws at $\kappa=200$
 and \RIIIDrawsKfifty{} at each of $\kappa\in\{50,100,500,1000\}$, with standard errors across draws; the three seeds at $\kappa=200$ span
 \RIIICsixSeedMin{} to \RIIICsixSeedMax~pp for the greedy contrast. Table~\ref{tab:weights_sites} summarises the
 \RIIIXtwoN{} nominal weight vectors and the \RIIIXfourReps{} site subsamples of \RIIIXfourSub{} sites. Table~\ref{tab:referee} gives
-$Q_2$ per cell against the frontier of each referee normaliser. A fifth variation removes the permeability
+$Q_2$ per cell against the frontier of each referee normaliser. Each referee frontier is built from the same
+three group objectives and weights as the main factorial, with every criterion first mapped to $[0,1]$ by min--max and
+then rescaled: min--max keeps that map; rank replaces values by midranks divided by $N+1$; vector divides each column by
+its Euclidean norm; and $z$-score subtracts the mean and divides by the standard deviation. Binary \textit{aspect} is
+coded as the southeast-facing indicator before rescaling, so its vector amplitude is $1/\sqrt{n_1}$, the value used in the
+main text; criteria oriented by complement in the main objectives are complemented after rescaling, in the same way. A fifth variation removes the permeability
 criterion (its weight set to zero and the other nine renormalised) or shuffles its values across sites
 (\RIIIXsixNoPermDraws{} draws each, $\kappa=200$). To check that attainment of a referee frontier is not trivial, a sample of $100$ draws,
 each with $100$ randomly chosen portfolios, gives the share of random portfolios on each frontier

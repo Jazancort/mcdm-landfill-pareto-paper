@@ -137,26 +137,29 @@
 % -----------------------------------------------------------------------
 \begin{abstract}
 Multi-site facility siting is a portfolio problem under a minimum separation
-rule, yet comparisons measure rank agreement, not Pareto efficiency. Under additive
-aggregation and fixed affine normalisation, the effective weight of a criterion
-equals its nominal weight times the amplitude of its normalised values, and
-exact portfolio assembly is Pareto-efficient on all instances if and only if
-amplitudes are constant within each objective group. On Fogo Island, Cape Verde,
-enumerating all $\Ntrios$ three-site portfolios gives the exact Pareto
-frontier over siting cost, environmental impact, and social safety. Pooled across
-simple additive weighting (SAW) and TOPSIS, greedy assembly under min--max
-normalisation attains $\NormSigMin$ to $\NormSigMax$ percentage points (pp) more
-of the min--max frontier than under vector normalisation at Dirichlet
-concentrations $\kappa\le400$ (500 draws); a \RIIIDrawsKthousand{}-draw rerun puts it at
-\RIIICsixKthousandMean{}~pp at $\kappa=1000$. The advantage is positive for $\RIIIXtwoCsixFracPos\%$ of
+rule, yet comparisons measure rank agreement, not Pareto efficiency. Under
+additive aggregation and fixed affine normalisation, the effective weight of a
+criterion equals its nominal weight times the amplitude of its normalised
+values, and exact portfolio assembly is Pareto-efficient on all instances if
+and only if amplitudes are constant within each objective group. On Fogo Island,
+Cape Verde, enumerating all $\Ntrios$ three-site portfolios gives the exact
+frontier of the analyst's min--max value model over siting cost, environmental
+impact, and social safety. Pooled across simple additive weighting (SAW) and
+TOPSIS, greedy assembly under min--max normalisation attains $\NormSigMin$ to
+$\NormSigMax$ percentage points (pp) more of that frontier than under vector
+normalisation at Dirichlet concentrations $\kappa\le400$ (500 draws); a
+\RIIIDrawsKthousand{}-draw rerun gives \RIIICsixKthousandMean{}~pp at
+$\kappa=1000$. The advantage is positive for $\RIIIXtwoCsixFracPos\%$ of
 \RIIIXtwoN{} nominal weight vectors and $\RIIIXfourCsixFracPos\%$ of site
-subsamples, but its size varies widely across subsamples (SD
-\RIIIXfourCsixSD{}~pp), and it vanishes against frontiers built with vector or
-$z$-score values, so it measures fidelity to the elicited min--max value model,
-not absolute efficiency. The equivalence of SAW and TOPSIS and the reversal of
-vector assembly hold for the AHP weight vector only. An amplitude intervention
-with three predictions (one held, one unconfirmed, one falsified) links within-group distortion to frontier loss ($\EoneWloss$~pp). Santiago
-reproduces the advantage on the transferred model only. Extensions to $k\in\{5,10\}$ show that the loss persists in larger portfolios.\end{abstract}
+subsamples, varies widely in size, does not depend on the permeability
+criterion, and vanishes against frontiers built with vector or $z$-score
+values, so it measures fidelity to the min--max value model, not absolute
+efficiency. In an amplitude intervention, between-group distortion kept every
+selection on the frontier at a cost of $\RegretEoneB$~pp in value, whereas
+within-group distortion produced a $\EoneWloss$~pp frontier loss. Santiago
+reproduces the advantage on the transferred model only, and the greedy loss
+persists in five- and ten-site portfolios.
+\end{abstract}
 
 \begin{keywords}
   Multi-criteria decision making \sep Normalisation \sep
@@ -190,7 +193,7 @@ frontier, we ask how normalisation, the step that places criteria on a common
 scale, interacts with aggregation (simple additive weighting, SAW, and the
 Technique for Order of Preference by Similarity to Ideal Solution, TOPSIS) and
 with portfolio assembly (greedy selection versus exact integer programming), at
-several levels of weight dispersion. VIKOR and the Preference Ranking
+several levels of weight dispersion. VIKOR (VIseKriterijumska Optimizacija I Kompromisno Resenje) and the Preference Ranking
 Organisation Method for Enrichment Evaluation~II (PROMETHEE~II) serve as
 supplementary checks. The central observation is that normalisation acts
 upstream of aggregation: it silently re-weights criteria. Following
@@ -206,9 +209,8 @@ is Pareto-efficient across all instances under fixed affine maps if and only
 if amplitudes are constant within each objective group
 (Theorem~\ref{thm:groupconst}). Vector normalisation can therefore drive exact
 assembly off the frontier, and on Fogo it falls even below greedy assembly at
-moderate to high weight dispersion. An intervention with three predictions
-(the check of the theorem held, one prediction was not confirmed, and one was falsified) links frontier loss to within-group
-distortion, whereas between-group distortion
+moderate to high weight dispersion. In an intervention that imposes each type of distortion separately,
+within-group distortion produces frontier loss, whereas between-group distortion
 produces value regret instead (Section~\ref{sec:e1}). A separate source of loss is a mismatch between how one
 criterion is scored and how it is defined in the objectives, which sharply
 reduces the frontier attainment of exact assembly regardless of whether the
@@ -272,8 +274,8 @@ spaces, including Robust Portfolio Modelling \citep{Liesio2007,Liesio2008,Mild20
 stochastic multicriteria acceptability analysis for portfolio optimisation
 (SMAA-PO; \citealp{Yang2015SMAAPO}), multi-objective integer programming
 \citep{Carazo2010,Barbati2018,Barra2026}, and recent Choquet or fuzzy
-portfolio frameworks \citep{Brunelli2024,Banerjee2024,Souza2022}, reviewed by
-\citet{Liesio2021} and \citet{Salo2024}; none integrates pairwise spatial dispersion across
+portfolio frameworks \citep{Brunelli2024,Banerjee2024,Souza2022}; \citet{Liesio2021} and \citet{Salo2024} review
+portfolio decision analysis and portfolio optimisation more broadly. None integrates pairwise spatial dispersion across
 multi-objective MCDM method comparisons. Stochastic multicriteria acceptability
 analysis samples the weight space instead of fixing it
 \citep{Lahdelma1998,LahdelmaSalminen2001,TervonenFigueira2007} and has been coupled with
@@ -304,19 +306,20 @@ an exhaustive multi-objective portfolio benchmark under $r$-separation.
 
 \citet{Choo1999} established that nominal weights diverge from effective
 weights whenever normalised criterion ranges differ. In value measurement, weights are
-scale constants tied to the ranges of the partial-value scales, which swing and SMARTS
+scale constants tied to the ranges of the partial-value scales, which swing and SMARTS (simple multi-attribute rating technique using swings)
 elicitation make explicit \citep{vonWinterfeldtEdwards1986,EdwardsBarron1994}, and
-elicited weights are biased by attribute ranges and hierarchy structure
-\citep{WeberBorcherding1993,HamalainenAlaja2008}, echoing behavioural
+elicited weights are biased by attribute ranges \citep{WeberBorcherding1993} and by how
+attributes are split in the value tree \citep{HamalainenAlaja2008}, echoing behavioural
 range-insensitivity findings \citep{vonNitzsch1993,Fischer1995} and the value
 trade-off errors catalogued by \citet{Keeney2002}. The AHP weights used here are
 ratio judgements whose link to such scale constants is itself contested \citep{Dyer1990}.
 In multi-objective optimisation, the weighted sum is known to depend on how objectives are
-transformed and scaled \citep{MarlerArora2005,MarlerArora2010}, a tension also present in
+transformed and scaled \citep{MarlerArora2005,MarlerArora2010}, and it reaches only supported points
+of a non-convex frontier \citep{DasDennis1997}, a tension also present in
 goal programming \citep{Kettani2004}. Yet normalisation
 comparisons overwhelmingly measure internal rank consistency rather than
 value-model optimality: \citet{Chakraborty2009} and \citet{Vafaei2018}
-favoured vector normalisation for TOPSIS RCI, whereas \citet{Vafaei2022}
+favoured vector normalisation for the TOPSIS relative closeness index (RCI), whereas \citet{Vafaei2022}
 favoured linear min--max/max for SAW; \citet{Celen2014} compared normalisation procedures in
 TOPSIS, \citet{PalczewskiSalabun2019} did so for PROMETHEE~II, and \citet{ZavadskasTurskis2008}
 proposed a logarithmic alternative; \citet{Jahan2015}, \citet{Aytekin2021},
@@ -332,13 +335,13 @@ and double-normalisation schemes \citep{Liao2020}; \citet{Jiang2024} simulate ra
 probabilities across methods, and \citet{Ciardiello2023} compare TOPSIS with SAW under Minkowski
 distances. \citet{OpricovicTzeng2004} contrast VIKOR with TOPSIS and note that VIKOR depends on the
 alternative set, without examining the trade-offs of normalisation. Rank reversal was first reported for the analytic
-hierarchy process \citep{BeltonGear1983} and later for ELECTRE \citep{WangTriantaphyllou2008,Liu2021Omega} and PROMETHEE~II
+hierarchy process \citep{BeltonGear1983} and later for ELECTRE (ELimination Et Choix Traduisant la REalit\'e) \citep{WangTriantaphyllou2008,Liu2021Omega} and PROMETHEE~II
 \citep{Liu2024Omega};
 \citet{AiresFerreira2018} review the problem and \citet{AiresFerreira2019} propose a TOPSIS
 procedure that avoids it. Broader MCDM benchmarks
 similarly rely on Spearman or ranking agreement
 \citep{Salabun2020Sym,Mulliner2016}, on rank aggregation \citep{Mohammadi2020},
-or on an external scalar proxy such as stock return \citep{Baydas2024b,Patari2018}. Simulation
+or on external performance measures such as stock returns \citep{Baydas2024b,Patari2018}. Simulation
 comparisons of methods \citep{Zanakis1998} compare them with one another, and experiments
 compare them with decision makers' own choices \citep{IshizakaSiraj2018}, rather
 than with an exact frontier. Method-selection frameworks
@@ -410,7 +413,7 @@ where $d(\cdot,\cdot)$ is great-circle distance.
 Here $d_{\min}=\dmin$~km
 acts as a working spatial dispersion hypothesis inherited from the prior
 Fogo formulation \citep{AzancortNeto2026} rather than a statutory Cape
-Verdean buffer, and is relaxed to $5$~km in Experiment~E8 (Section~\ref{sec:e8}) to test dense
+Verdean buffer, and is relaxed to $5$~km in the high-cardinality experiment E8 (Section~\ref{sec:e8}) to test dense
 portfolios. Unlike $p$-dispersion \citep{Kuby1987,Marti2022}, \eqref{eq:rsep}
 is a hard feasibility cutoff rather than an objective. The feasible set is
 \begin{equation}
@@ -657,7 +660,7 @@ site score $s$) selection over~\eqref{eq:T} via the binary 0--1 ILP
   \begin{aligned}
     \max_{x\in\{0,1\}^{|\Sites|}} &\sum_{i\in\Sites} s(i)\,x_i \\
     \text{s.t.}\quad
-    &\sum_{i\in\Sites} x_i = \kk, \\
+    &\sum_{i\in\Sites} x_i = k, \\
     &\sum_{i\in C} x_i \le 1 \quad (\forall\, C \in \mathcal{C}),
   \end{aligned}
 \end{equation}
@@ -705,7 +708,7 @@ inhabit the same objective space.
 
 Nominal weights are perturbed via $w\sim\mathrm{Dir}(\kappa\,\wahp)$ ($\ndraws$ replicates per cell).
 $\kappa=200$ (standard deviation $\approx0.025$ for $w_j=0.15$) is the primary pre-specified
-reference ($\kappa=50$ in Table~\ref{tab:contrasts}; $R$ and F8 evaluated at
+reference ($\kappa=50$ in Table~\ref{tab:contrasts}; $R$ and the cross-frontier alignment check F8 (Section~\ref{sec:alignment}) evaluated at
 $\kappa=200$), while the $\kappa\in[25,1000]$ sweep (Section~\ref{sec:kappa})
 establishes concentration dependence.
 
@@ -1090,14 +1093,19 @@ Hence $t'$ strictly dominates $t$, contradicting~(i).
 \end{proof}
 
 Theorem~\ref{thm:groupconst} treats the affine parameters $(b_j, A_j)$ as
-exogenously fixed (as in Experiment~E1).
+exogenously fixed (as in Experiment~E1). Its condition depends on the declared
+partition. At $g=1$ (one aggregate objective) it requires all amplitudes to be equal,
+the strongest form; at $g=m$ (one objective per criterion) it holds for any $A_j>0$, which
+recovers the full-space result of Remark~\ref{rem:datanorm_pert}. The three groups used
+here sit between these cases, so the same normalisation can preserve efficiency under one
+grouping of the criteria and lose it under a coarser one.
 
 \begin{remark}[Data-dependent normalisation and full-space Pareto efficiency]
 \label{rem:datanorm_pert}
 For data-dependent normalisations ($A_j=\rho_j$ or midranks), amplitudes depend
 on the site matrix itself; Theorem~\ref{thm:groupconst} therefore motivates an
 empirical analogy tested in Section~\ref{sec:e1} and Santiago prediction~S3a
-rather than a strict deduction. Meanwhile, any $A_j>0$ always yields
+rather than a strict deduction. Conversely, any $A_j>0$ always yields
 proper Pareto efficiency in the full $m$-criterion space $\mathbb{R}^m$
 \citep{Geoffrion1968}, whereas Theorem~\ref{thm:groupconst} governs
 preservation under the declared objective groups $(F_1,\dots,F_g)$.
@@ -1225,9 +1233,7 @@ Source study      & ---     & $\{184,430,460\}$ & 0.0811 & 0.5568 & 0.6170 & 0.0
   $F_2$ are minimised and $F_3$ is maximised.}
 \end{table*}
 
-Testing those seven fixed space-$\Aspace$ portfolios against the admissible
-frontier~$\Fset'$ lifts Pareto membership from three of seven to six of seven;
-the underlying stochastic effect of shifting normalisation bounds from
+The stochastic effect of shifting normalisation bounds from
 $\Ncand$ to $\Nvia$ is quantified in Section~\ref{sec:factorial} and
 Section~\ref{sec:coding}.
 
@@ -1376,7 +1382,8 @@ $\eqmargin=2.5$~pp).
 The pooled SAW--TOPSIS contrast is $\AggContrast$~pp at $\kappa=200$ ($95\%$ CI
 $[\AggLo,\,\AggHi]$; TOST $p=\TOSTp$ within $\eqmargin=2.5$~pp) and
 $\AggContrastKfifty$~pp at $\kappa=50$ (CI $[+\AggLoKfifty,\,+\AggHiKfifty]$); a rerun with \RIIIDrawsKtwohundred{} draws
-places it at \RIIIAggKtwohundredMean~pp (Section~\ref{sec:robust}). It
+places it at \RIIIAggKtwohundredMean~pp, outside the 500-draw interval, so the equivalence holds at
+$\eqmargin=2.5$~pp but the difference is not zero (Section~\ref{sec:robust}). It
 masks a strong interaction: the contrast spans $\AggStratumMMgrd$~pp
 ($[\AggMMgrdCIlo,\,\AggMMgrdCIhi]$) under min--max$\times$greedy and
 $+\AggStratumVecopt$~pp ($[\AggVecoptCIlo,\,\AggVecoptCIhi]$) under
@@ -1486,21 +1493,17 @@ $\FEightOptMmLossVecScore$~pp relative to the aligned $Q_2[\cdot] = 100\%$ basel
 the symmetric misalignment (min--max score against
 $\mathcal{F}(\mathrm{vec})$) costs only $\FEightOptVecLossMmScore$~pp
 ($[\FEightOptVecLossMmScoreLo, \FEightOptVecLossMmScoreHi]$~pp).
-Under optimal assembly, a wrong score normalisation is substantially costlier
+Under optimal assembly, a wrong score normalisation is therefore substantially costlier
 than a wrong frontier normalisation.
 
-Under greedy assembly the direction reverses.
-A vector score against $\mathcal{F}(\mathrm{mm})$ costs
-$\FEightGrdMmLossVecScore$~pp relative to the aligned baseline
-of $\FEightMmMMGrdQ$\%
-(95\%~CI: $[\FEightGrdMmLossVecScoreLo,\FEightGrdMmLossVecScoreHi]$~pp),
-whereas a min--max score against $\mathcal{F}(\mathrm{vec})$ costs
-$\FEightGrdVecLossMmScore$~pp
-($[\FEightGrdVecLossMmScoreLo,\FEightGrdVecLossMmScoreHi]$~pp).
-Under greedy assembly, vec/vec/greedy attains $100\%$ ($\FEightVecCoinc/\ndraws$
-coinciding with exact SAW optimum), reversing the penalty relative to
-optimal assembly, where \textit{perm} inflation ($\PermInflation\times$) shifts
-optimal vector portfolios off $\mathcal{F}(\mathrm{mm})$.
+Greedy assembly shows the same asymmetry. A vector score against $\mathcal{F}(\mathrm{mm})$ costs
+$\FEightGrdMmLossVecScore$~pp relative to the aligned baseline of $\FEightMmMMGrdQ$\%
+(95\%~CI: $[\FEightGrdMmLossVecScoreLo,\FEightGrdMmLossVecScoreHi]$~pp), whereas a min--max score
+against $\mathcal{F}(\mathrm{vec})$ costs $\FEightGrdVecLossMmScore$~pp
+($[\FEightGrdVecLossMmScoreLo,\FEightGrdVecLossMmScoreHi]$~pp) relative to vec/vec/greedy at
+$\FEightVecVecGrdQ\%$. Min--max selections thus stay on or next to the vector frontier, while vector
+selections leave the min--max frontier, the pattern that the referee frontiers of
+Section~\ref{sec:robust} reproduce.
 
 In a post hoc orientation check ($\kappa=200$), uniform pre-normalisation benefit orientation
 (Convention~B, orienting all cost columns into benefit $\tilde{c}_j$ before
@@ -1667,8 +1670,8 @@ $\EsixPtwoMonoAll/\EsixPtwoLossyNAll$ instances (two three-way ties
 and one Beta reversal, $\EsixPtwoPAll$). Five post hoc E6 protocol amendments
 (lossy-instance conditioning, non-tied P3 filtering, pooled two-sided P4
 testing, $200$ draws per instance, and shifted-vector target sensitivity) are
-detailed in Supplementary Section~\ref{sec:e6}. Meanwhile, P4 failed, and at
-$\mathrm{TV}_W=\EsixTargetTVW$ zero-inflated losses ($\EsixLossZinfWinfF$~pp)
+detailed in Supplementary Section~\ref{sec:e6}. P4 failed, and at
+$\mathrm{TV}_W=\EsixTargetTVW$ (the target fixed before the amplitude formula was corrected; Fogo's corrected value is $\TVWvec$) zero-inflated losses ($\EsixLossZinfWinfF$~pp)
 were $\EsixLossLognRatio\times$--$\EsixLossBetaRatio\times$ those of continuous
 families ($\EsixLossBetaWinfF$--$\EsixLossLognWinfF$~pp).
 
@@ -1685,11 +1688,9 @@ and $\mathcal{F}(\mathrm{mm})$.
 First, the pooled aggregation contrast (SAW$-$TOPSIS) declines monotonically
 from $\AggKtwentyfive$~pp ($\kappa=25$), $\AggContrastKfifty$~pp ($\kappa=50$),
 and $\AggKonehundred$~pp ($\kappa=100$), through TOST equivalence at
-$\kappa=200$ ($\AggContrast$~pp, $p=\TOSTp$), to $\AggKfourhundred$~pp
+$\kappa=200$ ($\AggContrast$~pp, $p=\TOSTp$; \RIIIAggKtwohundredMean{}~pp in the larger rerun of Section~\ref{sec:robust}), to $\AggKfourhundred$~pp
 ($\kappa=400$) and $\AggKthousand$~pp ($\kappa=1000$; $5/6$ CIs exclude zero).
-The contrast returns to $0.0$~pp at nominal $\kappa\to\infty$, as SAW drops from
-$\SAWmeanKtwentyfive\%$ to $\SAWmeanKfourhundred\%$ ($\kappa=400$; $\SAWmeanKthousand\%$ at $\kappa=1000$) while TOPSIS rises from
-$\TOPmeanKtwentyfive\%$ to $\TOPmeanKthousand\%$ ($\TOPmeanKfifty\%$ at $\kappa=50$).
+The contrast returns to $0.0$~pp at nominal $\kappa\to\infty$, because SAW attainment falls and TOPSIS attainment rises with $\kappa$ (cell values in Supplementary Table~\ref{tab:e7grid}).
 Fixed-effects slopes on $N_{\mathrm{eff}}=1/\sum_j w_j^2$ within $\kappa$
 ($\NeffWithinSlope$~pp, CI $[\NeffWithinLo,\,\NeffWithinHi]$) oppose the
 between-$\kappa$ trend ($\approx -14$~pp), showing draw concentration alone
@@ -1739,7 +1740,7 @@ $\EeightFogoDfiveKfiveSawNormGrdMean$~pp at $k=5$
 (CI $[\EeightFogoDfiveKfiveSawNormGrdLo,\,\EeightFogoDfiveKfiveSawNormGrdHi]$)
 and $\EeightFogoDfiveKtenSawNormGrdMean$~pp at $k=10$
 (CI $[\EeightFogoDfiveKtenSawNormGrdLo,\,\EeightFogoDfiveKtenSawNormGrdHi]$).
-Notably, exact assembly under SAW/vec reverses from losing at $k=3$ to
+Exact assembly under SAW/vec reverses from losing at $k=3$ to
 gaining $\EeightFogoDfiveKtenSawVecAsmMean$~pp over greedy at $k=10$
 ($\EeightFogoDfiveKtenSawVectorOptimalQtwo\%$ vs.\
 $\EeightFogoDfiveKtenSawVectorGreedyQtwo\%$;
@@ -1756,7 +1757,7 @@ $\EeightFogoDtenKfiveSawMinmaxOptimalQtwo\%$ vs.\
 $\EeightFogoDtenKfiveSawVectorOptimalQtwo\%$ for SAW;
 $\EeightFogoDtenKfiveTopsisMinmaxOptimalQtwo\%$ vs.\
 $\EeightFogoDtenKfiveTopsisVectorOptimalQtwo\%$ for TOPSIS. Santiago~S-T ($\dmin\;\mathrm{km}$, $k=5$)
-replicates this efficiency drop ($+\EeightSTfiveSawNormGrdMean$~pp SAW greedy,
+replicates this frontier loss (SAW greedy favours min--max by $\EeightSTfiveSawNormGrdMean$~pp,
 CI $[\EeightSTfiveSawNormGrdLo,\,\EeightSTfiveSawNormGrdHi]$; TOPSIS/vec/opt
 $\EeightSTfiveTopsisVectorOptimalQtwo\%$ vs.\ min--max
 $\EeightSTfiveTopsisMinmaxOptimalQtwo\%$).
@@ -1775,23 +1776,26 @@ gives a pooled greedy contrast of \RIIICsixKtwohundredMean{}~pp (SE \RIIICsixKtw
 \RIIICsixSeedMin{} to \RIIICsixSeedMax{}~pp), within sampling error of the 500-draw estimate. With
 \RIIIDrawsKfifty{} draws per value, the contrast is \RIIICsixKfiftyMean{}~pp at $\kappa=50$,
 \RIIICsixKhundredMean{}~pp at $\kappa=100$, \RIIICsixKfivehundredMean{}~pp at $\kappa=500$, and
-\RIIICsixKthousandMean{}~pp at $\kappa=1000$ (SE \RIIICsixKthousandSE{}~pp), so it falls monotonically with
-$\kappa$ and is significantly negative at $\kappa=1000$, where the 500-draw interval included zero. The
+\RIIICsixKthousandMean{}~pp at $\kappa=1000$ (SE \RIIICsixKthousandSE{}~pp): it peaks near $\kappa=100$, declines for larger
+$\kappa$, and is significantly negative at $\kappa=1000$, where the 500-draw interval included zero. The
 SAW--TOPSIS contrast is more precise than the 500-draw estimate suggested: it is \RIIIAggKtwohundredMean{}~pp
 (SE \RIIIAggKtwohundredSE{}~pp) at $\kappa=200$, outside the 500-draw interval, and changes sign with $\kappa$
 (\RIIIAggKfiftyMean{}~pp at $\kappa=50$, \RIIIAggKfivehundredMean{}~pp at $\kappa=500$). Equivalence of the two
-aggregations therefore holds within $2.5$~pp at $\kappa=200$ but not within one percentage point, and it is
-specific to $\kappa$ and to the AHP vector.
+aggregations therefore holds within $2.5$~pp at $\kappa=200$ but not within one percentage point (the 90\% interval excludes zero), and it is
+specific to $\kappa$. The 40{,}000-draw rerun also moves the SAW/vector assembly contrast from
+$-\AsmVecSAW$~pp to \RIIIAsmSawVecKtwohundredMean{}~pp.
 
 Replacing the AHP vector by \RIIIXtwoN{} nominal vectors (AHP, equal, rank-order centroid, rank-sum, and
-symmetric Dirichlet draws; \RIIIXtwoDraws{} draws each at $\kappa=200$) leaves the greedy contrast positive for
+\RIIIXtwoNDir{} draws from a symmetric Dirichlet distribution; \RIIIXtwoDraws{} draws each at $\kappa=200$) leaves the greedy contrast positive for
 $\RIIIXtwoCsixFracPos\%$ of vectors, significantly so for $\RIIIXtwoCsixFracSigPos\%$ and significantly negative for
 $\RIIIXtwoCsixFracSigNeg\%$ (median \RIIIXtwoCsixMedian{}~pp; 5th to 95th percentile \RIIIXtwoCsixQlo{} to
 \RIIIXtwoCsixQhi{}~pp). Its rank correlation with $\mathrm{TV}$ across vectors is \RIIIXtwoSpearmanTV{}, so
-$\mathrm{TV}$ does not predict the size of the effect. The AHP vector is atypical on the other contrasts: its
+$\mathrm{TV}$ does not predict the size of the effect. The four named vectors give \RIIIXtwoAhpCsix{} (AHP), \RIIIXtwoEqualCsix{} (equal),
+\RIIIXtwoRocCsix{} (rank-order centroid), and \RIIIXtwoRsCsix{}~pp (rank-sum). The AHP vector is atypical on the other contrasts: its
 SAW--TOPSIS contrast is \RIIIXtwoAhpAgg{}~pp against a median of \RIIIXtwoMedAgg{}~pp across vectors, and its
-SAW/vector assembly contrast is \RIIIXtwoAhpAsmSaw{}~pp against \RIIIXtwoMedAsmSaw{}~pp. The aggregation
-equivalence and the assembly reversal reported above are thus properties of this weight vector, not general results.
+SAW/vector assembly contrast is \RIIIXtwoAhpAsmSaw{}~pp against \RIIIXtwoMedAsmSaw{}~pp. Only \RIIIXtwoNearEquivAgg{} of the
+\RIIIXtwoN{} vectors keep SAW and TOPSIS within $2.5$~pp, so the aggregation equivalence and the assembly reversal
+reported above depend on the weight vector and are not general results.
 
 Resampling \RIIIXfourSub{} of the $\Nvia$ sites \RIIIXfourReps{} times, with a new frontier each time, gives a
 mean contrast of \RIIIXfourCsixMean{}~pp with standard deviation \RIIIXfourCsixSD{}~pp (central $95\%$ interval
@@ -1799,7 +1803,7 @@ mean contrast of \RIIIXfourCsixMean{}~pp with standard deviation \RIIIXfourCsixS
 overlap heavily, so this deviation understates the true variation across site sets, and it is far above the
 Monte Carlo error within a subsample. Every interval above is conditional on the site set.
 
-Removing the permeability criterion, which carries the largest nominal weight and $350$ zero values, leaves the
+Removing the permeability criterion, which carries the second-largest nominal weight and $350$ zero values, leaves the
 contrast at \RIIIXsixNoPermMean{}~pp (SE \RIIIXsixNoPermSE{}~pp, \RIIIXsixNoPermDraws{} draws; remaining weights renormalised),
 and shuffling its values across sites gives \RIIIXsixPermRandMean{}~pp (SE \RIIIXsixPermRandSE{}~pp). The effect
 does not depend on that criterion.
@@ -1808,13 +1812,13 @@ The contrast is also relative to the frontier that defines $Q_2$. Evaluating the
 frontiers built with other normalisers at $\kappa=200$ (\RIIIXfiveDraws{} draws), the greedy contrast is
 \RIIIXfiveKtwohundredMmMean{}~pp for min--max, \RIIIXfiveKtwohundredRankMean{}~pp for rank,
 \RIIIXfiveKtwohundredVecMean{}~pp for vector, and \RIIIXfiveKtwohundredZMean{}~pp for $z$-score values
-(Supplementary Table~\ref{tab:referee}). The advantage of min--max therefore holds against the elicited value model and, more weakly, against rank
+(Supplementary Table~\ref{tab:referee}). The advantage of min--max therefore holds against the analyst's min--max value model and, more weakly, against rank
 values, and disappears against vector and $z$-score frontiers, where every cell attains at least
 $\RIIIXfiveVecZMinQ\%$ of $Q_2$. This is not a ceiling effect of a large frontier: a randomly chosen
 portfolio lies on any of these frontiers in at most \RIIIXfiveRandMax{}\% of draws.
 \begin{table*}[!t]
-\caption{Greedy normalisation contrast (min--max minus vector, pp) under four post hoc diagnostics,
-$\kappa=200$ unless stated. Estimates are means; brackets give the standard error or spread.}
+\caption{Greedy normalisation contrast (min--max minus vector, pp) under five post hoc diagnostics,
+$\kappa=200$ unless stated. Estimates are means; parentheses give the standard error or spread.}
 \label{tab:robust}
 \centering\small
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llr@{}}
@@ -1954,17 +1958,15 @@ comparable point mass; the greedy normalisation contrast itself survives removin
 \label{sec:limitations}
 
 First, $Q_2[\cdot]$ evaluates efficiency relative to additive min--max MAVT
-weights rather than external physical costs; Experiment~F8 shows asymmetric
-misalignment against $\mathcal{F}(\mathrm{vec})$ ($\FEightVecMMOptLoss$~pp vs.\
-$\FEightMmVecOptLoss$~pp optimal; $\FEightGrdVecLossMmScore$~pp vs.\
-$\FEightGrdMmLossVecScore$~pp over aligned baselines $\FEightVecVecGrdQ\%$
-and $\FEightMmMMGrdQ\%$; Section~\ref{sec:alignment}). Frontiers built with vector or $z$-score values remove
+weights rather than external physical costs; Experiment~F8 shows that a vector score loses
+$\FEightMmVecOptLoss$~pp against $\mathcal{F}(\mathrm{mm})$ while a min--max score loses only
+$\FEightVecMMOptLoss$~pp against $\mathcal{F}(\mathrm{vec})$ under optimal assembly (Section~\ref{sec:alignment}). Frontiers built with vector or $z$-score values remove
 the min--max advantage altogether (Section~\ref{sec:robust}), so the contrast is defined relative to the
 elicited value model. Identity~\eqref{eq:weff}
 is exact only for affine normalisations under additive aggregation
 (approximate for ranks; heuristic $\topsisexp=2$ for TOPSIS squared
 distances via Remark~\ref{rem:exponent}, excluding non-linear outranking).
-Furthermore, Weitendorf's linear map reduces identically to min--max
+Weitendorf's linear map reduces identically to min--max
 ($\mathrm{TV}=0$), leaving $\mathrm{TV}\in(0.10,0.30)$ unpopulated by standard
 rules unless amplitudes are interpolated continuously as $A_j(\lambda)=\rho_j^{\lambda}$
 (not evaluated empirically here; Supplementary Table~\ref{tab:external} tests
@@ -1977,7 +1979,7 @@ objective matrices; Supplementary Material), greedy attainment ($Q_2^{\mathrm{gr
 depended on $N$ and spatial geometry rather than imposed $\mathrm{TV}_W$
 ($\EfiveSlope$~pp per $0.1$, CI $[\EfiveSlopeCIlo,\,+\EfiveSlopeCIhi]$),
 serving solely as a greedy-assembly pipeline check rather than a test of
-Theorem~\ref{thm:groupconst}; meanwhile, \EsixNinst{} instances across
+Theorem~\ref{thm:groupconst}, and \EsixNinst{} instances across
 \EsixNfam{} families (Experiment~E6, Supplementary Section~\ref{sec:e6})
 showed wide cross-family spread at equal $\mathrm{TV}_W$
 ($\EsixLossBetaWinfF$--$\EsixLossZinfWinfF$~pp).
@@ -1996,7 +1998,7 @@ testability criterion. Under $\mathrm{TV}_W=\SantSNTVW<\SantTVBThresh$, S2,
 S3a, S3b, S6, and S7b lay outside S-N's testability window; S1 showed zero contrast at $\kappa=200$ ($\SantSNSoneDiff$~pp) while K4 stayed unconfirmed across $\kappa$ ($p_{\mathrm{Holm}}=\SantSNKfourHolmP$ at $\kappa=25$), and S7a was
 confirmed ($\SantSNSsvnaREoneB$~pp).
 
-Meanwhile, S-T ($N=\SantSTNadm$) serves as a methodological transfer benchmark
+S-T ($N=\SantSTNadm$) serves as a methodological transfer benchmark
 preserving Fogo admissibility rules; under an exploratory realistic-exclusion
 filter ($N=\SantSTExclN$; Supplementary Section~\ref{sec:sens-st-exclusions}),
 S1, S2, S3a, S6 (\MakeLowercase{\SantSTExclSsixResult}), S7a, and S7b keep
@@ -2037,22 +2039,22 @@ if and only if amplitudes are constant within each objective group
 
 On Fogo, greedy assembly under min--max normalisation attains
 $\NormSigMin$--$\NormSigMax$~pp more of the min--max frontier than under vector
-normalisation for $\kappa\le400$, and a larger rerun puts the contrast at
-\RIIICsixKthousandMean{}~pp at $\kappa=1000$. The advantage is conditional. It
-varies with the weight vector (positive for $\RIIIXtwoCsixFracPos\%$ of
-\RIIIXtwoN{} vectors), with the site set (SD \RIIIXfourCsixSD{}~pp across
-overlapping subsamples), and with the frontier that defines efficiency, and it
-vanishes against vector and $z$-score frontiers. It does not depend on the
-permeability criterion. It therefore measures fidelity to the elicited min--max
-value model. The equivalence of SAW and TOPSIS at $\kappa=200$ and the reversal of
-vector assembly are properties of the AHP vector. In the amplitude intervention, within-group distortion
-produced a $\EoneWloss$~pp frontier loss, while between-group distortion kept
-$Q_2[\cdot]=100\%$ at $\RegretEoneB$~pp value regret.
+normalisation for $\kappa\le400$ in the 500-draw analysis, and a larger rerun puts the
+contrast at \RIIICsixKthousandMean{}~pp at $\kappa=1000$. The advantage is conditional:
+it is positive for $\RIIIXtwoCsixFracPos\%$ of \RIIIXtwoN{} weight vectors, its size
+varies widely across site subsamples, and it vanishes against frontiers built with
+vector or $z$-score values. It does not depend on the permeability criterion. It
+therefore measures fidelity to the analyst's min--max value model with the elicited
+weights, not efficiency in an absolute sense. The equivalence of SAW and TOPSIS
+at $\kappa=200$ and the reversal of vector assembly depend on the weight vector. In the
+amplitude intervention, within-group distortion produced a $\EoneWloss$~pp frontier loss,
+while between-group distortion kept every selection on the frontier and cost
+$\RegretEoneB$~pp in value.
 
 The Santiago~S-T model reuses the Fogo weights and pipeline, so these magnitudes do not
 transfer without replication. Practitioners should align score and objective encodings,
-verify $\mathrm{TV}_W=0$ before integer programming, and report
-$(\mathrm{TV},m_{\mathrm{eff}})$ and $(\mathrm{TV}_B,\mathrm{TV}_W)$ alongside
+check that amplitudes are equal within each objective group before integer programming,
+and report the amplitude dispersion indices of Section~\ref{sec:amplitude} alongside
 the orientation order. Where weights are MAVT weights over the admissible set,
 min--max normalisation with exact 0--1 ILP assembly preserves them, and
 vector-normalised rankings serve as diagnostics.

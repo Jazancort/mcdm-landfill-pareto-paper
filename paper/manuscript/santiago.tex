@@ -41,7 +41,7 @@ baseline and restored extractions). Under the exclusion-restoration
 amendment (rules and seeds unchanged), the extraction routine was reconnected
 to the exclusion routine, which enforces stream distance~B3 $\ge 20\,\mathrm{m}$,
 water-point distance~B2 $\ge 400\,\mathrm{m}$, and airport distance~A6
-$\ge 3{,}000\,\mathrm{m}$ as exclusion rules (Dev-18, Dev-19, and Dev-21 in
+$\ge 3{,}000\,\mathrm{m}$ as exclusion rules (Dev-17, Dev-18, Dev-19, and Dev-21 in
 Supplementary Table~\ref{tab:sant-dev}). The sparse-layer rule then omits~B2 as a
 weighted criterion, leaving $\SantSNm$ criteria and $\SantSNNadm$ sites. DEM slope and Sobel-gradient
 aspect were recomputed in \texttt{EPSG:32627} ($46/601$ S-T class flips;
@@ -62,7 +62,9 @@ All \prereg{} plans were committed publicly on
 GitHub\footnote{\url{https://github.com/Jazancort/mcdm-landfill-pareto-paper}}
 (Concept DOI~\texttt{10.5281/zenodo.23676428}) prior to Stage~4 runs (with local git
 timestamps documenting workflow order rather than independent third-party
-priority, and E6 treated as post hoc; Supplementary Section~\ref{sec:e6}).
+priority, and E6 treated as post hoc; Supplementary Section~\ref{sec:e6}). Later changes to these plans,
+including the exclusion-restoration amendment, are logged with dates in Supplementary Table~\ref{tab:sant-dev},
+so ``pre-specified'' here means stated before the runs, with every subsequent amendment disclosed.
 S-N lies inside S-T using the same pipeline; the thirteen empirical items
 (10 directional predictions and 3 exploratory descriptors) are evaluated
 independently per branch without cross-item multiplicity adjustment.
@@ -381,7 +383,7 @@ normalisation. On S-T, greedy and optimal match in
 $\SantSTSameVecKTwoHundred/\SantNdraws$ draws at $\kappa=200$
 ($\SantSTSameVecKTwentyFive/\SantNdraws$ at $\kappa=25$). On S-N
 (not testable under $\mathrm{TV}_W<\SantTVBThresh$), exploratory contrasts
-favour exact assembly ($+\SantSNStwoDiff$\,pp on $Q_2$,
+favour exact assembly (by $\SantSNStwoDiff$\,pp on $Q_2$,
 $[+\SantSNStwoCIlo,+\SantSNStwoCIhi]$; $-\SantSNSsixDiff$\,pp on $R$,
 $[-\SantSNSsixCIhi,-\SantSNSsixCIlo]$). S7a is confirmed on both branches
 ($\SantSTSsvnaREoneB$\,pp on S-T with $\SantSTSsvnaFracZero\%$ zeros vs.\
