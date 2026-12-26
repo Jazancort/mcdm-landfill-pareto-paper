@@ -1768,9 +1768,9 @@ $\EeightSTfiveTopsisMinmaxOptimalQtwo\%$).
 \subsection{Robustness of the Fogo contrasts}
 \label{sec:robust}
 
-Five post hoc checks (Experiment~E9; Supplementary Section~\ref{sec:e9}) ask whether the greedy
+Six post hoc checks (Experiment~E9; Supplementary Section~\ref{sec:e9}) ask whether the greedy
 normalisation contrast of Table~\ref{tab:contrasts} depends on the Monte Carlo sample, the weight
-vector, the site set, the criteria, or the frontier that defines $Q_2$ (Table~\ref{tab:robust}).
+vector, the site set, the criteria, their grouping into objectives, or the frontier that defines $Q_2$ (Table~\ref{tab:robust}).
 The pre-specified 500-draw analysis stays the primary estimate; the larger samples below verify it.
 
 Rerunning the factorial with \RIIIDrawsKtwohundred{} draws at $\kappa=200$ (\RIIISeedsKtwohundred{} seeds)
@@ -1810,6 +1810,15 @@ contrast at \RIIIXsixNoPermMean{}~pp (SE \RIIIXsixNoPermSE{}~pp, \RIIIXsixNoPerm
 and shuffling its values across sites gives \RIIIXsixPermRandMean{}~pp (SE \RIIIXsixPermRandSE{}~pp). The effect
 does not depend on that criterion.
 
+The contrast also depends on how the criteria are grouped into objectives. Merging the cost and environmental
+groups into one minimised objective (two objectives) raises the greedy contrast to \RIIIXsevenPtwoMean{}~pp
+(SE \RIIIXsevenPtwoSE{}~pp, \RIIIXsevenPtwoDraws{} draws), against \RIIIXsevenPthreeMean{}~pp for the three groups used here.
+Splitting the environmental group into water and land criteria (four objectives) enlarges the frontier until
+every cell attains it, vector optimal included (\RIIIXsevenPfourSawVecOpt\% for SAW), and the contrast falls to
+\RIIIXsevenPfourMean{}~pp. Coarser groupings therefore magnify the loss and finer ones remove it, as the limiting
+cases after Theorem~\ref{thm:groupconst} imply, so the magnitudes reported for Fogo hold for the three-objective
+formulation only.
+
 The contrast is also relative to the frontier that defines $Q_2$. Evaluating the same selections against
 frontiers built with other normalisers at $\kappa=200$ (\RIIIXfiveDraws{} draws), the greedy contrast is
 \RIIIXfiveKtwohundredMmMean{}~pp for min--max, \RIIIXfiveKtwohundredRankMean{}~pp for rank,
@@ -1819,7 +1828,7 @@ values, and disappears against vector and $z$-score frontiers, where every cell 
 $\RIIIXfiveVecZMinQ\%$ of $Q_2$. This is not a ceiling effect of a large frontier: a randomly chosen
 portfolio lies on any of these frontiers in at most \RIIIXfiveRandMax{}\% of draws.
 \begin{table*}[!t]
-\caption{Greedy normalisation contrast (min--max minus vector, pp) under five post hoc diagnostics,
+\caption{Greedy normalisation contrast (min--max minus vector, pp) under six post hoc diagnostics,
 $\kappa=200$ unless stated. Estimates are means; parentheses give the standard error or spread.}
 \label{tab:robust}
 \centering\small
@@ -1832,6 +1841,8 @@ Monte Carlo precision & \RIIIDrawsKtwohundred{} draws, $\kappa=200$ & \RIIICsixK
 Nominal weights & \RIIIXtwoN{} vectors, \RIIIXtwoDraws{} draws each & median \RIIIXtwoCsixMedian{} ($\RIIIXtwoCsixFracPos\%$ positive) \\
 Site resampling & \RIIIXfourReps{} subsamples of \RIIIXfourSub{} sites & \RIIIXfourCsixMean{} (SD \RIIIXfourCsixSD) \\
 Criteria & permeability removed & \RIIIXsixNoPermMean{} (SE \RIIIXsixNoPermSE) \\
+Objective grouping & two objectives & \RIIIXsevenPtwoMean{} (SE \RIIIXsevenPtwoSE) \\
+ & four objectives & \RIIIXsevenPfourMean{} (SE \RIIIXsevenPfourSE) \\
  & permeability shuffled & \RIIIXsixPermRandMean{} (SE \RIIIXsixPermRandSE) \\
 Referee frontier & min--max values & \RIIIXfiveKtwohundredMmMean{} (SE \RIIIXfiveKtwohundredMmSE) \\
  & rank values & \RIIIXfiveKtwohundredRankMean{} (SE \RIIIXfiveKtwohundredRankSE) \\
@@ -2045,7 +2056,7 @@ normalisation for $\kappa\le400$ in the 500-draw analysis, and a larger rerun pu
 contrast at \RIIICsixKthousandMean{}~pp at $\kappa=1000$. The advantage is conditional:
 it is positive for $\RIIIXtwoCsixFracPos\%$ of \RIIIXtwoN{} weight vectors, its size
 varies widely across site subsamples, and it vanishes against frontiers built with
-vector or $z$-score values. It does not depend on the permeability criterion. It
+vector or $z$-score values. It does not depend on the permeability criterion, but it grows when the criteria are grouped into fewer objectives and vanishes with more. It
 therefore measures fidelity to the analyst's min--max value model with the elicited
 weights, not efficiency in an absolute sense. The equivalence of SAW and TOPSIS
 at $\kappa=200$ and the reversal of vector assembly depend on the weight vector. In the

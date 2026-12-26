@@ -114,6 +114,8 @@ Full paths and hashes are checked by `scripts/check_inputs.py`.
 | E9 site subsamples (200 x 250 sites) | `scripts/r3_run.py x4` | 42 + replicate | 500 each | ... |
 | E9 referee frontiers | `scripts/r3_run.py x5` | 42 | 2,000 per kappa | ... |
 | E9 permeability removed / shuffled | `scripts/r3_run.py x6 --variant noperm\|permrand` | 1 to 3 | 6,000 per variant | ... |
+| E9 objective grouping (P2, P3, P4) | `scripts/r3_partition.py P2\|P3\|P4` | 1 to 2 | 4,000 per grouping | ... |
+| E9 physical description | `scripts/r3_physical.py` | 2027 | 500 | ... |
 | E9 random-portfolio baseline | `scripts/r3_rand_base.py 7 100` | 7 | 100 x 100 portfolios | ... |
 
 E9 runs are CPU-only (NumPy/SciPy; about 0.5 s per draw) and resumable: each block is written to `outputs/r3/<exp>/` and skipped if present. Consolidated results are in `outputs/r3/consolidated/`; `scripts/r3_analyze.py` writes `outputs/r3/analysis/`, and `scripts/make_r3_macros.py` and `scripts/make_r3_tables.py` regenerate `macros/macros_r3*.tex` and `results/r3/*.tex`, the only source of E9 numbers in the manuscript.

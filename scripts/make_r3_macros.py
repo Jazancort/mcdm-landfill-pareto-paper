@@ -24,6 +24,8 @@ lines = []
 
 def m(name, val, fmt="{:.1f}", note=""):
     s = fmt.format(val) if not isinstance(val, str) else val
+    if s in ("-0.0", "+0.0", "-0.00", "+0.00"):
+        s = s[1:]
     if s.startswith("-"):
         s = "$-$" + s[1:]
     lines.append(f"\\newcommand{{\\{name}}}{{{s}}}" + (f"  % {note}" if note else ""))
@@ -173,6 +175,22 @@ for var, vt in (("noperm", "NoPerm"), ("permrand", "PermRand")):
 rb = pd.read_csv(ra.DATA / "x5_random_base_s7.csv")
 m("RIIIXfiveRandMax", 100 * rb.groupby("ref").rand_q2.mean().max(), "{:.2f}", note="max over referees of random-trio Q2 rate (percent)")
 
+# ---- X7: alternative partitions of the criteria into objectives (kappa=200)
+_x7 = ra.DATA / "x7_all.csv.gz"
+if _x7.exists():
+    x7 = pd.read_csv(_x7)
+    for part, ptag in (("P2", "Ptwo"), ("P3", "Pthree"), ("P4", "Pfour")):
+        g = x7[x7["partition"] == part].copy()
+        g["draw"] = g["draw"] + g["seed"] * 1_000_000
+        p = g.pivot_table(index="draw", columns=["agg", "norm", "mont"], values="q2")
+        v = 100 * ((p[("saw", "minmax", "greedy")] - p[("saw", "vector", "greedy")]) +
+                   (p[("topsis", "minmax", "greedy")] - p[("topsis", "vector", "greedy")])) / 2
+        m(f"RIIIXseven{ptag}Mean", v.mean(), "{:+.1f}")
+        m(f"RIIIXseven{ptag}SE", v.std(ddof=1) / np.sqrt(len(v)), "{:.2f}")
+        m(f"RIIIXseven{ptag}Draws", f"{len(v):,}".replace(",", "{,}"))
+        for agg, atag in (("saw", "Saw"), ("topsis", "Top")):
+            m(f"RIIIXseven{ptag}{atag}VecOpt", 100 * p[(agg, "vector", "optimal")].mean(), "{:.1f}")
+            m(f"RIIIXseven{ptag}{atag}MmOpt", 100 * p[(agg, "minmax", "optimal")].mean(), "{:.1f}")
 import re
 used_text = "".join(f.read_text(encoding="utf-8") for f in (ROOT / "paper" / "manuscript").glob("*.tex"))
 used_text += "".join(f.read_text(encoding="utf-8") for f in (ROOT / "results" / "r3").glob("*.tex") if (ROOT / "results" / "r3").exists())
